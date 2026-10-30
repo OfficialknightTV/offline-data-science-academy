@@ -15,3 +15,11 @@ venv/
 .env
 .env.*
 !.env.example
+node_modules/
+.wrangler/
+cloudflare/.build/
+cloudflare/.probe/
+database/cloud-sync.json
+.academy-sync/
+.playwright-cli/
+output/playwright/

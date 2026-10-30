@@ -1,10 +1,10 @@
 const app = document.querySelector('#app');
 const routeAnnouncement = document.querySelector('#route-announcement');
 if (app) { app.setAttribute('aria-busy', 'false'); }
-const showRuntimeError = () => { if (app) app.innerHTML = '<section class="card"><h1>Academy temporarily unavailable</h1><p>Start the local server with <code>python -m backend.app</code>, then reload this page.</p></section>'; };
+const showRuntimeError = () => { if (app) app.innerHTML = document.documentElement?.dataset.runtime === 'cloud' ? '<section class="card"><h1>Academy temporarily unavailable</h1><p>Check your connection and reload this page.</p></section>' : '<section class="card"><h1>Academy temporarily unavailable</h1><p>Start the local server with <code>python -m backend.app</code>, then reload this page.</p></section>'; };
 window.addEventListener('error', showRuntimeError);
 window.addEventListener('unhandledrejection', showRuntimeError);
-const api = async (path, options) => { try { const response = await fetch(`/api${path}`, options); const payload = await response.json(); return response.ok ? payload : {error: payload.error || `Request failed (${response.status}).`}; } catch (error) { return {error: 'The local Academy server is unavailable. Start it with python -m backend.app, then reload this page.'}; } };
+const api = async (path, options) => { try { const response = await fetch(`/api${path}`, options); const payload = await response.json(); return response.ok ? payload : {error: payload.error || `Request failed (${response.status}).`}; } catch (error) { return {error: document.documentElement?.dataset.runtime === 'cloud' ? 'Your Academy could not be reached. Check your connection and reload.' : 'The local Academy server is unavailable. Start it with python -m backend.app, then reload this page.'}; } };
 
 function esc(value) { const node = document.createElement('span'); node.textContent = value; return node.innerHTML; }
 function markdown(text) {
@@ -208,7 +208,8 @@ async function route() {
   const value = location.hash.slice(1) || 'dashboard'; const [page, id] = value.split('/');
   app?.setAttribute('aria-busy', 'true');
   try {
-    if (page === 'lesson' && id) await lesson(id); else if (page === 'exercise' && id) await exercise(id); else if (page === 'assessment' && id) await assessment(id); else if (page === 'project' && id) await project(id); else if (page === 'capstone' && id) await capstone(id); else if (page === 'dataset' && id) await dataset(id); else if (page === 'note') await note(id); else if (page === 'courses') await courses(); else if (page === 'practice') await practice(); else if (page === 'assessments') await assessments(); else if (page === 'projects') await projects(); else if (page === 'resources') await resources(); else if (page === 'notes') await notes(); else if (page === 'search') await searchPage(); else if (page === 'progress') await progress(); else await dashboard();
+    if (page === 'lesson' && id) await lesson(id); else if (page === 'exercise' && id) await exercise(id); else if (page === 'assessment' && id) await assessment(id); else if (page === 'project' && id) await project(id); else if (page === 'capstone' && id) await capstone(id); else if (page === 'dataset' && id) await dataset(id); else if (page === 'note') await note(id); else if (page === 'courses') await courses(); else if (page === 'practice') await practice(); else if (page === 'assessments') await assessments(); else if (page === 'projects') await projects(); else if (page === 'resources') await resources(); else if (page === 'notes') await notes(); else if (page === 'search') await searchPage(); else if (page === 'progress') await progress(); else if (page === 'sync') await cloudSyncPage(); else await dashboard();
+    await enhanceCloudPage();
     announceRoute();
   } finally { app?.setAttribute('aria-busy', 'false'); }
 }

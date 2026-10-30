@@ -1,0 +1,7 @@
+{
+  "name": "offline-data-science-academy-cloud",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {"build": "python build.py", "dev": "wrangler dev", "deploy": "wrangler deploy"},
+  "devDependencies": {"wrangler": "4.152.0"}
+}

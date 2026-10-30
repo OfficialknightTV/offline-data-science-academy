@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "offline-data-science-academy",
+  "account_id": "fdf901d9112f1c334ee05e828fbe662b",
+  "main": ".build/entry.py",
+  "compatibility_date": "2026-10-30",
+  "compatibility_flags": ["python_workers", "disable_python_external_sdk"],
+  "find_additional_modules": true,
+  "rules": [{"type": "PythonModule", "globs": ["**/*.py"]}],
+  "workers_dev": true,
+  "preview_urls": false,
+  "durable_objects": {"bindings": [{"name": "ACADEMY", "class_name": "AcademyLearner"}]},
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["AcademyLearner"]}],
+  "vars": {"OWNER_EMAIL": "muhammadokouya@gmail.com", "SYNC_TOKEN_SHA256": "5be5e37790a8e7d93d89252a24beb1b50b778bb492a69ee1dcb2431f98beb812"},
+  "observability": {"enabled": true, "head_sampling_rate": 0.1, "traces": {"enabled": true, "head_sampling_rate": 0.1}},
+  "build": {"command": "python build.py"}
+}

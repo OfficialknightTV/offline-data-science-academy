@@ -45,7 +45,10 @@ def run(query: str, template_sql: Path | None = None) -> tuple[bool, dict]:
         connection = sqlite3.connect(lab_path)
         try:
             connection.executescript(template_sql.read_text(encoding="utf-8"))
-            connection.enable_load_extension(False)
+            # Some Python runtimes compile SQLite without extension loading.
+            # Those omit this method and cannot load extensions in the first place.
+            if hasattr(connection, "enable_load_extension"):
+                connection.enable_load_extension(False)
             connection.set_authorizer(_authorizer)
             steps = 0
             def progress() -> int:

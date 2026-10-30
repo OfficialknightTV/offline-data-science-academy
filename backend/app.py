@@ -45,6 +45,10 @@ class AcademyHandler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:
         parsed = urlparse(self.path); path = parsed.path; params = parse_qs(parsed.query)
+        if path == "/api/runtime":
+            manager = getattr(self.server, "sync_manager", None)
+            return self.send_json(manager.status() if manager else {"mode": "local", "configured": False,
+                "state": "local", "message": "Progress is saved on this PC. Cloud sync has not been configured."})
         connection = connect(self.database_path)
         try:
             if path == "/api/dashboard": return self.send_json(services.dashboard(connection))
@@ -103,6 +107,26 @@ class AcademyHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         path = urlparse(self.path).path
+        if path == "/api/sync/run":
+            manager = getattr(self.server, "sync_manager", None)
+            if manager is None:
+                return self.send_json({"error": "Cloud sync is not configured."}, HTTPStatus.CONFLICT)
+            origin = self.headers.get("Origin")
+            if origin and origin not in {f"http://127.0.0.1:{self.server.server_port}", f"http://localhost:{self.server.server_port}"}:
+                return self.send_json({"error": "Sync must be started from this Academy."}, HTTPStatus.FORBIDDEN)
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if not 0 <= length <= 1_000:
+                    raise ValueError("Sync request is too large.")
+                payload = json.loads(self.rfile.read(length) or b"{}")
+                choice = payload.get("choice")
+                if choice not in {None, "local", "cloud"}:
+                    raise ValueError("Choose the PC copy or cloud copy.")
+            except (ValueError, TypeError):
+                return self.send_json({"error": "Invalid sync request."}, HTTPStatus.BAD_REQUEST)
+            import threading
+            threading.Thread(target=manager.sync_once, args=(choice,), daemon=True).start()
+            return self.send_json({"message": "Sync requested. The status below updates automatically."}, HTTPStatus.ACCEPTED)
         if path.endswith("/complete") and path.startswith("/api/lessons/"):
             lesson_id = path.split("/")[-2]
             connection = connect(self.database_path)
@@ -271,7 +295,20 @@ def create_server(port: int = PORT, database_path: Path = DATABASE_PATH) -> Thre
     connection = initialise_database(database_path)
     connection.close()
     handler = type("ConfiguredAcademyHandler", (AcademyHandler,), {"database_path": database_path})
-    return ThreadingHTTPServer((HOST, port), handler)
+    server = ThreadingHTTPServer((HOST, port), handler)
+    from backend.config import PROJECT_ROOT, LEARNER_WORKSPACE
+    sync_directory = PROJECT_ROOT / ".academy-sync"
+    if database_path == DATABASE_PATH and (sync_directory / "device.json").is_file():
+        from backend.cloud_sync import SyncManager
+        manager = SyncManager(database_path, LEARNER_WORKSPACE, CONTENT_DIR, sync_directory)
+        server.sync_manager = manager
+        original_handle = handler.handle
+        def locked_handle(instance):
+            with manager.lock:
+                return original_handle(instance)
+        handler.handle = locked_handle
+        manager.start()
+    return server
 
 
 if __name__ == "__main__":
