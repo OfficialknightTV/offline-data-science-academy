@@ -1,0 +1,52 @@
+{
+  "exercises": [
+    {
+      "id": "dl-mean-absolute-error", "lesson_id": "dl-loss-validation-overfitting", "title": "Calculate a held-out error measure", "type": "python_code", "guidance_level": "independent", "difficulty": "intermediate", "skill_id": "loss-calculation", "tool_id": "python",
+      "prompt": "Actual values are [3, 7, 11] and predictions are [2, 9, 10]. Print mean absolute error rounded to two decimals. The rows are already aligned; do not change them.",
+      "metadata": {"starter_code": "actual = [3, 7, 11]\nprediction = [2, 9, 10]\n# Calculate and print MAE.", "expected_output": "1.33"},
+      "hints": ["Find each prediction minus actual difference.", "Turn negative differences positive.", "Average the three absolute errors, then round."],
+      "solution": "actual = [3, 7, 11]\nprediction = [2, 9, 10]\ntotal = 0\nfor index in range(len(actual)):\n    error = actual[index] - prediction[index]\n    if error < 0:\n        error = -error\n    total = total + error\nprint(round(total / len(actual), 2))",
+      "explanation": "The absolute errors are 1, 2, and 1, for a mean of 1.33. This scalar does not explain which errors matter or establish a safe model choice."
+    },
+    {
+      "id": "dl-validation-boundary", "lesson_id": "dl-loss-validation-overfitting", "title": "Protect final-test evidence", "type": "multiple_choice", "guidance_level": "independent", "difficulty": "intermediate", "skill_id": "deep-learning-evaluation", 
+      "prompt": "Validation performance falls after a change, and the final test has not been used. What is the appropriate next step?",
+      "metadata": {"options": [{"id":"a","text":"Change the workflow using validation evidence and keep the final test frozen until selection is complete."},{"id":"b","text":"Try many changes on the final test until it improves."},{"id":"c","text":"Claim training loss alone proves the model generalizes."}],"correct_option":"a"},
+      "hints": ["Validation supports development choices.", "Final-test reuse weakens its independence.", "Training performance is not held-out evidence."],
+      "solution": "Change the workflow using validation evidence and keep the final test frozen until selection is complete.",
+      "explanation": "The final test should remain independent until the workflow is frozen. Validation results still need analysis of data, errors, and limitations."
+    },
+    {
+      "id": "dl-relu-scores", "lesson_id": "dl-activations-and-output-boundaries", "title": "Apply ReLU to supplied scores", "type": "python_code", "guidance_level": "partially_guided", "difficulty": "intermediate", "skill_id": "activation-calculation", "tool_id": "python",
+      "prompt": "For scores [-1, 4, -2, 6], print the ReLU result for each value: zero for negative scores and the score otherwise. Print one result per line.",
+      "metadata": {"starter_code": "scores = [-1, 4, -2, 6]\n# Print ReLU for each score.", "expected_output": "0\n4\n0\n6"},
+      "hints": ["Loop over scores.", "Check whether a score is below zero.", "Negative becomes zero; zero and positive values remain."],
+      "solution": "scores = [-1, 4, -2, 6]\nfor score in scores:\n    if score < 0:\n        print(0)\n    else:\n        print(score)",
+      "explanation": "ReLU outputs 0, 4, 0, and 6. These are transformed scores, not probabilities or decisions about people."
+    },
+    {
+      "id": "dl-score-boundary", "lesson_id": "dl-activations-and-output-boundaries", "title": "Interpret a model score carefully", "type": "multiple_choice", "guidance_level": "independent", "difficulty": "intermediate", "skill_id": "output-interpretation",
+      "prompt": "A neural unit emits a raw score of 6. What can be concluded from that number alone?",
+      "metadata": {"options": [{"id":"a","text":"It is a 600% probability and should trigger an automatic action."},{"id":"b","text":"It is a raw model value; its interpretation needs the documented transformation, population, calibration evidence, and review boundary."},{"id":"c","text":"It proves the model is fair because the score is positive."}],"correct_option":"b"},
+      "hints": ["Raw scores are not automatically bounded probabilities.", "Output meaning is defined by the model and evaluation record.", "A score alone does not establish a safe action."],
+      "solution": "It is a raw model value; its interpretation needs the documented transformation, population, calibration evidence, and review boundary.",
+      "explanation": "A raw score needs context before it can be interpreted. Its size does not establish probability, fairness, or an appropriate action."
+    },
+    {
+      "id": "dl-weighted-unit", "lesson_id": "dl-neural-units-and-baselines", "title": "Calculate a classroom neural unit", "type": "python_code", "guidance_level": "partially_guided", "difficulty": "intermediate", "skill_id": "neural-unit-calculation", "tool_id": "python",
+      "prompt": "Inputs are [4, 1], weights are [0.5, -1], and bias is 0. Print the weighted score then print 1 when it is at least zero, otherwise 0. Preserve the input order.",
+      "metadata": {"starter_code": "inputs = [4, 1]\nweights = [0.5, -1]\nbias = 0\n# Calculate score and threshold output.", "expected_output": "1.0\n1"},
+      "hints": ["Multiply matching positions and add them.", "Add the bias after the loop.", "Use an if statement for the threshold."],
+      "solution": "inputs = [4, 1]\nweights = [0.5, -1]\nbias = 0\nscore = 0\nfor index in range(len(inputs)):\n    score = score + inputs[index] * weights[index]\nscore = score + bias\nprint(score)\nif score >= 0:\n    print(1)\nelse:\n    print(0)",
+      "explanation": "The score is 4 × 0.5 + 1 × -1 = 1. The threshold produces 1. This only checks supplied arithmetic and does not train or validate a neural network."
+    },
+    {
+      "id": "dl-baseline-boundary", "lesson_id": "dl-neural-units-and-baselines", "title": "Choose an honest neural-model comparison", "type": "multiple_choice", "guidance_level": "independent", "difficulty": "intermediate", "skill_id": "neural-experiment-design",
+      "prompt": "Before claiming a small neural model improved a prediction task, what comparison is required?",
+      "metadata": {"options": [{"id":"a","text":"Compare its best development score with no baseline."},{"id":"b","text":"Evaluate a documented simple baseline and the model on the same held-out population and metric."},{"id":"c","text":"Keep rerunning random initializations until one score is impressive."}],"correct_option":"b"},
+      "hints": ["Improvement needs a reference point.", "The population and metric must match.", "Repeatedly selecting lucky runs distorts evidence."],
+      "solution": "Evaluate a documented simple baseline and the model on the same held-out population and metric.",
+      "explanation": "A shared baseline and evaluation population make a claimed improvement inspectable. They still do not establish fairness or deployment readiness."
+    }
+  ]
+}

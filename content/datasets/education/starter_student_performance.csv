@@ -1,0 +1,9 @@
+student_id,study_hours,attendance_percent,assessment_score,support_group
+S01,4.0,82,61,weekly
+S02,6.5,91,74,weekly
+S03,3.0,78,58,weekly
+S04,8.0,96,86,weekly
+S05,5.0,88,68,independent
+S06,7.0,94,79,independent
+S07,2.5,72,55,independent
+S08,9.0,98,90,independent

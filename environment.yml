@@ -1,0 +1,5 @@
+name: offline-data-science-academy
+channels:
+  - conda-forge
+dependencies:
+  - python=3.14

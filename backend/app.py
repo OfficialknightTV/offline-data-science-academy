@@ -1,0 +1,282 @@
+"""Local HTTP server for the offline academy."""
+import json
+import mimetypes
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs, urlparse
+
+from backend.config import CONTENT_DIR, DATABASE_PATH, FRONTEND_DIR, HOST, PORT
+from backend.content_loader import seed_assessments, seed_capstones, seed_curriculum, seed_exercises, seed_projects, validate_capstones, validate_career_content, validate_datasets
+from backend.database import connect, migrate
+from backend import services
+from backend import jupyter
+
+
+def initialise_database(database_path: Path = DATABASE_PATH):
+    validate_datasets(CONTENT_DIR)
+    validate_career_content(CONTENT_DIR)
+    validate_capstones(CONTENT_DIR)
+    connection = connect(database_path)
+    migrate(connection)
+    seed_curriculum(connection, CONTENT_DIR)
+    seed_exercises(connection, CONTENT_DIR)
+    seed_assessments(connection, CONTENT_DIR)
+    seed_projects(connection, CONTENT_DIR)
+    seed_capstones(connection, CONTENT_DIR)
+    services.rebuild_search_index(connection, CONTENT_DIR)
+    return connection
+
+
+class AcademyHandler(BaseHTTPRequestHandler):
+    database_path = DATABASE_PATH
+    max_json_body_bytes = 10_000
+
+    def log_message(self, format: str, *args: object) -> None:
+        return
+
+    def send_json(self, data: object, status: int = HTTPStatus.OK) -> None:
+        payload = json.dumps(data).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(payload)))
+        self.end_headers()
+        self.wfile.write(payload)
+
+    def do_GET(self) -> None:
+        parsed = urlparse(self.path); path = parsed.path; params = parse_qs(parsed.query)
+        connection = connect(self.database_path)
+        try:
+            if path == "/api/dashboard": return self.send_json(services.dashboard(connection))
+            if path == "/api/mastery": return self.send_json(services.mastery_summary(connection))
+            if path == "/api/recommendations": return self.send_json(services.recommendations(connection))
+            if path == "/api/reviews/due": return self.send_json(services.due_reviews(connection))
+            if path == "/api/jupyter/status": return self.send_json(jupyter.status())
+            if path == "/api/lessons": return self.send_json(services.list_lessons(connection))
+            if path == "/api/exercises": return self.send_json(services.list_exercises(connection))
+            if path == "/api/assessments": return self.send_json(services.list_assessments(connection))
+            if path == "/api/datasets": return self.send_json(services.list_datasets(CONTENT_DIR))
+            if path == "/api/career": return self.send_json(services.career_content(CONTENT_DIR))
+            if path == "/api/capstones": return self.send_json(services.list_capstones(connection))
+            if path == "/api/projects": return self.send_json(services.list_projects(connection))
+            if path == "/api/notes": return self.send_json(services.list_notes(connection))
+            if path.startswith("/api/projects/") and "/submissions/" in path and path.endswith("/reviews"):
+                parts = path.split("/")
+                try: reviews = services.list_human_reviews(connection, "project", parts[3], int(parts[5]))
+                except (ValueError, IndexError): return self.send_json({"error":"Invalid project review route."}, HTTPStatus.BAD_REQUEST)
+                return self.send_json(reviews)
+            if path.startswith("/api/capstones/") and "/submissions/" in path and path.endswith("/reviews"):
+                parts = path.split("/")
+                try: reviews = services.list_human_reviews(connection, "capstone", parts[3], int(parts[5]))
+                except (ValueError, IndexError): return self.send_json({"error":"Invalid capstone review route."}, HTTPStatus.BAD_REQUEST)
+            if path == "/api/search":
+                try: return self.send_json(services.search(connection, params.get("q", [""])[0], params.get("kind", [None])[0]))
+                except ValueError as error: return self.send_json({"error":str(error)}, HTTPStatus.BAD_REQUEST)
+            if path.startswith("/api/projects/"):
+                project = services.get_project(connection, path.rsplit("/", 1)[1])
+                return self.send_json(project or {"error":"Project not found"}, HTTPStatus.OK if project else HTTPStatus.NOT_FOUND)
+            if path.startswith("/api/capstones/"):
+                capstone = services.get_capstone(connection, path.rsplit("/", 1)[1])
+                return self.send_json(capstone or {"error":"Capstone not found"}, HTTPStatus.OK if capstone else HTTPStatus.NOT_FOUND)
+            if path.startswith("/api/datasets/"):
+                dataset = services.get_dataset(CONTENT_DIR, path.rsplit("/", 1)[1])
+                return self.send_json(dataset or {"error":"Dataset not found"}, HTTPStatus.OK if dataset else HTTPStatus.NOT_FOUND)
+            if path.startswith("/api/assessments/"):
+                assessment = services.get_assessment(connection, path.rsplit("/", 1)[1])
+                return self.send_json(assessment or {"error":"Assessment not found"}, HTTPStatus.OK if assessment else HTTPStatus.NOT_FOUND)
+            if path.endswith("/solution") and path.startswith("/api/exercises/"):
+                exercise = services.get_exercise(connection, path.split("/")[-2], include_solution=True)
+                if not exercise:
+                    return self.send_json({"error":"Exercise not found"}, HTTPStatus.NOT_FOUND)
+                if not services.can_reveal_solution(connection, exercise["id"]):
+                    return self.send_json({"error":"Try the exercise at least twice before revealing its solution."}, HTTPStatus.FORBIDDEN)
+                return self.send_json({"solution": exercise["solution"], "explanation": exercise["explanation"]})
+            if path.startswith("/api/exercises/"):
+                exercise = services.get_exercise(connection, path.rsplit("/", 1)[1])
+                return self.send_json(exercise or {"error": "Exercise not found"}, HTTPStatus.OK if exercise else HTTPStatus.NOT_FOUND)
+            if path.startswith("/api/lessons/"):
+                lesson = services.get_lesson(connection, CONTENT_DIR, path.rsplit("/", 1)[1])
+                return self.send_json(lesson or {"error": "Lesson not found"}, HTTPStatus.OK if lesson else HTTPStatus.NOT_FOUND)
+        finally:
+            connection.close()
+        self.serve_static("index.html" if path == "/" else path.lstrip("/"))
+
+    def do_POST(self) -> None:
+        path = urlparse(self.path).path
+        if path.endswith("/complete") and path.startswith("/api/lessons/"):
+            lesson_id = path.split("/")[-2]
+            connection = connect(self.database_path)
+            try: completed = services.complete_lesson(connection, lesson_id)
+            finally: connection.close()
+            return self.send_json({"completed": completed}, HTTPStatus.OK if completed else HTTPStatus.NOT_FOUND)
+        if path.endswith("/submit") and path.startswith("/api/exercises/"):
+            try: length = int(self.headers.get("Content-Length", "0"))
+            except ValueError: return self.send_json({"error":"Invalid request length"}, HTTPStatus.BAD_REQUEST)
+            if length < 0 or length > self.max_json_body_bytes:
+                return self.send_json({"error":"Exercise submission is too large."}, HTTPStatus.REQUEST_ENTITY_TOO_LARGE)
+            try: payload = json.loads(self.rfile.read(length) or b"{}")
+            except json.JSONDecodeError: return self.send_json({"error":"Invalid JSON"}, HTTPStatus.BAD_REQUEST)
+            connection = connect(self.database_path)
+            try:
+                exercise = services.get_exercise(connection, path.split("/")[-2])
+                if exercise and exercise.get("locked"):
+                    return self.send_json({"error": exercise["message"], "missing_prerequisites": exercise["missing_prerequisites"]}, HTTPStatus.CONFLICT)
+                result = services.submit_exercise(connection, path.split("/")[-2], str(payload.get("answer", "")), enforce_access=True)
+            finally: connection.close()
+            return self.send_json(result or {"error":"Exercise not found"}, HTTPStatus.OK if result else HTTPStatus.NOT_FOUND)
+        if path.endswith("/submit") and path.startswith("/api/assessments/"):
+            try: length = int(self.headers.get("Content-Length", "0"))
+            except ValueError: return self.send_json({"error":"Invalid request length"}, HTTPStatus.BAD_REQUEST)
+            if length < 0 or length > self.max_json_body_bytes:
+                return self.send_json({"error":"Assessment submission is too large."}, HTTPStatus.REQUEST_ENTITY_TOO_LARGE)
+            try: payload = json.loads(self.rfile.read(length) or b"{}")
+            except json.JSONDecodeError: return self.send_json({"error":"Invalid JSON"}, HTTPStatus.BAD_REQUEST)
+            connection = connect(self.database_path)
+            try:
+                assessment = services.get_assessment(connection, path.split("/")[-2])
+                if assessment and assessment.get("locked"):
+                    return self.send_json({"error": assessment["message"], "missing_prerequisites": assessment["missing_prerequisites"]}, HTTPStatus.CONFLICT)
+                attempt_id = payload.get("attempt_id")
+                result = services.submit_assessment(connection, path.split("/")[-2], payload.get("answers", {}), attempt_id)
+            except ValueError as error: return self.send_json({"error":str(error)}, HTTPStatus.BAD_REQUEST)
+            finally: connection.close()
+            return self.send_json(result or {"error":"Assessment not found"}, HTTPStatus.OK if result else HTTPStatus.NOT_FOUND)
+        if path.endswith("/start") and path.startswith("/api/assessments/"):
+            connection = connect(self.database_path)
+            try:
+                result = services.start_assessment_attempt(connection, path.split("/")[-2])
+            except ValueError as error:
+                return self.send_json({"error": str(error)}, HTTPStatus.CONFLICT)
+            finally:
+                connection.close()
+            return self.send_json(result or {"error":"Assessment not found"}, HTTPStatus.OK if result else HTTPStatus.NOT_FOUND)
+        if path.endswith("/progress") and path.startswith("/api/projects/"):
+            try: length = int(self.headers.get("Content-Length", "0"))
+            except ValueError: return self.send_json({"error":"Invalid request length"}, HTTPStatus.BAD_REQUEST)
+            if length < 0 or length > self.max_json_body_bytes:
+                return self.send_json({"error":"Project update is too large."}, HTTPStatus.REQUEST_ENTITY_TOO_LARGE)
+            try: payload = json.loads(self.rfile.read(length) or b"{}")
+            except json.JSONDecodeError: return self.send_json({"error":"Invalid JSON"}, HTTPStatus.BAD_REQUEST)
+            connection = connect(self.database_path)
+            try: result = services.update_project_progress(connection, path.split("/")[-2], payload.get("checklist", {}), str(payload.get("submission_notes", "")), bool(payload.get("complete", False)))
+            except ValueError as error: return self.send_json({"error":str(error)}, HTTPStatus.BAD_REQUEST)
+            finally: connection.close()
+            return self.send_json(result or {"error":"Project not found"}, HTTPStatus.OK if result else HTTPStatus.NOT_FOUND)
+        if path.startswith("/api/projects/") and "/submissions/" in path and path.endswith("/reviews"):
+            try: length = int(self.headers.get("Content-Length", "0"))
+            except ValueError: return self.send_json({"error":"Invalid request length"}, HTTPStatus.BAD_REQUEST)
+            if length < 0 or length > self.max_json_body_bytes:
+                return self.send_json({"error":"Human review is too large."}, HTTPStatus.REQUEST_ENTITY_TOO_LARGE)
+            try: payload = json.loads(self.rfile.read(length) or b"{}")
+            except json.JSONDecodeError: return self.send_json({"error":"Invalid JSON"}, HTTPStatus.BAD_REQUEST)
+            parts = path.split("/")
+            connection = connect(self.database_path)
+            try:
+                result = services.submit_human_review(connection, "project", parts[3], int(parts[5]),
+                    str(payload.get("reviewer_name", "")), str(payload.get("reviewer_role", "")),
+                    payload.get("self_attested"), str(payload.get("decision", "")),
+                    payload.get("rubric", []), str(payload.get("notes", "")))
+            except (ValueError, IndexError) as error: return self.send_json({"error":str(error)}, HTTPStatus.BAD_REQUEST)
+            finally: connection.close()
+            return self.send_json(result, HTTPStatus.CREATED)
+        if path.startswith("/api/capstones/") and "/submissions/" in path and path.endswith("/reviews"):
+            try: length = int(self.headers.get("Content-Length", "0"))
+            except ValueError: return self.send_json({"error":"Invalid request length"}, HTTPStatus.BAD_REQUEST)
+            if length < 0 or length > self.max_json_body_bytes:
+                return self.send_json({"error":"Human review is too large."}, HTTPStatus.REQUEST_ENTITY_TOO_LARGE)
+            try: payload = json.loads(self.rfile.read(length) or b"{}")
+            except json.JSONDecodeError: return self.send_json({"error":"Invalid JSON"}, HTTPStatus.BAD_REQUEST)
+            parts = path.split("/")
+            connection = connect(self.database_path)
+            try:
+                result = services.submit_human_review(connection, "capstone", parts[3], int(parts[5]),
+                    str(payload.get("reviewer_name", "")), str(payload.get("reviewer_role", "")),
+                    payload.get("self_attested"), str(payload.get("decision", "")),
+                    payload.get("rubric", []), str(payload.get("notes", "")))
+            except (ValueError, IndexError) as error: return self.send_json({"error":str(error)}, HTTPStatus.BAD_REQUEST)
+            finally: connection.close()
+            return self.send_json(result, HTTPStatus.CREATED)
+        if path.endswith("/submit") and path.startswith("/api/projects/"):
+            try: length = int(self.headers.get("Content-Length", "0"))
+            except ValueError: return self.send_json({"error":"Invalid request length"}, HTTPStatus.BAD_REQUEST)
+            if length < 0 or length > self.max_json_body_bytes:
+                return self.send_json({"error":"Project submission is too large."}, HTTPStatus.REQUEST_ENTITY_TOO_LARGE)
+            try: payload = json.loads(self.rfile.read(length) or b"{}")
+            except json.JSONDecodeError: return self.send_json({"error":"Invalid JSON"}, HTTPStatus.BAD_REQUEST)
+            connection = connect(self.database_path)
+            try: result = services.submit_project(connection, path.split("/")[-2], payload.get("artifact_paths", []), str(payload.get("reflection", "")))
+            except ValueError as error: return self.send_json({"error":str(error)}, HTTPStatus.BAD_REQUEST)
+            finally: connection.close()
+            return self.send_json(result or {"error":"Project not found"}, HTTPStatus.OK if result else HTTPStatus.NOT_FOUND)
+        if path.endswith("/submit") and path.startswith("/api/capstones/"):
+            try: length = int(self.headers.get("Content-Length", "0"))
+            except ValueError: return self.send_json({"error":"Invalid request length"}, HTTPStatus.BAD_REQUEST)
+            if length < 0 or length > self.max_json_body_bytes:
+                return self.send_json({"error":"Capstone submission is too large."}, HTTPStatus.REQUEST_ENTITY_TOO_LARGE)
+            try: payload = json.loads(self.rfile.read(length) or b"{}")
+            except json.JSONDecodeError: return self.send_json({"error":"Invalid JSON"}, HTTPStatus.BAD_REQUEST)
+            connection = connect(self.database_path)
+            try: result = services.submit_capstone(connection, path.split("/")[-2], payload.get("artifact_paths", []), str(payload.get("reflection", "")))
+            except ValueError as error: return self.send_json({"error":str(error)}, HTTPStatus.BAD_REQUEST)
+            finally: connection.close()
+            return self.send_json(result or {"error":"Capstone not found"}, HTTPStatus.OK if result else HTTPStatus.NOT_FOUND)
+        if path.startswith("/api/jupyter/notebooks/"):
+            try: created = jupyter.generate_notebook(path.rsplit("/", 1)[1])
+            except jupyter.NotebookAlreadyExistsError as error:
+                return self.send_json({"error":str(error), "recoverable": True}, HTTPStatus.CONFLICT)
+            except ValueError as error: return self.send_json({"error":str(error)}, HTTPStatus.NOT_FOUND)
+            return self.send_json({"created": str(created), "message":"Notebook template created locally. Open it with Jupyter when available."})
+        if path == "/api/jupyter/launch":
+            try: result = jupyter.launch()
+            except RuntimeError as error: return self.send_json({"error": str(error)}, HTTPStatus.CONFLICT)
+            return self.send_json(result)
+        if path == "/api/notes" or path.startswith("/api/notes/"):
+            length = int(self.headers.get("Content-Length", "0"))
+            if length < 0 or length > self.max_json_body_bytes:
+                return self.send_json({"error":"Note is too large."}, HTTPStatus.REQUEST_ENTITY_TOO_LARGE)
+            try: payload = json.loads(self.rfile.read(length) or b"{}")
+            except json.JSONDecodeError: return self.send_json({"error":"Invalid JSON"}, HTTPStatus.BAD_REQUEST)
+            note_id = int(path.rsplit("/", 1)[1]) if path.startswith("/api/notes/") else None
+            connection = connect(self.database_path)
+            try: result = services.save_note(connection, CONTENT_DIR, note_id, str(payload.get("title", "")), str(payload.get("body", "")), str(payload.get("target_type", "general")), str(payload.get("target_id", "")), payload.get("tags", []))
+            except (ValueError, TypeError) as error: return self.send_json({"error":str(error)}, HTTPStatus.BAD_REQUEST)
+            finally: connection.close()
+            return self.send_json(result)
+        self.send_json({"error": "Not found"}, HTTPStatus.NOT_FOUND)
+
+    def do_DELETE(self) -> None:
+        path = urlparse(self.path).path
+        if not path.startswith("/api/notes/"):
+            return self.send_json({"error":"Not found"}, HTTPStatus.NOT_FOUND)
+        try: note_id = int(path.rsplit("/", 1)[1])
+        except ValueError: return self.send_json({"error":"Invalid note id"}, HTTPStatus.BAD_REQUEST)
+        connection = connect(self.database_path)
+        try: deleted = services.delete_note(connection, CONTENT_DIR, note_id)
+        finally: connection.close()
+        return self.send_json({"deleted": deleted}, HTTPStatus.OK if deleted else HTTPStatus.NOT_FOUND)
+
+    def serve_static(self, relative_path: str) -> None:
+        target = (FRONTEND_DIR / relative_path).resolve()
+        if FRONTEND_DIR.resolve() not in target.parents and target != FRONTEND_DIR.resolve():
+            self.send_error(HTTPStatus.FORBIDDEN); return
+        if not target.is_file(): self.send_error(HTTPStatus.NOT_FOUND); return
+        data = target.read_bytes()
+        self.send_response(HTTPStatus.OK)
+        self.send_header("Content-Type", mimetypes.guess_type(str(target))[0] or "application/octet-stream")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers(); self.wfile.write(data)
+
+
+def create_server(port: int = PORT, database_path: Path = DATABASE_PATH) -> ThreadingHTTPServer:
+    connection = initialise_database(database_path)
+    connection.close()
+    handler = type("ConfiguredAcademyHandler", (AcademyHandler,), {"database_path": database_path})
+    return ThreadingHTTPServer((HOST, port), handler)
+
+
+if __name__ == "__main__":
+    server = create_server()
+    print(f"Offline Data Science Academy running at http://{HOST}:{PORT}")
+    try: server.serve_forever()
+    except KeyboardInterrupt: pass
+    finally: server.server_close()

@@ -1,0 +1,9 @@
+application_id,income_band,debt_ratio,late_payments,defaulted
+A01,low,0.58,3,1
+A02,medium,0.31,0,0
+A03,low,0.47,2,1
+A04,high,0.22,0,0
+A05,medium,0.39,1,0
+A06,low,0.62,4,1
+A07,high,0.28,0,0
+A08,medium,0.44,2,1

@@ -1,0 +1,17 @@
+database/*.db
+database/*.db-*
+database/*.sqlite
+database/*.sqlite-*
+database/*.sqlite3
+database/*.sqlite3-*
+workspace/
+backups/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.venv/
+venv/
+.vscode/
+.env
+.env.*
+!.env.example

@@ -1,0 +1,600 @@
+{
+  "assessments": [
+{
+  "id": "professional-practice-checkpoint",
+  "title": "Professional Data Science Practice Checkpoint",
+  "scope": "Decision framing, evidence readiness, limitations, and accountable review",
+  "passing_score": 75,
+  "duration_minutes": 40,
+  "prerequisite_lesson_ids": [
+    "pro-ethical-review-and-communication"
+  ],
+  "required_question_ids": [
+    "pro-checkpoint-evidence"
+  ],
+  "instructions": "Complete independently with supplied classroom values. Passing records introductory local evidence; it does not certify professional competence, client approval, or authorization to make a real decision.",
+  "questions": [
+    {
+      "id": "pro-checkpoint-evidence",
+      "type": "python_code",
+      "skill_id": "decision-evidence",
+      "prompt": "Total records are 16, completed are 11, missing are 3, and duplicates are 2. Print evidence-ready when total equals completed plus missing plus duplicates; otherwise print investigate-data.",
+      "metadata": {
+        "expected_output": "evidence-ready"
+      },
+      "correct_answers": [
+        "runner-graded"
+      ]
+    },
+    {
+      "id": "pro-checkpoint-interpretation",
+      "type": "multiple_choice",
+      "skill_id": "responsible-communication",
+      "prompt": "What should follow a short synthetic descriptive result before an action recommendation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A claim that the result proves the action will work."
+        },
+        {
+          "id": "b",
+          "text": "Population, timing, definitions, limitations, alternatives, decision owner, and the evidence needed to revise the recommendation."
+        },
+        {
+          "id": "c",
+          "text": "Removal of uncertainty from the brief."
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ]
+    },
+    {
+      "id": "pro-checkpoint-review",
+      "type": "multiple_choice",
+      "skill_id": "ethical-review",
+      "prompt": "What does a completed classroom ethical-review record establish?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only that the specified record fields were supplied; it does not certify fairness or authorize action."
+        },
+        {
+          "id": "b",
+          "text": "That any affected-person outcome is fair."
+        },
+        {
+          "id": "c",
+          "text": "That no human review is needed."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ]
+    }
+  ]
+},
+{
+  "id": "mlops-foundations-checkpoint",
+  "title": "MLOps Foundations Checkpoint",
+  "scope": "Release records, monitoring signals, rollback decisions, and incident evidence",
+  "passing_score": 75,
+  "duration_minutes": 40,
+  "prerequisite_lesson_ids": [
+    "mlops-rollback-and-incident-records"
+  ],
+  "required_question_ids": [
+    "mlops-checkpoint-release"
+  ],
+  "instructions": "Complete independently with supplied classroom flags. Passing records introductory local evidence; it does not deploy, monitor, approve, or roll back a real system.",
+  "questions": [
+    {
+      "id": "mlops-checkpoint-release",
+      "type": "python_code",
+      "skill_id": "ml-release-contracts",
+      "prompt": "Model version, feature contract, evaluation, and approval flags are 1, 1, 1, and 0. Print release-hold when any required flag is missing; otherwise print release-record-complete.",
+      "metadata": {
+        "expected_output": "release-hold"
+      },
+      "correct_answers": [
+        "runner-graded"
+      ]
+    },
+    {
+      "id": "mlops-checkpoint-signal",
+      "type": "multiple_choice",
+      "skill_id": "ml-monitoring",
+      "prompt": "What does an alert threshold breach establish by itself?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A signal requiring documented investigation, not a proven diagnosis or automatic fix."
+        },
+        {
+          "id": "b",
+          "text": "The precise cause and the correct rollback decision."
+        },
+        {
+          "id": "c",
+          "text": "That alerts should be disabled."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ]
+    },
+    {
+      "id": "mlops-checkpoint-incident",
+      "type": "multiple_choice",
+      "skill_id": "ml-incident-response",
+      "prompt": "What should be recorded when a rollback is considered?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only the desired prior version."
+        },
+        {
+          "id": "b",
+          "text": "Affected release, observed evidence, known scope, approval path, decision, uncertainty, and investigation next step."
+        },
+        {
+          "id": "c",
+          "text": "An unsupported claim about who caused the problem."
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ]
+    }
+  ]
+},
+{
+  "id": "data-engineering-foundations-checkpoint",
+  "title": "Data Engineering Foundations Checkpoint",
+  "scope": "Data contracts, reconciliation, provenance, and safe pipeline reruns",
+  "passing_score": 75,
+  "duration_minutes": 40,
+  "prerequisite_lesson_ids": [
+    "eng-provenance-manifests-and-reruns"
+  ],
+  "required_question_ids": [
+    "eng-checkpoint-manifest"
+  ],
+  "instructions": "Complete independently using the supplied classroom counts. Passing records introductory local evidence; it does not establish production pipeline reliability, source permissions, or data correctness.",
+  "questions": [
+    {
+      "id": "eng-checkpoint-manifest",
+      "type": "python_code",
+      "skill_id": "pipeline-provenance",
+      "prompt": "Input count is 9, accepted count is 6, rejected count is 3, and published count is 6. Print manifest-ready when input equals accepted plus rejected and accepted equals published; otherwise print manifest-incomplete.",
+      "metadata": {
+        "expected_output": "manifest-ready"
+      },
+      "correct_answers": [
+        "runner-graded"
+      ]
+    },
+    {
+      "id": "eng-checkpoint-contract",
+      "type": "multiple_choice",
+      "skill_id": "data-contract-validation",
+      "prompt": "What does a passing numeric range check prove by itself?",
+      "options": [
+        {
+          "id": "a",
+          "text": "That source permissions, timing, and business meaning are all correct."
+        },
+        {
+          "id": "b",
+          "text": "Only that the checked supplied values meet that specific range rule."
+        },
+        {
+          "id": "c",
+          "text": "That no downstream transformation can fail."
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ]
+    },
+    {
+      "id": "eng-checkpoint-rerun",
+      "type": "multiple_choice",
+      "skill_id": "pipeline-lineage",
+      "prompt": "What should accompany a rerun after an upstream source version changes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A new run record with the source version, rules, counts, output, and comparison with the prior run."
+        },
+        {
+          "id": "b",
+          "text": "The old manifest reused without edits."
+        },
+        {
+          "id": "c",
+          "text": "A replaced output with no change note."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ]
+    }
+  ]
+},
+{
+  "id": "ai-modern-ml-retrieval-checkpoint",
+  "title": "AI & Modern ML Retrieval Checkpoint",
+  "scope": "Embeddings, transparent retrieval, source boundaries, and retrieval evaluation",
+  "passing_score": 75,
+  "duration_minutes": 40,
+  "prerequisite_lesson_ids": [
+    "ai-retrieval-evaluation-and-safety"
+  ],
+  "required_question_ids": [
+    "ai-checkpoint-coverage"
+  ],
+  "instructions": "Complete independently using only supplied classroom IDs and scores. Passing records introductory local evidence; it does not certify embeddings, retrieval systems, generated answers, or automated decision readiness.",
+  "questions": [
+    {
+      "id": "ai-checkpoint-coverage",
+      "type": "python_code",
+      "skill_id": "retrieval-evaluation",
+      "prompt": "Relevant IDs are ['a', 'c']; retrieved IDs are ['b', 'c']. Print the number of relevant retrieved IDs, then total relevant IDs. Print review-required when coverage is less than total, otherwise evidence-present.",
+      "metadata": {
+        "expected_output": "1\n2\nreview-required"
+      },
+      "correct_answers": [
+        "runner-graded"
+      ]
+    },
+    {
+      "id": "ai-checkpoint-source-boundary",
+      "type": "multiple_choice",
+      "skill_id": "retrieval-governance",
+      "prompt": "What must be checked before a retrieved source supports a learner-facing claim?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only its rank score."
+        },
+        {
+          "id": "b",
+          "text": "Source access, version, relevance, scope, and whether it actually supports the claim."
+        },
+        {
+          "id": "c",
+          "text": "Whether its title sounds confident."
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ]
+    },
+    {
+      "id": "ai-checkpoint-truth-boundary",
+      "type": "multiple_choice",
+      "skill_id": "retrieval-safety",
+      "prompt": "What does a citation beside a generated answer prove by itself?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing by itself; the claim still needs source support, context, and review under the documented boundary."
+        },
+        {
+          "id": "b",
+          "text": "That the answer is fully correct and current."
+        },
+        {
+          "id": "c",
+          "text": "That the source was permitted."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ]
+    }
+  ]
+},
+{
+  "id": "deep-learning-foundations-checkpoint",
+  "title": "Deep Learning Foundations Checkpoint",
+  "scope": "Neural-unit arithmetic, activation boundaries, and validation evidence",
+  "passing_score": 75,
+  "duration_minutes": 40,
+  "prerequisite_lesson_ids": [
+    "dl-loss-validation-overfitting"
+  ],
+  "required_question_ids": [
+    "dl-checkpoint-mae"
+  ],
+  "instructions": "Complete this independently with the supplied classroom values. Passing records introductory local evidence; it does not establish model-training competence or readiness for automated decisions.",
+  "questions": [
+    {
+      "id": "dl-checkpoint-mae",
+      "type": "python_code",
+      "skill_id": "loss-calculation",
+      "prompt": "Actual values are [5, 9, 14] and predictions are [7, 8, 13]. Print mean absolute error rounded to two decimals.",
+      "metadata": {
+        "expected_output": "1.33"
+      },
+      "correct_answers": [
+        "runner-graded"
+      ]
+    },
+    {
+      "id": "dl-checkpoint-output",
+      "type": "multiple_choice",
+      "skill_id": "output-interpretation",
+      "prompt": "What does a raw neural output score require before it can support an operational decision?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing; any positive score proves a correct action."
+        },
+        {
+          "id": "b",
+          "text": "A documented interpretation, evaluation population, calibration or error evidence, and human-review boundary."
+        },
+        {
+          "id": "c",
+          "text": "Only a larger network."
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ]
+    },
+    {
+      "id": "dl-checkpoint-final-test",
+      "type": "multiple_choice",
+      "skill_id": "deep-learning-evaluation",
+      "prompt": "When should a final test set be used?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Repeatedly during architecture tuning."
+        },
+        {
+          "id": "b",
+          "text": "Once after selecting and freezing the workflow using development evidence."
+        },
+        {
+          "id": "c",
+          "text": "Only when training loss reaches zero."
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ]
+    }
+  ]
+},
+{
+  "id": "nlp-foundations-checkpoint",
+  "title": "NLP Foundations Checkpoint",
+  "scope": "Text representation, transparent routing rules, and error analysis",
+  "passing_score": 75,
+  "duration_minutes": 40,
+  "prerequisite_lesson_ids": [
+    "nlp-error-analysis"
+  ],
+  "required_question_ids": [
+    "nlp-checkpoint-route"
+  ],
+  "instructions": "Complete independently using only the supplied pre-tokenized classroom values. Passing records local introductory evidence; it does not establish readiness for automated decisions about people.",
+  "questions": [
+    {
+      "id": "nlp-checkpoint-route",
+      "type": "python_code",
+      "skill_id": "transparent-text-rules",
+      "prompt": "Tokens are ['where', 'is', 'my', 'refund']. Count refund and late, print those counts, then print refund-review when refund count is positive or general-review otherwise. Use the supplied token list unchanged.",
+      "metadata": {
+        "expected_output": "1\n0\nrefund-review"
+      },
+      "correct_answers": [
+        "runner-graded"
+      ]
+    },
+    {
+      "id": "nlp-checkpoint-label-timing",
+      "type": "multiple_choice",
+      "skill_id": "text-data-governance",
+      "prompt": "You route a message when it arrives. Which label source is unsuitable as an input feature for that prediction?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A category selected before the message is sent."
+        },
+        {
+          "id": "b",
+          "text": "The later reviewer decision about the same message."
+        },
+        {
+          "id": "c",
+          "text": "The documented language of the submitted message."
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ]
+    },
+    {
+      "id": "nlp-checkpoint-error-review",
+      "type": "multiple_choice",
+      "skill_id": "text-error-review",
+      "prompt": "What should happen before expanding a routing vocabulary after missed cases?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Inspect documented error outcomes and permitted representative cases with appropriate review."
+        },
+        {
+          "id": "b",
+          "text": "Add every word from one missed message immediately."
+        },
+        {
+          "id": "c",
+          "text": "Claim the rule understands all message meanings."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ]
+    }
+  ]
+},
+{
+  "id": "ml-engineering-checkpoint",
+  "title": "ML Engineering Initial Checkpoint",
+  "scope": "Feature contracts, frozen preparation, and comparable experiment records",
+  "passing_score": 75,
+  "duration_minutes": 40,
+  "prerequisite_lesson_ids": [
+    "mle-model-comparison-records"
+  ],
+  "required_question_ids": [
+    "mle-checkpoint-application"
+  ],
+  "instructions": "Work independently without lesson solutions. This checkpoint records introductory application evidence; it does not establish mastery of production pipelines.",
+  "questions": [
+    {
+      "id": "mle-checkpoint-application",
+      "type": "python_code",
+      "skill_id": "pipeline-application",
+      "prompt": "Fit the mean of training [5, 10, 15] once. For evaluation [12, 13, 19], predict 1 when value minus the saved mean is at least 3, otherwise 0. Print the mean then each prediction on separate lines. Preserve all inputs.",
+      "metadata": {
+        "expected_output": "10.0\n0\n1\n1"
+      },
+      "correct_answers": [
+        "runner-graded"
+      ]
+    },
+    {
+      "id": "mle-checkpoint-units",
+      "type": "multiple_choice",
+      "skill_id": "feature-contracts",
+      "prompt": "A feature switches from currency units to cents without changing its name. What should happen before predictions continue?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep the old threshold because the name is unchanged."
+        },
+        {
+          "id": "b",
+          "text": "Reconcile units with the versioned contract and verify the corrected preparation."
+        },
+        {
+          "id": "c",
+          "text": "Widen the range until all values pass."
+        }
+      ],
+      "correct_answers": [
+        "b"
+      ]
+    },
+    {
+      "id": "mle-checkpoint-selection",
+      "type": "multiple_choice",
+      "skill_id": "model-comparison-validity",
+      "prompt": "After many validation experiments, what should happen to the selected workflow before final-test evaluation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Freeze its preparation and settings and retain the experiment record."
+        },
+        {
+          "id": "b",
+          "text": "Retune on the test rows until its score improves."
+        },
+        {
+          "id": "c",
+          "text": "Discard the baseline results."
+        }
+      ],
+      "correct_answers": [
+        "a"
+      ]
+    }
+  ]
+},
+    {
+      "id": "foundations-tool-checkpoint",
+      "title": "Foundations and Early Practice Checkpoint",
+      "scope": "Foundations, beginner Python, and introductory SQL",
+      "passing_score": 70,
+      "duration_minutes": 45,
+      "prerequisite_lesson_ids": ["git-first-repository", "sql-select-and-filter"],
+      "required_question_ids": ["python-independent-total", "sql-independent-filter"],
+      "instructions": "Complete this without consulting solutions. It checks recall of the workflow; practical tool evidence remains separately required.",
+      "questions": [
+        {"id":"terminal-command","type":"multiple_choice","skill_id":"navigate-files","prompt":"Which PowerShell command lists the current folder contents?","options":[{"id":"a","text":"dir"},{"id":"b","text":"cd"},{"id":"c","text":"python"}],"correct_answers":["a"]},
+        {"id":"python-script","type":"fill_blank","skill_id":"run-script","prompt":"Fill in the command to run a file named analysis.py: `_____ analysis.py`.","correct_answers":["python","py"]},
+        {"id":"git-offline","type":"true_false","skill_id":"initialize-repository","prompt":"True or false: local Git commits can be created without an internet connection.","correct_answers":["true","t"]},
+        {"id":"python-independent-total","type":"python_code","skill_id":"loops","prompt":"Independently write Python that prints the total of `[7, 11, 4]`. Do not use a solution or hints.","metadata":{"expected_output":"22"},"correct_answers":["runner-graded"]},
+        {"id":"sql-independent-filter","type":"sql_query","skill_id":"select-query","prompt":"Independently query the local practice database for the names of products in the Stationery category, ordered alphabetically.","metadata":{"expected_columns":["name"],"expected_rows":[["Notebook"],["Pen set"]]},"correct_answers":["runner-graded"]}
+      ]
+    },
+    {
+      "id": "advanced-statistical-reasoning-checkpoint",
+      "title": "Advanced Statistical Reasoning Checkpoint",
+      "scope": "Distributions, interval estimates, hypothesis tests, and experimental boundaries",
+      "passing_score": 70,
+      "duration_minutes": 45,
+      "prerequisite_lesson_ids": ["stats-hypothesis-tests-and-experiments"],
+      "required_question_ids": ["interval-practical", "rate-comparison-practical"],
+      "instructions": "Complete this checkpoint independently. It checks transparent calculations and careful interpretation. Passing confirms this local checkpoint only; it does not certify statistical expertise or justify a real-world causal claim.",
+      "questions": [
+        {"id":"distribution-reading","type":"multiple_choice","skill_id":"distribution-reasoning","prompt":"Two samples have the same mean but one has a much wider range. What should you do before recommending a choice?","options":[{"id":"a","text":"Treat the groups as identical because the means match."},{"id":"b","text":"Inspect spread, individual values or a suitable plot, and the decision context."},{"id":"c","text":"Assume the wider range was caused by the intervention."}],"correct_answers":["b"]},
+        {"id":"p-value-boundary","type":"multiple_choice","skill_id":"hypothesis-testing","prompt":"Under a stated null model and its assumptions, what does a p-value describe?","options":[{"id":"a","text":"The probability that the null hypothesis is true."},{"id":"b","text":"The probability of results at least as incompatible with the null model as the observed result."},{"id":"c","text":"The percentage of future people who will have the same outcome."}],"correct_answers":["b"]},
+        {"id":"interval-practical","type":"python_code","skill_id":"interval-estimation","prompt":"Independently write Python for estimate = 50 and standard_error = 2.5. Calculate the approximate 95% interval using 1.96 times the standard error. Print the lower bound and upper bound, each rounded to two decimal places, on separate lines.","metadata":{"expected_output":"45.1\n54.9"},"correct_answers":["runner-graded"]},
+        {"id":"rate-comparison-practical","type":"python_code","skill_id":"descriptive-rate-calculation","prompt":"Independently write Python that prints Group A's descriptive conversion rate for 18 conversions from 120 visits and Group B's rate for 16 conversions from 200 visits, one per line. Do not infer causation from these counts.","metadata":{"expected_output":"0.15\n0.08"},"correct_answers":["runner-graded"]}
+      ]
+    },
+    {
+      "id": "ml-evaluation-practical-checkpoint",
+      "title": "Applied ML Evaluation Checkpoint",
+      "scope": "Data splits, leakage, confusion-matrix metrics, thresholds, and reproducible evaluation",
+      "passing_score": 70,
+      "duration_minutes": 45,
+      "prerequisite_lesson_ids": ["ml-reproducible-evaluation"],
+      "required_question_ids": ["ml-checkpoint-metrics"],
+      "instructions": "Complete this checkpoint independently. Use fresh values and state the evaluation boundary. Passing records local evidence for this checkpoint only; it does not certify a model or justify deployment.",
+      "questions": [
+        {"id":"ml-checkpoint-leakage","type":"multiple_choice","skill_id":"ml-data-splitting","prompt":"You predict a claim before it is reviewed. Which feature is unavailable at prediction time?","options":[{"id":"a","text":"Claim amount entered at submission"},{"id":"b","text":"Review decision recorded after submission"},{"id":"c","text":"Customer tenure at submission"}],"correct_answers":["b"]},
+        {"id":"ml-checkpoint-metrics","type":"python_code","skill_id":"ml-error-metrics","prompt":"For TP=12, TN=11, FP=3, and FN=2, print accuracy rounded to two decimals, then recall rounded to two decimals.","metadata":{"expected_output":"0.82\n0.86"},"correct_answers":["runner-graded"]},
+        {"id":"ml-checkpoint-record","type":"multiple_choice","skill_id":"ml-reproducibility","prompt":"Which item must be recorded so a reviewer can repeat the final evaluation?","options":[{"id":"a","text":"Only the best score"},{"id":"b","text":"Dataset version, split rule, baseline, metric definition, result, and limitation"},{"id":"c","text":"The model name without the data or split"}],"correct_answers":["b"]}
+      ]
+    },
+    {
+      "id": "portfolio-career-evidence-checkpoint",
+      "title": "Portfolio and Career Evidence Checkpoint",
+      "scope": "Inspectable local artifacts, accurate claims, sharing boundaries, and evidence communication",
+      "passing_score": 75,
+      "duration_minutes": 35,
+      "prerequisite_lesson_ids": ["portfolio-review-and-interview-evidence"],
+      "required_question_ids": ["portfolio-checkpoint-evidence"],
+      "instructions": "Complete this checkpoint independently. Passing records only local introductory evidence for this checkpoint; it does not certify professional skill, approve publishing, verify external work, or establish employability.",
+      "questions": [
+        {"id":"portfolio-checkpoint-claim","type":"multiple_choice","skill_id":"portfolio-communication","prompt":"Which statement accurately describes a completed local Academy project using synthetic data?","options":[{"id":"a","text":"It is verified client work in production."},{"id":"b","text":"It is a local learning project; its README identifies the synthetic data, method, result, and limitation."},{"id":"c","text":"It automatically proves professional credentials."}],"correct_answers":["b"]},
+        {"id":"portfolio-checkpoint-sharing","type":"multiple_choice","skill_id":"portfolio-sharing","prompt":"Before learner-controlled publication, what is the appropriate first check?","options":[{"id":"a","text":"Whether permissions, source restrictions, privacy, secrets, and claims have been reviewed."},{"id":"b","text":"Whether the project title sounds professional."},{"id":"c","text":"Whether the Academy completion record can replace a sharing review."}],"correct_answers":["a"]},
+        {"id":"portfolio-checkpoint-evidence","type":"python_code","skill_id":"portfolio-evidence","prompt":"A local evidence bundle has 6 required fields and 6 documented fields. Print evidence-complete when the counts match; otherwise print evidence-gap. This checks supplied counts only, not permissions or quality.","metadata":{"expected_output":"evidence-complete"},"correct_answers":["runner-graded"]}
+      ]
+    },
+    {
+      "id": "time-series-baseline-checkpoint",
+      "title": "Time-Series Baseline Checkpoint",
+      "scope": "Time grain, order-aware splits, baseline errors, and forecast boundaries",
+      "passing_score": 70,
+      "duration_minutes": 35,
+      "prerequisite_lesson_ids": ["ts-baseline-forecast"],
+      "required_question_ids": ["ts-checkpoint-mae"],
+      "instructions": "Complete this checkpoint independently. Keep the future boundary visible and state what the baseline does not prove.",
+      "questions": [
+        {"id":"ts-checkpoint-order","type":"multiple_choice","skill_id":"time-aware-evaluation","prompt":"Which evaluation uses only information available before each forecast?","options":[{"id":"a","text":"Randomly shuffle all observations before splitting"},{"id":"b","text":"Train on earlier observations and evaluate on later observations"},{"id":"c","text":"Choose the method after inspecting future actual values"}],"correct_answers":["b"]},
+        {"id":"ts-checkpoint-mae","type":"python_code","skill_id":"forecast-baselines","prompt":"For actual values [210, 205, 220] and forecasts [200, 208, 214], print mean absolute error rounded to two decimals.","metadata":{"expected_output":"6.33"},"correct_answers":["runner-graded"]},
+        {"id":"ts-checkpoint-boundary","type":"multiple_choice","skill_id":"forecast-communication","prompt":"What should accompany a short synthetic baseline result?","options":[{"id":"a","text":"A claim that the method is ready for production"},{"id":"b","text":"The horizon, error measure, split rule, and a limitation"},{"id":"c","text":"Only the best score, without the underlying rows"}],"correct_answers":["b"]}
+      ]
+    }
+  ]
+}

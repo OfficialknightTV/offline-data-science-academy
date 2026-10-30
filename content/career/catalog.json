@@ -1,0 +1,94 @@
+{
+  "assets": [
+    {"id": "portfolio-guide", "title": "Portfolio evidence guide", "kind": "guide", "path": "career/portfolio-guide.md"},
+    {"id": "github-project-template", "title": "GitHub project setup template", "kind": "template", "path": "career/templates/GITHUB_PROJECT_TEMPLATE.md"},
+    {"id": "readme-template", "title": "Data project README template", "kind": "template", "path": "career/templates/README_TEMPLATE.md"},
+    {"id": "case-study-template", "title": "Decision-ready case study template", "kind": "template", "path": "career/templates/CASE_STUDY_TEMPLATE.md"}
+  ],
+  "practice": [
+    {
+      "id": "interview-explain-analysis",
+      "title": "Explain an analysis decision",
+      "type": "interview",
+      "difficulty": "professional",
+      "estimated_minutes": 20,
+      "prompt": "Choose one completed local project. In a timed spoken or written response, explain the decision-maker, question, data limits, method, one key result, and what you would do next. Do not claim a result your artifacts cannot support.",
+      "skills": ["stakeholder communication", "evidence-bound explanation", "analytical judgement"],
+      "deliverables": ["A 2-minute outline or 250-word answer", "One explicitly named limitation", "One next decision or investigation"],
+      "evaluation_criteria": ["Uses concrete evidence from the selected project", "Separates observation from recommendation", "States uncertainty honestly"],
+      "asset_ids": ["portfolio-guide", "case-study-template"]
+    },
+    {
+      "id": "case-retail-margin-decision",
+      "title": "Retail margin decision case",
+      "type": "case",
+      "difficulty": "professional",
+      "estimated_minutes": 45,
+      "prompt": "A local retailer asks which category to investigate after revenue rises while margin falls. Frame the question, state the data you need, propose a small analysis plan, and write a decision-ready recommendation with assumptions clearly labeled. This is a reasoning exercise, not a claim about real company data.",
+      "skills": ["problem framing", "metric design", "decision communication"],
+      "deliverables": ["A scoped business question", "A metric and data-quality plan", "A one-page case study using the supplied template"],
+      "evaluation_criteria": ["Frames a testable question before choosing charts", "Names assumptions and missing data", "Recommendation follows from stated evidence"],
+      "asset_ids": ["case-study-template", "readme-template"]
+    },
+    {
+      "id": "interview-repository-walkthrough",
+      "title": "Walk through a reproducible repository",
+      "type": "interview",
+      "difficulty": "advanced",
+      "estimated_minutes": 30,
+      "prompt": "Use a local project repository. Give a reviewer a reproducibility walkthrough: purpose, setup, data handling, how to run the analysis, validation performed, and known limitations. Identify one improvement you would make before publishing.",
+      "skills": ["repository hygiene", "reproducibility", "professional reflection"],
+      "deliverables": ["A completed README draft", "A repository walkthrough checklist", "One prioritized improvement"],
+      "evaluation_criteria": ["Another learner could follow the setup steps", "Does not expose secrets or private data", "Distinguishes completed work from planned work"],
+      "asset_ids": ["github-project-template", "readme-template"]
+    },
+    {
+      "id": "interview-sql-query-review",
+      "title": "Review a SQL query before a decision",
+      "type": "interview",
+      "difficulty": "intermediate",
+      "estimated_minutes": 25,
+      "prompt": "Take a local SQL query from your project. Explain the row grain before and after grouping, each filter, the metric definition, and one way the query could mislead a stakeholder. Then describe one check you would run before sharing the result.",
+      "skills": ["sql reasoning", "metric definition", "data validation"],
+      "deliverables": ["A 2-minute spoken outline or 250-word written answer", "The query with one inline comment per decision", "One named validation check"],
+      "evaluation_criteria": ["Explains row grain accurately", "Does not confuse a count with a rate or total", "Names a limitation or failure mode"],
+      "asset_ids": ["readme-template", "case-study-template"]
+    },
+    {
+      "id": "interview-python-debugging",
+      "title": "Explain a Python debugging decision",
+      "type": "interview",
+      "difficulty": "intermediate",
+      "estimated_minutes": 20,
+      "prompt": "Choose a small local Python error you encountered or reproduce one safely. Explain the expected behavior, observed behavior, smallest test you used, the fix, and how you checked that the fix did not merely hide the problem.",
+      "skills": ["python debugging", "testing", "clear communication"],
+      "deliverables": ["A short problem-and-fix explanation", "The minimal reproducible code example", "One verification step"],
+      "evaluation_criteria": ["Distinguishes symptom from cause", "Uses a minimal reproducible example", "States what evidence supports the fix"],
+      "asset_ids": ["github-project-template", "readme-template"]
+    },
+    {
+      "id": "interview-statistics-sample-limit",
+      "title": "Explain a sample limitation",
+      "type": "interview",
+      "difficulty": "intermediate",
+      "estimated_minutes": 20,
+      "prompt": "Use one synthetic Academy dataset. Explain what population the rows might and might not represent, why a sample result is uncertain, one source of bias or confounding, and what additional data would strengthen a conclusion. Do not claim causal effects from the exercise data.",
+      "skills": ["statistical reasoning", "uncertainty communication", "ethical analysis"],
+      "deliverables": ["A 200-word answer", "One observation stated with scope", "One limitation and next data question"],
+      "evaluation_criteria": ["Separates sample from population", "Avoids unsupported causal language", "Offers a relevant next measurement"],
+      "asset_ids": ["case-study-template", "portfolio-guide"]
+    },
+    {
+      "id": "interview-ml-deployment-boundaries",
+      "title": "Frame ML deployment boundaries",
+      "type": "case",
+      "difficulty": "advanced",
+      "estimated_minutes": 35,
+      "prompt": "A stakeholder wants to automate a decision using a small labelled dataset. Explain the learning target, error costs, leakage risks, evaluation split, human-review boundary, and the evidence that would be required before deployment. This is a design exercise; do not claim that the Academy data validates a deployed model.",
+      "skills": ["machine learning framing", "evaluation design", "risk communication"],
+      "deliverables": ["A one-page model-framing memo", "A false-positive and false-negative cost discussion", "A human-review and monitoring boundary"],
+      "evaluation_criteria": ["Defines the target and decision context", "Names leakage and split risks", "Refuses unsupported deployment claims"],
+      "asset_ids": ["case-study-template", "portfolio-guide"]
+    }
+  ]
+}

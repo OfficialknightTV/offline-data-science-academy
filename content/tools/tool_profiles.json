@@ -1,0 +1,12 @@
+{
+  "tools": [
+    {"id":"powershell","title":"PowerShell / Terminal","skills":["open-terminal","navigate-files","run-commands","diagnose-paths"]},
+    {"id":"python","title":"Python","skills":["verify-installation","run-script","use-interpreter","read-errors","manage-project"]},
+    {"id":"vscode","title":"VS Code","skills":["open-folder","create-file","select-interpreter","use-terminal","run-code"]},
+    {"id":"git","title":"Git","skills":["verify-installation","initialize-repository","inspect-status","make-commit","read-history"]},
+    {"id":"jupyter","title":"Jupyter","skills":["install","launch","manage-cells","manage-kernel","save-notebook"]},
+    {"id":"pandas","title":"Pandas","skills":["load-data","inspect-data","filter-data","clean-data","group-data","merge-data"]},
+    {"id":"sqlite","title":"SQLite / SQL","skills":["open-database","create-table","load-data","query-data","interpret-results"]}
+  ],
+  "learning_progression":["guided","partially_guided","independent","practical_assessment","no_tutorial_challenge"]
+}

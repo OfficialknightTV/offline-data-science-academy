@@ -1,0 +1,48 @@
+{
+  "exercises": [
+    {
+      "id": "ts-time-grain",
+      "lesson_id": "ts-ordered-observations",
+      "title": "State the time grain",
+      "type": "multiple_choice",
+      "guidance_level": "guided",
+      "difficulty": "intermediate",
+      "skill_id": "time-grain",
+      "dataset_ids": ["starter-sales-forecast"],
+      "prompt": "The supplied forecast data has one row for a region and month. What is the row grain?",
+      "metadata": {"options":[{"id":"a","text":"One row per region-month combination"},{"id":"b","text":"One row per customer transaction"},{"id":"c","text":"One row per year across all regions"}],"correct_option":"a"},
+      "hints": ["Look at the month and region columns.","A grain names what one row represents.","Choose the most specific combination present."],
+      "solution": "One row per region-month combination",
+      "explanation": "Each row combines one region and one month; its units and revenue belong to that region-month observation."
+    },
+    {
+      "id": "ts-baseline-mae",
+      "lesson_id": "ts-baseline-forecast",
+      "title": "Calculate baseline error",
+      "type": "python_code",
+      "guidance_level": "partially_guided",
+      "difficulty": "intermediate",
+      "skill_id": "forecast-baselines",
+      "tool_id": "python",
+      "prompt": "For actual values [120, 130, 125] and forecasts [115, 128, 132], print mean absolute error rounded to two decimals.",
+      "metadata": {"starter_code":"actual = [120, 130, 125]\nforecast = [115, 128, 132]\n# calculate mean absolute error","expected_output":"4.67"},
+      "hints": ["Pair each actual with its forecast.","Use absolute error for each pair.","Average the three errors and round to two decimals."],
+      "solution": "actual = [120, 130, 125]\nforecast = [115, 128, 132]\ntotal_error = 0\nindex = 0\nfor value in actual:\n    difference = value - forecast[index]\n    if difference < 0:\n        difference = 0 - difference\n    total_error = total_error + difference\n    index = index + 1\nprint(round(total_error / len(actual), 2))",
+      "explanation": "The absolute errors are 5, 2, and 7; their mean is 14/3 = 4.67 target units."
+    },
+    {
+      "id": "ts-order-aware-split",
+      "lesson_id": "ts-baseline-forecast",
+      "title": "Independent: choose the forecast split",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "time-aware-evaluation",
+      "prompt": "Which split best estimates performance for forecasting the next month?",
+      "metadata": {"options":[{"id":"a","text":"Randomly shuffle all months into training and test sets"},{"id":"b","text":"Train on earlier months and evaluate on later months held out by the forecast horizon"},{"id":"c","text":"Use the future actuals to select the best threshold before reporting"}],"correct_option":"b"},
+      "hints": ["The future is unavailable when a forecast is made.","Keep evaluation order aligned with the decision.","Choose the split that protects the forecast boundary."],
+      "solution": "Train on earlier months and evaluate on later months held out by the forecast horizon",
+      "explanation": "A time-aware split preserves the information boundary and estimates the future task without allowing later observations to tune the method."
+    }
+  ]
+}

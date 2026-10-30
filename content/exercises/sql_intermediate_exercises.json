@@ -1,0 +1,240 @@
+{
+  "exercises": [
+    {
+      "id": "sql-null-unmatched",
+      "lesson_id": "sql-null-and-missing",
+      "title": "Find customers without a product-1 order",
+      "type": "sql",
+      "guidance_level": "partially_guided",
+      "difficulty": "intermediate",
+      "skill_id": "sql-missing-values",
+      "tool_id": "sqlite",
+      "prompt": "Return customer_name for customers with no order for product_id 1, alphabetically. Preserve customers using LEFT JOIN and test the missing order key.",
+      "metadata": {
+        "starter_code": "SELECT\n-- Build the query from the lesson steps",
+        "expected_columns": [
+          "customer_name"
+        ],
+        "expected_rows": [
+          [
+            "Bongani"
+          ],
+          [
+            "Chipo"
+          ]
+        ]
+      },
+      "hints": [
+        "State the output grain and ordering.",
+        "Filter the match in ON; test IS NULL after the join.",
+        "Check the lesson's worked example, then adapt it to the requested columns."
+      ],
+      "solution": "SELECT c.customer_name FROM customers AS c\nLEFT JOIN orders AS o ON o.customer_id = c.customer_id AND o.product_id = 1\nWHERE o.order_id IS NULL ORDER BY c.customer_name;",
+      "explanation": "Filter the match in ON; test IS NULL after the join."
+    },
+    {
+      "id": "sql-null-count-matches",
+      "lesson_id": "sql-null-and-missing",
+      "title": "Count matches including zero",
+      "type": "sql",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "sql-missing-values",
+      "tool_id": "sqlite",
+      "prompt": "Return customer_name and matching_orders for every customer, counting orders for product_id 1. Order alphabetically.",
+      "metadata": {
+        "starter_code": "",
+        "expected_columns": [
+          "customer_name",
+          "matching_orders"
+        ],
+        "expected_rows": [
+          [
+            "Amina",
+            1
+          ],
+          [
+            "Bongani",
+            0
+          ],
+          [
+            "Chipo",
+            0
+          ]
+        ]
+      },
+      "hints": [
+        "State the output grain and ordering.",
+        "COUNT(order_id) ignores missing matches while COUNT(*) counts preserved rows.",
+        "Check the lesson's worked example, then adapt it to the requested columns."
+      ],
+      "solution": "SELECT c.customer_name, COUNT(o.order_id) AS matching_orders FROM customers AS c\nLEFT JOIN orders AS o ON o.customer_id = c.customer_id AND o.product_id = 1\nGROUP BY c.customer_id, c.customer_name ORDER BY c.customer_name;",
+      "explanation": "COUNT(order_id) ignores missing matches while COUNT(*) counts preserved rows."
+    },
+    {
+      "id": "sql-cte-customer-revenue",
+      "lesson_id": "sql-ctes-and-query-stages",
+      "title": "Stage customer revenue",
+      "type": "sql",
+      "guidance_level": "partially_guided",
+      "difficulty": "intermediate",
+      "skill_id": "sql-query-stages",
+      "tool_id": "sqlite",
+      "prompt": "Use a CTE for units times price, then return customer_name and revenue per customer, alphabetically.",
+      "metadata": {
+        "starter_code": "SELECT\n-- Build the query from the lesson steps",
+        "expected_columns": [
+          "customer_name",
+          "revenue"
+        ],
+        "expected_rows": [
+          [
+            "Amina",
+            118.5
+          ],
+          [
+            "Bongani",
+            120
+          ],
+          [
+            "Chipo",
+            260
+          ]
+        ]
+      },
+      "hints": [
+        "State the output grain and ordering.",
+        "The line stage has four rows; the customer aggregation has three. Totals remain 498.5.",
+        "Check the lesson's worked example, then adapt it to the requested columns."
+      ],
+      "solution": "WITH lines AS (SELECT o.customer_id, o.units * p.price AS revenue FROM orders o JOIN products p ON p.product_id=o.product_id)\nSELECT c.customer_name, SUM(l.revenue) AS revenue FROM lines l JOIN customers c ON c.customer_id=l.customer_id GROUP BY c.customer_id,c.customer_name ORDER BY c.customer_name;",
+      "explanation": "The line stage has four rows; the customer aggregation has three. Totals remain 498.5."
+    },
+    {
+      "id": "sql-cte-region-revenue",
+      "lesson_id": "sql-ctes-and-query-stages",
+      "title": "Aggregate regional revenue independently",
+      "type": "sql",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "sql-query-stages",
+      "tool_id": "sqlite",
+      "prompt": "Return region and revenue from units times price for all orders. Use a CTE to separate line calculations from region aggregation. Order by region.",
+      "metadata": {
+        "starter_code": "",
+        "expected_columns": [
+          "region",
+          "revenue"
+        ],
+        "expected_rows": [
+          [
+            "East",
+            378.5
+          ],
+          [
+            "North",
+            120
+          ]
+        ]
+      },
+      "hints": [
+        "State the output grain and ordering.",
+        "Region grouping combines Amina and Chipo without losing their order revenue.",
+        "Check the lesson's worked example, then adapt it to the requested columns."
+      ],
+      "solution": "WITH lines AS (SELECT c.region, o.units*p.price AS revenue FROM orders o JOIN customers c ON c.customer_id=o.customer_id JOIN products p ON p.product_id=o.product_id)\nSELECT region,SUM(revenue) AS revenue FROM lines GROUP BY region ORDER BY region;",
+      "explanation": "Region grouping combines Amina and Chipo without losing their order revenue."
+    },
+    {
+      "id": "sql-window-order-number",
+      "lesson_id": "sql-window-functions",
+      "title": "Number orders within each customer",
+      "type": "sql",
+      "guidance_level": "partially_guided",
+      "difficulty": "intermediate",
+      "skill_id": "sql-window-functions",
+      "tool_id": "sqlite",
+      "prompt": "Return customer_id, order_id, and order_number numbered from 1 within each customer by order_id. Order by customer_id and order_id.",
+      "metadata": {
+        "starter_code": "SELECT\n-- Build the query from the lesson steps",
+        "expected_columns": [
+          "customer_id",
+          "order_id",
+          "order_number"
+        ],
+        "expected_rows": [
+          [
+            1,
+            101,
+            1
+          ],
+          [
+            1,
+            102,
+            2
+          ],
+          [
+            2,
+            103,
+            1
+          ],
+          [
+            3,
+            104,
+            1
+          ]
+        ]
+      },
+      "hints": [
+        "State the output grain and ordering.",
+        "PARTITION BY restarts the numbering for each customer; four detail rows remain.",
+        "Check the lesson's worked example, then adapt it to the requested columns."
+      ],
+      "solution": "SELECT customer_id,order_id,ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_id) AS order_number FROM orders ORDER BY customer_id,order_id;",
+      "explanation": "PARTITION BY restarts the numbering for each customer; four detail rows remain."
+    },
+    {
+      "id": "sql-window-running-units",
+      "lesson_id": "sql-window-functions",
+      "title": "Calculate cumulative units independently",
+      "type": "sql",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "sql-window-functions",
+      "tool_id": "sqlite",
+      "prompt": "Return order_id and running_units: cumulative SUM(units) ordered by order_id, with an explicit ROWS frame from unbounded preceding through current row. Display order_id ascending.",
+      "metadata": {
+        "starter_code": "",
+        "expected_columns": [
+          "order_id",
+          "running_units"
+        ],
+        "expected_rows": [
+          [
+            101,
+            2
+          ],
+          [
+            102,
+            3
+          ],
+          [
+            103,
+            4
+          ],
+          [
+            104,
+            5
+          ]
+        ]
+      },
+      "hints": [
+        "State the output grain and ordering.",
+        "Each row includes its own units and all earlier rows in the specified ordering.",
+        "Check the lesson's worked example, then adapt it to the requested columns."
+      ],
+      "solution": "SELECT order_id,SUM(units) OVER (ORDER BY order_id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_units FROM orders ORDER BY order_id;",
+      "explanation": "Each row includes its own units and all earlier rows in the specified ordering."
+    }
+  ]
+}

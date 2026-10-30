@@ -1,0 +1,9 @@
+customer_id,orders,average_order_value,days_since_order,segment_hint
+S01,12,82,9,repeat
+S02,2,46,61,at_risk
+S03,7,64,22,regular
+S04,15,91,4,repeat
+S05,1,38,88,at_risk
+S06,8,57,18,regular
+S07,3,41,49,at_risk
+S08,11,76,12,repeat

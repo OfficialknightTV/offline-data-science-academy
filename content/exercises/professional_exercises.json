@@ -1,0 +1,52 @@
+{
+  "exercises": [
+    {
+      "id": "pro-review-record-check", "lesson_id": "pro-ethical-review-and-communication", "title": "Check a classroom review record", "type": "python_code", "guidance_level": "partially_guided", "difficulty": "intermediate", "skill_id": "ethical-review", "tool_id": "python",
+      "prompt": "Purpose, affected-population review, and human-review-path flags are 1, 1, and 0. Print review-record-complete only when all equal 1; otherwise print review-record-incomplete.",
+      "metadata": {"starter_code": "purpose_recorded = 1\naffected_population_reviewed = 1\nhuman_review_path = 0\n# Print review record status.", "expected_output": "review-record-incomplete"},
+      "hints": ["All three fields are required in this classroom record.", "Use and between the comparisons.", "The human review path is missing."],
+      "solution": "purpose_recorded = 1\naffected_population_reviewed = 1\nhuman_review_path = 0\nif purpose_recorded == 1 and affected_population_reviewed == 1 and human_review_path == 1:\n    print('review-record-complete')\nelse:\n    print('review-record-incomplete')",
+      "explanation": "The human review path is missing, so the record is incomplete. A complete record still does not prove fairness, legality, permission, or readiness."
+    },
+    {
+      "id": "pro-correction-path-boundary", "lesson_id": "pro-ethical-review-and-communication", "title": "Choose an accountable correction path", "type": "multiple_choice", "guidance_level": "independent", "difficulty": "intermediate", "skill_id": "ethical-review",
+      "prompt": "A proposed prioritization could delay service for some people. What must accompany any recommendation?",
+      "metadata": {"options": [{"id":"a","text":"A claim that the metric makes the decision neutral."},{"id":"b","text":"Affected-population review, limitations, decision owner, human correction or escalation path, and monitoring of consequences."},{"id":"c","text":"Only the highest predicted score."}],"correct_option":"b"},
+      "hints": ["A consequential decision needs accountability and correction.", "A metric cannot remove human impact.", "Limitations and monitoring are decision-relevant."],
+      "solution": "Affected-population review, limitations, decision owner, human correction or escalation path, and monitoring of consequences.",
+      "explanation": "These elements make impact and accountability visible. They do not replace context-specific legal, policy, or ethical review."
+    },
+    {
+      "id": "pro-evidence-readiness", "lesson_id": "pro-evidence-readiness-and-decision-briefs", "title": "Check supplied evidence counts", "type": "python_code", "guidance_level": "partially_guided", "difficulty": "intermediate", "skill_id": "decision-evidence", "tool_id": "python",
+      "prompt": "Total records are 12, completed are 8, missing are 2, and duplicates are 2. Print evidence-ready when total equals completed plus missing plus duplicates; otherwise print investigate-data.",
+      "metadata": {"starter_code": "total = 12\ncompleted = 8\nmissing = 2\nduplicates = 2\n# Print the evidence readiness status.", "expected_output": "evidence-ready"},
+      "hints": ["Add completed, missing, and duplicates.", "Compare their sum to total.", "Use the requested output phrases."],
+      "solution": "total = 12\ncompleted = 8\nmissing = 2\nduplicates = 2\nif total == completed + missing + duplicates:\n    print('evidence-ready')\nelse:\n    print('investigate-data')",
+      "explanation": "The supplied counts reconcile, so the classroom evidence record is ready for further inspection. It does not prove that definitions, permissions, quality, or recommendations are correct."
+    },
+    {
+      "id": "pro-decision-brief-boundary", "lesson_id": "pro-evidence-readiness-and-decision-briefs", "title": "Choose a bounded decision brief", "type": "multiple_choice", "guidance_level": "independent", "difficulty": "intermediate", "skill_id": "responsible-communication",
+      "prompt": "Which decision brief statement is most responsible after a short synthetic analysis?",
+      "metadata": {"options": [{"id":"a","text":"Implement the recommendation for all users because the chart looks clear."},{"id":"b","text":"State the observed result, synthetic/time limitation, decision owner, reversible next measurement, and what evidence would change the recommendation."},{"id":"c","text":"Remove uncertainty so stakeholders can decide faster."}],"correct_option":"b"},
+      "hints": ["A brief should expose limitations and ownership.", "A short synthetic result needs a bounded next step.", "Uncertainty is decision-relevant information."],
+      "solution": "State the observed result, synthetic/time limitation, decision owner, reversible next measurement, and what evidence would change the recommendation.",
+      "explanation": "This brief connects evidence to a bounded decision process without overstating what a short synthetic analysis proves."
+    },
+    {
+      "id": "pro-descriptive-rate-boundary", "lesson_id": "pro-decision-ready-problem-framing", "title": "Calculate and bound a descriptive rate", "type": "python_code", "guidance_level": "partially_guided", "difficulty": "intermediate", "skill_id": "decision-evidence", "tool_id": "python",
+      "prompt": "Completed records are 9 out of 60. Print the descriptive completion rate. Do not infer a cause or prescribe an action from this supplied count.",
+      "metadata": {"starter_code": "completed = 9\ntotal = 60\n# Print the descriptive rate.", "expected_output": "0.15"},
+      "hints": ["A rate is completed divided by total.", "Use the supplied values unchanged.", "The output is a description of these values only."],
+      "solution": "completed = 9\ntotal = 60\nrate = completed / total\nprint(rate)",
+      "explanation": "9 divided by 60 is 0.15. This describes the supplied sample; it does not establish cause, fairness, or the right action."
+    },
+    {
+      "id": "pro-evidence-interpretation-boundary", "lesson_id": "pro-decision-ready-problem-framing", "title": "Separate evidence from a recommendation", "type": "multiple_choice", "guidance_level": "independent", "difficulty": "intermediate", "skill_id": "responsible-communication",
+      "prompt": "Which statement is a properly bounded interpretation of a descriptive result?",
+      "metadata": {"options": [{"id":"a","text":"The observed rate proves our proposed intervention will work for everyone."},{"id":"b","text":"This supplied sample has a 15% completion rate; confirm population, timing, definitions, and alternatives before recommending a change."},{"id":"c","text":"A rate alone tells us who should be excluded from service."}],"correct_option":"b"},
+      "hints": ["Evidence needs its population and definitions.", "A description does not establish a cause.", "Recommendation requires context and accountable review."],
+      "solution": "This supplied sample has a 15% completion rate; confirm population, timing, definitions, and alternatives before recommending a change.",
+      "explanation": "This statement reports the evidence and names the missing context before a decision. It avoids turning a descriptive rate into an unsupported causal or individual claim."
+    }
+  ]
+}
