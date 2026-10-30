@@ -11,8 +11,10 @@
 
 The final regression suite took 277 seconds. New tests cover safe curriculum hydration, mismatch rejection despite equal progress, preference persistence/validation and backup recovery. Subsequent frontend refinements were checked with syntax, renderer and focused browser checks.
 
-Cloudflare deployment: `8ded8e031ccc4d35aea09ff56a88d623`. The protected app remains at https://offline-data-science-academy.muhammadokouya.workers.dev. Local startup remains `START_ACADEMY.cmd`. Source work is delivered on `academy/mbani-learning-experience`; main is preserved for review.
+Cloudflare deployment: `ed011cac175f41d2842f21b961336eb2`. The protected app remains at https://offline-data-science-academy.muhammadokouya.workers.dev. Local startup remains `START_ACADEMY.cmd`. Source work is delivered on `academy/mbani-learning-experience`; main is preserved for review.
 
 Browser QA is local with external requests blocked, not a physical network-disconnection test. The protected Cloudflare learner UI was not exercised through an owner login in the automated browser; the deployed Python/SQL/sync runtime was verified using the paired device credential. The local browser uses the same frontend bundle. A screen-reader audit, a clean-machine installation and substantive human curriculum review remain outstanding.
 
 The ZIP download uses the synced-workspace limits; for a larger local workspace, use the existing `scripts/backup_learner_data.py` tool. Unsubmitted browser drafts do not sync. All demonstrations in the screenshots use isolated test progress.
+
+The cloud bundler also verifies that locked SVG bytes, including original line endings, match the source. Git attributes disable artwork line-ending conversion and whitespace rewriting.
