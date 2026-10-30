@@ -48,7 +48,7 @@ class DatabaseAndProgressTests(unittest.TestCase):
         self.assertEqual(self.connection.execute("SELECT COUNT(*) FROM lessons").fetchone()[0], len(authored["lessons"]))
         self.assertEqual(self.connection.execute("SELECT COUNT(*) FROM modules").fetchone()[0], 19)
         self.assertEqual(self.connection.execute("SELECT COUNT(*) FROM units").fetchone()[0], 19)
-        self.assertEqual(self.connection.execute("SELECT MAX(version) FROM schema_migrations").fetchone()[0], 16)
+        self.assertEqual(self.connection.execute("SELECT MAX(version) FROM schema_migrations").fetchone()[0], 17)
 
     def test_completion_updates_dashboard(self):
         self.assertTrue(services.complete_lesson(self.connection, "fnd-files-and-directories"))

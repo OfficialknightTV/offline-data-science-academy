@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "issuer": "MBANI Data Academy",
+  "course_assessments": {
+    "foundations": ["foundations-tool-checkpoint"],
+    "python": ["foundations-tool-checkpoint"],
+    "sql": ["foundations-tool-checkpoint"],
+    "mathematics": [],
+    "statistics": ["advanced-statistical-reasoning-checkpoint"],
+    "analysis": [],
+    "visualization": [],
+    "machine-learning": [],
+    "classical-machine-learning": [],
+    "machine-learning-evaluation": ["ml-evaluation-practical-checkpoint"],
+    "ml-engineering": ["ml-engineering-checkpoint"],
+    "time-series": ["time-series-baseline-checkpoint"],
+    "nlp": ["nlp-foundations-checkpoint"],
+    "deep-learning": ["deep-learning-foundations-checkpoint"],
+    "ai-modern-ml": ["ai-modern-ml-retrieval-checkpoint"],
+    "engineering": ["data-engineering-foundations-checkpoint"],
+    "mlops": ["mlops-foundations-checkpoint"],
+    "professional": ["professional-practice-checkpoint"],
+    "portfolio": ["portfolio-career-evidence-checkpoint"]
+  },
+  "academy_projects": "all",
+  "academy_capstones": "all_with_recorded_rubric_review"
+}

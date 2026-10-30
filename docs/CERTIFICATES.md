@@ -1,0 +1,79 @@
+# MBANI certificates
+
+The **Certificates** sidebar page provides course completion records for the 19
+available course paths and a separate whole-Academy programme completion record.
+Certificates describe the currently available curriculum, not the broader planned
+curriculum or an accredited qualification.
+
+## Earning a learning certificate
+
+Enter the recipient name as it should appear. The server checks the saved evidence
+before issuance; disabled buttons in the interface are only a convenience.
+
+- Course: all available lessons completed, every required linked practice task
+  answered correctly, and the course's mapped checkpoints passed.
+- Academy: every course requirement, required standalone practice, project
+  submissions with nonempty artifact manifests, and submitted capstones with a
+  recorded `meets_rubric` review matching the artifact manifest.
+
+The explicit checkpoint mapping lives in `content/certificates/policy.json` and is
+validated against the seeded curriculum at startup. Optional practice does not
+block a certificate. A review may be self-attested; this remains recorded as such
+and does not become an independent assessment.
+
+Each issued record freezes the learner name, issue time, curriculum hash and
+evidence identifiers. A SHA-256 digest checks record integrity. Database triggers
+prevent updates and deletion; network synchronization rejects a snapshot that
+removes or alters an already issued record. Repeating issuance for the same
+course, name and curriculum returns the original record. Correct the name before
+issuance; issued records deliberately cannot be silently renamed.
+
+Open an earned certificate, then choose **Print / Save as PDF**. The browser
+generates an A4 landscape PDF from text and SVG artwork. Download the JSON record
+to retain its evidence and integrity digest. These records are included in the
+database backup and local/cloud synchronization. Learner record pages remain
+behind the Academy's owner access policy; downloaded PDFs can be shared directly.
+
+The course and programme design-preview links are read-only, watermarked and
+never create a completion record. No learning certificate was issued to the real
+learner during development; the six previously completed lessons were preserved.
+
+## Personal creator certificate
+
+The separately authorized creator certificate names **Merveille Okouya Mbani**,
+includes `muhammadokouya@gmail.com`, records creating MBANI Data Academy with
+assistance from OpenAI Codex, and lists twelve inspected software/research
+creations as plain text. Its issuer is **MBANI**. It is an issuer-published creator
+record based on the creator declaration and inspected project artifacts; it is
+not an OpenAI-issued credential or an independent authorship adjudication.
+
+Record ID: `MBANI-CR-20261030-FD2E0CCFEE56`.
+
+Public verification:
+<https://offline-data-science-academy.muhammadokouya.workers.dev/verify/MBANI-CR-20261030-FD2E0CCFEE56>
+
+The certificate's vector QR opens that page. The page exposes only the authorized
+creator record and its JSON, verifies its canonical SHA-256 at render time, and
+does not query the learner database. A dedicated Cloudflare Access application
+permits `/verify/*`; the root Academy and learner APIs retain owner authentication.
+Unknown record IDs return 404. The digest detects changed record contents; it is
+not a public-key digital signature.
+
+The creator JSON is also attached inside the exported creator PDF. Source
+provenance and the exact design references are documented in
+`docs/CREATOR_RECORD_EVIDENCE.md`.
+
+## Print masters and image exports
+
+Final artifacts are in `output/pdf/`. The PDFs are single-page A4 documents with
+embedded fonts and original vector artwork. Each has a separate 600 DPI PNG:
+
+- Creator: 4,958 by 7,016 pixels, portrait.
+- Course and programme previews: 7,016 by 4,958 pixels, landscape.
+
+The vector PDFs remain sharp when enlarged. File sizes are determined by the
+content and lossless compression rather than padded to a target number of MB.
+`certificate-export-manifest.json` records dimensions, embedded font checks,
+sizes and SHA-256 file hashes. Original locked MBANI artwork remains byte-for-byte
+unchanged. The black page is intentional; use a print service that supports the
+desired dark background, paper and trim.

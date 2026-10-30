@@ -9,6 +9,11 @@ progress, recent activity and mastery evidence. Browse the 19 course paths with
 search and stage filters; open the coding laboratory for Python, SQL and knowledge
 checks. Lessons link directly to practice and retain prerequisite gates.
 
+Open **Certificates** for course and whole-Academy completion requirements,
+earned records and print-ready PDF designs. The separate MBANI creator record
+has a public QR verification page. See [certificates](docs/CERTIFICATES.md) for
+completion rules, privacy and print masters.
+
 Choose **Appearance** above the workspace for system, light or dark themes. In
 **Settings**, adjust reading size and motion, inspect storage, or download a
 portable backup. Preferences sync with learner data. Unsubmitted practice drafts

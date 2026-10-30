@@ -2,3 +2,5 @@
 brand/*.svg -text -whitespace
 frontend/assets/*.svg -text -whitespace
 docs/previews/*.png binary
+output/pdf/*.pdf binary
+output/pdf/*.png binary

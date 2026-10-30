@@ -11,6 +11,7 @@ from backend.content_loader import seed_assessments, seed_capstones, seed_curric
 from backend.database import connect, migrate
 from backend import services
 from backend import jupyter
+from backend import certificates
 
 
 def initialise_database(database_path: Path = DATABASE_PATH):
@@ -24,6 +25,7 @@ def initialise_database(database_path: Path = DATABASE_PATH):
     seed_assessments(connection, CONTENT_DIR)
     seed_projects(connection, CONTENT_DIR)
     seed_capstones(connection, CONTENT_DIR)
+    certificates.policy(connection, CONTENT_DIR)
     services.rebuild_search_index(connection, CONTENT_DIR)
     return connection
 
@@ -45,12 +47,49 @@ class AcademyHandler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:
         parsed = urlparse(self.path); path = parsed.path; params = parse_qs(parsed.query)
+        if path.startswith("/verify/"):
+            from backend.creator_record import public_response
+            status, content_type, body = public_response(path)
+            self.send_response(status)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Cache-Control", "public, max-age=300")
+            self.end_headers()
+            self.wfile.write(body.encode("utf-8"))
+            return
+        if path == "/api/creator-certificate":
+            from backend.creator_record import document
+            return self.send_document(document().encode("utf-8"), "text/html; charset=utf-8")
+        if path == "/api/creator-record":
+            from backend.creator_record import registered
+            return self.send_document(json.dumps(registered(), ensure_ascii=False, indent=2).encode("utf-8"), "application/json; charset=utf-8", "MBANI_Creator_Record.json")
         if path == "/api/runtime":
             manager = getattr(self.server, "sync_manager", None)
             return self.send_json(manager.status() if manager else {"mode": "local", "configured": False,
                 "state": "local", "message": "Progress is saved on this PC. Cloud sync has not been configured."})
         connection = connect(self.database_path)
         try:
+            if path == "/api/certificates":
+                return self.send_json(certificates.catalog(connection, CONTENT_DIR))
+            if path == "/api/certificates/preview":
+                from backend.certificate_document import render
+                kind = params.get("kind", ["course"])[0]
+                if kind not in {"course", "academy"}:
+                    return self.send_json({"error": "Unknown certificate type."}, HTTPStatus.BAD_REQUEST)
+                return self.send_document(render(kind=kind).encode("utf-8"), "text/html; charset=utf-8")
+            if path.startswith("/api/certificates/"):
+                parts = path.strip("/").split("/")
+                try: record = certificates.read(connection, parts[2])
+                except ValueError as error: return self.send_json({"error": str(error)}, HTTPStatus.CONFLICT)
+                if record is None:
+                    return self.send_json({"error": "Certificate record not found."}, HTTPStatus.NOT_FOUND)
+                if len(parts) == 4 and parts[3] == "print":
+                    from backend.certificate_document import render
+                    return self.send_document(render(record).encode("utf-8"), "text/html; charset=utf-8")
+                if len(parts) == 4 and parts[3] == "record":
+                    return self.send_document(json.dumps(record, ensure_ascii=False, indent=2).encode("utf-8"), "application/json; charset=utf-8", record["certificate"]["id"] + ".json")
+                if len(parts) == 3:
+                    return self.send_json(record)
+                return self.send_json({"error": "Not found."}, HTTPStatus.NOT_FOUND)
             if path == "/api/settings":
                 return self.send_json(services.appearance_settings(connection))
             if path == "/api/activity": return self.send_json(services.learning_activity(connection))
@@ -131,6 +170,21 @@ class AcademyHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         path = urlparse(self.path).path
+        if path == "/api/certificates":
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if not 0 < length <= 2048:
+                    raise ValueError("Certificate request is too large or empty.")
+                payload = json.loads(self.rfile.read(length))
+                if not isinstance(payload, dict) or set(payload) != {"scope_key", "learner_name"}:
+                    raise ValueError("Enter a learner name and choose a certificate.")
+            except (ValueError, TypeError) as error:
+                return self.send_json({"error": str(error)}, HTTPStatus.BAD_REQUEST)
+            connection = connect(self.database_path)
+            try: result = certificates.issue(connection, CONTENT_DIR, payload["scope_key"], payload["learner_name"])
+            except ValueError as error: return self.send_json({"error": str(error)}, HTTPStatus.CONFLICT)
+            finally: connection.close()
+            return self.send_json(result)
         if path == "/api/settings":
             try:
                 length = int(self.headers.get("Content-Length", "0"))
@@ -333,6 +387,16 @@ class AcademyHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", mimetypes.guess_type(str(target))[0] or "application/octet-stream")
         self.send_header("Content-Length", str(len(data)))
         self.end_headers(); self.wfile.write(data)
+
+    def send_document(self, body, content_type, filename=None):
+        self.send_response(HTTPStatus.OK)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "private, no-store")
+        if filename:
+            self.send_header("Content-Disposition", f'attachment; filename="{filename}"')
+        self.end_headers()
+        self.wfile.write(body)
 
 
 def create_server(port: int = PORT, database_path: Path = DATABASE_PATH) -> ThreadingHTTPServer:

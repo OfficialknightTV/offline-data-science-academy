@@ -46,7 +46,9 @@ if __name__ == "__main__":
     assert remote["snapshot"]["digest"] == local["digest"], "Local and cloud progress differ."
     recovered, _ = inspect(remote["snapshot"], local["content_hash"])
     recovered.close()
-    code, _ = request("/api/sync/snapshot", {"expected_revision": -1, "snapshot": remote["snapshot"]})
+    # Revision is rejected before reading a snapshot. Keep this probe small so
+    # a slow connection does not upload a complete learner database needlessly.
+    code, _ = request("/api/sync/snapshot", {"expected_revision": -1})
     assert code == 409, "A stale upload was not rejected."
     code, _ = request("/api/sync/snapshot", authenticated=False)
     assert code == 401, "An unauthenticated snapshot request was not rejected."

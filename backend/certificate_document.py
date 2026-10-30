@@ -1,0 +1,30 @@
+"""Render a print-ready A4 certificate using the browser's local PDF engine."""
+from datetime import datetime
+from html import escape
+from string import Template
+
+from backend.config import FRONTEND_DIR
+
+
+def render(record=None, kind="course"):
+    preview = record is None
+    payload = record["certificate"] if record else {"kind": kind, "title": "Python Programming" if kind == "course" else "Data Science Academy Programme",
+        "learner_name": "LEARNER NAME", "id": "DESIGN PREVIEW - NOT ISSUED", "issued_at": None, "content_hash": ""}
+    if payload["kind"] not in {"course", "academy"}:
+        raise ValueError("Unknown certificate type.")
+    evidence = payload.get("evidence", {})
+    metrics = [f"{len(evidence.get('lessons', []))} lessons", f"{len(evidence.get('exercises', []))} required practice tasks"]
+    if evidence.get("assessments"):
+        metrics.append(f"{len(evidence['assessments'])} checkpoints")
+    if payload["kind"] == "academy":
+        metrics += [f"{len(evidence.get('projects', []))} project submissions", f"{len(evidence.get('capstones', []))} capstone submissions"]
+    values = {"name": payload["learner_name"], "title": payload["title"],
+        "kind": "COURSE COMPLETION" if payload["kind"] == "course" else "PROGRAMME COMPLETION",
+        "date": datetime.fromisoformat(payload["issued_at"]).strftime("%d %B %Y") if payload["issued_at"] else "Not issued",
+        "id": payload["id"], "summary": "Completion requirements are checked before issuance." if preview else " / ".join(metrics),
+        "digest": "A unique record and integrity digest are assigned when earned." if preview else record["digest"],
+        "version": "Preview" if preview else payload["content_hash"][:12],
+        "watermark": "DESIGN PREVIEW" if preview else "", "preview_class": "preview" if preview else "issued"}
+    values["name_size"] = "compact-name" if len(payload["learner_name"]) > 65 else "medium-name" if len(payload["learner_name"]) > 35 else ""
+    template = Template((FRONTEND_DIR / "certificate.html").read_text(encoding="utf-8"))
+    return template.substitute({key: escape(str(value), quote=True) for key,value in values.items()})

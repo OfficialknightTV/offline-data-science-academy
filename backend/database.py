@@ -2,7 +2,7 @@
 import sqlite3
 from pathlib import Path
 
-SCHEMA_VERSION = 16
+SCHEMA_VERSION = 17
 
 
 def connect(database_path: Path) -> sqlite3.Connection:
@@ -251,4 +251,22 @@ def migrate(connection: sqlite3.Connection) -> None:
                 BEGIN SELECT RAISE(ABORT, 'Human review records are append-only.'); END;
         """)
         connection.execute("INSERT INTO schema_migrations(version) VALUES (16)")
+    if 17 not in applied:
+        connection.executescript("""
+            CREATE TABLE certificates (
+                id TEXT PRIMARY KEY,
+                scope_key TEXT NOT NULL,
+                learner_name TEXT NOT NULL,
+                content_hash TEXT NOT NULL,
+                issued_at TEXT NOT NULL,
+                payload_json TEXT NOT NULL,
+                digest TEXT NOT NULL,
+                UNIQUE(scope_key, learner_name, content_hash)
+            );
+            CREATE TRIGGER certificates_no_update BEFORE UPDATE ON certificates
+                BEGIN SELECT RAISE(ABORT, 'Certificate records are immutable.'); END;
+            CREATE TRIGGER certificates_no_delete BEFORE DELETE ON certificates
+                BEGIN SELECT RAISE(ABORT, 'Certificate records are immutable.'); END;
+        """)
+        connection.execute("INSERT INTO schema_migrations(version) VALUES (17)")
     connection.commit()

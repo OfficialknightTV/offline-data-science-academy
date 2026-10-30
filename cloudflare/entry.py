@@ -87,7 +87,9 @@ class AcademyLearner(DurableObject):
             # A JSON RPC envelope avoids SDK-dependent JS null/object coercion.
             return json.dumps(self._handle(path, method, body))
         except Exception:
-            restore(previous, DATABASE_PATH, LEARNER_WORKSPACE, CONTENT_HASH)
+            # Internal rollback restores the last durable state, including when
+            # a newly inserted immutable record could not be persisted.
+            restore(previous, DATABASE_PATH, LEARNER_WORKSPACE, CONTENT_HASH, trusted_bootstrap=True)
             raise
 
     def _handle(self, path, method, body):
@@ -169,6 +171,17 @@ class AcademyLearner(DurableObject):
 class Default(WorkerEntrypoint):
     async def fetch(self, request):
         parsed = urlparse(request.url)
+        if parsed.path.startswith("/verify/"):
+            # The owner explicitly published this creator record. Learner
+            # certificates, app pages and sync remain behind their own gates.
+            if request.method not in {"GET", "HEAD"}:
+                return reply({"error": "Method not allowed."}, 405)
+            from backend.creator_record import public_response
+            status, content_type, body = public_response(parsed.path, FILES)
+            return Response("" if request.method == "HEAD" else body, status=status, headers={
+                "Content-Type": content_type, "Cache-Control": "public, max-age=300",
+                "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer",
+                "Content-Security-Policy": "default-src 'none'; img-src data:; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"})
         sync = parsed.path.startswith("/api/sync/")
         if sync:
             token = request.headers.get("Authorization") or ""

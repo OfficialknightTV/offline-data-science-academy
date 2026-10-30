@@ -8,6 +8,19 @@ Agent reviews are optional quality checks. Direct implementation and verificatio
 
 ## Latest verified increment
 
+2026-10-30 certificates: course and whole-Academy completion gates, immutable
+evidence records, private print/JSON downloads, and an explicitly published
+MBANI creator record for Merveille Okouya Mbani. The creator certificate records
+Codex assistance and twelve inspected creations with no project links. Its QR
+was independently decoded and the public registry verified without login;
+private learner APIs still redirect to owner authentication. The full offline
+gate passed 104 tests and thirteen focused certificate browser checks passed on
+an isolated fixture database. Schema 17 and Cloudflare deployment
+`b96aeaa2a29b4ca6b25a91335db528ab` preserved all six real completed lessons;
+local/cloud learner-state digests match. Print masters are one-page vector PDFs
+with embedded fonts, plus visually inspected 600 DPI PNGs. See
+`docs/CERTIFICATES.md` and `docs/CERTIFICATE_VALIDATION.md`.
+
 2026-10-30 MBANI learning experience: dedicated dashboard, searchable/filterable course cards and outlines, lesson navigation and inline checks, coding laboratory filters, accessible saved appearance/reading preferences, portable backup export and locked MBANI-only vector master. Five foundation lessons were expanded and five optional practice checks added. Current coverage is 19 levels, 59 lessons, 105 exercises, 9 datasets and 11 projects. The full gate passed 93 tests; 39 browser checks plus focused true/false, fill-in and keyboard-exit checks passed. The Cloudflare curriculum upgrade preserved all six real completed lessons and the learner-state digest. Work is delivered on `academy/mbani-learning-experience`; historical increments below retain their original scope and dates. See `docs/LEARNING_EXPERIENCE_REPORT.md` and `docs/LEARNING_EXPERIENCE_VALIDATION.md` for evidence and remaining limits.
 
 2026-09-13 Portfolio & Career foundations increment: Level 18 now contains honest evidence inventory, inspectable local README/case-study, and review/interview-evidence lessons, with eight exercises and a prerequisite-gated practical checkpoint. The content distinguishes local artifacts and self-attestation from external approval, credentials, client work, publishing permission, or employability. An independent lifecycle audit corrected the beginner directory map, made Jupyter start in a visible local command window with a real Ctrl+C close path, and added `py -3` launcher fallback. The strengthened full offline release gate passed: 79 regression tests plus documentation, Windows installation, content, educational, accessibility, health, frontend, and lesson-rendering checks.

@@ -110,8 +110,8 @@ def inspect(state: dict, content_hash: str):
 def restore(state: dict, database: Path, workspace: Path, content_hash: str, *, trusted_bootstrap=False) -> None:
     incoming, files = inspect(state, content_hash)
     try:
-        # Bootstrap is exclusively for the owner's already persisted durable record.
-        # Network sync always requires matching schemas and append-only reviews.
+        # Trusted internal recovery uses already saved or captured state.
+        # Network sync always checks schemas and preserves immutable records.
         if database.exists() and not trusted_bootstrap:
             existing = sqlite3.connect(database)
             try:
@@ -123,6 +123,10 @@ def restore(state: dict, database: Path, workspace: Path, content_hash: str, *, 
                 incoming_reviews = {row[0]: row for row in incoming.execute("SELECT * FROM human_submission_reviews")}
                 if any(incoming_reviews.get(row[0]) != row for row in old_reviews):
                     raise ValueError("Sync cannot remove or alter an existing append-only human review.")
+                old_certificates = existing.execute("SELECT * FROM certificates").fetchall()
+                incoming_certificates = {row[0]: row for row in incoming.execute("SELECT * FROM certificates")}
+                if any(incoming_certificates.get(row[0]) != row for row in old_certificates):
+                    raise ValueError("Sync cannot remove or alter an issued certificate record.")
             finally:
                 existing.close()
         # Validate every destination before changing any data.
