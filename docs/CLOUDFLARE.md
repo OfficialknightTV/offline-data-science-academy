@@ -90,3 +90,9 @@ unauthenticated sync request, cloud Python and SQL execution, a matching initial
 progress snapshot, compare-and-swap conflict rejection, and recovery after a
 Worker restart. Human educational and accessibility review requirements in
 `RELEASE_VALIDATION.md` continue to apply.
+
+Lesson video bookmarks and watched markers are stored in `video_progress` and
+sync with the same learner snapshot. YouTube supplies the streaming media; the
+Worker does not download or store video files and needs no YouTube API key.
+The sync health response reports catalogue and saved-note counts for deployment
+verification. See `VIDEO_SUPPORT.md` for offline behavior and source maintenance.

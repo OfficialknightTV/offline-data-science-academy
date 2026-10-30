@@ -8,6 +8,22 @@ Agent reviews are optional quality checks. Direct implementation and verificatio
 
 ## Latest verified increment
 
+2026-10-30 video support: all 59 lessons now have focused video cards backed by
+33 source videos, with Bro Code preferred for matching programming/data topics.
+Creator identities and titles were confirmed through YouTube oEmbed; chapter
+lists and the original StatQuest index informed the mappings. Cards include
+compatibility guidance and an original practice prompt. Click-to-load embedding,
+manual/automatic bookmarks, optional watched markers and offline browser save
+recovery work without an API key. Schema 18 includes viewing notes in existing
+backups and sync. The full offline gate passed 110 tests; twenty-two browser
+assertions passed across all 59 lesson cards. Actual muted Bro Code playback
+advanced and saved its position, which survived reload. Cloudflare deployment
+`728bc463aab140dabaaad8e5e07af8bf` contains this implementation. All previously
+saved learner rows and workspace files were unchanged by the migration, with six
+real completed lessons retained and no synthetic viewing notes in the real DB.
+See `docs/VIDEO_SUPPORT.md`, `docs/VIDEO_COVERAGE.md` and
+`docs/VIDEO_VALIDATION.md` for scope and evidence.
+
 2026-10-30 certificates: course and whole-Academy completion gates, immutable
 evidence records, private print/JSON downloads, and an explicitly published
 MBANI creator record for Merveille Okouya Mbani. The creator certificate records

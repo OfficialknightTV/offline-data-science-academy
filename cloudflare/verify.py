@@ -38,6 +38,7 @@ if __name__ == "__main__":
     assert code == 200, (code, health)
     assert health["python_ok"] and health["python_output"] == "22", health
     assert health["sql_ok"], health
+    assert health["video_support"]["lessons"] == 59 and health["video_support"]["sources"] == 33, health["video_support"]
     assert health["content_hash"] == curriculum_digest(CONTENT_DIR), "Curriculum versions differ."
     code, remote = request("/api/sync/snapshot")
     assert code == 200, (code, remote)
@@ -54,4 +55,5 @@ if __name__ == "__main__":
     assert code == 401, "An unauthenticated snapshot request was not rejected."
     print(json.dumps({"url": config["url"], "cloud_python": "passed", "cloud_sql": "passed",
         "curriculum": "matches", "progress": "matches", "completed_lessons": health["dashboard"]["completed_lessons"],
-        "cloud_revision": remote["revision"], "stale_upload": "rejected", "unauthenticated_sync": "rejected"}, indent=2))
+        "cloud_revision": remote["revision"], "video_support": health["video_support"],
+        "stale_upload": "rejected", "unauthenticated_sync": "rejected"}, indent=2))

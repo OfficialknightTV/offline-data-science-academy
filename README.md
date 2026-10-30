@@ -9,6 +9,13 @@ progress, recent activity and mastery evidence. Browse the 19 course paths with
 search and stage filters; open the coding laboratory for Python, SQL and knowledge
 checks. Lessons link directly to practice and retain prerequisite gates.
 
+Every lesson includes a **Watch this explanation** card with a curated YouTube
+reference, relevant segment and practice prompt. Bro Code is preferred where the
+topic fits. Videos load on request; playback bookmarks and optional watched
+markers sync with learner data. Written lessons and practice remain usable
+offline. See [video support](docs/VIDEO_SUPPORT.md) and the
+[lesson coverage map](docs/VIDEO_COVERAGE.md).
+
 Open **Certificates** for course and whole-Academy completion requirements,
 earned records and print-ready PDF designs. The separate MBANI creator record
 has a public QR verification page. See [certificates](docs/CERTIFICATES.md) for

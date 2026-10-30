@@ -64,6 +64,7 @@ def main() -> int:
         ("Appearance syntax", ["node", "--check", "frontend/theme.js"]),
         ("Cloud UI syntax", ["node", "--check", "frontend/cloud.js"]),
         ("Certificate UI syntax", ["node", "--check", "frontend/certificates.js"]),
+        ("Video UI syntax", ["node", "--check", "frontend/videos.js"]),
         ("Lesson rendering", ["node", "tests/test_lesson_renderer.cjs"]),
         ("Regression suite", [python, "-m", "unittest", "discover", "-s", "tests", "-q"]),
     ]

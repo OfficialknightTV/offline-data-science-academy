@@ -1,0 +1,920 @@
+{
+  "version": 1,
+  "resources": {
+    "bro-python": {
+      "video_id": "ix9cRaBkVe0",
+      "title": "Python Full Course for free 🐍",
+      "creator": "Bro Code",
+      "metadata_source": "https://www.youtube.com/watch?v=ix9cRaBkVe0",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+    },
+    "bro-sql": {
+      "video_id": "5OdVJbNCSso",
+      "title": "SQL Full Course for free 🐬",
+      "creator": "Bro Code",
+      "metadata_source": "https://www.youtube.com/watch?v=5OdVJbNCSso",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+    },
+    "bro-numpy": {
+      "video_id": "VXU4LSAQDSc",
+      "title": "Learn NumPy in 1 hour! 🔢",
+      "creator": "Bro Code",
+      "metadata_source": "https://www.youtube.com/watch?v=VXU4LSAQDSc",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+    },
+    "bro-pandas": {
+      "video_id": "VXtjG_GzO7Q",
+      "title": "Learn Pandas in 1 hour! 🐼",
+      "creator": "Bro Code",
+      "metadata_source": "https://www.youtube.com/watch?v=VXtjG_GzO7Q",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+    },
+    "bro-matplotlib": {
+      "video_id": "c9vhHUGdav0",
+      "title": "Learn Matplotlib in 1 hour! 📊",
+      "creator": "Bro Code",
+      "metadata_source": "https://www.youtube.com/watch?v=c9vhHUGdav0",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+    },
+    "powershell-paths": {
+      "video_id": "gd1GT5gfIPk",
+      "title": "Navigating Folders (Directories) with PowerShell",
+      "creator": "Carl Hill IT",
+      "metadata_source": "https://www.youtube.com/watch?v=gd1GT5gfIPk",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+    },
+    "vscode-python": {
+      "video_id": "D2cwvpJSBX4",
+      "title": "Getting Started with Python in VS Code (Official Video)",
+      "creator": "Visual Studio Code",
+      "metadata_source": "https://www.youtube.com/watch?v=D2cwvpJSBX4",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+    },
+    "git-basics": {
+      "video_id": "RGOj5yH7evk",
+      "title": "Git and GitHub for Beginners - Crash Course",
+      "creator": "freeCodeCamp.org",
+      "metadata_source": "https://www.youtube.com/watch?v=RGOj5yH7evk",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+    },
+    "sql-cte": {
+      "video_id": "K1WeoKxLZ5o",
+      "title": "Advanced SQL Tutorial | CTE (Common Table Expression)",
+      "creator": "Alex The Analyst",
+      "metadata_source": "https://www.youtube.com/watch?v=K1WeoKxLZ5o",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+    },
+    "sqlite-window": {
+      "video_id": "knJb4xlUlio",
+      "title": "SQL window functions in SQLite and Colab",
+      "creator": "Gleb Mikhaylov",
+      "metadata_source": "https://www.youtube.com/watch?v=knJb4xlUlio",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+    },
+    "stats-mean": {
+      "video_id": "SzZ6GpcfoQY",
+      "title": "Calculating the Mean, Variance and Standard Deviation, Clearly Explained!!!",
+      "creator": "StatQuest with Josh Starmer",
+      "metadata_source": "https://statquest.org/video_index.html",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+    },
+    "stats-population": {
+      "video_id": "vikkiwjQqfU",
+      "title": "Population and Estimated Parameters, Clearly Explained!!!",
+      "creator": "StatQuest with Josh Starmer",
+      "metadata_source": "https://statquest.org/video_index.html",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+    },
+    "stats-distributions": {
+      "video_id": "oI3hZJqXJuc",
+      "title": "The Main Ideas behind Probability Distributions",
+      "creator": "StatQuest with Josh Starmer",
+      "metadata_source": "https://statquest.org/video_index.html",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+    },
+    "stats-interval": {
+      "video_id": "TqOeMYtOc1w",
+      "title": "Confidence Intervals, Clearly Explained!!!",
+      "creator": "StatQuest with Josh Starmer",
+      "metadata_source": "https://statquest.org/video_index.html",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+    },
+    "stats-pvalues": {
+      "video_id": "vemZtEM63GY",
+      "title": "p-values: What they are and how to interpret them",
+      "creator": "StatQuest with Josh Starmer",
+      "metadata_source": "https://statquest.org/video_index.html",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+    },
+    "ml-intro": {
+      "video_id": "Gv9_4yMHFhI",
+      "title": "A Gentle Introduction to Machine Learning",
+      "creator": "StatQuest with Josh Starmer",
+      "metadata_source": "https://statquest.org/video_index.html",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+    },
+    "ml-validation": {
+      "video_id": "fSytzGwwBVw",
+      "title": "Machine Learning Fundamentals: Cross Validation",
+      "creator": "StatQuest with Josh Starmer",
+      "metadata_source": "https://statquest.org/video_index.html",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+    },
+    "ml-confusion": {
+      "video_id": "Kdsp6soqA7o",
+      "title": "Machine Learning Fundamentals: The Confusion Matrix",
+      "creator": "StatQuest with Josh Starmer",
+      "metadata_source": "https://statquest.org/video_index.html",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+    },
+    "ml-bias": {
+      "video_id": "EuBBz3bI-aA",
+      "title": "Machine Learning Fundamentals: Bias and Variance",
+      "creator": "StatQuest with Josh Starmer",
+      "metadata_source": "https://statquest.org/video_index.html",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+    },
+    "nlp-bayes": {
+      "video_id": "O2L2Uv9pdDA",
+      "title": "Naive Bayes, Clearly Explained!!!",
+      "creator": "StatQuest with Josh Starmer",
+      "metadata_source": "https://statquest.org/video_index.html",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+    },
+    "dl-neurons": {
+      "video_id": "CqOfi41LfDw",
+      "title": "The Essential Main Ideas of Neural Networks",
+      "creator": "StatQuest with Josh Starmer",
+      "metadata_source": "https://statquest.org/video_index.html",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+    },
+    "dl-relu": {
+      "video_id": "68BZ5f7P94E",
+      "title": "Neural Networks Pt. 3: ReLU In Action!!!",
+      "creator": "StatQuest with Josh Starmer",
+      "metadata_source": "https://statquest.org/video_index.html",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+    },
+    "word-embeddings": {
+      "video_id": "viZrOnJclY0",
+      "title": "Word Embedding and Word2Vec, Clearly Explained!!!",
+      "creator": "StatQuest with Josh Starmer",
+      "metadata_source": "https://statquest.org/video_index.html",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+    },
+    "time-series": {
+      "video_id": "_ZQ-lQrK9Rg",
+      "title": "Time Series Forecasting with Machine Learning",
+      "creator": "CodeEmporium",
+      "metadata_source": "https://www.youtube.com/watch?v=_ZQ-lQrK9Rg",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+    },
+    "naive-forecast": {
+      "video_id": "Ubtu1KINcEQ",
+      "title": "Naïve forecasting method: Full Tutorial with solved problems",
+      "creator": "AlJazari",
+      "metadata_source": "https://www.youtube.com/watch?v=Ubtu1KINcEQ",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+    },
+    "rag-intro": {
+      "video_id": "T-D1OfcDW1M",
+      "title": "What is Retrieval-Augmented Generation (RAG)?",
+      "creator": "IBM Technology",
+      "metadata_source": "https://www.youtube.com/watch?v=T-D1OfcDW1M",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+    },
+    "data-integration": {
+      "video_id": "hPJXcu5ggMI",
+      "title": "What is Data Integration? Unlocking AI with ETL, Streaming & Observability",
+      "creator": "IBM Technology",
+      "metadata_source": "https://www.youtube.com/watch?v=hPJXcu5ggMI",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+    },
+    "etl-elt": {
+      "video_id": "KIv2Na2-u24",
+      "title": "ETL vs ELT: Powering Data Pipelines for AI & Analytics",
+      "creator": "IBM Technology",
+      "metadata_source": "https://www.youtube.com/watch?v=KIv2Na2-u24",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+    },
+    "mlops-intro": {
+      "video_id": "OejCJL2EC3k",
+      "title": "What is MLOps?",
+      "creator": "IBM Technology",
+      "metadata_source": "https://www.youtube.com/watch?v=OejCJL2EC3k",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+    },
+    "responsible-ai": {
+      "video_id": "w_3L1Bf2P_g",
+      "title": "Introduction to Responsible AI",
+      "creator": "Google Cloud",
+      "metadata_source": "https://www.youtube.com/watch?v=w_3L1Bf2P_g",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+    },
+    "data-questions": {
+      "video_id": "S2cL87mY34Q",
+      "title": "The Difference Between Data Science & Data Analytics | Google Data Analytics Certificate",
+      "creator": "Grow with Google",
+      "metadata_source": "https://www.youtube.com/watch?v=S2cL87mY34Q",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+    },
+    "portfolio-site": {
+      "video_id": "ocdwh0KYeUs",
+      "title": "How to Create a Portfolio Website for FREE",
+      "creator": "Alex The Analyst",
+      "metadata_source": "https://www.youtube.com/watch?v=ocdwh0KYeUs",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+    },
+    "portfolio-project": {
+      "video_id": "qfyynHBFOsM",
+      "title": "Data Analyst Portfolio Project | SQL Data Exploration | Project 1/4",
+      "creator": "Alex The Analyst",
+      "metadata_source": "https://www.youtube.com/watch?v=qfyynHBFOsM",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+    }
+  },
+  "lessons": {
+    "fnd-files-and-directories": [
+      {
+        "id": "fnd-files-and-directories-video-1",
+        "resource": "powershell-paths",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Connect a folder path to the project tree in this lesson.",
+        "practice_prompt": "Locate data/raw/sales.csv in a sample project and explain which parts are folders and which part is the file.",
+        "compatibility_note": "The video focuses on navigation. Our written lesson supplies the dataset-folder structure and CSV examples; use your own project paths."
+      }
+    ],
+    "fnd-data-formats": [
+      {
+        "id": "fnd-data-formats-video-1",
+        "resource": "bro-pandas",
+        "start_seconds": 1334,
+        "end_seconds": 1635,
+        "focus": "See how tabular data is loaded before comparing CSV with JSON.",
+        "practice_prompt": "Represent two sample sales rows as CSV, then as JSON; explain one difference in structure.",
+        "compatibility_note": "The video uses pandas in desktop Python. Our built-in runner uses a constrained standard-library subset; run pandas examples in your local notebook and use the supplied lesson code in the lab."
+      }
+    ],
+    "fnd-terminal": [
+      {
+        "id": "fnd-terminal-video-1",
+        "resource": "powershell-paths",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Follow the current location, relative paths and changing folders.",
+        "practice_prompt": "Use Get-Location, cd and dir in a sample project and write the resulting absolute path.",
+        "compatibility_note": "This video supports the named concept. Use the Academy examples, assumptions and practical checks to complete the lesson; the video is optional study support."
+      }
+    ],
+    "py-install-and-run": [
+      {
+        "id": "py-install-and-run-video-1",
+        "resource": "bro-python",
+        "start_seconds": 0,
+        "end_seconds": 349,
+        "focus": "Follow Python setup and the first runnable program.",
+        "practice_prompt": "Run a saved .py file from PowerShell and record the Python version and output.",
+        "compatibility_note": "Follow the concept with the Academy example. Full desktop Python supports more features than our constrained practice runner; use the lesson starter code for graded work."
+      }
+    ],
+    "py-variables": [
+      {
+        "id": "py-variables-video-1",
+        "resource": "bro-python",
+        "start_seconds": 349,
+        "end_seconds": 965,
+        "focus": "Observe how named variables hold different types of values.",
+        "practice_prompt": "Store a product name, price and quantity, then calculate the order total.",
+        "compatibility_note": "Follow the concept with the Academy example. Full desktop Python supports more features than our constrained practice runner; use the lesson starter code for graded work."
+      }
+    ],
+    "py-conditionals": [
+      {
+        "id": "py-conditionals-video-1",
+        "resource": "bro-python",
+        "start_seconds": 3106,
+        "end_seconds": 3606,
+        "focus": "Follow comparisons, indentation and choosing an if/else branch.",
+        "practice_prompt": "Change the lesson revenue and threshold; predict the label before running the code.",
+        "compatibility_note": "Follow the concept with the Academy example. Full desktop Python supports more features than our constrained practice runner; use the lesson starter code for graded work."
+      }
+    ],
+    "py-loops": [
+      {
+        "id": "py-loops-video-1",
+        "resource": "bro-python",
+        "start_seconds": 7588,
+        "end_seconds": 7893,
+        "focus": "Follow how a for loop visits values in a sequence.",
+        "practice_prompt": "Accumulate three sales values and compare the loop total with your hand calculation.",
+        "compatibility_note": "Follow the concept with the Academy example. Full desktop Python supports more features than our constrained practice runner; use the lesson starter code for graded work."
+      }
+    ],
+    "py-functions": [
+      {
+        "id": "py-functions-video-1",
+        "resource": "bro-python",
+        "start_seconds": 13932,
+        "end_seconds": 14570,
+        "focus": "Follow function definitions, arguments and returned results.",
+        "practice_prompt": "Write the lesson calculation as a function and check it with two different inputs.",
+        "compatibility_note": "Follow the concept with the Academy example. Full desktop Python supports more features than our constrained practice runner; use the lesson starter code for graded work."
+      }
+    ],
+    "py-debugging": [
+      {
+        "id": "py-debugging-video-1",
+        "resource": "vscode-python",
+        "start_seconds": 380,
+        "end_seconds": 561,
+        "focus": "Observe code navigation and debugger tools while inspecting a failure.",
+        "practice_prompt": "Introduce a small error, read the traceback, and record the change that fixes it.",
+        "compatibility_note": "VS Code's debugger runs desktop Python. The Academy lab uses runtime feedback; use the lesson's short program for the graded task."
+      }
+    ],
+    "vscode-first-project": [
+      {
+        "id": "vscode-first-project-video-1",
+        "resource": "vscode-python",
+        "start_seconds": 23,
+        "end_seconds": 380,
+        "focus": "Follow interpreter setup and options for running a Python file.",
+        "practice_prompt": "Open a project folder, save a script, select the interpreter and run the script from that folder.",
+        "compatibility_note": "This video supports the named concept. Use the Academy examples, assumptions and practical checks to complete the lesson; the video is optional study support."
+      }
+    ],
+    "git-first-repository": [
+      {
+        "id": "git-first-repository-video-1",
+        "resource": "git-basics",
+        "start_seconds": 692,
+        "end_seconds": 1220,
+        "focus": "See the local Git workflow and how staging leads to a commit.",
+        "practice_prompt": "Create a local repository, inspect status, stage one file and record the first commit.",
+        "compatibility_note": "Our exercise stops at a local repository. GitHub signup, remote pushes and publishing in the video are optional and are not required for lesson completion."
+      }
+    ],
+    "sql-select-and-filter": [
+      {
+        "id": "sql-select-and-filter-video-1",
+        "resource": "bro-sql",
+        "start_seconds": 1712,
+        "end_seconds": 2012,
+        "focus": "Follow selecting columns and filtering rows.",
+        "practice_prompt": "Select stationery products from the Academy tables, then order the result by price.",
+        "compatibility_note": "The video uses MySQL; our lab uses SQLite. Practise with Academy tables. MySQL setup, AUTO_INCREMENT, ROLLUP and stored procedures are outside this exercise."
+      }
+    ],
+    "math-rates-and-averages": [
+      {
+        "id": "math-rates-and-averages-video-1",
+        "resource": "stats-mean",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Connect an arithmetic mean to the observations it summarizes.",
+        "practice_prompt": "Calculate a mean and a conversion rate from the lesson data; state the denominator for each.",
+        "compatibility_note": "The video covers mean and variation. Rates and denominator choice are developed in our lesson; do both calculations rather than treating an average as a rate."
+      }
+    ],
+    "stats-variation-and-samples": [
+      {
+        "id": "stats-variation-and-samples-video-1",
+        "resource": "stats-population",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Distinguish a population quantity from an estimate made from a sample.",
+        "practice_prompt": "State the sampled population and one reason the observed result may not generalize.",
+        "compatibility_note": "This video supports the named concept. Use the Academy examples, assumptions and practical checks to complete the lesson; the video is optional study support."
+      }
+    ],
+    "analysis-cleaning-and-kpis": [
+      {
+        "id": "analysis-cleaning-and-kpis-video-1",
+        "resource": "bro-pandas",
+        "start_seconds": 3057,
+        "end_seconds": null,
+        "focus": "Watch how cleaning decisions affect the data used in a calculation.",
+        "practice_prompt": "Write the KPI question first, list two data-quality checks, and state a limit of the result.",
+        "compatibility_note": "The video uses pandas in desktop Python. Our built-in runner uses a constrained standard-library subset; run pandas examples in your local notebook and use the supplied lesson code in the lab."
+      }
+    ],
+    "viz-honest-chart-choice": [
+      {
+        "id": "viz-honest-chart-choice-video-1",
+        "resource": "bro-matplotlib",
+        "start_seconds": 978,
+        "end_seconds": 1683,
+        "focus": "Connect axis labels and a basic comparison chart to the question being asked.",
+        "practice_prompt": "Choose a chart for the supplied comparison, label its axes and write one supported takeaway.",
+        "compatibility_note": "Use Matplotlib in a local notebook. The Academy lesson adds checks for honest scales, denominators and interpretation; choosing a chart is more than drawing it."
+      }
+    ],
+    "sql-group-and-summarize": [
+      {
+        "id": "sql-group-and-summarize-video-1",
+        "resource": "bro-sql",
+        "start_seconds": 8272,
+        "end_seconds": 8580,
+        "focus": "Observe how grouping changes what each result row represents.",
+        "practice_prompt": "Group Academy sales by category, calculate totals, and state the result grain.",
+        "compatibility_note": "The video uses MySQL; our lab uses SQLite. Practise with Academy tables. MySQL setup, AUTO_INCREMENT, ROLLUP and stored procedures are outside this exercise."
+      }
+    ],
+    "sql-having-and-validate": [
+      {
+        "id": "sql-having-and-validate-video-1",
+        "resource": "bro-sql",
+        "start_seconds": 8272,
+        "end_seconds": 8580,
+        "focus": "Review grouped summaries before adding a group-level filter.",
+        "practice_prompt": "Write a GROUP BY query with HAVING and explain how it differs from filtering source rows.",
+        "compatibility_note": "The selected chapter illustrates grouping in MySQL. Our lesson supplies the HAVING distinction and validation steps; use SQLite and Academy tables for the exercise."
+      }
+    ],
+    "sql-join-relational-tables": [
+      {
+        "id": "sql-join-relational-tables-video-1",
+        "resource": "bro-sql",
+        "start_seconds": 4792,
+        "end_seconds": 5095,
+        "focus": "Follow a join between related tables using explicit keys.",
+        "practice_prompt": "Join customers and orders, then check whether the output preserves the intended row grain.",
+        "compatibility_note": "The video uses MySQL; our lab uses SQLite. Practise with Academy tables. MySQL setup, AUTO_INCREMENT, ROLLUP and stored procedures are outside this exercise."
+      }
+    ],
+    "ml-frame-a-learning-problem": [
+      {
+        "id": "ml-frame-a-learning-problem-video-1",
+        "resource": "ml-intro",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Identify what a model learns and the kind of question it is asked to answer.",
+        "practice_prompt": "Write the prediction target, available features, split rule and cost of one error.",
+        "compatibility_note": "This video supports the named concept. Use the Academy examples, assumptions and practical checks to complete the lesson; the video is optional study support."
+      }
+    ],
+    "ml-classical-model-choice": [
+      {
+        "id": "ml-classical-model-choice-video-1",
+        "resource": "ml-intro",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Relate model families to the task before choosing an algorithm.",
+        "practice_prompt": "Choose regression, classification or clustering for the lesson scenario and propose a simple baseline.",
+        "compatibility_note": "This video supports the named concept. Use the Academy examples, assumptions and practical checks to complete the lesson; the video is optional study support."
+      }
+    ],
+    "ml-evaluate-with-errors": [
+      {
+        "id": "ml-evaluate-with-errors-video-1",
+        "resource": "ml-confusion",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Read a classification result as counts of different kinds of error.",
+        "practice_prompt": "Calculate accuracy from the supplied counts and explain which error matters in context.",
+        "compatibility_note": "This video supports the named concept. Use the Academy examples, assumptions and practical checks to complete the lesson; the video is optional study support."
+      }
+    ],
+    "stats-distributions-and-uncertainty": [
+      {
+        "id": "stats-distributions-and-uncertainty-video-1",
+        "resource": "stats-distributions",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Connect distribution shape to the range of possible observations.",
+        "practice_prompt": "Describe centre, spread and shape for the lesson examples, including their sampling limits.",
+        "compatibility_note": "This video supports the named concept. Use the Academy examples, assumptions and practical checks to complete the lesson; the video is optional study support."
+      }
+    ],
+    "stats-confidence-intervals": [
+      {
+        "id": "stats-confidence-intervals-video-1",
+        "resource": "stats-interval",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Connect repeated sampling to the interpretation of an interval estimate.",
+        "practice_prompt": "Calculate the lesson interval, name its assumptions, and explain what it does not guarantee.",
+        "compatibility_note": "This video supports the named concept. Use the Academy examples, assumptions and practical checks to complete the lesson; the video is optional study support."
+      }
+    ],
+    "stats-hypothesis-tests-and-experiments": [
+      {
+        "id": "stats-hypothesis-tests-and-experiments-video-1",
+        "resource": "stats-pvalues",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Interpret a p-value relative to a model and hypothesis.",
+        "practice_prompt": "Write the null and alternative, interpret the supplied p-value, and name a design limitation.",
+        "compatibility_note": "This video supports the named concept. Use the Academy examples, assumptions and practical checks to complete the lesson; the video is optional study support."
+      }
+    ],
+    "sql-null-and-missing": [
+      {
+        "id": "sql-null-and-missing-video-1",
+        "resource": "bro-sql",
+        "start_seconds": 4792,
+        "end_seconds": 5095,
+        "focus": "Use the join illustration to reason about matched and unmatched rows.",
+        "practice_prompt": "Keep unmatched customers with LEFT JOIN, use IS NULL, and count a matched key.",
+        "compatibility_note": "The video uses MySQL and introduces joins. Our lesson adds SQLite NULL handling and zero-match counts; follow the supplied LEFT JOIN examples rather than copying unsupported syntax."
+      }
+    ],
+    "sql-ctes-and-query-stages": [
+      {
+        "id": "sql-ctes-and-query-stages-video-1",
+        "resource": "sql-cte",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Follow a named query stage and how a later query uses its result.",
+        "practice_prompt": "Split the lesson query into a WITH stage and a final summary, reconciling totals at each stage.",
+        "compatibility_note": "This tutorial uses a different SQL environment. Transfer the WITH/CTE structure to SQLite and the Academy tables; follow our query stages and row-grain checks."
+      }
+    ],
+    "sql-window-functions": [
+      {
+        "id": "sql-window-functions-video-1",
+        "resource": "sqlite-window",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Distinguish a window calculation from a grouped result that removes detail rows.",
+        "practice_prompt": "Use ROW_NUMBER and an explicit running-total frame; check the final display order separately.",
+        "compatibility_note": "The video includes Colab setup. Our SQLite lab is already configured; concentrate on the window expression and use the lesson's explicit frame and final ORDER BY."
+      }
+    ],
+    "ml-splits-and-leakage": [
+      {
+        "id": "ml-splits-and-leakage-video-1",
+        "resource": "ml-validation",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Follow the roles of held-out data and validation when comparing models.",
+        "practice_prompt": "Choose training, validation and final-test roles, then identify a feature unavailable at prediction time.",
+        "compatibility_note": "The video explains cross-validation. Our lesson adds prediction-time leakage and split choice; random folds are inappropriate for some time-ordered or grouped data."
+      }
+    ],
+    "ml-confusion-matrix-and-thresholds": [
+      {
+        "id": "ml-confusion-matrix-and-thresholds-video-1",
+        "resource": "ml-confusion",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Connect false positives and false negatives to a confusion matrix.",
+        "practice_prompt": "Calculate recall and explain how a threshold change affects the review workload.",
+        "compatibility_note": "This video supports the named concept. Use the Academy examples, assumptions and practical checks to complete the lesson; the video is optional study support."
+      }
+    ],
+    "ml-reproducible-evaluation": [
+      {
+        "id": "ml-reproducible-evaluation-video-1",
+        "resource": "ml-validation",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Connect evaluation design to a result that can be compared and repeated.",
+        "practice_prompt": "Record the split, training-only preparation, baseline, metric and final-test boundary.",
+        "compatibility_note": "This video supports the named concept. Use the Academy examples, assumptions and practical checks to complete the lesson; the video is optional study support."
+      }
+    ],
+    "ts-ordered-observations": [
+      {
+        "id": "ts-ordered-observations-video-1",
+        "resource": "time-series",
+        "start_seconds": 111,
+        "end_seconds": 280,
+        "focus": "Identify a forecasting question, the time index, trend and seasonality.",
+        "practice_prompt": "List the time grain and gaps, then choose a split that keeps future observations out of training.",
+        "compatibility_note": "This video supports the named concept. Use the Academy examples, assumptions and practical checks to complete the lesson; the video is optional study support."
+      }
+    ],
+    "ts-baseline-forecast": [
+      {
+        "id": "ts-baseline-forecast-video-1",
+        "resource": "naive-forecast",
+        "start_seconds": 16,
+        "end_seconds": 137,
+        "focus": "Follow a naive forecast and its limits before adding complexity.",
+        "practice_prompt": "Use the last observed value as a one-step forecast and calculate held-out mean absolute error.",
+        "compatibility_note": "The video discusses several naive variants. Our exercise uses the stated last-observation baseline; choose the forecast horizon first and exclude future data."
+      }
+    ],
+    "mle-feature-contracts": [
+      {
+        "id": "mle-feature-contracts-video-1",
+        "resource": "bro-numpy",
+        "start_seconds": 2628,
+        "end_seconds": 3123,
+        "focus": "Observe filtering rules applied consistently to an array.",
+        "practice_prompt": "Write allowed ranges and missing-value rules, validate the supplied features, and record the prediction-time requirement.",
+        "compatibility_note": "NumPy is for a local notebook or desktop Python environment. The Academy runner supports the lesson's small standard-library calculation, not NumPy imports."
+      }
+    ],
+    "mle-repeatable-pipelines": [
+      {
+        "id": "mle-repeatable-pipelines-video-1",
+        "resource": "ml-validation",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Connect repeated validation to a consistently applied preparation process.",
+        "practice_prompt": "Fit preparation on training values, reuse the same parameters, and diagnose an inconsistent rerun.",
+        "compatibility_note": "This reference covers evaluation design. The Academy lesson supplies the fit/apply pipeline calculation and training-only preparation; it does not require a scikit-learn installation."
+      }
+    ],
+    "mle-model-comparison-records": [
+      {
+        "id": "mle-model-comparison-records-video-1",
+        "resource": "ml-validation",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Compare evaluation results under a shared validation procedure.",
+        "practice_prompt": "Calculate both validation errors and record the choice, baseline and untouched final-test boundary.",
+        "compatibility_note": "This video supports the named concept. Use the Academy examples, assumptions and practical checks to complete the lesson; the video is optional study support."
+      }
+    ],
+    "nlp-text-representation": [
+      {
+        "id": "nlp-text-representation-video-1",
+        "resource": "nlp-bayes",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "See how document words can become simple numerical evidence.",
+        "practice_prompt": "Count only the supplied tokens and record the text boundary, language and missing context.",
+        "compatibility_note": "The reference introduces a probabilistic text classifier. Our task only counts supplied tokens; matching counts is not evidence of understanding meaning."
+      }
+    ],
+    "nlp-token-signals": [
+      {
+        "id": "nlp-token-signals-video-1",
+        "resource": "nlp-bayes",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Relate word evidence to a transparent text decision rule.",
+        "practice_prompt": "Apply the lesson token rule, explain priority, and identify a case requiring human review.",
+        "compatibility_note": "The video uses probabilistic classification; our exercise is a deterministic rule. Keep those methods distinct and use the lesson rule for grading."
+      }
+    ],
+    "nlp-error-analysis": [
+      {
+        "id": "nlp-error-analysis-video-1",
+        "resource": "ml-confusion",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Use error counts to investigate a text classifier or token rule.",
+        "practice_prompt": "Calculate false positives and false negatives, inspect representative examples, and propose a bounded change.",
+        "compatibility_note": "This video supports the named concept. Use the Academy examples, assumptions and practical checks to complete the lesson; the video is optional study support."
+      }
+    ],
+    "dl-neural-units-and-baselines": [
+      {
+        "id": "dl-neural-units-and-baselines-video-1",
+        "resource": "dl-neurons",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Connect input weights and a neural unit to the value it computes.",
+        "practice_prompt": "Calculate the supplied weighted score, state feature order, and compare the baseline.",
+        "compatibility_note": "This video supports the named concept. Use the Academy examples, assumptions and practical checks to complete the lesson; the video is optional study support."
+      }
+    ],
+    "dl-activations-and-output-boundaries": [
+      {
+        "id": "dl-activations-and-output-boundaries-video-1",
+        "resource": "dl-relu",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Follow a ReLU activation and how it changes a unit output.",
+        "practice_prompt": "Calculate ReLU for three supplied values and state what a resulting score cannot establish.",
+        "compatibility_note": "This video supports the named concept. Use the Academy examples, assumptions and practical checks to complete the lesson; the video is optional study support."
+      }
+    ],
+    "dl-loss-validation-overfitting": [
+      {
+        "id": "dl-loss-validation-overfitting-video-1",
+        "resource": "ml-bias",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Connect model flexibility and generalization to the risk of overfitting.",
+        "practice_prompt": "Calculate validation MAE and explain why a lower training loss alone is insufficient.",
+        "compatibility_note": "This video supports the named concept. Use the Academy examples, assumptions and practical checks to complete the lesson; the video is optional study support."
+      }
+    ],
+    "ai-embeddings-and-retrieval-boundaries": [
+      {
+        "id": "ai-embeddings-and-retrieval-boundaries-video-1",
+        "resource": "word-embeddings",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "See how text can be represented as vectors with learned relationships.",
+        "practice_prompt": "Calculate the lesson dot products and explain why similarity is not factual correctness.",
+        "compatibility_note": "The reference explains learned embeddings. Our small supplied vectors are illustrative and do not train an embedding model or prove semantic correctness."
+      }
+    ],
+    "ai-retrieval-pipeline-and-citations": [
+      {
+        "id": "ai-retrieval-pipeline-and-citations-video-1",
+        "resource": "rag-intro",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Follow the connection between retrieving material and constructing an answer.",
+        "practice_prompt": "Apply the lesson ranking rule, name the cited evidence and define a no-result response.",
+        "compatibility_note": "The overview illustrates retrieval architecture. Retrieved text or a citation is not proof that an answer is correct; keep the lesson's evidence, no-result and review boundaries."
+      }
+    ],
+    "ai-retrieval-evaluation-and-safety": [
+      {
+        "id": "ai-retrieval-evaluation-and-safety-video-1",
+        "resource": "rag-intro",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Identify where a retrieval pipeline needs evidence and review checks.",
+        "practice_prompt": "Calculate retrieval coverage separately from answer support, then state the human-review route.",
+        "compatibility_note": "The overview illustrates retrieval architecture. Retrieved text or a citation is not proof that an answer is correct; keep the lesson's evidence, no-result and review boundaries."
+      }
+    ],
+    "eng-data-contracts-and-row-validation": [
+      {
+        "id": "eng-data-contracts-and-row-validation-video-1",
+        "resource": "etl-elt",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Place row validation within the extract, transform and load stages.",
+        "practice_prompt": "Define the supplied row contract and record which rows pass, fail and why.",
+        "compatibility_note": "Transfer the stage concepts to the small local pipeline. Our exercise validates rows and reconciles counts; it does not provision a warehouse or establish production reliability."
+      }
+    ],
+    "eng-pipeline-stage-reconciliation": [
+      {
+        "id": "eng-pipeline-stage-reconciliation-video-1",
+        "resource": "data-integration",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Connect data movement and observability to an inspectable pipeline.",
+        "practice_prompt": "Reconcile input, accepted and rejected row counts and investigate one mismatch.",
+        "compatibility_note": "This overview supplies pipeline context. The Academy task requires explicit row counts, rejection reasons and lineage; product capabilities shown are not implemented by our exercise."
+      }
+    ],
+    "eng-provenance-manifests-and-reruns": [
+      {
+        "id": "eng-provenance-manifests-and-reruns-video-1",
+        "resource": "data-integration",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Use the integration overview to identify where lineage records belong.",
+        "practice_prompt": "Record source hashes, transformation version and output counts in a run manifest.",
+        "compatibility_note": "This overview supplies pipeline context. The Academy task requires explicit row counts, rejection reasons and lineage; product capabilities shown are not implemented by our exercise."
+      }
+    ],
+    "mlops-release-contracts-and-monitoring": [
+      {
+        "id": "mlops-release-contracts-and-monitoring-video-1",
+        "resource": "mlops-intro",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Place release and monitoring requirements in a model lifecycle.",
+        "practice_prompt": "Define the classroom release contract, a monitoring signal and a pause threshold.",
+        "compatibility_note": "This is lifecycle context. Our classroom release and rollback records are simulations; watching does not establish a real deployment, monitoring system or successful rollback."
+      }
+    ],
+    "mlops-rollback-and-incident-records": [
+      {
+        "id": "mlops-rollback-and-incident-records-video-1",
+        "resource": "mlops-intro",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Connect model operations to controlled change and recovery.",
+        "practice_prompt": "Write an incident observation and a rollback record that names the prior version and verification limits.",
+        "compatibility_note": "This is lifecycle context. Our classroom release and rollback records are simulations; watching does not establish a real deployment, monitoring system or successful rollback."
+      }
+    ],
+    "pro-decision-ready-problem-framing": [
+      {
+        "id": "pro-decision-ready-problem-framing-video-1",
+        "resource": "data-questions",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Use the contrast between answering existing questions and developing new questions to frame the role of this analysis.",
+        "practice_prompt": "Write the decision owner, action, evidence needed and recommendation boundary.",
+        "compatibility_note": "This short role overview supplies context, not a complete method for decision briefs. Use the Academy template to name stakeholders, separate evidence from interpretation, and state the recommendation boundary."
+      }
+    ],
+    "pro-evidence-readiness-and-decision-briefs": [
+      {
+        "id": "pro-evidence-readiness-and-decision-briefs-video-1",
+        "resource": "data-questions",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Use the contrast between answering existing questions and developing new questions to frame the role of this analysis.",
+        "practice_prompt": "Write an evidence brief separating observation, interpretation, risk and the next measurement.",
+        "compatibility_note": "This short role overview supplies context, not a complete method for decision briefs. Use the Academy template to name stakeholders, separate evidence from interpretation, and state the recommendation boundary."
+      }
+    ],
+    "pro-ethical-review-and-communication": [
+      {
+        "id": "pro-ethical-review-and-communication-video-1",
+        "resource": "responsible-ai",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Identify why responsibility and affected people belong in an AI decision.",
+        "practice_prompt": "Complete the lesson review record and state when a concern must be escalated.",
+        "compatibility_note": "This is one provider's introduction to responsible AI. Use the Academy review record to state affected people, evidence limits, authorization and escalation; do not treat principles as a completed review."
+      }
+    ],
+    "portfolio-evidence-inventory": [
+      {
+        "id": "portfolio-evidence-inventory-video-1",
+        "resource": "portfolio-site",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "See how a portfolio organizes projects so another person can inspect the work.",
+        "practice_prompt": "Inventory your own artifacts and distinguish independent work, guided work and planned work.",
+        "compatibility_note": "Use this as presentation context. Start with local evidence and a README; publish only artifacts you may share, credit guided work, and keep claims tied to your own contribution."
+      }
+    ],
+    "portfolio-case-study-and-readme": [
+      {
+        "id": "portfolio-case-study-and-readme-video-1",
+        "resource": "portfolio-site",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Connect project presentation with the evidence a reviewer needs.",
+        "practice_prompt": "Write a local README with the question, files, method, findings, limitations and sharing boundary.",
+        "compatibility_note": "Use this as presentation context. Start with local evidence and a README; publish only artifacts you may share, credit guided work, and keep claims tied to your own contribution."
+      }
+    ],
+    "portfolio-review-and-interview-evidence": [
+      {
+        "id": "portfolio-review-and-interview-evidence-video-1",
+        "resource": "portfolio-project",
+        "start_seconds": 0,
+        "end_seconds": 300,
+        "focus": "Observe how a project introduces its data question and practical workflow.",
+        "practice_prompt": "Prepare a three-minute walkthrough of one artifact you can reproduce, including its limitations.",
+        "compatibility_note": "This is a guided project in another SQL environment. Inspect how questions connect to queries and outputs; build your own evidence and credit the tutorial rather than claiming the guided work as wholly independent."
+      }
+    ],
+    "analysis-load-and-profile-local-csv": [
+      {
+        "id": "analysis-load-and-profile-local-csv-video-1",
+        "resource": "bro-pandas",
+        "start_seconds": 1334,
+        "end_seconds": 1635,
+        "focus": "Observe importing a tabular source before inspecting its fields.",
+        "practice_prompt": "Load the supplied CSV, state its row grain, and profile missingness and types.",
+        "compatibility_note": "The video uses pandas in desktop Python. Our built-in runner uses a constrained standard-library subset; run pandas examples in your local notebook and use the supplied lesson code in the lab."
+      }
+    ],
+    "analysis-cleaning-log-and-missingness": [
+      {
+        "id": "analysis-cleaning-log-and-missingness-video-1",
+        "resource": "bro-pandas",
+        "start_seconds": 3057,
+        "end_seconds": null,
+        "focus": "Connect a cleaning operation to a visible change in the data.",
+        "practice_prompt": "Record each cleaning decision and reconcile the row counts before and after it.",
+        "compatibility_note": "The video uses pandas in desktop Python. Our built-in runner uses a constrained standard-library subset; run pandas examples in your local notebook and use the supplied lesson code in the lab."
+      }
+    ],
+    "analysis-grouped-metrics-and-evidence-brief": [
+      {
+        "id": "analysis-grouped-metrics-and-evidence-brief-video-1",
+        "resource": "bro-pandas",
+        "start_seconds": 2586,
+        "end_seconds": 3057,
+        "focus": "Observe aggregation before explaining the meaning of a grouped result.",
+        "practice_prompt": "Reconcile grouped totals with the input and write an observation with a clear scope.",
+        "compatibility_note": "The video uses pandas in desktop Python. Our built-in runner uses a constrained standard-library subset; run pandas examples in your local notebook and use the supplied lesson code in the lab."
+      }
+    ]
+  }
+}

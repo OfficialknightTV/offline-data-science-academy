@@ -71,7 +71,7 @@ async function courses() {
 async function lesson(id) {
   nav('courses'); const [l, tasks] = await Promise.all([api(`/lessons/${id}`), api('/exercises')]); if (l.error) { app.innerHTML = '<p>Lesson not found.</p>'; return; }
   if (l.locked) { app.innerHTML = `<a class="back" href="#courses">← Curriculum</a><article class="card" style="margin-top:18px"><div class="eyebrow">Prerequisite review</div><h1>${esc(l.title)} is locked</h1><p>${esc(l.message)}</p><h2>Complete these first</h2><ul>${l.missing_prerequisites.map(x => `<li><a class="back" href="#lesson/${esc(x)}">${esc(x)}</a></li>`).join('')}</ul></article>`; return; }
-  app.innerHTML = `<a class="back" href="#courses">← Curriculum</a><article class="card lesson-body" style="margin-top:18px"><div class="eyebrow">${l.estimated_minutes} minutes · ${l.completed ? 'Completed' : 'In progress'}</div>${markdown(l.body)}<section id="lesson-practice"><h2>Put it into practice</h2><p>Try the guided task first, then solve independently. Existing completion records stay saved when lessons are improved.</p>${tasks.filter(e=>e.lesson_id===id).sort((a,b)=>['guided','partially_guided','independent'].indexOf(a.guidance_level)-['guided','partially_guided','independent'].indexOf(b.guidance_level)).map(e=>`<div class="lesson"><span class="tag">${esc(e.guidance_level.replaceAll('_',' '))}${e.optional ? ' · optional' : ''}</span> <a href="#exercise/${e.id}">${e.ever_correct ? '✓ ' : ''}${esc(e.title)}</a></div>`).join('') || '<a href="#practice">Choose a practice task</a>'}</section><h2>Learning objectives</h2><ul>${l.objectives.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button id="complete" class="button">${l.completed ? 'Completed ✓' : 'Mark lesson complete'}</button></article>`;
+  app.innerHTML = `<a class="back" href="#courses">← Curriculum</a><article class="card lesson-body" style="margin-top:18px"><div class="eyebrow">${l.estimated_minutes} minutes · ${l.completed ? 'Completed' : 'In progress'}</div>${markdown(l.body)}<div id="lesson-video-slot"></div><section id="lesson-practice"><h2>Put it into practice</h2><p>Try the guided task first, then solve independently. Existing completion records stay saved when lessons are improved.</p>${tasks.filter(e=>e.lesson_id===id).sort((a,b)=>['guided','partially_guided','independent'].indexOf(a.guidance_level)-['guided','partially_guided','independent'].indexOf(b.guidance_level)).map(e=>`<div class="lesson"><span class="tag">${esc(e.guidance_level.replaceAll('_',' '))}${e.optional ? ' · optional' : ''}</span> <a href="#exercise/${e.id}">${e.ever_correct ? '✓ ' : ''}${esc(e.title)}</a></div>`).join('') || '<a href="#practice">Choose a practice task</a>'}</section><h2>Learning objectives</h2><ul>${l.objectives.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button id="complete" class="button">${l.completed ? 'Completed ✓' : 'Mark lesson complete'}</button></article>`;
   document.querySelector('#complete').onclick = async () => { const result = await api(`/lessons/${id}/complete`, {method:'POST'}); if (!result.completed) { document.querySelector('#complete').insertAdjacentHTML('afterend', '<p class="label">Complete the required practice exercises correctly before marking this lesson complete.</p>'); return; } location.hash = '#dashboard'; };
 }
 async function practice() { nav('practice'); const exercises = await api('/exercises'); app.innerHTML = `<div class="hero"><div><div class="eyebrow">Deliberate practice</div><h1>Prove it with real work</h1><p>Completion is not mastery. Use guided work, then solve without a tutorial.</p></div></div><section class="card">${exercises.map(x=>`<div class="lesson"><span class="tag">${esc(x.guidance_level.replace('_',' '))}</span> <span class="tag">${esc(x.type.replace('_',' '))}</span><br><a href="#exercise/${x.id}">${x.ever_correct?'✓ ':''}${esc(x.title)}</a><div class="label">${esc(x.skill_id)} · ${x.attempts} attempt${x.attempts===1?'':'s'}</div></div>`).join('')}</section>`; }
@@ -212,14 +212,30 @@ function announceRoute() {
   if (heading) { heading.tabIndex = -1; heading.focus(); }
   else app?.focus();
 }
-async function route() {
+async function renderRoute() {
+  AcademyVideos.cleanup();
   const value = location.hash.slice(1) || 'dashboard'; const [page, id] = value.split('/');
+  const current = () => (location.hash.slice(1) || 'dashboard') === value;
   app?.setAttribute('aria-busy', 'true');
   try {
     if (page === 'lesson' && id) await lesson(id); else if (page === 'exercise' && id) await exercise(id); else if (page === 'assessment' && id) await assessment(id); else if (page === 'project' && id) await project(id); else if (page === 'capstone' && id) await capstone(id); else if (page === 'dataset' && id) await dataset(id); else if (page === 'note') await note(id); else if (page === 'courses') await catalogPage(); else if (page === 'course' && id) await coursePage(id); else if (page === 'settings') await settingsPage(); else if (page === 'certificates') await certificatesPage(); else if (page === 'certificate' && id) await certificatePage(id); else if (page === 'practice') await laboratoryPage(); else if (page === 'assessments') await assessments(); else if (page === 'projects') await projects(); else if (page === 'resources') await resources(); else if (page === 'notes') await notes(); else if (page === 'search') await searchPage(); else if (page === 'progress') await progress(); else if (page === 'sync') await cloudSyncPage(); else await dashboard();
+    if (!current()) return;
     await enhanceLearningPage(page, id);
+    if (!current()) return;
+    await AcademyVideos.mount(page, id);
+    if (!current()) return;
     await enhanceCloudPage();
     announceRoute();
   } finally { app?.setAttribute('aria-busy', 'false'); }
+}
+let routeRunning = false, routeQueued = false;
+async function route() {
+  AcademyVideos.cleanup();
+  routeQueued = true;
+  if (routeRunning) return;
+  routeRunning = true;
+  try {
+    while (routeQueued) { routeQueued = false; await renderRoute(); }
+  } finally { routeRunning = false; }
 }
 window.addEventListener('hashchange', route); route();

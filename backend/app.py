@@ -12,6 +12,7 @@ from backend.database import connect, migrate
 from backend import services
 from backend import jupyter
 from backend import certificates
+from backend import lesson_videos
 
 
 def initialise_database(database_path: Path = DATABASE_PATH):
@@ -26,6 +27,7 @@ def initialise_database(database_path: Path = DATABASE_PATH):
     seed_projects(connection, CONTENT_DIR)
     seed_capstones(connection, CONTENT_DIR)
     certificates.policy(connection, CONTENT_DIR)
+    lesson_videos.validate_catalog(CONTENT_DIR, {row[0] for row in connection.execute("SELECT id FROM lessons")})
     services.rebuild_search_index(connection, CONTENT_DIR)
     return connection
 
@@ -68,6 +70,13 @@ class AcademyHandler(BaseHTTPRequestHandler):
                 "state": "local", "message": "Progress is saved on this PC. Cloud sync has not been configured."})
         connection = connect(self.database_path)
         try:
+            if path.startswith("/api/lessons/") and path.endswith("/videos"):
+                if len(path.strip("/").split("/")) != 4:
+                    return self.send_json({"error": "Video reference route not found."}, HTTPStatus.NOT_FOUND)
+                lesson_id = path.split("/")[3]
+                try: return self.send_json(lesson_videos.for_lesson(connection, CONTENT_DIR, lesson_id))
+                except LookupError as error: return self.send_json({"error": str(error)}, HTTPStatus.NOT_FOUND)
+                except PermissionError as error: return self.send_json({"error": str(error)}, HTTPStatus.FORBIDDEN)
             if path == "/api/certificates":
                 return self.send_json(certificates.catalog(connection, CONTENT_DIR))
             if path == "/api/certificates/preview":
@@ -170,6 +179,22 @@ class AcademyHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         path = urlparse(self.path).path
+        if path.startswith("/api/lessons/") and path.endswith("/videos/progress"):
+            try:
+                if len(path.strip("/").split("/")) != 5:
+                    raise ValueError("Invalid video progress route.")
+                length = int(self.headers.get("Content-Length", "0"))
+                if not 0 < length <= 2048:
+                    raise ValueError("The video progress request is empty or too large.")
+                payload = json.loads(self.rfile.read(length))
+            except (ValueError, TypeError) as error:
+                return self.send_json({"error": str(error)}, HTTPStatus.BAD_REQUEST)
+            connection = connect(self.database_path)
+            try: return self.send_json(lesson_videos.save_progress(connection, CONTENT_DIR, path.split("/")[3], payload))
+            except LookupError as error: return self.send_json({"error": str(error)}, HTTPStatus.NOT_FOUND)
+            except PermissionError as error: return self.send_json({"error": str(error)}, HTTPStatus.FORBIDDEN)
+            except ValueError as error: return self.send_json({"error": str(error)}, HTTPStatus.BAD_REQUEST)
+            finally: connection.close()
         if path == "/api/certificates":
             try:
                 length = int(self.headers.get("Content-Length", "0"))
