@@ -1,0 +1,194 @@
+{
+  "exercises": [
+    {
+      "id": "foundation-raw-copy",
+      "lesson_id": "fnd-files-and-directories",
+      "title": "Keep a recoverable raw dataset",
+      "type": "multiple_choice",
+      "guidance_level": "guided",
+      "difficulty": "beginner",
+      "skill_id": "organise-files",
+      "prompt": "A synthetic shop CSV contains a misspelled category. Where should the corrected analysis copy go?",
+      "metadata": {
+        "optional": true,
+        "options": [
+          {
+            "id": "a",
+            "text": "Overwrite data/raw/sales.csv"
+          },
+          {
+            "id": "b",
+            "text": "Save data/processed/sales_clean.csv and retain the raw file"
+          },
+          {
+            "id": "c",
+            "text": "Delete the original after reading it"
+          }
+        ],
+        "correct_option": "b",
+        "answer_feedback": {
+          "a": "Overwriting the source removes the evidence needed to reproduce your cleaning. Keep the original and save a separate result.",
+          "c": "Deleting the input makes later checks impossible. Keep the original alongside a separate cleaned copy."
+        }
+      },
+      "hints": [
+        "Keep one untouched input.",
+        "Separate source data from transformed output."
+      ],
+      "solution": "Save data/processed/sales_clean.csv and retain the raw file",
+      "explanation": "Retaining the raw input lets you reproduce and review the correction."
+    },
+    {
+      "id": "foundation-path-trace",
+      "lesson_id": "fnd-files-and-directories",
+      "title": "Trace a path one folder at a time",
+      "type": "multiple_choice",
+      "guidance_level": "guided",
+      "difficulty": "beginner",
+      "skill_id": "organise-files",
+      "prompt": "From the project root, what does reports/monthly/sales.md identify?",
+      "metadata": {
+        "optional": true,
+        "options": [
+          {
+            "id": "a",
+            "text": "A sales.md file inside monthly, which is inside reports"
+          },
+          {
+            "id": "b",
+            "text": "Three files in the root"
+          },
+          {
+            "id": "c",
+            "text": "A file named reports"
+          }
+        ],
+        "correct_option": "a",
+        "answer_feedback": {
+          "b": "Separators describe nested folders, not separate files. Follow reports, then monthly.",
+          "c": "The last component names the file. The earlier components name its parent folders."
+        }
+      },
+      "hints": [
+        "Read the path from left to right.",
+        "The final part is the file name."
+      ],
+      "solution": "A sales.md file inside monthly, which is inside reports",
+      "explanation": "Each separator moves into another folder; sales.md is the final file."
+    },
+    {
+      "id": "foundation-format-fit",
+      "lesson_id": "fnd-data-formats",
+      "title": "Choose a format for nested information",
+      "type": "multiple_choice",
+      "guidance_level": "guided",
+      "difficulty": "beginner",
+      "skill_id": "data-formats",
+      "prompt": "Each customer record has a different number of orders and each order has several items. Which format naturally represents that nesting?",
+      "metadata": {
+        "optional": true,
+        "options": [
+          {
+            "id": "a",
+            "text": "One flat CSV row with no transformation"
+          },
+          {
+            "id": "b",
+            "text": "JSON objects containing arrays of orders and items"
+          },
+          {
+            "id": "c",
+            "text": "A screenshot of the data"
+          }
+        ],
+        "correct_option": "b",
+        "answer_feedback": {
+          "a": "A single flat table cannot preserve arbitrary nesting without choosing how to flatten it.",
+          "c": "A screenshot loses machine-readable fields and is unsuitable for dependable analysis."
+        }
+      },
+      "hints": [
+        "Look for objects inside other objects.",
+        "JSON arrays can contain several order objects."
+      ],
+      "solution": "JSON objects containing arrays of orders and items",
+      "explanation": "JSON represents nested structures directly. Relational tables are another valid design, but a flat CSV needs an explicit reshaping plan."
+    },
+    {
+      "id": "foundation-editor-save",
+      "lesson_id": "vscode-first-project",
+      "title": "Diagnose stale script output",
+      "type": "multiple_choice",
+      "guidance_level": "guided",
+      "difficulty": "beginner",
+      "skill_id": "editor-workflow",
+      "prompt": "You change print(12 * 8) to print(12 * 9), but running the saved file still prints 96. What should you check first?",
+      "metadata": {
+        "optional": true,
+        "options": [
+          {
+            "id": "a",
+            "text": "Save the edited file and confirm the terminal is running that path"
+          },
+          {
+            "id": "b",
+            "text": "Buy a faster computer"
+          },
+          {
+            "id": "c",
+            "text": "Delete Python"
+          }
+        ],
+        "correct_option": "a",
+        "answer_feedback": {
+          "b": "Computer speed cannot explain why an older saved expression ran. Check the file and path first.",
+          "c": "Reinstalling is unnecessary before checking the saved file and command."
+        }
+      },
+      "hints": [
+        "The runner reads the saved file.",
+        "Compare the file path in the editor and terminal."
+      ],
+      "solution": "Save the edited file and confirm the terminal is running that path",
+      "explanation": "Saving and checking the actual executed path tests two common causes without damaging the environment."
+    },
+    {
+      "id": "foundation-git-staging",
+      "lesson_id": "git-first-repository",
+      "title": "Know what a commit records",
+      "type": "multiple_choice",
+      "guidance_level": "guided",
+      "difficulty": "beginner",
+      "skill_id": "version-control",
+      "prompt": "You stage analysis.py, then edit it again before committing. What does the commit contain?",
+      "metadata": {
+        "optional": true,
+        "options": [
+          {
+            "id": "a",
+            "text": "The latest unstaged edits automatically"
+          },
+          {
+            "id": "b",
+            "text": "The version of analysis.py that you staged"
+          },
+          {
+            "id": "c",
+            "text": "Every file on the computer"
+          }
+        ],
+        "correct_option": "b",
+        "answer_feedback": {
+          "a": "Git does not automatically add edits made after staging. Inspect the staged difference.",
+          "c": "Git records staged changes within this repository, not the rest of the computer."
+        }
+      },
+      "hints": [
+        "The staging area is an explicit selection.",
+        "Stage again if the newest edit belongs in this commit."
+      ],
+      "solution": "The version of analysis.py that you staged",
+      "explanation": "A commit records the staging area. Inspect git diff --staged and stage intentional newer edits before committing."
+    }
+  ]
+}

@@ -107,10 +107,12 @@ def inspect(state: dict, content_hash: str):
         raise
 
 
-def restore(state: dict, database: Path, workspace: Path, content_hash: str) -> None:
+def restore(state: dict, database: Path, workspace: Path, content_hash: str, *, trusted_bootstrap=False) -> None:
     incoming, files = inspect(state, content_hash)
     try:
-        if database.exists():
+        # Bootstrap is exclusively for the owner's already persisted durable record.
+        # Network sync always requires matching schemas and append-only reviews.
+        if database.exists() and not trusted_bootstrap:
             existing = sqlite3.connect(database)
             try:
                 old_schema = existing.execute("SELECT type,name,sql FROM sqlite_master WHERE sql IS NOT NULL ORDER BY type,name").fetchall()
@@ -145,3 +147,15 @@ def restore(state: dict, database: Path, workspace: Path, content_hash: str) -> 
             target.write_bytes(body)
     finally:
         incoming.close()
+
+
+def hydrate_saved(state, database, workspace, content_hash, initialise):
+    """Load a trusted durable snapshot before reseeding a newer curriculum.
+
+    The caller retains the original durable payload until this fully succeeds.
+    Device uploads must continue to use restore() with the current content hash.
+    """
+    restore(state, database, workspace, state["content_hash"], trusted_bootstrap=True)
+    connection = initialise(database)
+    connection.close()
+    return capture(database, workspace, content_hash)

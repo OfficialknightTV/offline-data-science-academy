@@ -63,6 +63,8 @@ class SyncManager:
             with self.lock:
                 local = capture(self.database, self.workspace, self.content_hash)
             cloud = remote.get("snapshot")
+            if cloud and cloud.get("content_hash") != self.content_hash:
+                raise ValueError("The PC and cloud curriculum versions differ. Update both copies before syncing.")
             base = self.metadata.get("digest")
             if cloud and local["digest"] == cloud["digest"]:
                 self._checkpoint(remote["revision"], local["digest"])

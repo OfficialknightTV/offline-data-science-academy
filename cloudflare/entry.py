@@ -25,7 +25,7 @@ def install_resources():
 
 from backend.app import initialise_database
 from backend.config import DATABASE_PATH, LEARNER_WORKSPACE, CONTENT_DIR
-from backend.cloud_snapshot import capture, restore, canonical, curriculum_digest, MAX_SNAPSHOT_BYTES
+from backend.cloud_snapshot import capture, restore, hydrate_saved, canonical, curriculum_digest, MAX_SNAPSHOT_BYTES
 from backend.transport import InProcessHandler
 from backend import services, portable_runner, jupyter
 
@@ -60,11 +60,15 @@ class AcademyLearner(DurableObject):
         record = self.sql.exec("SELECT revision,COALESCE(payload, '') AS payload FROM academy_state WHERE id=1").one()
         self.revision = int(record.revision)
         self.initialized = bool(str(record.payload))
-        connection = initialise_database(DATABASE_PATH)
-        connection.close()
         if self.initialized:
             snapshot = json.loads(zlib.decompress(base64.b64decode(str(record.payload))))
-            restore(snapshot, DATABASE_PATH, LEARNER_WORKSPACE, CONTENT_HASH)
+            current = hydrate_saved(snapshot, DATABASE_PATH, LEARNER_WORKSPACE, CONTENT_HASH, initialise_database)
+            if snapshot["content_hash"] != CONTENT_HASH or snapshot["digest"] != current["digest"]:
+                self.sql.exec("INSERT OR IGNORE INTO academy_backups VALUES (?,?)", self.revision, str(record.payload))
+                self._persist(current)
+        else:
+            connection = initialise_database(DATABASE_PATH)
+            connection.close()
         self.digest = capture(DATABASE_PATH, LEARNER_WORKSPACE, CONTENT_HASH)["digest"]
 
     def _capture(self):

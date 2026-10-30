@@ -46,3 +46,11 @@ You receive a path to a CSV file. Navigate to its parent folder and list the fil
 ## Summary
 
 The terminal is a precise way to locate, create, and run project resources. You will use it throughout the academy.
+
+## Worked example: predict the next location
+
+Suppose the current path is `C:\Practice\shop`. Running `cd ..` moves to `C:\Practice`. Running `dir` lists that folder; it does not change location. Check the prediction with `Get-Location`.
+
+## Check yourself and recap
+
+Before entering a path, predict where it will take you. After running the command, verify the result. A command shown in this lesson belongs in PowerShell; the Academy Python editor runs Python code. The browser never executes these shell examples.

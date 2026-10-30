@@ -11,7 +11,7 @@ import unittest
 from unittest import mock
 
 from backend.app import initialise_database
-from backend.cloud_snapshot import capture, curriculum_digest, inspect, restore
+from backend.cloud_snapshot import capture, curriculum_digest, inspect, restore, hydrate_saved
 from backend.cloud_sync import SyncManager
 from backend.config import CONTENT_DIR
 from backend.portable_runner import run
@@ -55,6 +55,58 @@ class CloudSyncTests(unittest.TestCase):
         restore(original, self.database, self.workspace, self.content_hash)
         self.assertEqual(self.snapshot()["digest"], original["digest"])
         self.assertEqual(path.read_bytes(), b"name,value\r\none,2\r\n")
+
+    def test_curriculum_upgrade_hydrates_saved_learner_before_reseeding(self):
+        self.note("Retain this learner note")
+        connection = sqlite3.connect(self.database)
+        connection.execute("INSERT INTO settings VALUES ('appearance','dark')")
+        connection.execute("INSERT INTO lesson_progress(lesson_id,completed_at) VALUES ('fnd-files-and-directories','2026-10-01')")
+        connection.execute("UPDATE lessons SET title='Old lesson title' WHERE id='fnd-files-and-directories'")
+        connection.commit(); connection.close()
+        evidence = self.workspace / "projects/example/evidence.csv"
+        evidence.parent.mkdir(parents=True); evidence.write_bytes(b"value\n42\n")
+        old = capture(self.database, self.workspace, "previous-curriculum")
+        target = self.root / "updated.db"
+        fresh = initialise_database(target); fresh.close()
+        current = hydrate_saved(old, target, self.root / "restored", self.content_hash, initialise_database)
+        self.assertEqual(current["digest"], old["digest"])
+        self.assertEqual(current["content_hash"], self.content_hash)
+        check = sqlite3.connect(target)
+        self.assertNotEqual(check.execute("SELECT title FROM lessons WHERE id='fnd-files-and-directories'").fetchone()[0], "Old lesson title")
+        self.assertEqual(check.execute("SELECT value FROM settings WHERE key='appearance'").fetchone()[0], "dark")
+        check.close()
+        self.assertEqual((self.root / "restored/projects/example/evidence.csv").read_bytes(), evidence.read_bytes())
+
+    def test_matching_progress_cannot_hide_curriculum_version_mismatch(self):
+        manager = self.manager()
+        old = self.snapshot(); old["content_hash"] = "old-version"
+        manager._remote = lambda *args: {"revision": 4, "snapshot": old}
+        self.assertEqual(manager.sync_once()["state"], "offline")
+        self.assertIn("versions differ", manager.status()["message"])
+        self.assertFalse(manager.metadata_path.exists())
+
+    def test_preferences_are_validated_and_participate_in_snapshot_sync(self):
+        before = self.snapshot()["digest"]
+        handler = InProcessHandler(self.database, "/api/settings", "POST", b'{"theme":"dark","reading_size":"large","motion":"reduce"}')
+        self.assertEqual(handler.status, 200)
+        handler = InProcessHandler(self.database, "/api/settings")
+        self.assertEqual(json.loads(handler.wfile.getvalue()), {"theme":"dark","reading_size":"large","motion":"reduce"})
+        self.assertNotEqual(self.snapshot()["digest"], before)
+        for body in (b'{"theme":"unknown"}', b'{"theme":[]}', b'{"arbitrary":"value"}', b'[]'):
+            self.assertEqual(InProcessHandler(self.database, "/api/settings", "POST", body).status, 400)
+
+    def test_exported_backup_restores_database_and_verified_evidence_files(self):
+        from backend.backup_export import export_backup
+        from scripts.restore_learner_data import restore_backup
+        self.note("Backup test")
+        evidence = self.workspace / "projects/example/report.md"
+        evidence.parent.mkdir(parents=True); evidence.write_text("A test finding")
+        archive = self.root / "portable.zip"
+        archive.write_bytes(export_backup(self.database, self.workspace))
+        target = self.root / "restored.db"
+        workspace = self.root / "restored-workspace"
+        restore_backup(archive, target, workspace)
+        self.assertEqual(capture(target, workspace, self.content_hash)["digest"], self.snapshot()["digest"])
 
     def test_windows_file_digest_matches_worker_bundle_with_prefix_directories(self):
         content = self.root / "curriculum"

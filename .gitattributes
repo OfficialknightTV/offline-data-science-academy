@@ -1,0 +1,4 @@
+# Locked artwork must keep identical bytes on Windows and other checkouts.
+brand/*.svg -text
+frontend/assets/*.svg -text
+docs/previews/*.png binary

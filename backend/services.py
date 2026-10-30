@@ -14,6 +14,28 @@ def _now() -> str:
     return datetime.now(UTC).isoformat()
 
 
+def learning_activity(connection):
+    """History comes from persisted learner actions, never estimated study time."""
+    rows = connection.execute("""SELECT l.title, p.completed_at AS happened_at, 'lesson' AS kind, l.id AS target
+        FROM lesson_progress p JOIN lessons l ON l.id=p.lesson_id WHERE p.completed_at IS NOT NULL
+        UNION ALL SELECT e.title, a.attempted_at, 'exercise', e.id
+        FROM exercise_attempts a JOIN exercises e ON e.id=a.exercise_id
+        UNION ALL SELECT a.title, aa.submitted_at, 'assessment', a.id
+        FROM assessment_attempts aa JOIN assessments a ON a.id=aa.assessment_id WHERE aa.submitted_at IS NOT NULL
+        ORDER BY happened_at DESC LIMIT 8""").fetchall()
+    return {"recent": [dict(row) for row in rows],
+            "practised_exercises": connection.execute("SELECT COUNT(DISTINCT exercise_id) FROM exercise_attempts WHERE correct=1").fetchone()[0],
+            "submitted_projects": connection.execute("SELECT COUNT(DISTINCT project_id) FROM project_submissions WHERE status='submitted'").fetchone()[0],
+            "mastery": mastery_summary(connection)}
+
+
+def appearance_settings(connection):
+    defaults = {"theme": "system", "reading_size": "standard", "motion": "system"}
+    for key, value in connection.execute("SELECT key,value FROM settings WHERE key IN ('appearance','reading_size','motion')"):
+        defaults["theme" if key == "appearance" else key] = value
+    return defaults
+
+
 def dashboard(connection: sqlite3.Connection) -> dict:
     total = connection.execute("SELECT COUNT(*) FROM lessons l JOIN curriculum_levels cl ON cl.id=l.level_id WHERE cl.status='available'").fetchone()[0]
     completed = connection.execute("SELECT COUNT(*) FROM lesson_progress p JOIN lessons l ON l.id=p.lesson_id JOIN curriculum_levels cl ON cl.id=l.level_id WHERE p.completed_at IS NOT NULL AND cl.status='available'").fetchone()[0]
@@ -82,7 +104,8 @@ def complete_lesson(connection: sqlite3.Connection, lesson_id: str) -> bool:
     completed_ids = {item["lesson_id"] for item in connection.execute("SELECT lesson_id FROM lesson_progress WHERE completed_at IS NOT NULL")}
     if any(item not in completed_ids for item in json.loads(found["prerequisites_json"])):
         return False
-    linked_exercises = connection.execute("SELECT id FROM exercises WHERE lesson_id=? AND active=1", (lesson_id,)).fetchall()
+    linked_exercises = connection.execute("SELECT id,metadata_json FROM exercises WHERE lesson_id=? AND active=1", (lesson_id,)).fetchall()
+    linked_exercises = [row for row in linked_exercises if not json.loads(row["metadata_json"]).get("optional", False)]
     if linked_exercises:
         successful = {row["exercise_id"] for row in connection.execute("SELECT DISTINCT exercise_id FROM exercise_attempts WHERE correct=1")}
         if any(row["id"] not in successful for row in linked_exercises):
@@ -103,6 +126,8 @@ def list_exercises(connection: sqlite3.Connection) -> list[dict]:
             continue
         result.append({"id": row["id"], "title": row["title"], "type": row["type"], "guidance_level": row["guidance_level"],
                        "difficulty": row["difficulty"], "skill_id": row["skill_id"], "tool_id": row["tool_id"],
+                       "lesson_id": row["lesson_id"],
+                       "optional": bool(json.loads(row["metadata_json"]).get("optional", False)),
                        "attempts": row["attempts"], "ever_correct": bool(row["ever_correct"]), "locked": access["locked"],
                        "missing_prerequisites": access["missing_prerequisites"]})
     return result
@@ -844,6 +869,8 @@ def submit_exercise(connection: sqlite3.Connection, exercise_id: str, answer: st
         feedback = "Your query returned the expected result." if correct else result["message"]
     else:
         feedback = "This exercise type is not supported yet."
+    if not correct:
+        feedback = exercise["metadata"].get("answer_feedback", {}).get(answer.strip(), feedback)
     score = 100 if correct else 0
     cursor = connection.execute("""INSERT INTO exercise_attempts(exercise_id, submitted_answer, correct, score, feedback, attempted_at, runtime_output)
         VALUES (?, ?, ?, ?, ?, ?, ?)""", (exercise_id, answer, correct, score, feedback, _now(), output))

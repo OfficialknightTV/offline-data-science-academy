@@ -35,3 +35,11 @@ Start a fresh folder, create a single Python file, and make two meaningful commi
 ## Summary
 
 Git works offline and captures intentional project history. `status` is your safest first command whenever you are unsure.
+
+## Worked example: inspect what you will save
+
+After changing `first_analysis.py`, run `git diff` to read the unstaged changes. Run `git add first_analysis.py`, then `git diff --staged` to inspect the version selected for the next commit. If you edit the file again, that newer edit stays unstaged until you intentionally add it.
+
+## Independent challenge and recap
+
+In a new practice repository, make one change, stage it and inspect the staged difference. Make a second edit and compare `git diff` with `git diff --staged`. Explain which version a commit would contain before you commit it. Keep credentials and private learner data out of repositories. Git records selected history; backups and cloud hosting serve additional purposes.

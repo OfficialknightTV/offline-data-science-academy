@@ -1,12 +1,14 @@
 # Build status
 
-Last updated: 2026-09-13
+Last updated: 2026-10-30
 
 The Academy is being delivered incrementally. A phase marked complete has been tested; a planned curriculum title is not presented as completed lesson content.
 
 Agent reviews are optional quality checks. Direct implementation and verification continue even when no agent capacity is available.
 
 ## Latest verified increment
+
+2026-10-30 MBANI learning experience: dedicated dashboard, searchable/filterable course cards and outlines, lesson navigation and inline checks, coding laboratory filters, accessible saved appearance/reading preferences, portable backup export and locked MBANI-only vector master. Five foundation lessons were expanded and five optional practice checks added. Current coverage is 19 levels, 59 lessons, 105 exercises, 9 datasets and 11 projects. The full gate passed 93 tests; 39 browser checks plus focused true/false, fill-in and keyboard-exit checks passed. The Cloudflare curriculum upgrade preserved all six real completed lessons and the learner-state digest. Work is delivered on `academy/mbani-learning-experience`; historical increments below retain their original scope and dates. See `docs/LEARNING_EXPERIENCE_REPORT.md` and `docs/LEARNING_EXPERIENCE_VALIDATION.md` for evidence and remaining limits.
 
 2026-09-13 Portfolio & Career foundations increment: Level 18 now contains honest evidence inventory, inspectable local README/case-study, and review/interview-evidence lessons, with eight exercises and a prerequisite-gated practical checkpoint. The content distinguishes local artifacts and self-attestation from external approval, credentials, client work, publishing permission, or employability. An independent lifecycle audit corrected the beginner directory map, made Jupyter start in a visible local command window with a real Ctrl+C close path, and added `py -3` launcher fallback. The strengthened full offline release gate passed: 79 regression tests plus documentation, Windows installation, content, educational, accessibility, health, frontend, and lesson-rendering checks.
 

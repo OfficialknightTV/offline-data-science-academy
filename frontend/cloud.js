@@ -55,7 +55,7 @@ setInterval(async () => {
   const info = await api('/runtime');
   if (!info.state) return;
   const link = document.querySelector('#cloud-sync-status a');
-  if (link) link.textContent = info.mode === 'cloud' ? 'Cloudflare · progress saved' : info.state === 'synced' ? 'Cloud sync · synced' : info.state === 'conflict' ? 'Cloud sync · choose progress' : info.state === 'offline' ? 'Cloud sync · offline, saved on PC' : 'Cloud sync · checking';
+  if (link) link.textContent = info.mode === 'cloud' ? 'Cloudflare · progress saved' : info.state === 'synced' ? 'Cloud sync · synced' : info.state === 'conflict' ? 'Cloud sync · choose progress' : info.state === 'offline' ? 'Cloud sync · offline, saved on PC' : info.configured ? 'Cloud sync · checking' : 'Cloud sync · not configured';
   if (location.hash === '#sync') {
     if (cloudSyncViewState !== info.state) await cloudSyncPage();
     else { const message = document.querySelector('#sync-message'); if (message) message.textContent = info.message || info.error || ''; }

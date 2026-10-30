@@ -180,6 +180,8 @@ def validate_exercises(content_dir: Path) -> list[dict]:
         if not isinstance(exercise["title"], str) or not exercise["title"].strip() or not isinstance(exercise["prompt"], str) or not exercise["prompt"].strip() or not isinstance(exercise["skill_id"], str) or not exercise["skill_id"].strip() or not isinstance(exercise["solution"], str) or not exercise["solution"].strip() or not isinstance(exercise["explanation"], str) or not exercise["explanation"].strip() or not isinstance(exercise["metadata"], dict) or not isinstance(exercise["hints"], list) or not exercise["hints"] or not all(isinstance(hint, str) and hint.strip() for hint in exercise["hints"]):
             raise ContentValidationError(f"Exercise {exercise['id']} has invalid metadata or hints.")
         lesson_id = exercise.get("lesson_id")
+        if "optional" in exercise["metadata"] and not isinstance(exercise["metadata"]["optional"], bool):
+            raise ContentValidationError(f"Exercise {exercise['id']} has an invalid optional-practice flag.")
         if lesson_id is None:
             if exercise.get("standalone") is not True:
                 raise ContentValidationError(f"Standalone exercise {exercise['id']} must explicitly set standalone to true.")

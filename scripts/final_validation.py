@@ -60,6 +60,9 @@ def main() -> int:
         ("Accessibility QA", [python, "scripts/accessibility_check.py"]),
         ("Academy health", [python, "scripts/academy_health.py"]),
         ("Frontend syntax", ["node", "--check", "frontend/app.js"]),
+        ("Learning views syntax", ["node", "--check", "frontend/experience.js"]),
+        ("Appearance syntax", ["node", "--check", "frontend/theme.js"]),
+        ("Cloud UI syntax", ["node", "--check", "frontend/cloud.js"]),
         ("Lesson rendering", ["node", "tests/test_lesson_renderer.cjs"]),
         ("Regression suite", [python, "-m", "unittest", "discover", "-s", "tests", "-q"]),
     ]

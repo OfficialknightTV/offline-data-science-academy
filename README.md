@@ -1,6 +1,23 @@
-# Offline Data Science Academy
+# MBANI Data Academy
 
 A lightweight, offline-first learning platform built with Python's standard library and SQLite. It has no Ollama or AI-model dependency.
+
+## Learning workspace
+
+The MBANI dashboard brings together continue learning, a daily study plan, course
+progress, recent activity and mastery evidence. Browse the 19 course paths with
+search and stage filters; open the coding laboratory for Python, SQL and knowledge
+checks. Lessons link directly to practice and retain prerequisite gates.
+
+Choose **Appearance** above the workspace for system, light or dark themes. In
+**Settings**, adjust reading size and motion, inspect storage, or download a
+portable backup. Preferences sync with learner data. Unsubmitted practice drafts
+stay in the current browser.
+
+The supplied MBANI-only wordmark is preserved as a locked vector master in
+[brand/MBANI_PARENT_MASTER.svg](brand/MBANI_PARENT_MASTER.svg). See the
+[implementation report](docs/LEARNING_EXPERIENCE_REPORT.md) for the audit,
+reference analysis, validation and limitations.
 
 ## Use on your PC and online
 

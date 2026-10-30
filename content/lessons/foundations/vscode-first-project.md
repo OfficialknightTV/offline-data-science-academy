@@ -35,3 +35,17 @@ Create a new project folder, open it in VS Code, and write/run a program that ca
 ## Summary
 
 VS Code is the workspace; Python is the program runner. Knowing the distinction makes setup issues easier to diagnose.
+
+## Worked example: code, saved file, interpreter, output
+
+```python
+units = 12
+price = 8
+print(units * price)
+```
+
+Predict 96 before running it. Change the price to 9, save the file and run the same path again. Expect 108. If it still prints 96, check whether the editor saved the file and whether the terminal command points to that file.
+
+## Independent challenge and recap
+
+Write a script that subtracts fictional refunds of 25 from sales of 200. Verify 175, then change the inputs and predict the new result. The editor changes text; saving updates the file; Python executes that saved file. Use the diagnostic check below.

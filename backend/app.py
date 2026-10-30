@@ -51,6 +51,26 @@ class AcademyHandler(BaseHTTPRequestHandler):
                 "state": "local", "message": "Progress is saved on this PC. Cloud sync has not been configured."})
         connection = connect(self.database_path)
         try:
+            if path == "/api/settings":
+                return self.send_json(services.appearance_settings(connection))
+            if path == "/api/activity": return self.send_json(services.learning_activity(connection))
+            if path == "/api/backup":
+                from backend.backup_export import export_backup
+                from backend.config import LEARNER_WORKSPACE
+                try: body = export_backup(self.database_path, LEARNER_WORKSPACE)
+                except ValueError as error: return self.send_json({"error": str(error)}, HTTPStatus.CONFLICT)
+                self.send_response(HTTPStatus.OK)
+                self.send_header("Content-Type", "application/zip")
+                self.send_header("Content-Disposition", 'attachment; filename="mbani-academy-backup.zip"')
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
+            if path == "/api/storage":
+                from backend.config import LEARNER_WORKSPACE
+                files = [p for p in LEARNER_WORKSPACE.rglob("*") if p.is_file() and not p.is_symlink()] if LEARNER_WORKSPACE.exists() else []
+                return self.send_json({"database_bytes": self.database_path.stat().st_size, "workspace_files": len(files),
+                    "workspace_bytes": sum(p.stat().st_size for p in files), "notes": connection.execute("SELECT COUNT(*) FROM notes").fetchone()[0]})
             if path == "/api/dashboard": return self.send_json(services.dashboard(connection))
             if path == "/api/mastery": return self.send_json(services.mastery_summary(connection))
             if path == "/api/recommendations": return self.send_json(services.recommendations(connection))
@@ -95,6 +115,10 @@ class AcademyHandler(BaseHTTPRequestHandler):
                 if not services.can_reveal_solution(connection, exercise["id"]):
                     return self.send_json({"error":"Try the exercise at least twice before revealing its solution."}, HTTPStatus.FORBIDDEN)
                 return self.send_json({"solution": exercise["solution"], "explanation": exercise["explanation"]})
+            if path.endswith("/history") and path.startswith("/api/exercises/"):
+                exercise_id = path.split("/")[-2]
+                rows = connection.execute("SELECT correct,feedback,attempted_at FROM exercise_attempts WHERE exercise_id=? ORDER BY id DESC LIMIT 5", (exercise_id,)).fetchall()
+                return self.send_json([dict(row) for row in rows])
             if path.startswith("/api/exercises/"):
                 exercise = services.get_exercise(connection, path.rsplit("/", 1)[1])
                 return self.send_json(exercise or {"error": "Exercise not found"}, HTTPStatus.OK if exercise else HTTPStatus.NOT_FOUND)
@@ -107,6 +131,26 @@ class AcademyHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         path = urlparse(self.path).path
+        if path == "/api/settings":
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if not 0 < length <= 256:
+                    raise ValueError()
+                payload = json.loads(self.rfile.read(length))
+                allowed = {"theme": {"light", "dark", "system"}, "reading_size": {"standard", "large"}, "motion": {"system", "reduce"}}
+                if not isinstance(payload, dict) or not payload or any(key not in allowed or value not in allowed[key] for key,value in payload.items()):
+                    raise ValueError()
+            except (ValueError, AttributeError, TypeError):
+                return self.send_json({"error": "Choose light, dark, or system appearance."}, HTTPStatus.BAD_REQUEST)
+            connection = connect(self.database_path)
+            try:
+                for key,value in payload.items():
+                    connection.execute("INSERT INTO settings(key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", ("appearance" if key == "theme" else key, value))
+                connection.commit()
+                result = services.appearance_settings(connection)
+            finally:
+                connection.close()
+            return self.send_json(result)
         if path == "/api/sync/run":
             manager = getattr(self.server, "sync_manager", None)
             if manager is None:
