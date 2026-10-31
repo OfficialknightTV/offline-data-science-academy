@@ -43,7 +43,7 @@ def eligibility(connection, content):
     exercises = [dict(row) for row in connection.execute("SELECT id,lesson_id,title,metadata_json FROM exercises WHERE active=1")]
     assessment_titles = dict(connection.execute("SELECT id,title FROM assessments"))
     courses = []
-    for level in connection.execute("SELECT id,title FROM curriculum_levels WHERE status='available' ORDER BY number"):
+    for level in connection.execute("SELECT id,title FROM curriculum_levels WHERE status='available' AND id NOT IN ('data-analytics','ai-masterclass') ORDER BY number"):
         items = [item for item in lessons if item["level_id"] == level["id"]]
         ids = {item["id"] for item in items}
         tasks = [item for item in exercises if item["lesson_id"] in ids and not json.loads(item["metadata_json"]).get("optional", False)]
@@ -117,7 +117,7 @@ def issue(connection, content, scope, learner_name):
         if not selected or not selected["eligible"]:
             raise ValueError("Complete the listed lessons, required practice and checkpoints before issuing this certificate.")
         is_path = scope.startswith("path:")
-        level_ids = {scope} if scope != "academy" else {item["scope_key"] for item in status["courses"]}
+        level_ids = {scope} if scope != "academy" else {row[0] for row in connection.execute("SELECT id FROM curriculum_levels WHERE status='available'")}
         lesson_ids = set(learning_paths.lesson_ids(selected)) if is_path else {row[0] for row in connection.execute("SELECT id,level_id FROM lessons") if row[1] in level_ids}
         lesson_evidence = [dict(row) for row in connection.execute("SELECT lesson_id,completed_at FROM lesson_progress WHERE completed_at IS NOT NULL ORDER BY lesson_id") if row["lesson_id"] in lesson_ids]
         exercises = {row[0] for row in connection.execute("SELECT id,lesson_id,metadata_json FROM exercises WHERE active=1") if row[1] in lesson_ids and not json.loads(row[2]).get("optional", False)}
@@ -135,12 +135,12 @@ def issue(connection, content, scope, learner_name):
         evidence = {"lessons": lesson_evidence, "exercises": exercise_evidence, "assessments": assessment_evidence}
         if is_path or scope == "academy":
             path_items = [selected] if is_path else status["paths"]
-            evidence["path_requirements"] = [{"id":p["id"], "lesson_ids":learning_paths.lesson_ids(p), "assessment_ids":learning_paths.assessment_ids(p), "capstone_ids":p["capstone_ids"], "project_ids":p.get("project_ids", []), "require_standalone_practice":p.get("require_standalone_practice", False), "passing_score":80} for p in path_items]
+            evidence["path_requirements"] = [{"id":p["id"], "lesson_ids":learning_paths.lesson_ids(p), "required_exercise_ids":p["required_exercise_ids"], "modules":[{"id":m["id"], "title":m["title"], "lesson_ids":m["lesson_ids"], "assessment_id":m["assessment_id"]} for m in p["modules"]], "assessment_ids":learning_paths.assessment_ids(p), "capstone_ids":p["capstone_ids"], "project_ids":p.get("project_ids", []), "require_standalone_practice":p.get("require_standalone_practice", False), "passing_score":80} for p in path_items]
             evidence["capstone_reviews"] = [item for p in path_items for item in p["capstone_evidence"]]
         if scope == "academy" or is_path:
-            evidence["projects"] = [dict(row) for row in connection.execute("SELECT project_id,MAX(id) AS submission_id FROM project_submissions WHERE status IN ('submitted','passed') GROUP BY project_id ORDER BY project_id")]
-            evidence["capstones"] = [dict(row) for row in connection.execute("SELECT capstone_id,MAX(id) AS submission_id FROM capstone_submissions WHERE status='submitted' GROUP BY capstone_id ORDER BY capstone_id")]
-            evidence["reviews"] = [dict(row) for row in connection.execute("SELECT id,target_id,submission_id,artifact_manifest_sha256,decision,reviewed_at FROM human_submission_reviews WHERE target_type='capstone' ORDER BY id")]
+            evidence["projects"] = [dict(row) for row in connection.execute("SELECT project_id,MAX(id) AS submission_id FROM project_submissions WHERE status IN ('submitted','passed') GROUP BY project_id ORDER BY project_id") if scope == "academy" or row["project_id"] in selected.get("project_ids", [])]
+            evidence["capstones"] = [dict(row) for row in connection.execute("SELECT capstone_id,MAX(id) AS submission_id FROM capstone_submissions WHERE status='submitted' GROUP BY capstone_id ORDER BY capstone_id") if scope == "academy" or row["capstone_id"] in selected["capstone_ids"]]
+            evidence["reviews"] = [dict(row) for row in connection.execute("SELECT id,target_id,submission_id,artifact_manifest_sha256,decision,reviewed_at FROM human_submission_reviews WHERE target_type='capstone' ORDER BY id") if scope == "academy" or row["target_id"] in selected["capstone_ids"]]
         issued_at = datetime.now(UTC).isoformat()
         payload = {"format": "mbani-completion-certificate-v2", "id": "MBANI-" + uuid.uuid4().hex.upper(),
             "kind": selected["kind"], "scope_key": scope, "title": selected["title"], "learner_name": name,

@@ -18,6 +18,11 @@ def render(record=None, kind="course", title=None):
         metrics.append(f"{len(evidence['assessments'])} checkpoints")
     if payload["kind"] == "academy":
         metrics += [f"{len(evidence.get('projects', []))} project submissions", f"{len(evidence.get('capstones', []))} capstone submissions"]
+    if payload.get("format") == "mbani-completion-certificate-v2":
+        reviews = evidence.get("capstone_reviews", [])
+        if reviews:
+            metrics.append("Written review: " + ("self-attested" if any(r["self_attested"] for r in reviews) else "recorded reviewer"))
+        metrics.append("Course completion; professional competence not independently certified")
     values = {"name": payload["learner_name"], "title": payload["title"],
         "kind": "COURSE COMPLETION" if payload["kind"] == "course" else "LEARNING PATH COMPLETION" if payload["kind"] == "path" else "PROGRAMME COMPLETION",
         "date": datetime.fromisoformat(payload["issued_at"]).strftime("%d %B %Y") if payload["issued_at"] else "Not issued",

@@ -14,12 +14,14 @@ from backend import jupyter
 from backend import certificates
 from backend import lesson_videos
 from backend import learning_paths
+from backend import ai_content
 
 
 def initialise_database(database_path: Path = DATABASE_PATH):
     validate_datasets(CONTENT_DIR)
     validate_career_content(CONTENT_DIR)
     validate_capstones(CONTENT_DIR)
+    ai_content.validate(CONTENT_DIR)
     connection = connect(database_path)
     migrate(connection)
     seed_curriculum(connection, CONTENT_DIR)
@@ -152,8 +154,18 @@ class AcademyHandler(BaseHTTPRequestHandler):
                     except ValueError as error: return self.send_json({"error":str(error)}, HTTPStatus.BAD_REQUEST)
                     by_id = {item["id"]:item for item in result}; result = [by_id[item] for item in ids]
                 return self.send_json(result)
-            if path == "/api/exercises": return self.send_json(services.list_exercises(connection))
-            if path == "/api/assessments": return self.send_json(services.list_assessments(connection))
+            if path in {"/api/exercises", "/api/assessments"}:
+                result = services.list_exercises(connection) if path == "/api/exercises" else services.list_assessments(connection)
+                if "path" in params:
+                    try: selected = learning_paths.get_definition(CONTENT_DIR, params["path"][0])
+                    except ValueError as error: return self.send_json({"error":str(error)}, HTTPStatus.BAD_REQUEST)
+                    if path == "/api/exercises":
+                        ids = set(learning_paths.lesson_ids(selected))
+                        result = [i for i in result if i["lesson_id"] in ids or (i["lesson_id"] is None and selected.get("require_standalone_practice"))]
+                    else:
+                        by_id = {i["id"]:i for i in result}
+                        result = [by_id[i] for i in learning_paths.assessment_ids(selected)]
+                return self.send_json(result)
             if path == "/api/datasets": return self.send_json(services.list_datasets(CONTENT_DIR))
             if path == "/api/career": return self.send_json(services.career_content(CONTENT_DIR))
             if path == "/api/capstones": return self.send_json(services.list_capstones(connection))
@@ -406,11 +418,14 @@ class AcademyHandler(BaseHTTPRequestHandler):
             return self.send_json(result)
         if path == "/api/notes" or path.startswith("/api/notes/"):
             length = int(self.headers.get("Content-Length", "0"))
-            if length < 0 or length > self.max_json_body_bytes:
+            if length < 0 or length > 90_000:
                 return self.send_json({"error":"Note is too large."}, HTTPStatus.REQUEST_ENTITY_TOO_LARGE)
             try: payload = json.loads(self.rfile.read(length) or b"{}")
             except json.JSONDecodeError: return self.send_json({"error":"Invalid JSON"}, HTTPStatus.BAD_REQUEST)
-            note_id = int(path.rsplit("/", 1)[1]) if path.startswith("/api/notes/") else None
+            if not isinstance(payload, dict) or not isinstance(payload.get("body", ""), str) or len(payload.get("body", "")) > 20_000:
+                return self.send_json({"error":"Use a JSON note with a body no longer than 20,000 characters."}, HTTPStatus.BAD_REQUEST)
+            try: note_id = int(path.rsplit("/", 1)[1]) if path.startswith("/api/notes/") else None
+            except ValueError: return self.send_json({"error":"Invalid note id"}, HTTPStatus.BAD_REQUEST)
             connection = connect(self.database_path)
             try: result = services.save_note(connection, CONTENT_DIR, note_id, str(payload.get("title", "")), str(payload.get("body", "")), str(payload.get("target_type", "general")), str(payload.get("target_id", "")), payload.get("tags", []))
             except (ValueError, TypeError) as error: return self.send_json({"error":str(error)}, HTTPStatus.BAD_REQUEST)

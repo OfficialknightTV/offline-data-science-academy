@@ -43,7 +43,7 @@ class CertificateTests(unittest.TestCase):
 
     def test_empty_progress_cannot_issue_course_or_programme(self):
         data = certificates.catalog(self.connection, CONTENT_DIR)
-        self.assertEqual(len(data["courses"]), self.connection.execute("SELECT COUNT(*) FROM curriculum_levels WHERE status='available'").fetchone()[0])
+        self.assertEqual(len(data["courses"]), self.connection.execute("SELECT COUNT(*) FROM curriculum_levels WHERE status='available' AND id NOT IN ('data-analytics','ai-masterclass')").fetchone()[0])
         self.assertFalse(data["academy"]["eligible"])
         for scope in ("mathematics", "academy", "missing"):
             with self.assertRaises(ValueError): certificates.issue(self.connection, CONTENT_DIR, scope, "Test Learner")

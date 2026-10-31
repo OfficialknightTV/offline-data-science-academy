@@ -53,9 +53,17 @@ def get_definition(content, path_id):
     return next(p for p in definition(content)["paths"] if p["id"] == path_id)
 
 
+def manifest_ready(value):
+    try:
+        items = json.loads(value)
+        return bool(items) and isinstance(items, list) and all(isinstance(x, dict) and isinstance(x.get('path'), str) and x['path'] and type(x.get('bytes')) is int and x['bytes'] > 0 and isinstance(x.get('sha256'), str) and len(x['sha256']) == 64 and all(c in '0123456789abcdef' for c in x['sha256']) for x in items)
+    except (ValueError, TypeError):
+        return False
+
+
 def reviewed_capstone(connection, target):
     row = connection.execute("SELECT id,status,artifact_manifest_json FROM capstone_submissions WHERE capstone_id=? ORDER BY id DESC LIMIT 1", (target,)).fetchone()
-    if not row or row["status"] != "submitted":
+    if not row or row["status"] != "submitted" or not manifest_ready(row["artifact_manifest_json"]):
         return None
     try:
         manifest = json.loads(row["artifact_manifest_json"])
@@ -64,9 +72,9 @@ def reviewed_capstone(connection, target):
         digest = hashlib.sha256(json.dumps(manifest, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
     except (ValueError, TypeError):
         return None
-    review = connection.execute("SELECT id,artifact_manifest_sha256,decision,self_attested FROM human_submission_reviews WHERE target_type='capstone' AND target_id=? AND submission_id=? ORDER BY id DESC LIMIT 1", (target, row["id"])).fetchone()
+    review = connection.execute("SELECT id,artifact_manifest_sha256,decision,self_attested,reviewer_name,reviewer_role,rubric_json,notes,reviewed_at FROM human_submission_reviews WHERE target_type='capstone' AND target_id=? AND submission_id=? ORDER BY id DESC LIMIT 1", (target, row["id"])).fetchone()
     if review and review["decision"] == "meets_rubric" and review["artifact_manifest_sha256"] == digest:
-        return {"capstone_id": target, "submission_id": row["id"], "review_id": review["id"], "self_attested": bool(review["self_attested"])}
+        return {"capstone_id": target, "submission_id": row["id"], "review_id": review["id"], "self_attested": bool(review["self_attested"]), "reviewer_name":review["reviewer_name"], "reviewer_role":review["reviewer_role"], "rubric":json.loads(review["rubric_json"]), "notes":review["notes"], "reviewed_at":review["reviewed_at"], "artifact_manifest_sha256":digest}
     return None
 
 
@@ -87,7 +95,7 @@ def status(connection, content, path_id):
     missing_projects = []
     for target in path.get('project_ids', []):
         row = connection.execute("SELECT status,artifact_manifest_json FROM project_submissions WHERE project_id=? ORDER BY id DESC LIMIT 1", (target,)).fetchone()
-        if not row or row[0] not in {'submitted','passed'} or not json.loads(row[1]):
+        if not row or row[0] not in {'submitted','passed'} or not manifest_ready(row[1]):
             missing_projects.append(target)
     modules = [{**m, "lessons_completed": sum(i in completed for i in m["lesson_ids"]), "checkpoint_score": scores.get(m.get("assessment_id"), 0),
         "lessons": [{"id": item, "title": titles[item], "completed": item in completed, "missing_prerequisites": [p for p in prerequisites[item] if p not in completed]} for item in m["lesson_ids"]]} for m in path["modules"]]
@@ -95,7 +103,7 @@ def status(connection, content, path_id):
     return {**path, "modules": modules, "lessons_total": len(ids), "lessons_completed": sum(i in completed for i in ids),
         "progress_percent": round(100 * sum(i in completed for i in ids) / len(ids)) if ids else 0,
         "next_lesson": {"id": next_id, "title": titles[next_id]} if next_id else None,
-        "missing_lessons": [i for i in ids if i not in completed], "missing_exercises": missing_exercises,
+        "missing_lessons": [i for i in ids if i not in completed], "missing_exercises": missing_exercises, "required_exercise_ids": required_exercises,
         "missing_assessments": missing_checks, "missing_capstones": missing_capstones,
         "capstone_evidence": [item for item in capstones if item],
         "missing_projects": missing_projects, "exercises_total": len(required_exercises), "exercises_completed": len(required_exercises)-len(missing_exercises),

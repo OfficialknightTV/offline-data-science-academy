@@ -39,7 +39,7 @@ async function coursePage(id) {
 
 async function laboratoryPage() {
   nav('practice');
-  const exercises = await api('/exercises');
+  const exercises = await api('/exercises?path='+activeLearningPath());
   app.innerHTML = `<div class="hero"><div><div class="eyebrow">Coding & knowledge practice</div><h1>Coding laboratory</h1><p>Run Python and SQL tasks locally. Predict the result, run your answer and investigate the feedback.</p></div></div><div class="filters"><label>Find a task<input id="lab-search" type="search" placeholder="Search titles or skills"></label><label>Environment<select id="lab-type"><option value="all">All practice</option><option value="python_code">Python</option><option value="sql">SQL</option><option value="knowledge">Knowledge checks</option></select></label><label>Difficulty<select id="lab-difficulty"><option value="all">All levels</option><option>beginner</option><option>intermediate</option><option>advanced</option></select></label></div><p class="label" id="lab-count" role="status"></p><section class="card" id="lab-tasks"></section>`;
   const render = () => {
     const query=document.querySelector('#lab-search').value.toLowerCase().trim(), type=document.querySelector('#lab-type').value, difficulty=document.querySelector('#lab-difficulty').value;

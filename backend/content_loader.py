@@ -340,10 +340,9 @@ def validate_projects(content_dir: Path) -> list[dict]:
     level_ids = {item["id"] for item in catalog["levels"]}
     dataset_ids = {item["id"] for item in validate_datasets(content_dir)}
     for project in projects:
-        # The same authored rubric applies to every project in this catalog.  Copy
-        # it into the validated item so downstream consumers cannot accidentally
-        # omit the human-review standard for a particular project.
-        project["human_review_rubric"] = human_review_rubric
+        # Use the catalog rubric by default; validate an authored per-project
+        # override against the same five human-only criteria and anchors.
+        project["human_review_rubric"] = _validate_human_review_rubric(project.get("human_review_rubric", human_review_rubric), "Project " + project["id"])
         required = ("title", "level_id", "guidance_level", "estimated_hours", "skill_ids", "difficulty", "prerequisite_project_ids", "business_problem", "dataset_ids", "requirements", "deliverables", "required_artifacts", "rubric", "checklist")
         if any(field not in project for field in required):
             raise ContentValidationError(f"Project {project['id']} is missing required metadata.")
@@ -390,7 +389,7 @@ def validate_capstones(content_dir: Path) -> list[dict]:
     required = ("title", "scope", "estimated_hours", "prerequisite_project_ids", "prerequisite_assessment_ids",
                 "skill_ids", "requirements", "evidence_requirements")
     for capstone in capstones:
-        capstone["human_review_rubric"] = human_review_rubric
+        capstone["human_review_rubric"] = _validate_human_review_rubric(capstone.get("human_review_rubric", human_review_rubric), "Capstone " + capstone["id"])
         if any(field not in capstone for field in required):
             raise ContentValidationError(f"Capstone {capstone['id']} is missing required metadata.")
         if not isinstance(capstone["title"], str) or not capstone["title"].strip() or not isinstance(capstone["scope"], str) or not capstone["scope"].strip() or not isinstance(capstone["estimated_hours"], int) or capstone["estimated_hours"] <= 0:
