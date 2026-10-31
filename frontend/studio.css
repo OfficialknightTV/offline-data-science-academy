@@ -1,0 +1,387 @@
+/* MBANI Learning Studio. Presentation only; locked certificate artwork is separate. */
+:root {
+  --accent:#9a5b00; --accent-ink:#fff; --accent-soft:#f5ead8; --accent-line:#d9b779;
+  --ink:#242424; --muted:#595b59; --line:#dcdeda; --control-line:#888b86;
+  --surface:#f7f7f5; --card:#fff; --soft:#efefeb; --navy:#060606;
+  --blue:var(--accent); --button-ink:var(--accent-ink); --hint-bg:#f7f0e4;
+  --code-bg:#171a1b; --code-ink:#f5f5f5; --nav-accent:#f2b24a;
+  --radius:10px; --space:8px; --sidebar:232px;
+  color-scheme:light;
+}
+:root[data-theme="dark"] {
+  --accent:#f2b24a; --accent-ink:#171a1b; --accent-soft:#302719; --accent-line:#725735;
+  --ink:#f5f5f5; --muted:#b8c1c4; --line:#363c3d; --control-line:#777f80;
+  --surface:#111315; --card:#171a1b; --soft:#222729; --hint-bg:#302719;
+  --blue:var(--accent); --button-ink:var(--accent-ink); --code-bg:#0c0e0f;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body.mbani-studio{display:block;margin:0;min-width:0;background:var(--surface);color:var(--ink);font:16px/1.6 system-ui,'Segoe UI',Arial,sans-serif}
+.mbani-studio h1,.mbani-studio h2,.mbani-studio h3{color:var(--ink);font-family:inherit;letter-spacing:-.035em;overflow-wrap:anywhere}
+.mbani-studio h1{font-size:40px;line-height:1.12;font-weight:650;margin:8px 0 16px;max-width:25ch}
+.mbani-studio h2{font-size:24px;line-height:1.3;font-weight:650;margin:0 0 12px}
+.mbani-studio h3{font-size:19px;line-height:1.4;font-weight:650}
+.mbani-studio p{color:var(--muted);margin:0 0 16px}
+.mbani-studio a{color:var(--ink);text-underline-offset:4px;text-decoration-thickness:1px}
+.mbani-studio a:hover{text-decoration-color:var(--accent)}
+.mbani-studio button,.mbani-studio input,.mbani-studio select,.mbani-studio textarea{font:inherit;max-width:100%}
+.mbani-studio button,.mbani-studio select,.mbani-studio input:not([type="checkbox"]):not([type="radio"]){min-height:44px}
+.mbani-studio input,.mbani-studio select,.mbani-studio textarea{color:var(--ink);background:var(--card);border:1px solid var(--control-line);border-radius:8px;padding:10px 12px}
+.mbani-studio textarea{line-height:1.65;resize:vertical}
+.mbani-studio label{color:var(--ink);font-size:14px;font-weight:550}
+.mbani-studio :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.mbani-studio h1[tabindex="-1"]:focus,.mbani-studio [data-section-heading]:focus{outline:none}
+.mbani-studio .button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border:1px solid transparent;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-size:14px;font-weight:650;line-height:1.5;text-decoration:none;white-space:normal;text-align:center}
+.mbani-studio .button:hover{opacity:1;filter:brightness(.96)}
+.mbani-studio .button.secondary{background:transparent;border-color:var(--control-line);color:var(--ink)}
+.mbani-studio .button.secondary:hover{background:var(--soft)}
+.mbani-studio .button:disabled{opacity:.48;cursor:not-allowed;filter:none}
+.mbani-studio .card{background:var(--card);border:1px solid var(--line);box-shadow:none;border-radius:var(--radius);padding:24px;min-width:0}
+.mbani-studio .hero{gap:24px;align-items:flex-start;margin-bottom:32px}
+.mbani-studio .hero>div{min-width:0}
+.mbani-studio .hero p{max-width:64ch}
+.mbani-studio .grid{gap:24px}
+.mbani-studio .label{color:var(--muted);font-size:13px;line-height:1.6}
+.mbani-studio .eyebrow,.studio-eyebrow{display:block;color:var(--accent);font:650 11px/1.6 system-ui,'Segoe UI',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}
+.mbani-studio .tag{display:inline-flex;align-items:center;gap:6px;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:3px 8px;font-size:11px;font-weight:600;line-height:1.5}
+.mbani-studio .progress,.studio-progress{height:6px;background:var(--soft);border-radius:8px;overflow:hidden;margin:16px 0 8px}
+.mbani-studio .progress i,.studio-progress i,.studio-progress>span{display:block;height:100%;background:var(--accent);border-radius:inherit}
+.mbani-studio .metric{font-size:36px;letter-spacing:-.05em;font-weight:650}
+.mbani-studio .journey{align-items:center;gap:12px;margin:20px 0;min-width:0}
+.mbani-studio .journey>a{overflow-wrap:anywhere}
+.mbani-studio .back{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;font-weight:550;text-decoration:none;min-height:44px}
+.mbani-studio .back:hover{color:var(--accent)}
+.mbani-studio .lesson{min-width:0;border-color:var(--line);padding:20px 0}
+.mbani-studio .lesson p{overflow-wrap:anywhere}
+.mbani-studio .lesson a{font-weight:600}
+.mbani-studio .course-grid,.studio-course-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.mbani-studio .course-card h2{font-size:22px;letter-spacing:-.025em}
+.mbani-studio .course-card{min-width:0}
+.mbani-studio .course-card p{line-height:1.65}
+.mbani-studio .stats-strip{border-radius:var(--radius);box-shadow:none;gap:24px;padding:24px;background:var(--card)}
+.mbani-studio details>summary{cursor:pointer;min-height:44px;line-height:1.6;padding:10px 0;color:var(--ink)}
+.mbani-studio details>summary:focus-visible{border-radius:4px}
+.mbani-studio .filters{gap:16px}
+.mbani-studio .filters label{gap:8px;min-width:160px}
+.mbani-studio .choice{min-height:48px;padding:16px 18px;border-color:var(--control-line);background:var(--card);color:var(--ink);border-radius:8px;line-height:1.6}
+.mbani-studio .choice:hover{background:var(--soft)}
+.mbani-studio .choice[aria-pressed="true"]{outline:2px solid var(--accent);background:var(--accent-soft)}
+.mbani-studio .feedback{padding:18px 20px;background:var(--soft);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;color:var(--ink);line-height:1.65}
+.mbani-studio .feedback:empty{display:none}
+.mbani-studio .hint{background:var(--hint-bg);border-color:var(--accent);border-radius:0 8px 8px 0;padding:16px 20px}
+.mbani-studio code,.mbani-studio pre{font-family:'Cascadia Code',Consolas,'Liberation Mono',monospace}
+.mbani-studio pre{background:var(--code-bg);color:var(--code-ink);font-size:14px;line-height:1.65;border-radius:8px;padding:20px;max-width:100%;overflow:auto}
+.mbani-studio pre code{background:none;color:inherit;padding:0}
+.mbani-studio .table-scroll{border:1px solid var(--line);border-radius:8px;margin:24px 0}
+.mbani-studio .table-scroll table{width:100%}
+.mbani-studio .table-scroll th{background:var(--soft);color:var(--ink);font-weight:600}
+.mbani-studio .table-scroll td,.mbani-studio .table-scroll th{border:0;border-bottom:1px solid var(--line);padding:12px 16px}
+.mbani-studio dd{overflow-wrap:anywhere}
+.mbani-studio .section-gap{margin-top:32px}
+.studio-icon{display:inline-block;width:22px;height:22px;flex:0 0 22px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.skip-link{position:fixed;left:16px;top:-100px;z-index:1000;background:var(--accent);color:var(--accent-ink)!important;border-radius:6px;padding:12px 16px;font-weight:650}
+.skip-link:focus{top:12px}
+/* The approved metallic wordmark always stays on a dark neutral surface. */
+body.mbani-studio>aside.studio-sidebar{position:fixed;inset:0 auto 0 0;z-index:30;display:flex;width:232px;padding:32px 20px 24px;overflow-y:auto;background:#060606;color:#dedede;border-right:1px solid #252727}
+.studio-sidebar .brand{display:block;height:auto;padding:0 8px;margin:0;text-decoration:none}
+.studio-sidebar .brand-desktop img{display:block;width:168px;max-width:100%;height:auto}
+.studio-sidebar .brand-desktop>span{font-size:9px;letter-spacing:.26em;font-weight:500;color:#b8baba;margin-top:12px}
+.studio-sidebar .brand-mobile{display:none!important}
+.studio-sidebar .offline{font-size:11px;letter-spacing:.03em;line-height:1.6;color:#a6a9a8;margin:24px 8px 28px}
+.studio-sidebar .offline::before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:#f2b24a;margin:0 8px 2px 0}
+.studio-sidebar nav.studio-primary-nav{display:grid;gap:6px;margin:0}
+.studio-sidebar .studio-primary-nav a,.studio-sidebar .studio-primary-nav button{display:flex;align-items:center;gap:12px;width:100%;min-width:0;min-height:48px;padding:12px;border:1px solid transparent;background:transparent;border-radius:8px;color:#b8bdbc;font-size:14px;line-height:1.5;font-weight:500;text-decoration:none;text-align:left;cursor:pointer}
+.studio-sidebar .studio-primary-nav .nav-text{margin:0}
+.studio-sidebar .studio-primary-nav a:hover,.studio-sidebar .studio-primary-nav button:hover{color:#f5f5f5;background:#1a1c1c}
+.studio-sidebar .studio-primary-nav a.active,.studio-sidebar .studio-primary-nav button.active{background:#242017;border-color:#4b3a21;color:#f2b24a}
+.studio-sidebar .studio-primary-nav :focus-visible{outline-color:#f2b24a}
+.studio-sidebar .side-foot{margin: auto 8px 0;padding-top:40px;font-size:11px;line-height:1.8;color:#9ea5a3}
+.studio-sidebar .side-foot span{color:#b8bdbc}
+.studio-sidebar #cloud-sync-status{margin:20px 0 0}
+.studio-sidebar #cloud-sync-status a{color:#dedede;text-decoration:none;display:block;min-height:44px;padding-top:8px}
+.studio-sidebar #cloud-sync-status a:hover{color:#f2b24a}
+.mbani-studio .workspace{width:calc(100% - 232px);margin-left:232px;min-width:0}
+.mbani-studio .topbar{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:88px;padding:20px 40px;border-bottom:1px solid var(--line);background:var(--surface);flex-wrap:nowrap}
+.topbar-left{display:flex;align-items:center;gap:12px;min-width:0}
+.mbani-studio .topbar-motto{font-size:10px;letter-spacing:.18em;color:var(--muted);line-height:1.5;white-space:nowrap}
+.studio-mobile-brand{display:none}
+.mbani-studio .appearance{display:flex;align-items:center;justify-content:flex-end;flex-wrap:nowrap;gap:16px;min-width:0}
+.preference-field{display:grid;gap:5px;min-width:0}
+.mbani-studio .appearance label{font-size:11px;font-weight:550;color:var(--muted)}
+.mbani-studio .appearance select{width:100%;max-width:190px;min-height:40px;padding:8px 28px 8px 10px;background:var(--surface);border-color:var(--line);font-size:13px;font-weight:500}
+.mbani-studio main#app{width:100%;max-width:1360px;min-width:0;margin:0 auto;padding:40px;outline:none}
+.studio-bottom-nav{display:none}
+/* More is a keyboard-contained native dialog, not another long primary sidebar. */
+.studio-menu{width:min(680px,calc(100vw - 40px));max-height:calc(100dvh - 64px);padding:32px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);overflow:auto;box-shadow:0 20px 80px #0003}
+.studio-menu::backdrop,#lesson-notes-drawer::backdrop{background:#0007}
+.studio-menu-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:24px}
+.studio-menu-heading h2{font-size:28px;margin:0}
+.studio-menu-heading p{margin:0 0 6px}
+.studio-icon-button{display:inline-grid;place-items:center;width:44px;min-width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);cursor:pointer}
+.studio-icon-button:hover{background:var(--soft)}
+.studio-menu-group+.studio-menu-group{margin-top:24px}
+.studio-menu-group>h3{color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px}
+.studio-more-links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.studio-more-links a{display:flex;align-items:center;gap:12px;min-height:52px;padding:12px;border:1px solid transparent;border-radius:8px;font-size:14px;font-weight:550;text-decoration:none}
+.studio-more-links a:hover,.studio-more-links a.active{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+/* Dashboard and course views use deliberate editorial hierarchy. */
+.studio-page-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:32px}
+.studio-page-heading p{max-width:62ch;margin-bottom:0}
+.studio-dashboard-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(240px,1fr);gap:24px;align-items:start}
+.studio-continue{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.8fr);gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--radius);padding:32px;min-width:0}
+.studio-continue h2{font-size:29px;line-height:1.25;max-width:22ch;margin-bottom:14px}
+.studio-continue-copy{min-width:0}
+.studio-continue-copy>p{max-width:56ch;font-size:15px}
+.studio-continue .course-cover{width:100%;height:180px;object-fit:contain;border-radius:8px;margin:0;background:transparent}
+.studio-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:28px 0;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.studio-metrics>div{padding:0 24px;border-right:1px solid var(--line);min-width:0}
+.studio-metrics>div:first-child{padding-left:0}.studio-metrics>div:last-child{border-right:0;padding-right:0}
+.studio-metrics strong{display:block;font-size:28px;line-height:1.2;font-weight:650;letter-spacing:-.04em;margin-bottom:6px}
+.studio-metrics span{color:var(--muted);font-size:13px;line-height:1.5}
+.studio-course-card{display:flex;flex-direction:column;min-width:0;padding:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.studio-course-card .course-cover{display:block;width:calc(100% + 44px);height:148px;object-fit:cover;flex:none;margin:-22px -22px 22px;border-bottom:1px solid var(--line);background:#151819}
+.studio-course-card h2{font-size:23px;margin:14px 0 12px}
+.studio-course-card p{font-size:14px;line-height:1.7;margin-bottom:18px}
+.studio-course-meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:12px 0}
+.studio-course-footer{margin-top:auto;padding-top:16px}
+.studio-course-footer .button{width:100%}
+.studio-course-summary{color:var(--muted);font-size:14px;line-height:1.7}
+.studio-activity{padding:24px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);min-width:0}
+.studio-activity h2{font-size:18px}
+.studio-activity .lesson{padding:16px 0}
+.studio-activity .lesson a{font-size:14px}
+.studio-activity .lesson p{font-size:12px;margin-top:6px;margin-bottom:0}
+.studio-course-intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(180px,.7fr);align-items:center;gap:40px;padding-bottom:32px;border-bottom:1px solid var(--line);margin-bottom:32px}
+.studio-course-intro .course-cover{width:100%;height:210px;object-fit:contain;border-radius:10px;background:#151819}
+.studio-outcomes{max-width:72ch;margin:24px 0}
+.studio-outcomes ul{padding-left:22px;line-height:1.8}
+.module-list{display:grid;gap:12px;margin:24px 0}
+.module-row{border:1px solid var(--line);border-radius:10px;background:var(--card);min-width:0;overflow:hidden}
+.mbani-studio .module-summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;list-style:none;min-height:78px}
+.module-summary::-webkit-details-marker{display:none}
+.module-summary::after{content:'+';font:400 23px/1 system-ui;flex:none;color:var(--accent)}
+.module-row[open]>.module-summary::after{content:'−'}
+.module-summary h2,.module-summary h3{font-size:18px;line-height:1.4;margin:0 0 4px}
+.module-summary .label,.module-summary p{font-size:12px;margin:0}
+.module-lessons{border-top:1px solid var(--line);padding:0 24px 20px}
+.module-lessons .lesson{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:14px}
+.module-lessons .lesson a{min-height:44px;display:inline-flex;align-items:center;gap:10px}
+.module-lessons .button{margin-top:16px}
+.studio-evidence{border-top:1px solid var(--line);padding-top:28px;margin-top:32px}
+.studio-evidence h2{font-size:22px}
+.studio-empty{padding:32px;border:1px dashed var(--control-line);border-radius:10px;color:var(--muted);text-align:center}
+/* Guided reading has an open canvas; only tasks and examples need panels. */
+.studio-lesson{min-width:0}
+.lesson-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:32px}
+.lesson-heading h1{font-size:34px;max-width:28ch;margin-bottom:12px}
+.lesson-heading .journey{margin:0 0 16px}
+.lesson-layout{display:grid;grid-template-columns:208px minmax(0,1fr);gap:40px;align-items:start}
+.studio-lesson .lesson-outline{position:sticky;top:24px;display:block;width:auto;inset:auto;margin:0;padding:0 24px 0 0;overflow:visible;border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink)}
+.lesson-outline>h2,.lesson-outline>h3{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:14px}
+.lesson-outline button{display:flex;align-items:flex-start;gap:10px;width:100%;min-height:44px;background:transparent;border:1px solid transparent;border-radius:7px;padding:10px 12px;margin-bottom:4px;color:var(--muted);text-align:left;font-size:13px;line-height:1.5;cursor:pointer;overflow-wrap:anywhere}
+.lesson-outline button:hover{color:var(--ink);background:var(--soft)}
+.lesson-outline button[aria-current="step"],.lesson-outline button.active{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent);font-weight:600}
+.lesson-outline button .section-number{display:inline-grid;place-items:center;flex:0 0 20px;height:20px;border:1px solid var(--line);border-radius:50%;font-size:10px;margin-top:1px}
+.lesson-outline button[aria-current="step"] .section-number{border-color:currentColor}
+.lesson-reader{max-width:780px;min-width:0}
+.lesson-pane{font-size:17px;line-height:1.7;max-width:68ch;min-width:0}
+.lesson-pane>h2:first-child{margin-top:0;font-size:28px;letter-spacing:-.03em}
+.lesson-pane h2{font-size:25px;line-height:1.3;margin:32px 0 16px}
+.lesson-pane h3{font-size:20px;line-height:1.4;margin:24px 0 12px}
+.lesson-pane p,.lesson-pane li{color:var(--ink);max-width:68ch}
+.lesson-pane p{margin-bottom:20px}
+.lesson-pane ul,.lesson-pane ol{padding-left:24px;margin:16px 0 24px}
+.lesson-pane li{margin-bottom:8px}
+.lesson-pane code:not(pre code){font-size:.86em;background:var(--soft);border:1px solid var(--line);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+.lesson-pane pre{font-size:14px;white-space:pre;line-height:1.65;margin:24px 0;padding:22px;overflow-x:auto;max-width:100%}
+.lesson-pane .card,.lesson-pane .feedback{font-size:15px}
+.lesson-pane .card p{color:var(--muted)}
+.lesson-pane .lesson{font-size:15px}
+html[data-reading-size="large"] .lesson-pane{font-size:19px}
+.lesson-support{max-width:780px;margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+.lesson-support>summary{font-size:14px}
+.lesson-support .video-card{margin-top:16px}
+.lesson-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:780px;border-top:1px solid var(--line);padding-top:24px;margin-top:40px}
+#section-location{color:var(--muted);font-size:12px;line-height:1.5;text-align:center}
+.reading-save-state{font-size:12px;color:var(--muted);min-height:20px;margin:16px 0 0}
+#lesson-notes-drawer{position:fixed;inset:0 0 0 auto;width:min(440px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:28px;border:0;border-left:1px solid var(--line);border-radius:0;background:var(--card);color:var(--ink);box-shadow:-16px 0 60px #0002;overflow:auto}
+#lesson-notes-drawer h2{font-size:26px}
+#lesson-notes-drawer textarea{width:100%;min-height:42dvh;margin:16px 0}
+#lesson-notes-drawer .journey{justify-content:space-between}
+/* Existing pages inherit the same controls without changing their evidence rules. */
+.workshop-fields{gap:24px}.workshop-fields textarea{min-height:140px}.mbani-studio .card textarea{background:var(--surface);border-color:var(--control-line);padding:16px}
+.mbani-studio .certificate-awards .course-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.mbani-studio .certificate-frame{border-radius:10px;border-color:var(--line)}
+.mbani-studio .course-lesson{gap:16px}.mbani-studio .level-number{background:var(--accent-soft);color:var(--accent)}
+@media(min-width:1100px){.studio-dashboard .studio-course-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:768px) and (max-width:1099px){
+  :root{--sidebar:72px}
+  body.mbani-studio>aside.studio-sidebar{width:72px;padding:24px 10px}
+  .studio-sidebar .brand{padding:0;display:grid;place-items:center}
+  .studio-sidebar .brand-desktop,.studio-sidebar .offline,.studio-sidebar .side-foot,.studio-sidebar .nav-text{display:none}
+  .studio-sidebar .brand-mobile{display:block!important;width:34px;height:38px}
+  .studio-sidebar nav.studio-primary-nav{margin-top:32px}
+  .studio-sidebar .studio-primary-nav a,.studio-sidebar .studio-primary-nav button{justify-content:center;padding:12px;width:50px;height:50px}
+  .mbani-studio .workspace{width:calc(100% - 72px);margin-left:72px}
+  .mbani-studio .topbar{padding:16px 32px}
+  .mbani-studio main#app{padding:32px}
+  .mbani-studio .topbar-motto{font-size:9px;letter-spacing:.12em}
+  .studio-dashboard-grid{grid-template-columns:minmax(0,1.5fr) minmax(210px,1fr);gap:20px}
+  .studio-continue{padding:28px;grid-template-columns:minmax(0,1fr)}
+  .studio-continue .course-cover{display:none}
+  .studio-continue h2{font-size:27px}
+  .lesson-layout{grid-template-columns:180px minmax(0,1fr);gap:28px}
+  .studio-lesson .lesson-outline{padding-right:16px}
+  .studio-course-intro{gap:24px}
+}
+@media(max-width:767px){
+  body.mbani-studio>aside.studio-sidebar{display:none}
+  .mbani-studio .workspace{width:100%;margin-left:0;padding-bottom:88px}
+  .mbani-studio .topbar{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;min-height:88px;padding:16px}
+  .mbani-studio .topbar-motto{display:none}
+  .studio-mobile-brand{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;background:#060606}
+  .studio-mobile-brand img{width:28px;height:30px;object-fit:contain}
+  .mbani-studio .appearance{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:12px;min-width:0}
+  .mbani-studio .appearance select{max-width:100%;font-size:12px;padding:8px;min-height:44px}
+  .mbani-studio .appearance label{font-size:10px}
+  .mbani-studio main#app{padding:28px 16px;max-width:100%}
+  .mbani-studio h1{font-size:32px;line-height:1.15;max-width:22ch}
+  .mbani-studio h2{font-size:23px}
+  .mbani-studio .card{padding:20px}
+  .mbani-studio .hero,.studio-page-heading{flex-direction:column;gap:16px;margin-bottom:24px}
+  .mbani-studio .grid,.mbani-studio .study-grid,.mbani-studio .course-grid,.studio-course-grid,.studio-dashboard-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+  .studio-bottom-nav{position:fixed;inset:auto 0 0;z-index:40;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--card);box-shadow:0 -4px 20px #00005}
+  .studio-bottom-nav a,.studio-bottom-nav button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-height:52px;min-width:0;background:none;color:var(--muted);border:0;border-radius:8px;font-size:10px;line-height:1.4;font-weight:550;text-decoration:none;cursor:pointer}
+  .studio-bottom-nav .studio-icon{width:21px;height:21px;flex-basis:21px}
+  .studio-bottom-nav a.active,.studio-bottom-nav button.active{background:var(--accent-soft);color:var(--accent)}
+  body[data-view="lesson"] .studio-bottom-nav{display:none}
+  body[data-view="lesson"] .workspace{padding-bottom:100px}
+  .studio-menu{inset:auto 0 0;width:100%;max-width:100%;max-height:86dvh;margin:0;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px));border-radius:18px 18px 0 0;border-bottom:0}
+  .studio-menu-heading{margin-bottom:20px}.studio-menu-heading h2{font-size:25px}
+  .studio-more-links{grid-template-columns:1fr 1fr;gap:4px}
+  .studio-more-links a{gap:10px;padding:12px 8px;min-width:0;font-size:13px;overflow-wrap:anywhere}
+  .studio-more-links .studio-icon{width:20px;height:20px;flex-basis:20px}
+  .studio-continue{padding:24px;grid-template-columns:minmax(0,1fr);gap:20px}
+  .studio-continue h2{font-size:28px}
+  .studio-continue .course-cover{display:none}
+  .studio-metrics{gap:12px;padding:20px 0;margin:24px 0}
+  .studio-metrics>div{padding:0 12px}.studio-metrics strong{font-size:24px}.studio-metrics span{font-size:11px}
+  .studio-course-card{padding:22px}.studio-course-card h2{font-size:23px}
+  .studio-course-intro{grid-template-columns:minmax(0,1fr);gap:24px}
+  .studio-course-intro .course-cover{height:150px;order:-1}
+  .studio-outcomes{margin:20px 0}
+  .mbani-studio .module-summary{padding:18px;gap:12px;min-height:76px}
+  .module-summary h2,.module-summary h3{font-size:17px}
+  .module-lessons{padding:0 18px 18px}.module-lessons .lesson{align-items:flex-start;flex-direction:column;gap:8px}
+  .lesson-heading{display:block;margin-bottom:24px}.lesson-heading h1{font-size:29px}
+  .lesson-heading .journey{gap:8px}
+  .lesson-layout{display:block}
+  .studio-lesson .lesson-outline{position:static;border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 28px;background:var(--card);max-height:260px;overflow:auto}
+  .lesson-outline>h2,.lesson-outline>h3{margin:0 0 8px}
+  .lesson-outline button{padding:10px;min-height:44px;margin-bottom:0}
+  .lesson-pane{font-size:17px;line-height:1.7;max-width:100%}
+  .lesson-pane>h2:first-child{font-size:26px}
+  .lesson-pane pre{padding:16px;font-size:13px}
+  .lesson-actions{position:fixed;inset:auto 0 0;z-index:40;max-width:none;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));margin:0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 20px #00005}
+  .lesson-actions .button{font-size:12px;padding:10px 12px;min-width:0;min-height:44px}
+  #section-location{font-size:10px;max-width:64px}
+  .lesson-support{margin-top:28px;padding-top:20px}
+  #lesson-notes-drawer{width:100%;padding:24px 20px}
+  .mbani-studio .stats-strip{gap:20px;padding:20px}
+  .mbani-studio .filters label{min-width:100%;width:100%}
+}
+@media(prefers-reduced-motion:no-preference){.mbani-studio .button,.studio-primary-nav a,.studio-primary-nav button,.studio-more-links a{transition:background-color .14s,color .14s,border-color .14s}}
+html[data-motion="reduce"] .mbani-studio *,html[data-motion="reduce"] .mbani-studio *::before,html[data-motion="reduce"] .mbani-studio *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){.mbani-studio *,.mbani-studio *::before,.mbani-studio *::after{transition:none!important;animation:none!important}}
+/* Course and navigation content share these final structural details. */
+[data-studio-icon]{display:inline-flex;align-items:center;justify-content:center;flex:none}
+.course-cover img{display:block;width:100%;height:100%;object-fit:cover}
+.studio-continue .course-cover img{object-fit:contain}
+.studio-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.studio-metrics dt{font-size:12px;line-height:1.6;font-weight:500;color:var(--muted);margin:0 0 8px}
+.studio-metrics dd{font-size:28px;line-height:1.2;letter-spacing:-.04em;font-weight:650;color:var(--ink);margin:0}
+.studio-metrics dd>span{font-size:14px;letter-spacing:0;color:var(--muted);font-weight:400}
+.studio-activity>ul{list-style:none;padding:0;margin:0}
+.studio-activity>ul>li{display:flex;justify-content:space-between;gap:24px;padding:16px 0;border-top:1px solid var(--line);min-width:0}
+.studio-activity>ul>li>a{font-size:14px;font-weight:550;text-decoration:none;overflow-wrap:anywhere}
+.studio-activity>ul>li>.label{flex:none;margin:0;font-size:12px}
+.studio-module-number{display:inline-grid;place-items:center;width:32px;height:32px;flex:0 0 32px;border:1px solid var(--line);border-radius:50%;color:var(--accent);font-size:12px;font-weight:550;margin-right:12px}
+.studio-course-card .studio-course-summary{flex:1}
+.studio-course-card .studio-course-summary h2{margin:14px 0 12px}
+@media(max-width:767px){.studio-metrics{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}.studio-metrics>div{padding:0 16px}.studio-metrics>div:nth-child(odd){padding-left:0}.studio-metrics>div:nth-child(even){border:0;padding-right:0}.studio-metrics dd{font-size:27px}.studio-activity>ul>li{display:block}.studio-activity>ul>li>.label{display:block;margin-top:8px}}
+
+.studio-more-links .studio-mobile-shortcut{display:none}#path-status:not(.sr-only),#theme-status:not(.sr-only){font-size:12px;line-height:1.5;max-width:260px;overflow-wrap:anywhere}@media(max-width:767px){.studio-more-links .studio-mobile-shortcut{display:flex}.appearance #path-status:not(.sr-only),.appearance #theme-status:not(.sr-only){grid-column:1/-1;max-width:none}}
+/* Fit text and imagery without distorting their hierarchy. */
+.studio-course-card .studio-course-summary{display:flex;flex-direction:column}
+.course-cover{overflow:hidden}
+.mbani-studio .topbar{padding-top:12px;padding-bottom:12px}
+.studio-more-links .nav-text{display:inline;margin:0}
+#lesson-notes-drawer>header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:24px}
+#lesson-notes-drawer>label{display:block;margin-top:16px;margin-bottom:6px}
+#lesson-notes-drawer>input,#lesson-notes-drawer>select{display:block;width:100%}
+@media(max-width:767px){.studio-bottom-nav .nav-text{display:block;margin:0}.studio-bottom-nav .studio-icon{display:block}.mbani-studio .topbar{padding-top:12px;padding-bottom:12px}}
+.mbani-studio .appearance select{min-height:44px}
+.mbani-studio .topbar{padding-top:10px;padding-bottom:10px}
+#lesson-outline-toggle{display:none}
+@media(max-width:767px){
+ #lesson-outline-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:12px 14px;margin:0 0 20px;background:var(--card);color:var(--ink);border:1px solid var(--control-line);border-radius:8px;font-size:13px;font-weight:550;text-align:left;gap:12px}
+ .studio-lesson[data-outline-open="false"] .lesson-outline{display:none}
+ .studio-lesson[data-outline-open="true"] .lesson-outline{margin-top:-12px;margin-bottom:24px}
+}
+.lesson-outline button>span:first-child{flex:none;min-width:20px;font:11px/1.8 'Cascadia Code',Consolas,monospace;color:var(--muted)}.lesson-outline button[aria-current="step"]>span:first-child{color:var(--accent)}
+.mbani-studio label:has(>input[type="checkbox"]),.mbani-studio label:has(>input[type="radio"]){display:flex;align-items:center;gap:12px;min-height:44px}.mbani-studio input[type="checkbox"],.mbani-studio input[type="radio"]{width:20px;height:20px;flex:none;accent-color:var(--accent)}
+/* Applied work: file readiness and substantive review remain visibly separate. */
+.studio-project-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;margin-top:24px}
+.studio-project-card{display:flex;flex-direction:column;align-items:flex-start}
+.studio-project-card h2{font-size:23px;line-height:1.35;margin:4px 0 16px}
+.studio-project-card h2 a{text-decoration:none}
+.studio-project-card>.label{margin:16px 0 24px;font-size:12px}
+.studio-project-card>.button{margin-top:auto;width:100%}
+.mbani-studio .studio-project-status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:24px;margin:28px 0}
+.studio-project-status>div{display:grid;gap:8px;min-width:0;padding:0 24px;border-right:1px solid var(--line)}
+.studio-project-status>div:first-child{padding-left:0}.studio-project-status>div:last-child{padding-right:0;border-right:0}
+.studio-project-status .label{margin:0;font-size:12px}
+.studio-project-status strong{font-size:16px;line-height:1.6;font-weight:600;overflow-wrap:anywhere}
+.studio-project-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.studio-project-workspace>.card{min-width:0}
+.studio-project-workspace h2{font-size:25px;margin-bottom:24px}
+.studio-project-workspace h3{font-size:16px;margin:24px 0 12px}
+.studio-project-workspace ul{margin:12px 0 24px;padding-left:22px;line-height:1.8}
+.studio-project-workspace li{margin-bottom:8px;overflow-wrap:anywhere}
+.studio-project-workspace code{font-size:.82em;overflow-wrap:anywhere;background:var(--soft);padding:2px 4px;border-radius:3px}
+.studio-project-workspace label:not(.studio-check){display:block;margin-top:20px;margin-bottom:8px}
+.studio-project-workspace input:not([type="checkbox"]):not([type="radio"]),.studio-project-workspace textarea{display:block;width:100%;margin-bottom:16px}
+.mbani-studio .studio-check{display:flex;align-items:flex-start;gap:12px;min-height:48px;padding:12px 0;border-bottom:1px solid var(--line);line-height:1.65;font-size:14px;font-weight:400;cursor:pointer;overflow-wrap:anywhere}
+.mbani-studio .studio-check>input[type="checkbox"]{flex:0 0 20px;width:20px;min-width:20px;height:20px;min-height:20px;margin:2px 0 0;padding:0;accent-color:var(--accent)}
+.studio-project-workspace [role="status"]{font-size:13px;line-height:1.7;margin-top:16px;overflow-wrap:anywhere}
+.project-structure-result{background:var(--soft);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:20px;margin:24px 0}
+.project-structure-result h3{margin-top:0}
+.human-review-panel{margin-top:32px!important}
+.human-review-panel>h2{max-width:40ch}
+.human-review-panel .lesson{padding:24px 0}
+.human-review-panel select,.human-review-panel input:not([type="checkbox"]),.human-review-panel textarea{max-width:100%}
+@media(max-width:767px){
+ .studio-project-list,.studio-project-workspace{grid-template-columns:minmax(0,1fr);gap:20px}
+ .mbani-studio .studio-project-status{grid-template-columns:minmax(0,1fr);padding:20px;gap:16px}
+ .studio-project-status>div,.studio-project-status>div:first-child,.studio-project-status>div:last-child{padding:0 0 16px;border-right:0;border-bottom:1px solid var(--line)}
+ .studio-project-status>div:last-child{padding-bottom:0;border-bottom:0}
+ .studio-project-workspace h2{font-size:24px}.studio-project-workspace h3{font-size:17px}
+}
+
+/* Guided heading and contents controls retain the studio type/target scale. */
+.mbani-studio .lesson-heading h1{font-size:40px;line-height:1.12}
+.lesson-outline button>span:first-child{flex:0 0 24px;width:24px;min-width:24px;white-space:nowrap;overflow-wrap:normal;word-break:normal}
+.lesson-tools{display:flex;align-items:center;gap:8px;flex:none}
+#lesson-notes-drawer{min-width:0;max-width:100vw;max-height:100dvh}
+#lesson-notes-drawer .button,#lesson-notes-drawer select,#lesson-notes-drawer input{min-height:44px}
+@media(max-width:767px){
+ .mbani-studio .lesson-heading h1{font-size:32px;line-height:1.15}
+ .lesson-heading .lesson-tools{margin-top:16px;flex-wrap:wrap}
+ .lesson-tools #lesson-outline-toggle{width:auto;flex:1;margin:0}
+ .lesson-tools #lesson-notes-open{flex:1}
+ #lesson-notes-drawer>header{gap:12px}
+ #lesson-notes-drawer>header>div{min-width:0}
+ #lesson-notes-drawer>header h2{font-size:25px}
+}
+@media(max-width:767px){#lesson-notes-drawer textarea{min-height:200px;height:30dvh}}

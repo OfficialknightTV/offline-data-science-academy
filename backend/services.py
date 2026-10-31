@@ -63,7 +63,7 @@ def dashboard(connection: sqlite3.Connection) -> dict:
 
 def list_lessons(connection: sqlite3.Connection) -> list[dict]:
     rows = connection.execute("""
-        SELECT l.*, p.completed_at FROM lessons l LEFT JOIN lesson_progress p ON p.lesson_id = l.id
+        SELECT l.*, p.completed_at, p.last_opened_at FROM lessons l LEFT JOIN lesson_progress p ON p.lesson_id = l.id
         ORDER BY l.sequence, l.id
     """).fetchall()
     completed_ids = {row["lesson_id"] for row in connection.execute("SELECT lesson_id FROM lesson_progress WHERE completed_at IS NOT NULL")}
@@ -91,8 +91,10 @@ def get_lesson(connection: sqlite3.Connection, content_dir: Path, lesson_id: str
     connection.execute("""INSERT INTO lesson_progress(lesson_id, last_opened_at) VALUES (?, ?)
                         ON CONFLICT(lesson_id) DO UPDATE SET last_opened_at = excluded.last_opened_at""", (lesson_id, _now()))
     connection.commit()
+    from backend.lesson_sections import split_sections
     return {**dict(row), "objectives": json.loads(row["objectives_json"]), "prerequisites": prerequisites,
-            "body": body, "completed": row["completed_at"] is not None, "locked": False, "missing_prerequisites": []}
+            "body": body, "sections": split_sections(body),
+            "completed": row["completed_at"] is not None, "locked": False, "missing_prerequisites": []}
 
 
 def complete_lesson(connection: sqlite3.Connection, lesson_id: str) -> bool:

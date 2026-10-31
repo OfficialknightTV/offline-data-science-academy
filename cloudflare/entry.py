@@ -27,7 +27,7 @@ from backend.app import initialise_database
 from backend.config import DATABASE_PATH, LEARNER_WORKSPACE, CONTENT_DIR
 from backend.cloud_snapshot import capture, restore, hydrate_saved, canonical, curriculum_digest, MAX_SNAPSHOT_BYTES
 from backend.transport import InProcessHandler
-from backend import services, portable_runner, jupyter
+from backend import services, portable_runner, jupyter, lesson_sections
 
 # Runtime selection happens once, never from learner input.
 services.run_python = portable_runner.run
@@ -102,6 +102,8 @@ class AcademyLearner(DurableObject):
             connection = connect(DATABASE_PATH)
             try:
                 dashboard = services.dashboard(connection)
+                reading_sample = lesson_sections.reading_position(connection, CONTENT_DIR, "fnd-files-and-directories")
+                section_sample = len(lesson_sections._accessible_sections(connection, CONTENT_DIR, "fnd-files-and-directories"))
                 from backend import lesson_videos, learning_paths
                 videos = lesson_videos.validate_catalog(CONTENT_DIR, {row[0] for row in connection.execute("SELECT id FROM lessons")})
                 video_support = {"lessons": len(videos["lessons"]), "sources": len(videos["resources"]),
@@ -111,6 +113,7 @@ class AcademyLearner(DurableObject):
                 connection.close()
             return {"status": 200, "json": {"mode": "cloud", "revision": self.revision,
                 "dashboard": dashboard, "video_support": video_support, "paths": paths,
+                "ui_version": lesson_sections.UI_VERSION, "guided_reading": {"sections": section_sample, "position_ready": bool(reading_sample["section_id"])},
                 "python_ok": python_ok, "python_output": python_output, "sql_ok": sql_ok, "sql_output": sql_output,
                 "content_hash": CONTENT_HASH}}
         if parsed.path == "/api/sync/snapshot":
@@ -130,7 +133,7 @@ class AcademyLearner(DurableObject):
             return {"status": 200, "json": {"revision": self.revision, "digest": state["digest"]}}
         before = self._capture()["digest"]
         if parsed.path == "/api/runtime":
-            return {"status": 200, "json": {"mode": "cloud", "configured": True, "state": "cloud", "message": "Your online progress is saved on Cloudflare. Your PC syncs automatically while its Academy is running."}}
+            return {"status": 200, "json": {"mode": "cloud", "ui_version": lesson_sections.UI_VERSION, "configured": True, "state": "cloud", "message": "Your online progress is saved on Cloudflare. Your PC syncs automatically while its Academy is running."}}
         if parsed.path == "/api/workspace" and method == "POST":
             payload = json.loads(body)
             name = payload.get("path", "")

@@ -67,6 +67,8 @@ def main() -> int:
         ("AI UI syntax", ["node", "--check", "frontend/ai.js"]),
         ("Path UI syntax", ["node", "--check", "frontend/paths.js"]),
         ("Video UI syntax", ["node", "--check", "frontend/videos.js"]),
+        ("Studio shell syntax", ["node", "--check", "frontend/studio.js"]),
+        ("Guided lesson syntax", ["node", "--check", "frontend/guided.js"]),
         ("Lesson rendering", ["node", "tests/test_lesson_renderer.cjs"]),
         ("Regression suite", [python, "-m", "unittest", "discover", "-s", "tests", "-q"]),
     ]

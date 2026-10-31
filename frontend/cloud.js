@@ -28,7 +28,7 @@ async function enhanceCloudPage() {
   document.documentElement.dataset.runtime = 'cloud';
   const label = document.querySelector('.offline');
   if (label) label.textContent = '● Cloudflare Academy';
-  const routeParts = location.hash.slice(1).split('/');
+  const routeParts = location.hash.slice(1).split('?')[0].split('/');
   if (routeParts[0] === 'resources') {
     const section = document.createElement('section'); section.className = 'card'; section.style.marginTop = '20px';
     section.innerHTML = '<h2>Notebook download</h2><p>Download this notebook and run it with Jupyter on your PC.</p><a class="button" href="/api/notebook-template">Download starter notebook</a>';

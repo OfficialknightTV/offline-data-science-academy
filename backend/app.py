@@ -89,8 +89,10 @@ class AcademyHandler(BaseHTTPRequestHandler):
             return self.send_document(json.dumps(registered(), ensure_ascii=False, indent=2).encode("utf-8"), "application/json; charset=utf-8", "MBANI_Creator_Record.json")
         if path == "/api/runtime":
             manager = getattr(self.server, "sync_manager", None)
-            return self.send_json(manager.status() if manager else {"mode": "local", "configured": False,
-                "state": "local", "message": "Progress is saved on this PC. Cloud sync has not been configured."})
+            from backend.lesson_sections import UI_VERSION
+            info = manager.status() if manager else {"mode": "local", "configured": False,
+                "state": "local", "message": "Progress is saved on this PC. Cloud sync has not been configured."}
+            return self.send_json({**info, "ui_version": UI_VERSION})
         connection = connect(self.database_path)
         try:
             if path == "/api/paths":
@@ -98,6 +100,13 @@ class AcademyHandler(BaseHTTPRequestHandler):
             if path.startswith("/api/paths/"):
                 try: return self.send_json(learning_paths.status(connection, CONTENT_DIR, path.rsplit("/", 1)[1]))
                 except ValueError as error: return self.send_json({"error": str(error)}, HTTPStatus.NOT_FOUND)
+            if path.startswith("/api/lessons/") and path.endswith("/reading-position"):
+                if len(path.strip("/").split("/")) != 4:
+                    return self.send_json({"error": "Reading position route not found."}, HTTPStatus.NOT_FOUND)
+                from backend import lesson_sections
+                try: return self.send_json(lesson_sections.reading_position(connection, CONTENT_DIR, path.split("/")[3]))
+                except LookupError as error: return self.send_json({"error": str(error)}, HTTPStatus.NOT_FOUND)
+                except PermissionError as error: return self.send_json({"error": str(error)}, HTTPStatus.FORBIDDEN)
             if path.startswith("/api/lessons/") and path.endswith("/videos"):
                 if len(path.strip("/").split("/")) != 4:
                     return self.send_json({"error": "Video reference route not found."}, HTTPStatus.NOT_FOUND)
@@ -239,6 +248,23 @@ class AcademyHandler(BaseHTTPRequestHandler):
         path = urlparse(self.path).path
         if path.startswith("/verify/"):
             return self.send_json({"error": "Method not allowed."}, HTTPStatus.METHOD_NOT_ALLOWED)
+        if path.startswith("/api/lessons/") and path.endswith("/reading-position"):
+            if len(path.strip("/").split("/")) != 4:
+                return self.send_json({"error": "Reading position route not found."}, HTTPStatus.NOT_FOUND)
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if not 0 < length <= 2048:
+                    raise ValueError("The reading position request is empty or too large.")
+                payload = json.loads(self.rfile.read(length))
+            except (ValueError, TypeError) as error:
+                return self.send_json({"error": str(error)}, HTTPStatus.BAD_REQUEST)
+            from backend import lesson_sections
+            connection = connect(self.database_path)
+            try: return self.send_json(lesson_sections.save_reading_position(connection, CONTENT_DIR, path.split("/")[3], payload))
+            except LookupError as error: return self.send_json({"error": str(error)}, HTTPStatus.NOT_FOUND)
+            except PermissionError as error: return self.send_json({"error": str(error)}, HTTPStatus.FORBIDDEN)
+            except ValueError as error: return self.send_json({"error": str(error)}, HTTPStatus.BAD_REQUEST)
+            finally: connection.close()
         if path.startswith("/api/lessons/") and path.endswith("/videos/progress"):
             try:
                 if len(path.strip("/").split("/")) != 5:

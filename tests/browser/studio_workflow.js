@@ -1,0 +1,41 @@
+// Run only against the isolated fixture described in tests/browser/README.md.
+async page=>{
+ const root='http://127.0.0.1:8001',id='fnd-files-and-directories',checks=[];const check=(ok,name)=>{if(!ok)throw Error(name);checks.push(name);};
+ const fixture=await page.request.get(root+'/api/runtime');if(fixture.headers()['x-mbani-preview']!=='synthetic')throw Error('Start scripts/studio_preview.py; refusing a non-fixture learner server.');
+ const ready=()=>page.waitForFunction(()=>document.querySelector('#app')?.getAttribute('aria-busy')==='false'&&document.querySelector('main h1'));
+ const pos=async()=>await(await page.request.get(root+'/api/lessons/'+id+'/reading-position')).json();
+ await page.unrouteAll();await page.setViewportSize({width:1440,height:1000});await page.goto(root+'/?qa='+Date.now()+'#dashboard');await page.reload();await ready();
+ await page.goto(root+'/?qa='+Date.now()+'#courses');await ready();check(await page.locator('.studio-course-card').count()===3,'Catalogue has three distinct courses');
+ await page.goto(root+'/?qa='+Date.now()+'#path/data-analytics');await ready();check(await page.locator('.module-row').count()===8,'Analytics overview keeps its eight modules');
+ const assessmentsBefore=await(await page.request.get(root+'/api/assessments')).json();
+ let gets=0;const count=r=>{if(r.method()==='GET'&&new URL(r.url()).pathname==='/api/lessons/'+id)gets++;};page.on('request',count);
+ await page.goto(root+'/?qa='+Date.now()+'#lesson/'+id+'?path=data-analytics');await ready();await page.locator('[data-section="review"]').click();
+ check(await page.locator('.lesson-pane:not([hidden])').count()===1,'Exactly one guided pane is visible');
+ const opened=(await(await page.request.get(root+'/api/lessons?path=data-analytics')).json()).find(l=>l.id===id).last_opened_at;
+ const content=await page.locator('[data-section^="content-"]').first().getAttribute('data-section');await page.locator('[data-section="'+content+'"]').click();await page.waitForTimeout(650);
+ await page.waitForFunction(async args=>{const p=await(await fetch('/api/lessons/'+args.id+'/reading-position')).json();return p.section_id===args.section;},{id,section:content});
+ check(gets===1,'Section navigation fetches the lesson only once');
+ const openedAfter=(await(await page.request.get(root+'/api/lessons?path=data-analytics')).json()).find(l=>l.id===id).last_opened_at;
+ check(opened===openedAfter,'Position saves do not reopen the lesson');
+ check(JSON.stringify(assessmentsBefore)===JSON.stringify(await(await page.request.get(root+'/api/assessments')).json()),'Reading and Review do not create assessment attempts');
+ check((await(await page.request.get(root+'/api/dashboard')).json()).completed_lessons===0,'Reading does not complete lessons');
+ await page.reload();await ready();check(await page.locator('.lesson-pane:not([hidden])').getAttribute('data-pane')===content,'Reload restores the saved section');
+ await page.goto(root+'/?qa='+Date.now()+'#lesson/'+id+'?path=data-analytics&section=unknown-section');await ready();check(await page.locator('.lesson-pane:not([hidden])').getAttribute('data-pane')==='overview','Unknown section falls back to Overview');
+ await page.route('**/api/lessons/*/reading-position',route=>route.request().method()==='POST'?route.fulfill({status:503,contentType:'application/json',body:'{"error":"Synthetic unavailable save"}'}):route.continue());
+ await page.locator('[data-section="practice"]').click();await page.getByText(/Saved on this device/).waitFor();await page.reload();await ready();check(await page.locator('.lesson-pane:not([hidden])').getAttribute('data-pane')==='practice','A failed position save survives reload');
+ await page.unroute('**/api/lessons/*/reading-position');await page.evaluate(()=>window.dispatchEvent(new Event('online')));await page.waitForFunction(async args=>(await(await fetch('/api/lessons/'+args.id+'/reading-position')).json()).section_id===args.section,{id,section:'practice'});check(true,'Pending position saves recover after reconnection');
+ await page.locator('#lesson-notes-open').click();await page.locator('#lesson-notes-drawer[open]').waitFor();
+ const noteTitle='Studio QA '+Date.now(),body='A recoverable learner draft: café, rows and questions.\nExplain the method before using a tool.';
+ await page.locator('#lesson-note-title').fill(noteTitle);await page.locator('#lesson-note-body').fill(body);
+ await page.route('**/api/notes',route=>route.request().method()==='POST'?route.fulfill({status:503,contentType:'application/json',body:'{"error":"Synthetic note save failure"}'}):route.continue());
+ await page.locator('#lesson-note-save').click();await page.locator('#lesson-note-feedback').filter({hasText:'retained'}).waitFor();await page.keyboard.press('Escape');
+ check(await page.locator('#lesson-notes-open').evaluate(el=>document.activeElement===el),'Escape restores Notes focus');
+ await page.reload();await ready();await page.locator('#lesson-notes-open').click();await page.locator('#lesson-notes-drawer[open]').waitFor();check(await page.locator('#lesson-note-body').inputValue()===body,'Failed Notes save retains its Unicode browser draft');
+ await page.unroute('**/api/notes');await page.locator('#lesson-note-save').click();await page.locator('#lesson-note-feedback').filter({hasText:'Note saved'}).waitFor();
+ let notes=(await(await page.request.get(root+'/api/notes')).json()).filter(n=>n.title===noteTitle);check(notes.length===1&&notes[0].body===body,'Notes save uses the existing learner Notes store');
+ await page.locator('#lesson-note-save').click();await page.locator('#lesson-note-feedback').filter({hasText:'Note saved'}).waitFor();notes=(await(await page.request.get(root+'/api/notes')).json()).filter(n=>n.title===noteTitle);check(notes.length===1,'Repeated save updates a note without creating a duplicate');
+ const controls=page.locator('#lesson-notes-drawer').locator('button,input,textarea,select').filter({visible:true});await controls.last().focus();await page.keyboard.press('Tab');check(await controls.first().evaluate(el=>document.activeElement===el),'Notes keyboard focus wraps forward');await page.keyboard.press('Shift+Tab');check(await controls.last().evaluate(el=>document.activeElement===el),'Notes keyboard focus wraps backward');await page.keyboard.press('Escape');
+ await page.locator('[data-section="practice"]').click();await page.locator('[data-quick-answer]').first().waitFor();const quick=page.locator('[data-quick-answer]').first();await quick.click();await page.locator('.lesson-quick-check .feedback').filter({hasText:/Correct|Try another/}).waitFor();await page.locator('[data-section="overview"]').click();await page.locator('[data-section="practice"]').click();check(await quick.getAttribute('aria-pressed')==='true','Practice answer state survives section changes');
+ await page.setViewportSize({width:390,height:844});await page.reload();await ready();check(await page.locator('#lesson-outline-toggle').isVisible(),'Phone lessons expose Contents');check(await page.locator('.lesson-outline').isHidden(),'Phone outline starts collapsed');await page.locator('#lesson-outline-toggle').click();check(await page.locator('.lesson-outline').isVisible(),'Phone Contents opens the outline');await page.locator('[data-section="overview"]').click();check(await page.locator('.lesson-outline').isHidden(),'Choosing a section closes phone Contents');check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Guided lesson fits phone width');
+ await page.screenshot({path:'output/playwright/studio-guided-mobile.png',fullPage:true});page.off('request',count);return{passed:checks.length,checks,isolatedLearner:true};
+}
