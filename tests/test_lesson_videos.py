@@ -26,7 +26,8 @@ class LessonVideoTests(unittest.TestCase):
     def test_catalog_covers_all_lessons_with_focused_safe_references(self):
         ids={row[0] for row in self.connection.execute('SELECT id FROM lessons')}
         catalog=lesson_videos.validate_catalog(CONTENT_DIR,ids)
-        self.assertEqual(len(catalog['lessons']),59)
+        from backend.learning_paths import video_lessons
+        self.assertEqual(set(catalog['lessons']),video_lessons(CONTENT_DIR))
         self.assertGreaterEqual(sum(v['creator']=='Bro Code' for v in catalog['resources'].values()),5)
         for mutate in ('missing','unknown_video','timing'):
             bad=copy.deepcopy(catalog)

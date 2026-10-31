@@ -102,14 +102,15 @@ class AcademyLearner(DurableObject):
             connection = connect(DATABASE_PATH)
             try:
                 dashboard = services.dashboard(connection)
-                from backend import lesson_videos
+                from backend import lesson_videos, learning_paths
                 videos = lesson_videos.validate_catalog(CONTENT_DIR, {row[0] for row in connection.execute("SELECT id FROM lessons")})
                 video_support = {"lessons": len(videos["lessons"]), "sources": len(videos["resources"]),
                     "saved_notes": connection.execute("SELECT COUNT(*) FROM video_progress").fetchone()[0]}
+                paths = [{"id":p["id"], "status":p["status"], "lessons":p["lessons_total"], "modules":len(p["modules"]), "video_enabled":p["video_enabled"]} for p in learning_paths.catalog(connection, CONTENT_DIR)["paths"]]
             finally:
                 connection.close()
             return {"status": 200, "json": {"mode": "cloud", "revision": self.revision,
-                "dashboard": dashboard, "video_support": video_support,
+                "dashboard": dashboard, "video_support": video_support, "paths": paths,
                 "python_ok": python_ok, "python_output": python_output, "sql_ok": sql_ok, "sql_output": sql_output,
                 "content_hash": CONTENT_HASH}}
         if parsed.path == "/api/sync/snapshot":

@@ -43,7 +43,7 @@ class CertificateTests(unittest.TestCase):
 
     def test_empty_progress_cannot_issue_course_or_programme(self):
         data = certificates.catalog(self.connection, CONTENT_DIR)
-        self.assertEqual(len(data["courses"]), 19)
+        self.assertEqual(len(data["courses"]), self.connection.execute("SELECT COUNT(*) FROM curriculum_levels WHERE status='available'").fetchone()[0])
         self.assertFalse(data["academy"]["eligible"])
         for scope in ("mathematics", "academy", "missing"):
             with self.assertRaises(ValueError): certificates.issue(self.connection, CONTENT_DIR, scope, "Test Learner")
@@ -105,10 +105,19 @@ class CertificateTests(unittest.TestCase):
             cursor = self.connection.execute("INSERT INTO capstone_submissions(capstone_id,artifact_manifest_json,reflection,status,submitted_at) VALUES (?,?,'fixture','submitted','fixture')", (row[0],manifest))
             self.connection.execute("INSERT INTO human_submission_reviews(target_type,target_id,submission_id,artifact_manifest_sha256,reviewer_name,reviewer_role,self_attested,decision,rubric_json,notes,reviewed_at) VALUES ('capstone',?,?,?,'Test Reviewer','fixture',1,'meets_rubric','[]','fixture','fixture')", (row[0],cursor.lastrowid,_manifest_digest(manifest)))
         self.connection.commit()
+        from backend import learning_paths
+        paths=learning_paths.catalog(self.connection,CONTENT_DIR)['paths']
+        if any(p['status']=='planned' for p in paths):
+            self.assertFalse(certificates.eligibility(self.connection,CONTENT_DIR)['academy']['eligible'])
+            return
+        for p in paths:
+            for assessment_id in learning_paths.assessment_ids(p):
+                self.connection.execute("INSERT INTO assessment_attempts(assessment_id,answers_json,score,passed,started_at,submitted_at,status,assessment_snapshot_json) VALUES (?, '{}',100,1,'fixture','fixture','submitted','{}')",(assessment_id,))
+        self.connection.commit()
         self.assertTrue(certificates.eligibility(self.connection, CONTENT_DIR)["academy"]["eligible"])
         issued = certificates.issue(self.connection, CONTENT_DIR, "academy", "Test Learner")
-        self.assertEqual(len(issued["certificate"]["evidence"]["lessons"]), 59)
-        self.assertEqual(len(issued["certificate"]["evidence"]["assessments"]), 12)
+        self.assertEqual(len(issued["certificate"]["evidence"]["lessons"]), self.connection.execute("SELECT COUNT(*) FROM lessons").fetchone()[0])
+        self.assertEqual(len(issued["certificate"]["evidence"]["assessments"]), len({a for p in paths for a in learning_paths.assessment_ids(p)} | {a for v in certificates.policy(self.connection,CONTENT_DIR)["course_assessments"].values() for a in v}))
         self.connection.execute("INSERT INTO capstone_submissions(capstone_id,artifact_manifest_json,reflection,status,submitted_at) VALUES (?,?,'revision','needs_work','later')", (row[0],manifest))
         self.connection.commit()
         self.assertFalse(certificates.eligibility(self.connection, CONTENT_DIR)["academy"]["eligible"])

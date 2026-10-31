@@ -46,12 +46,12 @@ const AcademyVideos = (() => {
   }
   async function mount(page,lessonId) {
     const slot=document.querySelector('#lesson-video-slot');
-    if(page!=='lesson'||!slot)return;
+    if(page!=='lesson'||!slot||activeLearningPath()==='ai-masterclass')return;
     await flush();
     let data;
-    try {const response=await fetch('/api/lessons/'+encodeURIComponent(lessonId)+'/videos');if(!response.ok)throw new Error();data=await response.json();}
+    try {const response=await fetch('/api/lessons/'+encodeURIComponent(lessonId)+'/videos?path='+activeLearningPath());if(!response.ok)throw new Error();data=await response.json();}
     catch{slot.innerHTML='<p class="label">Video references are temporarily unavailable. Continue with the written lesson and practice.</p>';return;}
-    if(location.hash!=='#lesson/'+lessonId||!slot.isConnected)return;
+    if(location.hash.split('?')[0]!=='#lesson/'+lessonId||!slot.isConnected||!data.videos?.length)return;
     slot.dataset.lessonId=lessonId;
     slot.innerHTML='<section class="lesson-videos section-gap" aria-labelledby="lesson-videos-heading"><div class="eyebrow">Watch · understand · practise</div><h2 id="lesson-videos-heading">Watch this explanation</h2><p>Focused video support for this lesson. Use the practice below to apply what you learn.</p><div class="video-cards"></div><p class="label">Videos need internet. Written lessons and exercises work in your installed PC copy offline. Watched markers are personal study notes; certificates use your learning evidence.</p></section>';
     for(const video of data.videos){

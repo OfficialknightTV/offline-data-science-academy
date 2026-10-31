@@ -231,6 +231,8 @@ def validate_assessments(content_dir: Path) -> list[dict]:
     if not isinstance(assessments, list):
         raise ContentValidationError("Assessment content has a missing or invalid assessments collection.")
     _unique_ids(assessments, "assessment")
+    curriculum, _ = validate_content(content_dir)
+    lesson_ids = {lesson["id"] for lesson in curriculum["lessons"]}
     for assessment in assessments:
         required = ("title", "scope", "passing_score", "duration_minutes", "instructions", "questions", "prerequisite_lesson_ids", "required_question_ids")
         if any(field not in assessment for field in required) or not isinstance(assessment["questions"], list) or not assessment["questions"]:
@@ -239,14 +241,15 @@ def validate_assessments(content_dir: Path) -> list[dict]:
             raise ContentValidationError(f"Assessment {assessment['id']} has an invalid passing score.")
         if not isinstance(assessment["duration_minutes"], int) or not 1 <= assessment["duration_minutes"] <= 180:
             raise ContentValidationError(f"Assessment {assessment['id']} has an invalid duration.")
-        curriculum, _ = validate_content(content_dir)
-        lesson_ids = {lesson["id"] for lesson in curriculum["lessons"]}
         if not isinstance(assessment["prerequisite_lesson_ids"], list) or not set(assessment["prerequisite_lesson_ids"]) <= lesson_ids:
             raise ContentValidationError(f"Assessment {assessment['id']} has invalid prerequisite lessons.")
         _unique_ids(assessment["questions"], f"question in {assessment['id']}")
         question_ids = {question["id"] for question in assessment["questions"]}
+        if "knowledge_only" in assessment and type(assessment["knowledge_only"]) is not bool:
+            raise ContentValidationError("knowledge_only must be a boolean")
         required_question_ids = assessment["required_question_ids"]
-        if not isinstance(required_question_ids, list) or not required_question_ids or not set(required_question_ids) <= question_ids:
+        if (not isinstance(required_question_ids, list) or not set(required_question_ids) <= question_ids
+                or (not required_question_ids and not assessment.get("knowledge_only", False))):
             raise ContentValidationError(f"Assessment {assessment['id']} has invalid required practical questions.")
         practical_question_ids = {
             question["id"] for question in assessment["questions"]

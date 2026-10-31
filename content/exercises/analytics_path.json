@@ -1,0 +1,524 @@
+{
+  "exercises": [
+    {
+      "id": "analytics-decision-contract-choice",
+      "lesson_id": "analytics-decision-contract",
+      "title": "Choose a defensible action: define the decision before the dashboard",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "analytics-questions",
+      "tool_id": null,
+      "prompt": "What can the six-row file support?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "A descriptive regional revenue comparison with an explicit sample limitation."
+          },
+          {
+            "id": "b",
+            "text": "Proof of which region will be most profitable."
+          }
+        ],
+        "correct_option": "a"
+      },
+      "hints": [
+        "Use the lesson definitions and distinguish observed evidence from assumptions.",
+        "Check the row grain, denominator and intended scope before deciding."
+      ],
+      "solution": "a",
+      "explanation": "A descriptive regional revenue comparison with an explicit sample limitation."
+    },
+    {
+      "id": "analytics-decision-contract-calculation",
+      "lesson_id": "analytics-decision-contract",
+      "title": "Check a small calculation: define the decision before the dashboard",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "analytics-questions",
+      "tool_id": null,
+      "prompt": "Revenue is 480 and units are 12. What is revenue per unit? Enter the number only.",
+      "metadata": {
+        "accepted_answers": [
+          "40"
+        ]
+      },
+      "hints": [
+        "Write the expression before calculating.",
+        "Use the units and rounding requested in the question."
+      ],
+      "solution": "40",
+      "explanation": "480 / 12 = 40; this is a per-unit measure, not profit."
+    },
+    {
+      "id": "analytics-spreadsheet-cleaning-choice",
+      "lesson_id": "analytics-spreadsheet-cleaning",
+      "title": "Choose a defensible action: preserve raw data and clean a working table",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "analytics-spreadsheets",
+      "tool_id": null,
+      "prompt": "What should happen before removing repeated rows?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Define the row grain and business key, then inspect whether repetition is actually an error."
+          },
+          {
+            "id": "b",
+            "text": "Delete every repeated product-and-revenue combination."
+          }
+        ],
+        "correct_option": "a"
+      },
+      "hints": [
+        "Use the lesson definitions and distinguish observed evidence from assumptions.",
+        "Check the row grain, denominator and intended scope before deciding."
+      ],
+      "solution": "a",
+      "explanation": "Define the row grain and business key, then inspect whether repetition is actually an error."
+    },
+    {
+      "id": "analytics-spreadsheet-cleaning-calculation",
+      "lesson_id": "analytics-spreadsheet-cleaning",
+      "title": "Check a small calculation: preserve raw data and clean a working table",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "analytics-spreadsheets",
+      "tool_id": null,
+      "prompt": "An export has 24 rows. Three confirmed erroneous copies are removed. How many rows remain?",
+      "metadata": {
+        "accepted_answers": [
+          "21"
+        ]
+      },
+      "hints": [
+        "Write the expression before calculating.",
+        "Use the units and rounding requested in the question."
+      ],
+      "solution": "21",
+      "explanation": "24 - 3 = 21; the cleaning log still needs to explain the three removals."
+    },
+    {
+      "id": "analytics-spreadsheet-formulas-choice",
+      "lesson_id": "analytics-spreadsheet-formulas",
+      "title": "Choose a defensible action: formulas, references and defensible KPIs",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "analytics-spreadsheets",
+      "tool_id": null,
+      "prompt": "Why use $H$1 in a copied formula?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "To keep the scenario-rate reference fixed while row references change."
+          },
+          {
+            "id": "b",
+            "text": "To prove the rate is correct for every business."
+          }
+        ],
+        "correct_option": "a"
+      },
+      "hints": [
+        "Use the lesson definitions and distinguish observed evidence from assumptions.",
+        "Check the row grain, denominator and intended scope before deciding."
+      ],
+      "solution": "a",
+      "explanation": "To keep the scenario-rate reference fixed while row references change."
+    },
+    {
+      "id": "analytics-spreadsheet-formulas-calculation",
+      "lesson_id": "analytics-spreadsheet-formulas",
+      "title": "Check a small calculation: formulas, references and defensible KPIs",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "analytics-spreadsheets",
+      "tool_id": null,
+      "prompt": "A hypothetical total of 300 receives a 10% discount. Enter the resulting amount.",
+      "metadata": {
+        "accepted_answers": [
+          "270"
+        ]
+      },
+      "hints": [
+        "Write the expression before calculating.",
+        "Use the units and rounding requested in the question."
+      ],
+      "solution": "270",
+      "explanation": "300 * (1 - 0.10) = 270. This is a scenario, not an observed sale."
+    },
+    {
+      "id": "analytics-spreadsheet-pivots-choice",
+      "lesson_id": "analytics-spreadsheet-pivots",
+      "title": "Choose a defensible action: pivots, lookups and reconciliation",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "analytics-spreadsheets",
+      "tool_id": null,
+      "prompt": "A lookup produces extra rows and a larger total. What should you check first?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Whether the lookup key is duplicated and the join has changed the row grain."
+          },
+          {
+            "id": "b",
+            "text": "Whether the chart colours are attractive."
+          }
+        ],
+        "correct_option": "a"
+      },
+      "hints": [
+        "Use the lesson definitions and distinguish observed evidence from assumptions.",
+        "Check the row grain, denominator and intended scope before deciding."
+      ],
+      "solution": "a",
+      "explanation": "Whether the lookup key is duplicated and the join has changed the row grain."
+    },
+    {
+      "id": "analytics-spreadsheet-pivots-calculation",
+      "lesson_id": "analytics-spreadsheet-pivots",
+      "title": "Check a small calculation: pivots, lookups and reconciliation",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "analytics-spreadsheets",
+      "tool_id": null,
+      "prompt": "A summary has revenue totals 120, 180 and 300. Enter the grand total.",
+      "metadata": {
+        "accepted_answers": [
+          "600"
+        ]
+      },
+      "hints": [
+        "Write the expression before calculating.",
+        "Use the units and rounding requested in the question."
+      ],
+      "solution": "600",
+      "explanation": "120 + 180 + 300 = 600. Reconcile this with the unchanged source."
+    },
+    {
+      "id": "analytics-pandas-setup-choice",
+      "lesson_id": "analytics-pandas-setup",
+      "title": "Choose a defensible action: set up pandas outside the Academy",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "analytics-python",
+      "tool_id": null,
+      "prompt": "Where should pandas be installed for this pathway?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "In a separate analysis environment that the learner explicitly sets up."
+          },
+          {
+            "id": "b",
+            "text": "Automatically inside the Academy server when the lesson opens."
+          }
+        ],
+        "correct_option": "a"
+      },
+      "hints": [
+        "Use the lesson definitions and distinguish observed evidence from assumptions.",
+        "Check the row grain, denominator and intended scope before deciding."
+      ],
+      "solution": "a",
+      "explanation": "In a separate analysis environment that the learner explicitly sets up."
+    },
+    {
+      "id": "analytics-pandas-setup-calculation",
+      "lesson_id": "analytics-pandas-setup",
+      "title": "Check a small calculation: set up pandas outside the Academy",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "analytics-python",
+      "tool_id": null,
+      "prompt": "The supplied CSV has 6 rows and 7 columns. How many data cells does that represent?",
+      "metadata": {
+        "accepted_answers": [
+          "42"
+        ]
+      },
+      "hints": [
+        "Write the expression before calculating.",
+        "Use the units and rounding requested in the question."
+      ],
+      "solution": "42",
+      "explanation": "6 * 7 = 42, excluding the header row."
+    },
+    {
+      "id": "analytics-pandas-workflow-choice",
+      "lesson_id": "analytics-pandas-workflow",
+      "title": "Choose a defensible action: inspect, clean and summarise a local dataset",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "analytics-python",
+      "tool_id": null,
+      "prompt": "What does errors=\"coerce\" do during conversion?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Marks unparseable values as missing, which must then be inspected."
+          },
+          {
+            "id": "b",
+            "text": "Recovers the true value for every invalid entry."
+          }
+        ],
+        "correct_option": "a"
+      },
+      "hints": [
+        "Use the lesson definitions and distinguish observed evidence from assumptions.",
+        "Check the row grain, denominator and intended scope before deciding."
+      ],
+      "solution": "a",
+      "explanation": "Marks unparseable values as missing, which must then be inspected."
+    },
+    {
+      "id": "analytics-pandas-workflow-calculation",
+      "lesson_id": "analytics-pandas-workflow",
+      "title": "Check a small calculation: inspect, clean and summarise a local dataset",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "analytics-python",
+      "tool_id": null,
+      "prompt": "Revenue totals 150 and 250 are recorded over 2 and 8 units. Enter combined revenue per unit.",
+      "metadata": {
+        "accepted_answers": [
+          "40"
+        ]
+      },
+      "hints": [
+        "Write the expression before calculating.",
+        "Use the units and rounding requested in the question."
+      ],
+      "solution": "40",
+      "explanation": "(150 + 250) / (2 + 8) = 40; averaging the two group ratios would be wrong."
+    },
+    {
+      "id": "analytics-pandas-joins-choice",
+      "lesson_id": "analytics-pandas-joins",
+      "title": "Choose a defensible action: merge tables without inflating the evidence",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "analytics-python",
+      "tool_id": null,
+      "prompt": "What is the best response to a many-to-one validation failure?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Inspect duplicate keys and the relationship before changing the merge."
+          },
+          {
+            "id": "b",
+            "text": "Remove validation and publish the larger total."
+          }
+        ],
+        "correct_option": "a"
+      },
+      "hints": [
+        "Use the lesson definitions and distinguish observed evidence from assumptions.",
+        "Check the row grain, denominator and intended scope before deciding."
+      ],
+      "solution": "a",
+      "explanation": "Inspect duplicate keys and the relationship before changing the merge."
+    },
+    {
+      "id": "analytics-pandas-joins-calculation",
+      "lesson_id": "analytics-pandas-joins",
+      "title": "Check a small calculation: merge tables without inflating the evidence",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "analytics-python",
+      "tool_id": null,
+      "prompt": "Eight source transactions become eleven rows after enrichment. Enter the increase in row count.",
+      "metadata": {
+        "accepted_answers": [
+          "3"
+        ]
+      },
+      "hints": [
+        "Write the expression before calculating.",
+        "Use the units and rounding requested in the question."
+      ],
+      "solution": "3",
+      "explanation": "11 - 8 = 3 extra rows; investigate whether repeated matches changed the grain."
+    },
+    {
+      "id": "analytics-dashboard-design-choice",
+      "lesson_id": "analytics-dashboard-design",
+      "title": "Choose a defensible action: design for a decision and visible filters",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "analytics-dashboards",
+      "tool_id": null,
+      "prompt": "What makes a filtered dashboard interpretable?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Visible filter state, consistent measure scope and a tested reset behaviour."
+          },
+          {
+            "id": "b",
+            "text": "Hiding filters to make the page look simpler."
+          }
+        ],
+        "correct_option": "a"
+      },
+      "hints": [
+        "Use the lesson definitions and distinguish observed evidence from assumptions.",
+        "Check the row grain, denominator and intended scope before deciding."
+      ],
+      "solution": "a",
+      "explanation": "Visible filter state, consistent measure scope and a tested reset behaviour."
+    },
+    {
+      "id": "analytics-dashboard-design-calculation",
+      "lesson_id": "analytics-dashboard-design",
+      "title": "Check a small calculation: design for a decision and visible filters",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "analytics-dashboards",
+      "tool_id": null,
+      "prompt": "Revenue is 225 under a filter and 997 without it. Enter the filtered revenue as a percentage, rounded to one decimal place.",
+      "metadata": {
+        "accepted_answers": [
+          "22.6"
+        ]
+      },
+      "hints": [
+        "Write the expression before calculating.",
+        "Use the units and rounding requested in the question."
+      ],
+      "solution": "22.6",
+      "explanation": "225 / 997 * 100 is approximately 22.6%. State the denominator and active filter."
+    },
+    {
+      "id": "analytics-powerbi-walkthrough-choice",
+      "lesson_id": "analytics-powerbi-walkthrough",
+      "title": "Choose a defensible action: import, model, build and inspect externally",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "analytics-dashboards",
+      "tool_id": null,
+      "prompt": "What should happen before sharing a report publicly?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Review source sensitivity, permissions and the actual sharing behaviour."
+          },
+          {
+            "id": "b",
+            "text": "Assume a tutorial upload is safe for every customer dataset."
+          }
+        ],
+        "correct_option": "a"
+      },
+      "hints": [
+        "Use the lesson definitions and distinguish observed evidence from assumptions.",
+        "Check the row grain, denominator and intended scope before deciding."
+      ],
+      "solution": "a",
+      "explanation": "Review source sensitivity, permissions and the actual sharing behaviour."
+    },
+    {
+      "id": "analytics-powerbi-walkthrough-calculation",
+      "lesson_id": "analytics-powerbi-walkthrough",
+      "title": "Check a small calculation: import, model, build and inspect externally",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "analytics-dashboards",
+      "tool_id": null,
+      "prompt": "A region records 500 revenue over 3 units. Enter revenue per unit rounded to two decimals.",
+      "metadata": {
+        "accepted_answers": [
+          "166.67"
+        ]
+      },
+      "hints": [
+        "Write the expression before calculating.",
+        "Use the units and rounding requested in the question."
+      ],
+      "solution": "166.67",
+      "explanation": "500 / 3 = 166.67 when rounded for display; retain full precision in calculations."
+    },
+    {
+      "id": "analytics-decision-brief-choice",
+      "lesson_id": "analytics-decision-brief",
+      "title": "Choose a defensible action: deliver a finding, limitation and next decision",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "analytics-brief",
+      "tool_id": null,
+      "prompt": "Which sentence is supported by the supplied sales sample?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "East has the largest recorded revenue in these six synthetic order lines."
+          },
+          {
+            "id": "b",
+            "text": "Doubling East's budget will double company profit."
+          }
+        ],
+        "correct_option": "a"
+      },
+      "hints": [
+        "Use the lesson definitions and distinguish observed evidence from assumptions.",
+        "Check the row grain, denominator and intended scope before deciding."
+      ],
+      "solution": "a",
+      "explanation": "East has the largest recorded revenue in these six synthetic order lines."
+    },
+    {
+      "id": "analytics-decision-brief-calculation",
+      "lesson_id": "analytics-decision-brief",
+      "title": "Check a small calculation: deliver a finding, limitation and next decision",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "analytics-brief",
+      "tool_id": null,
+      "prompt": "Two hypothetical options cost 120 and 175. Enter the extra cost of the second option.",
+      "metadata": {
+        "accepted_answers": [
+          "55"
+        ]
+      },
+      "hints": [
+        "Write the expression before calculating.",
+        "Use the units and rounding requested in the question."
+      ],
+      "solution": "55",
+      "explanation": "175 - 120 = 55. Whether that extra cost is worthwhile requires benefit and risk evidence."
+    }
+  ]
+}

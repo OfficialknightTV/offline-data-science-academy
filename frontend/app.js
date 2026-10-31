@@ -12,7 +12,7 @@ function markdown(text) {
   const inline = value => value.split(/(`[^`]+`)/g).map(part =>
     part.startsWith('`') && part.endsWith('`')
       ? `<code>${esc(part.slice(1, -1))}</code>`
-      : esc(part).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      : esc(part).replace(/https?:\/\/[^\s<>]+/g, url=>`<a href="${url.replaceAll('"','&quot;')}" target="_blank" rel="noopener noreferrer">${url}</a>`).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
   ).join('');
   const output = [];
   let paragraph = [], list = null, code = null;
@@ -214,11 +214,13 @@ function announceRoute() {
 }
 async function renderRoute() {
   AcademyVideos.cleanup();
-  const value = location.hash.slice(1) || 'dashboard'; const [page, id] = value.split('/');
+  const value = location.hash.slice(1) || 'dashboard'; const [page, id] = value.split('?')[0].split('/');
   const current = () => (location.hash.slice(1) || 'dashboard') === value;
   app?.setAttribute('aria-busy', 'true');
   try {
-    if (page === 'lesson' && id) await lesson(id); else if (page === 'exercise' && id) await exercise(id); else if (page === 'assessment' && id) await assessment(id); else if (page === 'project' && id) await project(id); else if (page === 'capstone' && id) await capstone(id); else if (page === 'dataset' && id) await dataset(id); else if (page === 'note') await note(id); else if (page === 'courses') await catalogPage(); else if (page === 'course' && id) await coursePage(id); else if (page === 'settings') await settingsPage(); else if (page === 'certificates') await certificatesPage(); else if (page === 'certificate' && id) await certificatePage(id); else if (page === 'practice') await laboratoryPage(); else if (page === 'assessments') await assessments(); else if (page === 'projects') await projects(); else if (page === 'resources') await resources(); else if (page === 'notes') await notes(); else if (page === 'search') await searchPage(); else if (page === 'progress') await progress(); else if (page === 'sync') await cloudSyncPage(); else await dashboard();
+    await initializeLearningPath();
+    if(page==='lesson'&&id) await ensureLearningPathForLesson(id,new URLSearchParams(value.split('?')[1]||'').get('path'));
+    if (page === 'lesson' && id) await lesson(id); else if (page === 'exercise' && id) await exercise(id); else if (page === 'assessment' && id) await assessment(id); else if (page === 'project' && id) await project(id); else if (page === 'capstone' && id) await capstone(id); else if (page === 'dataset' && id) await dataset(id); else if (page === 'note') await note(id); else if (page === 'courses') await pathsPage(); else if (page === 'path' && id) await pathPage(id); else if (page === 'subjects') await catalogPage(); else if (page === 'workshop') await workshopPage(); else if (page === 'course' && id) await coursePage(id); else if (page === 'settings') await settingsPage(); else if (page === 'certificates') await certificatesPage(); else if (page === 'certificate' && id) await certificatePage(id); else if (page === 'practice') await laboratoryPage(); else if (page === 'assessments') await assessments(); else if (page === 'projects') await projects(); else if (page === 'resources') await resources(); else if (page === 'notes') await notes(); else if (page === 'search') await searchPage(); else if (page === 'progress') await progress(); else if (page === 'sync') await cloudSyncPage(); else await pathDashboard();
     if (!current()) return;
     await enhanceLearningPage(page, id);
     if (!current()) return;

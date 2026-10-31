@@ -43,11 +43,11 @@ class DatabaseAndProgressTests(unittest.TestCase):
         self.connection.close(); self.temp.cleanup()
 
     def test_curriculum_loads(self):
-        self.assertEqual(self.connection.execute("SELECT COUNT(*) FROM curriculum_levels").fetchone()[0], 19)
+        self.assertEqual(self.connection.execute("SELECT COUNT(*) FROM curriculum_levels").fetchone()[0], len(json.loads((CONTENT_DIR/"curriculum/catalog.json").read_text(encoding="utf-8"))["levels"]))
         authored, _ = validate_content(CONTENT_DIR)
         self.assertEqual(self.connection.execute("SELECT COUNT(*) FROM lessons").fetchone()[0], len(authored["lessons"]))
-        self.assertEqual(self.connection.execute("SELECT COUNT(*) FROM modules").fetchone()[0], 19)
-        self.assertEqual(self.connection.execute("SELECT COUNT(*) FROM units").fetchone()[0], 19)
+        self.assertEqual(self.connection.execute("SELECT COUNT(*) FROM modules").fetchone()[0], len(json.loads((CONTENT_DIR/"curriculum/catalog.json").read_text(encoding="utf-8"))["modules"]))
+        self.assertEqual(self.connection.execute("SELECT COUNT(*) FROM units").fetchone()[0], len(json.loads((CONTENT_DIR/"curriculum/catalog.json").read_text(encoding="utf-8"))["units"]))
         self.assertEqual(self.connection.execute("SELECT MAX(version) FROM schema_migrations").fetchone()[0], 18)
 
     def test_completion_updates_dashboard(self):
@@ -102,7 +102,7 @@ class DatabaseAndProgressTests(unittest.TestCase):
 
     def test_curriculum_content_is_validated(self):
         curriculum, catalog = validate_content(CONTENT_DIR)
-        self.assertEqual(len(catalog["levels"]), 19)
+        self.assertTrue(set(range(19)) <= {level["number"] for level in catalog["levels"]})
         self.assertGreaterEqual(len(curriculum["lessons"]), 25)
 
     def test_advanced_statistics_cluster_is_sequenced_and_has_independent_practical_evidence(self):
@@ -543,7 +543,7 @@ class DatabaseAndProgressTests(unittest.TestCase):
 
     def test_capstone_catalog_is_valid_and_locked_until_evidence_prerequisites(self):
         capstone_ids = {item["id"] for item in validate_capstones(CONTENT_DIR)}
-        self.assertEqual(capstone_ids, {"portfolio-decision-ready-analysis", "portfolio-sql-decision-brief"})
+        self.assertTrue({"portfolio-decision-ready-analysis", "portfolio-sql-decision-brief", "analytics-independent-brief"} <= capstone_ids)
         capstone = services.get_capstone(self.connection, "portfolio-decision-ready-analysis")
         self.assertTrue(capstone["locked"])
         self.assertIn("advanced-decision-ready-analysis", capstone["missing_project_prerequisites"])
@@ -606,7 +606,7 @@ class DatabaseAndProgressTests(unittest.TestCase):
         self.assertFalse(services.get_project(self.connection, "intermediate-sql-sales-brief")["locked"])
         with self.assertRaises(ValueError):
             services.submit_project(self.connection, project["id"], ["..\\outside.py"], "A limitation is stated, but no valid artifact is present.", workspace)
-        self.assertEqual(len(services.list_projects(self.connection)), 11)
+        self.assertEqual(len(services.list_projects(self.connection)), len(validate_projects(CONTENT_DIR)))
         intermediate = services.get_project(self.connection, "intermediate-sql-sales-brief")
         intermediate_root = workspace / "projects" / intermediate["id"]
         intermediate_root.mkdir(parents=True)

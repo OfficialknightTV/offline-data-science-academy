@@ -6,8 +6,10 @@ import re
 
 def validate_catalog(content, lesson_ids):
     catalog = json.loads((content / "videos/catalog.json").read_text(encoding="utf-8"))
-    if catalog.get("version") != 1 or set(catalog.get("lessons", {})) != set(lesson_ids):
-        raise ValueError("The video catalogue must cover every authored lesson exactly once.")
+    from backend.learning_paths import video_lessons
+    expected = video_lessons(content) if (content / "paths/catalog.json").is_file() else set(lesson_ids)
+    if catalog.get("version") != 1 or set(catalog.get("lessons", {})) != expected or not expected <= set(lesson_ids):
+        raise ValueError("The video catalogue must cover each video-eligible lesson exactly once.")
     resources = catalog.get("resources", {})
     for key, video in resources.items():
         if (not re.fullmatch(r"[a-z0-9-]{1,80}", key)
@@ -45,11 +47,18 @@ def _check_access(connection, lesson_id):
         raise PermissionError("Complete the lesson prerequisites before opening its video support.")
 
 
-def for_lesson(connection, content, lesson_id):
+def for_lesson(connection, content, lesson_id, path_id=None):
     _check_access(connection, lesson_id)
     catalog = _catalog(connection, content)
+    if path_id is not None:
+        from backend.learning_paths import get_definition, lesson_ids
+        path = get_definition(content, path_id)
+        if lesson_id not in lesson_ids(path):
+            raise LookupError("This lesson does not belong to the selected path.")
+        if not path["video_enabled"]:
+            return {"lesson_id": lesson_id, "videos": [], "video_enabled": False}
     items = []
-    for reference in catalog["lessons"][lesson_id]:
+    for reference in catalog["lessons"].get(lesson_id, []):
         video = catalog["resources"][reference["resource"]]
         progress = connection.execute("SELECT position_seconds,watched,updated_at FROM video_progress WHERE lesson_id=? AND reference_id=?", (lesson_id, reference["id"])).fetchone()
         items.append({**video, **reference, "watch_url": "https://www.youtube.com/watch?v=" + video["video_id"] + "&t=" + str(reference["start_seconds"]),

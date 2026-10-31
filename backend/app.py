@@ -13,6 +13,7 @@ from backend import services
 from backend import jupyter
 from backend import certificates
 from backend import lesson_videos
+from backend import learning_paths
 
 
 def initialise_database(database_path: Path = DATABASE_PATH):
@@ -27,6 +28,7 @@ def initialise_database(database_path: Path = DATABASE_PATH):
     seed_projects(connection, CONTENT_DIR)
     seed_capstones(connection, CONTENT_DIR)
     certificates.policy(connection, CONTENT_DIR)
+    learning_paths.validate(connection, CONTENT_DIR)
     lesson_videos.validate_catalog(CONTENT_DIR, {row[0] for row in connection.execute("SELECT id FROM lessons")})
     services.rebuild_search_index(connection, CONTENT_DIR)
     return connection
@@ -70,21 +72,34 @@ class AcademyHandler(BaseHTTPRequestHandler):
                 "state": "local", "message": "Progress is saved on this PC. Cloud sync has not been configured."})
         connection = connect(self.database_path)
         try:
+            if path == "/api/paths":
+                return self.send_json(learning_paths.catalog(connection, CONTENT_DIR))
+            if path.startswith("/api/paths/"):
+                try: return self.send_json(learning_paths.status(connection, CONTENT_DIR, path.rsplit("/", 1)[1]))
+                except ValueError as error: return self.send_json({"error": str(error)}, HTTPStatus.NOT_FOUND)
             if path.startswith("/api/lessons/") and path.endswith("/videos"):
                 if len(path.strip("/").split("/")) != 4:
                     return self.send_json({"error": "Video reference route not found."}, HTTPStatus.NOT_FOUND)
                 lesson_id = path.split("/")[3]
-                try: return self.send_json(lesson_videos.for_lesson(connection, CONTENT_DIR, lesson_id))
+                try: return self.send_json(lesson_videos.for_lesson(connection, CONTENT_DIR, lesson_id, params.get("path", [None])[0]))
                 except LookupError as error: return self.send_json({"error": str(error)}, HTTPStatus.NOT_FOUND)
                 except PermissionError as error: return self.send_json({"error": str(error)}, HTTPStatus.FORBIDDEN)
+                except ValueError as error: return self.send_json({"error": str(error)}, HTTPStatus.BAD_REQUEST)
             if path == "/api/certificates":
                 return self.send_json(certificates.catalog(connection, CONTENT_DIR))
             if path == "/api/certificates/preview":
                 from backend.certificate_document import render
                 kind = params.get("kind", ["course"])[0]
-                if kind not in {"course", "academy"}:
+                if kind not in {"course", "path", "academy"}:
                     return self.send_json({"error": "Unknown certificate type."}, HTTPStatus.BAD_REQUEST)
-                return self.send_document(render(kind=kind).encode("utf-8"), "text/html; charset=utf-8")
+                title = None
+                if kind == "path":
+                    try: title = learning_paths.get_definition(CONTENT_DIR, params.get("path", ["data-analytics"])[0])["title"]
+                    except ValueError as error: return self.send_json({"error":str(error)}, HTTPStatus.BAD_REQUEST)
+                return self.send_document(render(kind=kind, title=title).encode("utf-8"), "text/html; charset=utf-8")
+            if path == "/api/ai-library":
+                library_path = CONTENT_DIR / "ai/library.json"
+                return self.send_json(json.loads(library_path.read_text(encoding="utf-8")) if library_path.is_file() else {"available":False})
             if path.startswith("/api/certificates/"):
                 parts = path.strip("/").split("/")
                 try: record = certificates.read(connection, parts[2])
@@ -119,12 +134,24 @@ class AcademyHandler(BaseHTTPRequestHandler):
                 files = [p for p in LEARNER_WORKSPACE.rglob("*") if p.is_file() and not p.is_symlink()] if LEARNER_WORKSPACE.exists() else []
                 return self.send_json({"database_bytes": self.database_path.stat().st_size, "workspace_files": len(files),
                     "workspace_bytes": sum(p.stat().st_size for p in files), "notes": connection.execute("SELECT COUNT(*) FROM notes").fetchone()[0]})
-            if path == "/api/dashboard": return self.send_json(services.dashboard(connection))
+            if path == "/api/dashboard":
+                result = services.dashboard(connection)
+                if "path" in params:
+                    try: selected = learning_paths.status(connection, CONTENT_DIR, params["path"][0])
+                    except ValueError as error: return self.send_json({"error":str(error)}, HTTPStatus.BAD_REQUEST)
+                    result.update({"path": selected, "total_lessons":selected["lessons_total"], "completed_lessons":selected["lessons_completed"], "progress_percent":selected["progress_percent"], "current_lesson":selected["next_lesson"]})
+                return self.send_json(result)
             if path == "/api/mastery": return self.send_json(services.mastery_summary(connection))
             if path == "/api/recommendations": return self.send_json(services.recommendations(connection))
             if path == "/api/reviews/due": return self.send_json(services.due_reviews(connection))
             if path == "/api/jupyter/status": return self.send_json(jupyter.status())
-            if path == "/api/lessons": return self.send_json(services.list_lessons(connection))
+            if path == "/api/lessons":
+                result = services.list_lessons(connection)
+                if "path" in params:
+                    try: ids = learning_paths.lesson_ids(learning_paths.get_definition(CONTENT_DIR, params["path"][0]))
+                    except ValueError as error: return self.send_json({"error":str(error)}, HTTPStatus.BAD_REQUEST)
+                    by_id = {item["id"]:item for item in result}; result = [by_id[item] for item in ids]
+                return self.send_json(result)
             if path == "/api/exercises": return self.send_json(services.list_exercises(connection))
             if path == "/api/assessments": return self.send_json(services.list_assessments(connection))
             if path == "/api/datasets": return self.send_json(services.list_datasets(CONTENT_DIR))
@@ -216,11 +243,11 @@ class AcademyHandler(BaseHTTPRequestHandler):
                 if not 0 < length <= 256:
                     raise ValueError()
                 payload = json.loads(self.rfile.read(length))
-                allowed = {"theme": {"light", "dark", "system"}, "reading_size": {"standard", "large"}, "motion": {"system", "reduce"}}
+                allowed = {"theme": {"light", "dark", "system"}, "reading_size": {"standard", "large"}, "motion": {"system", "reduce"}, "learning_path": learning_paths.PATH_IDS}
                 if not isinstance(payload, dict) or not payload or any(key not in allowed or value not in allowed[key] for key,value in payload.items()):
                     raise ValueError()
             except (ValueError, AttributeError, TypeError):
-                return self.send_json({"error": "Choose light, dark, or system appearance."}, HTTPStatus.BAD_REQUEST)
+                return self.send_json({"error": "Choose a valid appearance, reading preference or learning path."}, HTTPStatus.BAD_REQUEST)
             connection = connect(self.database_path)
             try:
                 for key,value in payload.items():

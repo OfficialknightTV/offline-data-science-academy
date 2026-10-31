@@ -1,0 +1,384 @@
+{
+  "version": 1,
+  "paths": [
+    {
+      "id": "data-science",
+      "title": "Data Science",
+      "summary": "The existing programme, from foundations through portfolio evidence.",
+      "status": "available",
+      "video_enabled": true,
+      "modules": [
+        {
+          "id": "ds-foundations",
+          "title": "Digital & Data Foundations",
+          "summary": "Set up the computer, files, tools, and data habits used throughout the academy.",
+          "lesson_ids": [
+            "fnd-files-and-directories",
+            "fnd-data-formats",
+            "fnd-terminal",
+            "vscode-first-project",
+            "git-first-repository"
+          ],
+          "assessment_id": "ds-foundations-checkpoint"
+        },
+        {
+          "id": "ds-python",
+          "title": "Python Programming",
+          "summary": "Write, test, debug, and organize dependable Python programs.",
+          "lesson_ids": [
+            "py-install-and-run",
+            "py-variables",
+            "py-conditionals",
+            "py-loops",
+            "py-functions",
+            "py-debugging"
+          ],
+          "assessment_id": "ds-python-checkpoint"
+        },
+        {
+          "id": "ds-mathematics",
+          "title": "Mathematics for Data Science",
+          "summary": "Use mathematical ideas to describe data, models, and optimization.",
+          "lesson_ids": [
+            "math-rates-and-averages"
+          ],
+          "assessment_id": "ds-mathematics-checkpoint"
+        },
+        {
+          "id": "ds-statistics",
+          "title": "Probability & Statistics",
+          "summary": "Measure variation, uncertainty, and evidence in data.",
+          "lesson_ids": [
+            "stats-variation-and-samples",
+            "stats-distributions-and-uncertainty",
+            "stats-confidence-intervals",
+            "stats-hypothesis-tests-and-experiments"
+          ],
+          "assessment_id": "ds-statistics-checkpoint"
+        },
+        {
+          "id": "ds-analysis",
+          "title": "Data Analysis",
+          "summary": "Load, clean, explore, and communicate useful findings.",
+          "lesson_ids": [
+            "analysis-cleaning-and-kpis",
+            "analysis-load-and-profile-local-csv",
+            "analysis-cleaning-log-and-missingness",
+            "analysis-grouped-metrics-and-evidence-brief"
+          ],
+          "assessment_id": "ds-analysis-checkpoint"
+        },
+        {
+          "id": "ds-visualization",
+          "title": "Data Visualization",
+          "summary": "Create and interpret honest, effective visual evidence.",
+          "lesson_ids": [
+            "viz-honest-chart-choice"
+          ],
+          "assessment_id": "ds-visualization-checkpoint"
+        },
+        {
+          "id": "ds-sql",
+          "title": "SQL & Databases",
+          "summary": "Query and model local relational data with SQLite.",
+          "lesson_ids": [
+            "sql-select-and-filter",
+            "sql-group-and-summarize",
+            "sql-having-and-validate",
+            "sql-join-relational-tables",
+            "sql-null-and-missing",
+            "sql-ctes-and-query-stages",
+            "sql-window-functions"
+          ],
+          "assessment_id": "ds-sql-checkpoint"
+        },
+        {
+          "id": "ds-machine-learning",
+          "title": "Machine Learning Foundations",
+          "summary": "Understand ML problems, data splits, and failure modes.",
+          "lesson_ids": [
+            "ml-frame-a-learning-problem"
+          ],
+          "assessment_id": "ds-machine-learning-checkpoint"
+        },
+        {
+          "id": "ds-classical-machine-learning",
+          "title": "Classical Machine Learning",
+          "summary": "Build regression, classification, and clustering models.",
+          "lesson_ids": [
+            "ml-classical-model-choice"
+          ],
+          "assessment_id": "ds-classical-machine-learning-checkpoint"
+        },
+        {
+          "id": "ds-machine-learning-evaluation",
+          "title": "Machine Learning Evaluation",
+          "summary": "Evaluate models honestly and learn from their errors.",
+          "lesson_ids": [
+            "ml-evaluate-with-errors",
+            "ml-splits-and-leakage",
+            "ml-confusion-matrix-and-thresholds",
+            "ml-reproducible-evaluation"
+          ],
+          "assessment_id": "ds-machine-learning-evaluation-checkpoint"
+        },
+        {
+          "id": "ds-ml-engineering",
+          "title": "Machine Learning Engineering",
+          "summary": "Build reproducible pipelines and improve models responsibly.",
+          "lesson_ids": [
+            "mle-feature-contracts",
+            "mle-repeatable-pipelines",
+            "mle-model-comparison-records"
+          ],
+          "assessment_id": "ds-ml-engineering-checkpoint"
+        },
+        {
+          "id": "ds-time-series",
+          "title": "Time Series",
+          "summary": "Analyze ordered data and build forecasting workflows.",
+          "lesson_ids": [
+            "ts-ordered-observations",
+            "ts-baseline-forecast"
+          ],
+          "assessment_id": "ds-time-series-checkpoint"
+        },
+        {
+          "id": "ds-nlp",
+          "title": "Natural Language Processing",
+          "summary": "Turn text into useful, evaluated data products.",
+          "lesson_ids": [
+            "nlp-text-representation",
+            "nlp-token-signals",
+            "nlp-error-analysis"
+          ],
+          "assessment_id": "ds-nlp-checkpoint"
+        },
+        {
+          "id": "ds-deep-learning",
+          "title": "Deep Learning",
+          "summary": "Learn neural networks with hardware-conscious practice.",
+          "lesson_ids": [
+            "dl-neural-units-and-baselines",
+            "dl-activations-and-output-boundaries",
+            "dl-loss-validation-overfitting"
+          ],
+          "assessment_id": "ds-deep-learning-checkpoint"
+        },
+        {
+          "id": "ds-ai-modern-ml",
+          "title": "AI & Modern ML",
+          "summary": "Work responsibly with local models, embeddings, and RAG concepts.",
+          "lesson_ids": [
+            "ai-embeddings-and-retrieval-boundaries",
+            "ai-retrieval-pipeline-and-citations",
+            "ai-retrieval-evaluation-and-safety"
+          ],
+          "assessment_id": "ds-ai-modern-ml-checkpoint"
+        },
+        {
+          "id": "ds-engineering",
+          "title": "Data Engineering",
+          "summary": "Build reliable, validated local data pipelines.",
+          "lesson_ids": [
+            "eng-data-contracts-and-row-validation",
+            "eng-pipeline-stage-reconciliation",
+            "eng-provenance-manifests-and-reruns"
+          ],
+          "assessment_id": "ds-engineering-checkpoint"
+        },
+        {
+          "id": "ds-mlops",
+          "title": "MLOps",
+          "summary": "Test, serve, monitor, and document machine learning systems.",
+          "lesson_ids": [
+            "mlops-release-contracts-and-monitoring",
+            "mlops-rollback-and-incident-records"
+          ],
+          "assessment_id": "ds-mlops-checkpoint"
+        },
+        {
+          "id": "ds-professional",
+          "title": "Professional Data Science",
+          "summary": "Frame problems, communicate evidence, and make responsible decisions.",
+          "lesson_ids": [
+            "pro-decision-ready-problem-framing",
+            "pro-evidence-readiness-and-decision-briefs",
+            "pro-ethical-review-and-communication"
+          ],
+          "assessment_id": "ds-professional-checkpoint"
+        },
+        {
+          "id": "ds-portfolio",
+          "title": "Portfolio & Career",
+          "summary": "Package demonstrated skills into professional work samples.",
+          "lesson_ids": [
+            "portfolio-evidence-inventory",
+            "portfolio-case-study-and-readme",
+            "portfolio-review-and-interview-evidence"
+          ],
+          "assessment_id": "ds-portfolio-checkpoint"
+        }
+      ],
+      "final_assessment_id": "data-science-final",
+      "capstone_ids": [
+        "portfolio-decision-ready-analysis",
+        "portfolio-sql-decision-brief"
+      ],
+      "additional_assessment_ids": [
+        "advanced-statistical-reasoning-checkpoint",
+        "ai-modern-ml-retrieval-checkpoint",
+        "data-engineering-foundations-checkpoint",
+        "deep-learning-foundations-checkpoint",
+        "foundations-tool-checkpoint",
+        "ml-engineering-checkpoint",
+        "ml-evaluation-practical-checkpoint",
+        "mlops-foundations-checkpoint",
+        "nlp-foundations-checkpoint",
+        "portfolio-career-evidence-checkpoint",
+        "professional-practice-checkpoint",
+        "time-series-baseline-checkpoint"
+      ],
+      "project_ids": [
+        "beginner-sales-analysis",
+        "intermediate-sql-sales-brief",
+        "beginner-student-performance-analysis",
+        "beginner-movie-catalog-analysis",
+        "intermediate-customer-churn-investigation",
+        "intermediate-customer-segmentation-brief",
+        "intermediate-fraud-review-triage",
+        "intermediate-marketing-analysis-brief",
+        "intermediate-sales-forecast-baseline",
+        "intermediate-credit-risk-review",
+        "advanced-decision-ready-analysis"
+      ],
+      "require_standalone_practice": true
+    },
+    {
+      "id": "data-analytics",
+      "title": "Data Analytics",
+      "summary": "Spreadsheets, SQL, cleaning, statistics, Python analytics and decision-ready dashboards.",
+      "status": "available",
+      "video_enabled": true,
+      "modules": [
+        {
+          "id": "analytics-questions",
+          "title": "Questions and data foundations",
+          "summary": "Questions and data foundations with worked classroom examples.",
+          "lesson_ids": [
+            "fnd-files-and-directories",
+            "fnd-data-formats",
+            "math-rates-and-averages",
+            "stats-variation-and-samples",
+            "analytics-decision-contract"
+          ],
+          "assessment_id": "analytics-questions-checkpoint"
+        },
+        {
+          "id": "analytics-spreadsheets",
+          "title": "Spreadsheets",
+          "summary": "Spreadsheets with worked classroom examples.",
+          "lesson_ids": [
+            "analytics-spreadsheet-cleaning",
+            "analytics-spreadsheet-formulas",
+            "analytics-spreadsheet-pivots"
+          ],
+          "assessment_id": "analytics-spreadsheets-checkpoint"
+        },
+        {
+          "id": "analytics-sql",
+          "title": "SQL analytics",
+          "summary": "SQL analytics with worked classroom examples.",
+          "lesson_ids": [
+            "sql-select-and-filter",
+            "sql-group-and-summarize",
+            "sql-having-and-validate",
+            "sql-join-relational-tables",
+            "sql-null-and-missing",
+            "sql-ctes-and-query-stages",
+            "sql-window-functions"
+          ],
+          "assessment_id": "analytics-sql-checkpoint"
+        },
+        {
+          "id": "analytics-cleaning",
+          "title": "Cleaning and exploration",
+          "summary": "Cleaning and exploration with worked classroom examples.",
+          "lesson_ids": [
+            "analysis-cleaning-and-kpis",
+            "analysis-load-and-profile-local-csv",
+            "analysis-cleaning-log-and-missingness",
+            "analysis-grouped-metrics-and-evidence-brief"
+          ],
+          "assessment_id": "analytics-cleaning-checkpoint"
+        },
+        {
+          "id": "analytics-statistics",
+          "title": "Applied statistics",
+          "summary": "Applied statistics with worked classroom examples.",
+          "lesson_ids": [
+            "stats-distributions-and-uncertainty",
+            "stats-confidence-intervals",
+            "stats-hypothesis-tests-and-experiments"
+          ],
+          "assessment_id": "analytics-statistics-checkpoint"
+        },
+        {
+          "id": "analytics-python",
+          "title": "Python analytics",
+          "summary": "Python analytics with worked classroom examples.",
+          "lesson_ids": [
+            "fnd-terminal",
+            "py-install-and-run",
+            "py-variables",
+            "py-conditionals",
+            "py-loops",
+            "py-functions",
+            "py-debugging",
+            "analytics-pandas-setup",
+            "analytics-pandas-workflow",
+            "analytics-pandas-joins"
+          ],
+          "assessment_id": "analytics-python-checkpoint"
+        },
+        {
+          "id": "analytics-dashboards",
+          "title": "Visualisation and dashboards",
+          "summary": "Visualisation and dashboards with worked classroom examples.",
+          "lesson_ids": [
+            "viz-honest-chart-choice",
+            "analytics-dashboard-design",
+            "analytics-powerbi-walkthrough"
+          ],
+          "assessment_id": "analytics-dashboards-checkpoint"
+        },
+        {
+          "id": "analytics-brief",
+          "title": "Communication and capstone",
+          "summary": "Communication and capstone with worked classroom examples.",
+          "lesson_ids": [
+            "analytics-decision-brief"
+          ],
+          "assessment_id": "analytics-brief-checkpoint"
+        }
+      ],
+      "final_assessment_id": "analytics-final",
+      "capstone_ids": [
+        "analytics-independent-brief"
+      ],
+      "project_ids": [
+        "analytics-guided-sales"
+      ]
+    },
+    {
+      "id": "ai-masterclass",
+      "title": "AI Masterclass",
+      "summary": "Practical AI, business and income, building tools and full technical teaching. Written learning with external substantial practice.",
+      "status": "planned",
+      "video_enabled": false,
+      "modules": [],
+      "final_assessment_id": null,
+      "capstone_ids": []
+    }
+  ]
+}

@@ -38,7 +38,8 @@ if __name__ == "__main__":
     assert code == 200, (code, health)
     assert health["python_ok"] and health["python_output"] == "22", health
     assert health["sql_ok"], health
-    assert health["video_support"]["lessons"] == 59 and health["video_support"]["sources"] == 33, health["video_support"]
+    videos = json.loads((CONTENT_DIR/"videos/catalog.json").read_text(encoding="utf-8"))
+    assert health["video_support"]["lessons"] == len(videos["lessons"]) and health["video_support"]["sources"] == len(videos["resources"]), health["video_support"]
     assert health["content_hash"] == curriculum_digest(CONTENT_DIR), "Curriculum versions differ."
     code, remote = request("/api/sync/snapshot")
     assert code == 200, (code, remote)

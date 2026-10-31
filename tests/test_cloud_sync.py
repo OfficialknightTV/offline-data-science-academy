@@ -87,10 +87,10 @@ class CloudSyncTests(unittest.TestCase):
 
     def test_preferences_are_validated_and_participate_in_snapshot_sync(self):
         before = self.snapshot()["digest"]
-        handler = InProcessHandler(self.database, "/api/settings", "POST", b'{"theme":"dark","reading_size":"large","motion":"reduce"}')
+        handler = InProcessHandler(self.database, "/api/settings", "POST", b'{"theme":"dark","reading_size":"large","motion":"reduce","learning_path":"data-science"}')
         self.assertEqual(handler.status, 200)
         handler = InProcessHandler(self.database, "/api/settings")
-        self.assertEqual(json.loads(handler.wfile.getvalue()), {"theme":"dark","reading_size":"large","motion":"reduce"})
+        self.assertEqual(json.loads(handler.wfile.getvalue()), {"theme":"dark","reading_size":"large","motion":"reduce","learning_path":"data-science"})
         self.assertNotEqual(self.snapshot()["digest"], before)
         for body in (b'{"theme":"unknown"}', b'{"theme":[]}', b'{"arbitrary":"value"}', b'[]'):
             self.assertEqual(InProcessHandler(self.database, "/api/settings", "POST", body).status, 400)
@@ -188,6 +188,18 @@ class CloudSyncTests(unittest.TestCase):
         self.assertEqual(self.snapshot()["digest"], original)
         self.assertNotIn(manager.config["token"], json.dumps(manager.status()))
 
+    def test_upgrade_marker_prevents_all_network_sync_until_removed(self):
+        manager = self.manager()
+        marker = manager.directory / 'upgrade-paused'
+        marker.write_text('Upgrade pending',encoding='utf-8')
+        manager._remote = mock.Mock(side_effect=AssertionError('Network must stay paused'))
+        self.assertEqual(manager.sync_once()['state'],'upgrade')
+        self.assertEqual(manager.sync_once('cloud')['state'],'upgrade')
+        manager._remote.assert_not_called()
+        marker.unlink()
+        manager._remote = mock.Mock(return_value={'snapshot':self.snapshot(),'revision':1})
+        self.assertEqual(manager.sync_once()['state'],'synced')
+
     def test_portable_runner_supports_functions_and_bounds_execution(self):
         self.assertEqual(run("def total(values):\n    return sum(values)\nprint(total([2, 3, 4]))"), (True, "9"))
         for code in ("import os", "print(__builtins__)", "x = [1] * 1000000", "for i in range(1000):\n    for j in range(1000):\n        x = i + j", "def recurse():\n    return recurse()\nrecurse()"):
@@ -195,7 +207,7 @@ class CloudSyncTests(unittest.TestCase):
 
     def test_shared_routes_return_dashboard_and_reject_unknown_methods(self):
         handler = InProcessHandler(self.database, "/api/dashboard")
-        self.assertEqual(json.loads(handler.wfile.getvalue())["total_lessons"], 59)
+        self.assertEqual(json.loads(handler.wfile.getvalue())["total_lessons"], len(json.loads((CONTENT_DIR/"curriculum/curriculum.json").read_text(encoding="utf-8"))["lessons"]))
         self.assertEqual(InProcessHandler(self.database, "/api/dashboard", "PUT").status, 405)
 
     def test_sql_runtime_without_extension_loading_still_enforces_read_only(self):

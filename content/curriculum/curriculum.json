@@ -1,63 +1,1251 @@
 {
   "lessons": [
-    {"id":"fnd-files-and-directories","level_id":"foundations","unit_id":"u0-tooling","title":"Files, folders, and datasets","summary":"Learn how a local data project is organized before writing code.","estimated_minutes":18,"objectives":["Explain files and directories","Identify a CSV file","Create a predictable project structure"],"prerequisites":[],"body_path":"lessons/foundations/files-and-directories.md","sequence":1},
-    {"id":"fnd-data-formats","level_id":"foundations","unit_id":"u0-tooling","title":"CSV and JSON: two useful data formats","summary":"Recognize the trade-offs between tabular and structured data.","estimated_minutes":20,"objectives":["Read the shape of a CSV","Explain JSON objects and arrays","Choose a suitable format"],"prerequisites":["fnd-files-and-directories"],"body_path":"lessons/foundations/data-formats.md","sequence":2},
-    {"id":"fnd-terminal","level_id":"foundations","unit_id":"u0-tooling","title":"Using the terminal to navigate a project","summary":"Open PowerShell, move through folders, and verify where you are.","estimated_minutes":25,"objectives":["Open PowerShell","Use cd and dir safely","Recognize a project path"],"prerequisites":["fnd-files-and-directories"],"body_path":"lessons/foundations/terminal.md","sequence":3},
-    {"id":"py-install-and-run","level_id":"python","unit_id":"u1-python","title":"Install and run Python on Windows","summary":"Verify Python, use the interpreter, and run your first .py file.","estimated_minutes":35,"objectives":["Verify a Python installation","Run a script from PowerShell","Read a basic error message"],"prerequisites":["fnd-terminal"],"body_path":"lessons/python/install-and-run.md","sequence":4},
-    {"id":"py-variables","level_id":"python","unit_id":"u1-python","title":"Variables: naming pieces of information","summary":"Store values clearly and use them to answer a small data question.","estimated_minutes":22,"objectives":["Create variables","Use strings and numbers","Explain meaningful names"],"prerequisites":["py-install-and-run"],"body_path":"lessons/python/variables.md","sequence":5},
-    {"id":"py-conditionals","level_id":"python","unit_id":"u1-python","title":"Conditionals: make a data rule explicit","summary":"Use if and else to classify values and explain the decision.","estimated_minutes":28,"objectives":["Compare values","Write if and else blocks","Explain a classification rule"],"prerequisites":["py-variables"],"body_path":"lessons/python/conditionals.md","sequence":6},
-    {"id":"py-loops","level_id":"python","unit_id":"u1-python","title":"Loops: repeat a calculation safely","summary":"Use a for loop to process a small sequence and check each result.","estimated_minutes":30,"objectives":["Iterate over a list","Accumulate a total","Avoid common loop mistakes"],"prerequisites":["py-conditionals"],"body_path":"lessons/python/loops.md","sequence":7},
-    {"id":"py-functions","level_id":"python","unit_id":"u1-python","title":"Functions: name a repeatable data task","summary":"Turn a small calculation into a reusable, testable function.","estimated_minutes":32,"objectives":["Define a function","Pass an argument","Return a calculated value"],"prerequisites":["py-loops"],"body_path":"lessons/python/functions.md","sequence":8},
-    {"id":"py-debugging","level_id":"python","unit_id":"u1-python","title":"Debugging: turn an error into the next check","summary":"Read syntax and logic failures, test a small change, and verify the result.","estimated_minutes":30,"objectives":["Read a traceback","Fix a syntax mistake","Check a corrected result"],"prerequisites":["py-functions"],"body_path":"lessons/python/debugging.md","sequence":9},
-    {"id":"vscode-first-project","level_id":"foundations","unit_id":"u0-tooling","title":"VS Code: create and run a first project","summary":"Open a folder, create a Python file, choose an interpreter, and run it.","estimated_minutes":35,"objectives":["Open a project folder","Create and save a Python file","Run it using the selected interpreter"],"prerequisites":["py-debugging"],"body_path":"lessons/foundations/vscode-first-project.md","sequence":10},
-    {"id":"git-first-repository","level_id":"foundations","unit_id":"u0-tooling","title":"Git: save a project history locally","summary":"Initialize a repository, inspect changes, and make a first commit.","estimated_minutes":35,"objectives":["Check that Git is installed","Create a local repository","Use status, add, and commit"],"prerequisites":["vscode-first-project"],"body_path":"lessons/foundations/git-first-repository.md","sequence":11},
-    {"id":"sql-select-and-filter","level_id":"sql","unit_id":"u6-sql-querying","title":"SQL: ask a focused question of a table","summary":"Use SELECT, WHERE, and ORDER BY in the Academy's isolated local SQL lab.","estimated_minutes":32,"objectives":["Select columns","Filter rows with WHERE","Order a result predictably"],"prerequisites":["git-first-repository"],"body_path":"lessons/sql/select-and-filter.md","sequence":12},
-    {"id":"math-rates-and-averages","level_id":"mathematics","unit_id":"u2-applied-math","title":"Math: rates, totals, and averages in data work","summary":"Calculate and interpret totals, rates, and averages without hiding the denominator.","estimated_minutes":35,"objectives":["Calculate a mean","Distinguish a count from a rate","State the denominator of a metric"],"prerequisites":["sql-select-and-filter"],"body_path":"lessons/mathematics/rates-and-averages.md","sequence":13},
-    {"id":"stats-variation-and-samples","level_id":"statistics","unit_id":"u3-statistical-reasoning","title":"Statistics: samples, variation, and careful claims","summary":"Use a sample to describe uncertainty without overstating a result.","estimated_minutes":38,"objectives":["Explain a sample and population","Describe variation","Separate an observation from a conclusion"],"prerequisites":["math-rates-and-averages"],"body_path":"lessons/statistics/variation-and-samples.md","sequence":14},
-    {"id":"analysis-cleaning-and-kpis","level_id":"analysis","unit_id":"u4-eda","title":"Analysis: clean a question before calculating a KPI","summary":"Turn a business question into a checkable metric using local data.","estimated_minutes":42,"objectives":["State a decision question","Identify data-quality checks","Calculate and qualify a KPI"],"prerequisites":["stats-variation-and-samples"],"body_path":"lessons/analysis/cleaning-and-kpis.md","sequence":15},
-    {"id":"viz-honest-chart-choice","level_id":"visualization","unit_id":"u5-charts","title":"Visualisation: choose a chart that answers the question","summary":"Match a chart to a comparison, trend, or distribution and avoid misleading framing.","estimated_minutes":38,"objectives":["Choose a chart for a question","Check axes and labels","Write one evidence-bound takeaway"],"prerequisites":["analysis-cleaning-and-kpis"],"body_path":"lessons/visualization/honest-chart-choice.md","sequence":16},
-    {"id":"sql-group-and-summarize","level_id":"sql","unit_id":"u6-sql-querying","title":"SQL: group rows into a defensible summary","summary":"Use GROUP BY, SUM, and COUNT to answer a small business question from local tables.","estimated_minutes":38,"objectives":["Aggregate rows with SUM and COUNT","Group by a category","Check what each result row represents"],"prerequisites":["viz-honest-chart-choice"],"body_path":"lessons/sql/group-and-summarize.md","sequence":17},
-    {"id":"sql-having-and-validate","level_id":"sql","unit_id":"u6-sql-querying","title":"SQL: filter and validate a grouped result","summary":"Use HAVING to filter groups and check whether a summary answers the stated question.","estimated_minutes":36,"objectives":["Distinguish WHERE from HAVING","Filter aggregate groups","Validate a summary against its business question"],"prerequisites":["sql-group-and-summarize"],"body_path":"lessons/sql/having-and-validate.md","sequence":18},
-    {"id":"sql-join-relational-tables","level_id":"sql","unit_id":"u6-sql-querying","title":"SQL: join related tables without losing the grain","summary":"Join customers, orders, and products to answer a relational business question and state what one row represents.","estimated_minutes":42,"objectives":["Identify primary and foreign-key relationships","Join tables with explicit keys","Check row grain after a join"],"prerequisites":["sql-having-and-validate"],"body_path":"lessons/sql/join-relational-tables.md","sequence":19},
-    {"id":"ml-frame-a-learning-problem","level_id":"machine-learning","unit_id":"u7-ml-workflow","title":"Machine learning: frame the prediction before choosing a model","summary":"Define a target, features, decision, split, and error costs before training anything.","estimated_minutes":42,"objectives":["Distinguish features and target","Choose regression or classification","Identify data leakage","Identify false positives and false negatives in a decision context"],"prerequisites":["sql-join-relational-tables"],"body_path":"lessons/ml/frame-a-learning-problem.md","sequence":20},
-    {"id":"ml-classical-model-choice","level_id":"classical-machine-learning","unit_id":"u8-algorithms","title":"Classical ML: choose a baseline for the problem","summary":"Match regression, classification, or clustering to a decision without treating an algorithm as magic.","estimated_minutes":40,"objectives":["Choose a task family","Describe a baseline","Name a model limitation"],"prerequisites":["ml-frame-a-learning-problem"],"body_path":"lessons/ml/classical-model-choice.md","sequence":21},
-    {"id":"ml-evaluate-with-errors","level_id":"machine-learning-evaluation","unit_id":"u9-metrics","title":"ML evaluation: inspect errors before trusting a score","summary":"Use a held-out set and error costs to evaluate a model honestly.","estimated_minutes":44,"objectives":["Explain train and test roles","Calculate accuracy","Interpret false positives and false negatives"],"prerequisites":["ml-classical-model-choice"],"body_path":"lessons/ml/evaluate-with-errors.md","sequence":22},
-    {"id":"stats-distributions-and-uncertainty","level_id":"statistics","unit_id":"u3-statistical-reasoning","title":"Statistics: distributions and uncertainty","summary":"Describe a distribution with centre, spread, shape, and a clear scope before making a comparison.","estimated_minutes":44,"objectives":["Describe centre and spread together","Recognise why distributions can differ despite equal averages","State the scope and uncertainty of a synthetic-data observation"],"prerequisites":["stats-variation-and-samples"],"body_path":"lessons/statistics/distributions-and-uncertainty.md","sequence":23},
-    {"id":"stats-confidence-intervals","level_id":"statistics","unit_id":"u3-statistical-reasoning","title":"Statistics: confidence intervals for an estimate","summary":"Build and explain an approximate interval without turning it into a guarantee about one future result.","estimated_minutes":48,"objectives":["Calculate an approximate interval from an estimate and standard error","Interpret an interval in the context of repeated sampling","Name assumptions and limits that an interval does not repair"],"prerequisites":["stats-distributions-and-uncertainty"],"body_path":"lessons/statistics/confidence-intervals.md","sequence":24},
-    {"id":"stats-hypothesis-tests-and-experiments","level_id":"statistics","unit_id":"u3-statistical-reasoning","title":"Statistics: hypothesis tests and fair experiments","summary":"Plan a comparison, interpret a p-value cautiously, and distinguish randomized evidence from a causal claim the data cannot support.","estimated_minutes":52,"objectives":["Write a null and alternative hypothesis","Interpret a p-value as evidence under a model rather than a probability of a hypothesis","Identify the role and limits of random assignment in an experiment"],"prerequisites":["stats-confidence-intervals"],"body_path":"lessons/statistics/hypothesis-tests-and-experiments.md","sequence":25}
-    ,{"id":"sql-null-and-missing","level_id":"sql","unit_id":"u6-sql-querying","title":"SQL: NULL and missing matches","summary":"Preserve unmatched rows and distinguish missing values from zero.","estimated_minutes":40,"objectives":["Use IS NULL correctly","Keep unmatched rows with LEFT JOIN","Count matched rows including zero"],"prerequisites":["sql-join-relational-tables"],"body_path":"lessons/sql/null-and-missing.md","sequence":26}
-    ,{"id":"sql-ctes-and-query-stages","level_id":"sql","unit_id":"u6-sql-querying","title":"SQL: CTEs and checkable query stages","summary":"Separate line calculations from grouped summaries and reconcile totals.","estimated_minutes":45,"objectives":["Define a CTE","Check grain at each stage","Reconcile grouped revenue totals"],"prerequisites":["sql-null-and-missing"],"body_path":"lessons/sql/ctes-and-query-stages.md","sequence":27}
-    ,{"id":"sql-window-functions","level_id":"sql","unit_id":"u6-sql-querying","title":"SQL: window functions without collapsing rows","summary":"Number grouped records and calculate ordered running totals.","estimated_minutes":50,"objectives":["Partition row numbering","Specify a running-total frame","Distinguish window ordering from display ordering"],"prerequisites":["sql-ctes-and-query-stages"],"body_path":"lessons/sql/window-functions.md","sequence":28}
-    ,{"id":"ml-splits-and-leakage","level_id":"machine-learning-evaluation","unit_id":"u9-metrics","title":"ML evaluation: split data and prevent leakage","summary":"Separate fitting evidence from evaluation evidence and identify information that arrives too late.","estimated_minutes":48,"objectives":["Assign training, validation, and test roles","Identify target leakage","Choose a split rule that fits the prediction moment"],"prerequisites":["ml-evaluate-with-errors"],"body_path":"lessons/ml/splits-and-leakage.md","sequence":29}
-    ,{"id":"ml-confusion-matrix-and-thresholds","level_id":"machine-learning-evaluation","unit_id":"u9-metrics","title":"ML evaluation: confusion matrices and thresholds","summary":"Calculate error metrics and connect threshold choices to people, capacity, and harm.","estimated_minutes":50,"objectives":["Calculate accuracy and recall from a confusion matrix","Explain threshold trade-offs","State a human-review boundary"],"prerequisites":["ml-splits-and-leakage"],"body_path":"lessons/ml/confusion-matrix-and-thresholds.md","sequence":30}
-    ,{"id":"ml-reproducible-evaluation","level_id":"machine-learning-evaluation","unit_id":"u9-metrics","title":"ML evaluation: record a reproducible result","summary":"Document dataset version, split, baseline, metrics, and limits so another person can inspect an evaluation.","estimated_minutes":46,"objectives":["Record a reproducible evaluation","Compare a result with a baseline","Separate reproducibility from deployment readiness"],"prerequisites":["ml-confusion-matrix-and-thresholds"],"body_path":"lessons/ml/reproducible-evaluation.md","sequence":31}
-    ,{"id":"ts-ordered-observations","level_id":"time-series","unit_id":"u11-forecasting","title":"Time series: respect order and seasonality","summary":"Read ordered observations, define the time grain, and avoid shuffling away the prediction task.","estimated_minutes":44,"objectives":["Identify time grain and gaps","Describe trend and seasonality carefully","Choose an order-aware split"],"prerequisites":["ml-reproducible-evaluation"],"body_path":"lessons/time-series/ordered-observations.md","sequence":32}
-    ,{"id":"ts-baseline-forecast","level_id":"time-series","unit_id":"u11-forecasting","title":"Time series: build and evaluate a baseline forecast","summary":"Use a last-value or seasonal-naive baseline and compare it with a documented error measure.","estimated_minutes":48,"objectives":["Define a forecast horizon","Build a transparent baseline","Compare forecast errors without future leakage"],"prerequisites":["ts-ordered-observations"],"body_path":"lessons/time-series/baseline-forecast.md","sequence":33}
-    ,{"id":"mle-feature-contracts","level_id":"ml-engineering","unit_id":"u10-pipelines","title":"ML engineering: define feature contracts","summary":"Define input meaning, units, missingness, and prediction cutoffs before validating values.","estimated_minutes":40,"objectives":["Write a feature contract","Validate range and missingness","Distinguish numerical validation from timing evidence"],"prerequisites":["ml-reproducible-evaluation"],"body_path":"lessons/ml-engineering/feature-contracts.md","sequence":34}
-    ,{"id":"mle-repeatable-pipelines","level_id":"ml-engineering","unit_id":"u10-pipelines","title":"ML engineering: fit and repeat a pipeline","summary":"Separate training-time fitting from prediction-time application and investigate changed reruns.","estimated_minutes":45,"objectives":["Separate fitting and application","Reuse preparation parameters","Diagnose inconsistent reruns"],"prerequisites":["mle-feature-contracts"],"body_path":"lessons/ml-engineering/repeatable-pipelines.md","sequence":35}
-    ,{"id":"mle-model-comparison-records","level_id":"ml-engineering","unit_id":"u10-pipelines","title":"ML engineering: compare and record experiments","summary":"Compare candidates against a shared baseline and preserve the selection evidence.","estimated_minutes":45,"objectives":["Calculate comparable validation errors","Write an experiment decision record","Keep final-test evidence separate from tuning"],"prerequisites":["mle-repeatable-pipelines"],"body_path":"lessons/ml-engineering/model-comparison-records.md","sequence":36}
-    ,{"id":"nlp-text-representation","level_id":"nlp","unit_id":"u12-text","title":"NLP: represent text and preserve its boundaries","summary":"Use transparent text representations while preserving source, meaning, and review boundaries.","estimated_minutes":45,"objectives":["Describe a text representation","Count supplied tokens","Document text-data boundaries"],"prerequisites":["mle-model-comparison-records"],"body_path":"lessons/nlp/text-representation-and-boundaries.md","sequence":37}
-    ,{"id":"nlp-token-signals","level_id":"nlp","unit_id":"u12-text","title":"NLP: inspect transparent token signals","summary":"Build a visible token rule, expose overlaps, and route unfamiliar text for review.","estimated_minutes":42,"objectives":["Build a token signal","Explain rule priority","Preserve a human review path"],"prerequisites":["nlp-text-representation"],"body_path":"lessons/nlp/token-signals-and-review.md","sequence":38}
-    ,{"id":"nlp-error-analysis","level_id":"nlp","unit_id":"u12-text","title":"NLP: inspect text errors with review","summary":"Break down text-rule errors, inspect representative cases, and record safe changes.","estimated_minutes":45,"objectives":["Calculate false-positive and false-negative counts","Plan representative error review","Document a bounded rule change"],"prerequisites":["nlp-token-signals"],"body_path":"lessons/nlp/error-analysis-and-review.md","sequence":39}
-    ,{"id":"dl-neural-units-and-baselines","level_id":"deep-learning","unit_id":"u13-neural","title":"Deep learning: neural units and honest baselines","summary":"Calculate a transparent neural unit and plan a valid small experiment.","estimated_minutes":45,"objectives":["Calculate a weighted score","Explain feature order","Compare a neural model with a baseline"],"prerequisites":["nlp-error-analysis"],"body_path":"lessons/deep-learning/neural-units-and-baselines.md","sequence":40}
-    ,{"id":"dl-activations-and-output-boundaries","level_id":"deep-learning","unit_id":"u13-neural","title":"Deep learning: activations and output boundaries","summary":"Apply a differentiable-style activation and distinguish scores, probabilities, and decisions.","estimated_minutes":42,"objectives":["Calculate ReLU","Explain output interpretation","Plan an output review boundary"],"prerequisites":["dl-neural-units-and-baselines"],"body_path":"lessons/deep-learning/activations-and-output-boundaries.md","sequence":41}
-    ,{"id":"dl-loss-validation-overfitting","level_id":"deep-learning","unit_id":"u13-neural","title":"Deep learning: loss, validation, and overfitting","summary":"Measure a defined loss, compare training with validation, and protect final-test evidence.","estimated_minutes":46,"objectives":["Calculate mean absolute error","Identify possible overfitting evidence","Separate validation from final testing"],"prerequisites":["dl-activations-and-output-boundaries"],"body_path":"lessons/deep-learning/loss-validation-and-overfitting.md","sequence":42}
-    ,{"id":"ai-embeddings-and-retrieval-boundaries","level_id":"ai-modern-ml","unit_id":"u14-llms","title":"AI: embeddings and retrieval boundaries","summary":"Compare simple representations while keeping source, privacy, and relevance checks visible.","estimated_minutes":45,"objectives":["Calculate a dot-product score","Describe retrieval boundaries","Separate retrieval from correctness"],"prerequisites":["dl-loss-validation-overfitting"],"body_path":"lessons/modern-ai/embeddings-and-retrieval-boundaries.md","sequence":43}
-    ,{"id":"ai-retrieval-pipeline-and-citations","level_id":"ai-modern-ml","unit_id":"u14-llms","title":"AI: retrieval pipelines and citations","summary":"Rank permitted candidates transparently, expose sources, and handle no-match cases safely.","estimated_minutes":45,"objectives":["Apply a deterministic ranking rule","Explain retrieval citations","Define a no-result boundary"],"prerequisites":["ai-embeddings-and-retrieval-boundaries"],"body_path":"lessons/modern-ai/retrieval-pipeline-and-citations.md","sequence":44}
-    ,{"id":"ai-retrieval-evaluation-and-safety","level_id":"ai-modern-ml","unit_id":"u14-llms","title":"AI: retrieval evaluation and safety","summary":"Measure relevant-source coverage and route unsupported or sensitive results safely.","estimated_minutes":46,"objectives":["Calculate retrieval coverage","Separate retrieval from answer support","Define no-result and review routes"],"prerequisites":["ai-retrieval-pipeline-and-citations"],"body_path":"lessons/modern-ai/retrieval-evaluation-and-safety.md","sequence":45}
-    ,{"id":"eng-data-contracts-and-row-validation","level_id":"engineering","unit_id":"u15-etl","title":"Data engineering: contracts and row validation","summary":"Define pipeline expectations, count rejected records, and preserve run lineage.","estimated_minutes":45,"objectives":["Define a data contract","Validate supplied rows","Record lineage and failure evidence"],"prerequisites":["ai-retrieval-evaluation-and-safety"],"body_path":"lessons/engineering/data-contracts-and-row-validation.md","sequence":46}
-    ,{"id":"eng-pipeline-stage-reconciliation","level_id":"engineering","unit_id":"u15-etl","title":"Data engineering: reconcile pipeline stages","summary":"Account for accepted and rejected rows before trusting a pipeline output.","estimated_minutes":42,"objectives":["Check a count invariant","Record rejection reasons","Investigate stage mismatches"],"prerequisites":["eng-data-contracts-and-row-validation"],"body_path":"lessons/engineering/pipeline-stage-reconciliation.md","sequence":47}
-    ,{"id":"eng-provenance-manifests-and-reruns","level_id":"engineering","unit_id":"u15-etl","title":"Data engineering: provenance manifests and reruns","summary":"Record source, rules, counts, output, and limitations so pipeline runs can be explained.","estimated_minutes":45,"objectives":["Create a run manifest","Explain versioned reruns","Distinguish provenance from proof"],"prerequisites":["eng-pipeline-stage-reconciliation"],"body_path":"lessons/engineering/provenance-manifests-and-reruns.md","sequence":48}
-    ,{"id":"mlops-release-contracts-and-monitoring","level_id":"mlops","unit_id":"u16-serving","title":"MLOps: release contracts and monitoring signals","summary":"Record release evidence and investigate monitoring signals with accountable response rules.","estimated_minutes":45,"objectives":["Define a release contract","Interpret a monitoring signal","Plan a pause and rollback path"],"prerequisites":["eng-provenance-manifests-and-reruns"],"body_path":"lessons/mlops/release-contracts-and-monitoring-signals.md","sequence":49}
-    ,{"id":"mlops-rollback-and-incident-records","level_id":"mlops","unit_id":"u16-serving","title":"MLOps: rollback and incident records","summary":"Record accountable rollback decisions, preserve evidence, and investigate without premature conclusions.","estimated_minutes":43,"objectives":["Check a rollback record","Write an incident observation","Explain rollback limits"],"prerequisites":["mlops-release-contracts-and-monitoring"],"body_path":"lessons/mlops/rollback-and-incident-records.md","sequence":50}
-    ,{"id":"pro-decision-ready-problem-framing","level_id":"professional","unit_id":"u17-consulting","title":"Professional practice: frame a decision-ready problem","summary":"Connect a stakeholder decision to evidence, constraints, uncertainty, and accountable next steps.","estimated_minutes":45,"objectives":["Write a decision frame","Separate evidence and interpretation","State a recommendation boundary"],"prerequisites":["mlops-rollback-and-incident-records"],"body_path":"lessons/professional/decision-ready-problem-framing.md","sequence":51}
-    ,{"id":"pro-evidence-readiness-and-decision-briefs","level_id":"professional","unit_id":"u17-consulting","title":"Professional practice: evidence readiness and decision briefs","summary":"Reconcile evidence, expose assumptions, and write a bounded decision brief.","estimated_minutes":45,"objectives":["Check evidence readiness","Structure a decision brief","State risks and next measurement"],"prerequisites":["pro-decision-ready-problem-framing"],"body_path":"lessons/professional/evidence-readiness-and-decision-briefs.md","sequence":52}
-    ,{"id":"pro-ethical-review-and-communication","level_id":"professional","unit_id":"u17-consulting","title":"Professional practice: ethical review and communication","summary":"Review affected people, correction paths, limitations, and accountable decision boundaries.","estimated_minutes":45,"objectives":["Check a review record","State ethical communication limits","Plan an escalation path"],"prerequisites":["pro-evidence-readiness-and-decision-briefs"],"body_path":"lessons/professional/ethical-review-and-communication.md","sequence":53}
-    ,{"id":"portfolio-evidence-inventory","level_id":"portfolio","unit_id":"u18-capstone","title":"Portfolio: inventory honest evidence","summary":"Prepare a local project evidence bundle without overstating scope, review, or credentials.","estimated_minutes":42,"objectives":["Inventory portfolio evidence","Match claims to artifacts","State sharing boundaries"],"prerequisites":["pro-ethical-review-and-communication"],"body_path":"lessons/portfolio/evidence-inventory.md","sequence":54}
-    ,{"id":"portfolio-case-study-and-readme","level_id":"portfolio","unit_id":"u18-capstone","title":"Portfolio: write an inspectable local case study","summary":"Document a local project so its question, evidence, limits, and sharing boundary can be inspected.","estimated_minutes":45,"objectives":["Write an evidence-matched README","Draft a bounded case study","Check sharing boundaries"],"prerequisites":["portfolio-evidence-inventory"],"body_path":"lessons/portfolio/case-study-and-readme.md","sequence":55}
-    ,{"id":"portfolio-review-and-interview-evidence","level_id":"portfolio","unit_id":"u18-capstone","title":"Portfolio: prepare review and interview evidence","summary":"Explain local project evidence clearly while distinguishing artifacts, self-attestation, and external approval.","estimated_minutes":42,"objectives":["Prepare an evidence walkthrough","State verification boundaries","Discuss limitations honestly"],"prerequisites":["portfolio-case-study-and-readme"],"body_path":"lessons/portfolio/review-and-interview-evidence.md","sequence":56}
-    ,{"id":"analysis-load-and-profile-local-csv","level_id":"analysis","unit_id":"u4-eda","title":"Analysis: load and profile a local CSV","summary":"Inspect a local CSV's columns, row grain, and supplied values before calculating a metric.","estimated_minutes":42,"objectives":["Identify row grain","Profile local CSV fields","State dataset boundaries"],"prerequisites":["analysis-cleaning-and-kpis"],"body_path":"lessons/analysis/load-and-profile-local-csv.md","sequence":57}
-    ,{"id":"analysis-cleaning-log-and-missingness","level_id":"analysis","unit_id":"u4-eda","title":"Analysis: clean data with a visible decision log","summary":"Check missingness and record reproducible treatment decisions without silently changing source data.","estimated_minutes":45,"objectives":["Check missing values","Write a transform log","State cleaning limits"],"prerequisites":["analysis-load-and-profile-local-csv"],"body_path":"lessons/analysis/cleaning-log-and-missingness.md","sequence":58}
-    ,{"id":"analysis-grouped-metrics-and-evidence-brief","level_id":"analysis","unit_id":"u4-eda","title":"Analysis: grouped metrics and an evidence-bound brief","summary":"Reconcile grouped totals and communicate an observation, limitation, and next question.","estimated_minutes":45,"objectives":["Reconcile grouped metrics","Write an evidence brief","Separate observation from explanation"],"prerequisites":["analysis-cleaning-log-and-missingness"],"body_path":"lessons/analysis/grouped-metrics-and-evidence-brief.md","sequence":59}
+    {
+      "id": "fnd-files-and-directories",
+      "level_id": "foundations",
+      "unit_id": "u0-tooling",
+      "title": "Files, folders, and datasets",
+      "summary": "Learn how a local data project is organized before writing code.",
+      "estimated_minutes": 18,
+      "objectives": [
+        "Explain files and directories",
+        "Identify a CSV file",
+        "Create a predictable project structure"
+      ],
+      "prerequisites": [],
+      "body_path": "lessons/foundations/files-and-directories.md",
+      "sequence": 1
+    },
+    {
+      "id": "fnd-data-formats",
+      "level_id": "foundations",
+      "unit_id": "u0-tooling",
+      "title": "CSV and JSON: two useful data formats",
+      "summary": "Recognize the trade-offs between tabular and structured data.",
+      "estimated_minutes": 20,
+      "objectives": [
+        "Read the shape of a CSV",
+        "Explain JSON objects and arrays",
+        "Choose a suitable format"
+      ],
+      "prerequisites": [
+        "fnd-files-and-directories"
+      ],
+      "body_path": "lessons/foundations/data-formats.md",
+      "sequence": 2
+    },
+    {
+      "id": "fnd-terminal",
+      "level_id": "foundations",
+      "unit_id": "u0-tooling",
+      "title": "Using the terminal to navigate a project",
+      "summary": "Open PowerShell, move through folders, and verify where you are.",
+      "estimated_minutes": 25,
+      "objectives": [
+        "Open PowerShell",
+        "Use cd and dir safely",
+        "Recognize a project path"
+      ],
+      "prerequisites": [
+        "fnd-files-and-directories"
+      ],
+      "body_path": "lessons/foundations/terminal.md",
+      "sequence": 3
+    },
+    {
+      "id": "py-install-and-run",
+      "level_id": "python",
+      "unit_id": "u1-python",
+      "title": "Install and run Python on Windows",
+      "summary": "Verify Python, use the interpreter, and run your first .py file.",
+      "estimated_minutes": 35,
+      "objectives": [
+        "Verify a Python installation",
+        "Run a script from PowerShell",
+        "Read a basic error message"
+      ],
+      "prerequisites": [
+        "fnd-terminal"
+      ],
+      "body_path": "lessons/python/install-and-run.md",
+      "sequence": 4
+    },
+    {
+      "id": "py-variables",
+      "level_id": "python",
+      "unit_id": "u1-python",
+      "title": "Variables: naming pieces of information",
+      "summary": "Store values clearly and use them to answer a small data question.",
+      "estimated_minutes": 22,
+      "objectives": [
+        "Create variables",
+        "Use strings and numbers",
+        "Explain meaningful names"
+      ],
+      "prerequisites": [
+        "py-install-and-run"
+      ],
+      "body_path": "lessons/python/variables.md",
+      "sequence": 5
+    },
+    {
+      "id": "py-conditionals",
+      "level_id": "python",
+      "unit_id": "u1-python",
+      "title": "Conditionals: make a data rule explicit",
+      "summary": "Use if and else to classify values and explain the decision.",
+      "estimated_minutes": 28,
+      "objectives": [
+        "Compare values",
+        "Write if and else blocks",
+        "Explain a classification rule"
+      ],
+      "prerequisites": [
+        "py-variables"
+      ],
+      "body_path": "lessons/python/conditionals.md",
+      "sequence": 6
+    },
+    {
+      "id": "py-loops",
+      "level_id": "python",
+      "unit_id": "u1-python",
+      "title": "Loops: repeat a calculation safely",
+      "summary": "Use a for loop to process a small sequence and check each result.",
+      "estimated_minutes": 30,
+      "objectives": [
+        "Iterate over a list",
+        "Accumulate a total",
+        "Avoid common loop mistakes"
+      ],
+      "prerequisites": [
+        "py-conditionals"
+      ],
+      "body_path": "lessons/python/loops.md",
+      "sequence": 7
+    },
+    {
+      "id": "py-functions",
+      "level_id": "python",
+      "unit_id": "u1-python",
+      "title": "Functions: name a repeatable data task",
+      "summary": "Turn a small calculation into a reusable, testable function.",
+      "estimated_minutes": 32,
+      "objectives": [
+        "Define a function",
+        "Pass an argument",
+        "Return a calculated value"
+      ],
+      "prerequisites": [
+        "py-loops"
+      ],
+      "body_path": "lessons/python/functions.md",
+      "sequence": 8
+    },
+    {
+      "id": "py-debugging",
+      "level_id": "python",
+      "unit_id": "u1-python",
+      "title": "Debugging: turn an error into the next check",
+      "summary": "Read syntax and logic failures, test a small change, and verify the result.",
+      "estimated_minutes": 30,
+      "objectives": [
+        "Read a traceback",
+        "Fix a syntax mistake",
+        "Check a corrected result"
+      ],
+      "prerequisites": [
+        "py-functions"
+      ],
+      "body_path": "lessons/python/debugging.md",
+      "sequence": 9
+    },
+    {
+      "id": "vscode-first-project",
+      "level_id": "foundations",
+      "unit_id": "u0-tooling",
+      "title": "VS Code: create and run a first project",
+      "summary": "Open a folder, create a Python file, choose an interpreter, and run it.",
+      "estimated_minutes": 35,
+      "objectives": [
+        "Open a project folder",
+        "Create and save a Python file",
+        "Run it using the selected interpreter"
+      ],
+      "prerequisites": [
+        "py-debugging"
+      ],
+      "body_path": "lessons/foundations/vscode-first-project.md",
+      "sequence": 10
+    },
+    {
+      "id": "git-first-repository",
+      "level_id": "foundations",
+      "unit_id": "u0-tooling",
+      "title": "Git: save a project history locally",
+      "summary": "Initialize a repository, inspect changes, and make a first commit.",
+      "estimated_minutes": 35,
+      "objectives": [
+        "Check that Git is installed",
+        "Create a local repository",
+        "Use status, add, and commit"
+      ],
+      "prerequisites": [
+        "vscode-first-project"
+      ],
+      "body_path": "lessons/foundations/git-first-repository.md",
+      "sequence": 11
+    },
+    {
+      "id": "sql-select-and-filter",
+      "level_id": "sql",
+      "unit_id": "u6-sql-querying",
+      "title": "SQL: ask a focused question of a table",
+      "summary": "Use SELECT, WHERE, and ORDER BY in the Academy's isolated local SQL lab.",
+      "estimated_minutes": 32,
+      "objectives": [
+        "Select columns",
+        "Filter rows with WHERE",
+        "Order a result predictably"
+      ],
+      "prerequisites": [
+        "fnd-data-formats"
+      ],
+      "body_path": "lessons/sql/select-and-filter.md",
+      "sequence": 12
+    },
+    {
+      "id": "math-rates-and-averages",
+      "level_id": "mathematics",
+      "unit_id": "u2-applied-math",
+      "title": "Math: rates, totals, and averages in data work",
+      "summary": "Calculate and interpret totals, rates, and averages without hiding the denominator.",
+      "estimated_minutes": 35,
+      "objectives": [
+        "Calculate a mean",
+        "Distinguish a count from a rate",
+        "State the denominator of a metric"
+      ],
+      "prerequisites": [
+        "fnd-data-formats"
+      ],
+      "body_path": "lessons/mathematics/rates-and-averages.md",
+      "sequence": 13
+    },
+    {
+      "id": "stats-variation-and-samples",
+      "level_id": "statistics",
+      "unit_id": "u3-statistical-reasoning",
+      "title": "Statistics: samples, variation, and careful claims",
+      "summary": "Use a sample to describe uncertainty without overstating a result.",
+      "estimated_minutes": 38,
+      "objectives": [
+        "Explain a sample and population",
+        "Describe variation",
+        "Separate an observation from a conclusion"
+      ],
+      "prerequisites": [
+        "math-rates-and-averages"
+      ],
+      "body_path": "lessons/statistics/variation-and-samples.md",
+      "sequence": 14
+    },
+    {
+      "id": "analysis-cleaning-and-kpis",
+      "level_id": "analysis",
+      "unit_id": "u4-eda",
+      "title": "Analysis: clean a question before calculating a KPI",
+      "summary": "Turn a business question into a checkable metric using local data.",
+      "estimated_minutes": 42,
+      "objectives": [
+        "State a decision question",
+        "Identify data-quality checks",
+        "Calculate and qualify a KPI"
+      ],
+      "prerequisites": [
+        "stats-variation-and-samples"
+      ],
+      "body_path": "lessons/analysis/cleaning-and-kpis.md",
+      "sequence": 15
+    },
+    {
+      "id": "viz-honest-chart-choice",
+      "level_id": "visualization",
+      "unit_id": "u5-charts",
+      "title": "Visualisation: choose a chart that answers the question",
+      "summary": "Match a chart to a comparison, trend, or distribution and avoid misleading framing.",
+      "estimated_minutes": 38,
+      "objectives": [
+        "Choose a chart for a question",
+        "Check axes and labels",
+        "Write one evidence-bound takeaway"
+      ],
+      "prerequisites": [
+        "analysis-cleaning-and-kpis"
+      ],
+      "body_path": "lessons/visualization/honest-chart-choice.md",
+      "sequence": 16
+    },
+    {
+      "id": "sql-group-and-summarize",
+      "level_id": "sql",
+      "unit_id": "u6-sql-querying",
+      "title": "SQL: group rows into a defensible summary",
+      "summary": "Use GROUP BY, SUM, and COUNT to answer a small business question from local tables.",
+      "estimated_minutes": 38,
+      "objectives": [
+        "Aggregate rows with SUM and COUNT",
+        "Group by a category",
+        "Check what each result row represents"
+      ],
+      "prerequisites": [
+        "sql-select-and-filter"
+      ],
+      "body_path": "lessons/sql/group-and-summarize.md",
+      "sequence": 17
+    },
+    {
+      "id": "sql-having-and-validate",
+      "level_id": "sql",
+      "unit_id": "u6-sql-querying",
+      "title": "SQL: filter and validate a grouped result",
+      "summary": "Use HAVING to filter groups and check whether a summary answers the stated question.",
+      "estimated_minutes": 36,
+      "objectives": [
+        "Distinguish WHERE from HAVING",
+        "Filter aggregate groups",
+        "Validate a summary against its business question"
+      ],
+      "prerequisites": [
+        "sql-group-and-summarize"
+      ],
+      "body_path": "lessons/sql/having-and-validate.md",
+      "sequence": 18
+    },
+    {
+      "id": "sql-join-relational-tables",
+      "level_id": "sql",
+      "unit_id": "u6-sql-querying",
+      "title": "SQL: join related tables without losing the grain",
+      "summary": "Join customers, orders, and products to answer a relational business question and state what one row represents.",
+      "estimated_minutes": 42,
+      "objectives": [
+        "Identify primary and foreign-key relationships",
+        "Join tables with explicit keys",
+        "Check row grain after a join"
+      ],
+      "prerequisites": [
+        "sql-having-and-validate"
+      ],
+      "body_path": "lessons/sql/join-relational-tables.md",
+      "sequence": 19
+    },
+    {
+      "id": "ml-frame-a-learning-problem",
+      "level_id": "machine-learning",
+      "unit_id": "u7-ml-workflow",
+      "title": "Machine learning: frame the prediction before choosing a model",
+      "summary": "Define a target, features, decision, split, and error costs before training anything.",
+      "estimated_minutes": 42,
+      "objectives": [
+        "Distinguish features and target",
+        "Choose regression or classification",
+        "Identify data leakage",
+        "Identify false positives and false negatives in a decision context"
+      ],
+      "prerequisites": [
+        "py-debugging",
+        "stats-variation-and-samples"
+      ],
+      "body_path": "lessons/ml/frame-a-learning-problem.md",
+      "sequence": 20
+    },
+    {
+      "id": "ml-classical-model-choice",
+      "level_id": "classical-machine-learning",
+      "unit_id": "u8-algorithms",
+      "title": "Classical ML: choose a baseline for the problem",
+      "summary": "Match regression, classification, or clustering to a decision without treating an algorithm as magic.",
+      "estimated_minutes": 40,
+      "objectives": [
+        "Choose a task family",
+        "Describe a baseline",
+        "Name a model limitation"
+      ],
+      "prerequisites": [
+        "ml-frame-a-learning-problem"
+      ],
+      "body_path": "lessons/ml/classical-model-choice.md",
+      "sequence": 21
+    },
+    {
+      "id": "ml-evaluate-with-errors",
+      "level_id": "machine-learning-evaluation",
+      "unit_id": "u9-metrics",
+      "title": "ML evaluation: inspect errors before trusting a score",
+      "summary": "Use a held-out set and error costs to evaluate a model honestly.",
+      "estimated_minutes": 44,
+      "objectives": [
+        "Explain train and test roles",
+        "Calculate accuracy",
+        "Interpret false positives and false negatives"
+      ],
+      "prerequisites": [
+        "ml-classical-model-choice"
+      ],
+      "body_path": "lessons/ml/evaluate-with-errors.md",
+      "sequence": 22
+    },
+    {
+      "id": "stats-distributions-and-uncertainty",
+      "level_id": "statistics",
+      "unit_id": "u3-statistical-reasoning",
+      "title": "Statistics: distributions and uncertainty",
+      "summary": "Describe a distribution with centre, spread, shape, and a clear scope before making a comparison.",
+      "estimated_minutes": 44,
+      "objectives": [
+        "Describe centre and spread together",
+        "Recognise why distributions can differ despite equal averages",
+        "State the scope and uncertainty of a synthetic-data observation"
+      ],
+      "prerequisites": [
+        "stats-variation-and-samples"
+      ],
+      "body_path": "lessons/statistics/distributions-and-uncertainty.md",
+      "sequence": 23
+    },
+    {
+      "id": "stats-confidence-intervals",
+      "level_id": "statistics",
+      "unit_id": "u3-statistical-reasoning",
+      "title": "Statistics: confidence intervals for an estimate",
+      "summary": "Build and explain an approximate interval without turning it into a guarantee about one future result.",
+      "estimated_minutes": 48,
+      "objectives": [
+        "Calculate an approximate interval from an estimate and standard error",
+        "Interpret an interval in the context of repeated sampling",
+        "Name assumptions and limits that an interval does not repair"
+      ],
+      "prerequisites": [
+        "stats-distributions-and-uncertainty"
+      ],
+      "body_path": "lessons/statistics/confidence-intervals.md",
+      "sequence": 24
+    },
+    {
+      "id": "stats-hypothesis-tests-and-experiments",
+      "level_id": "statistics",
+      "unit_id": "u3-statistical-reasoning",
+      "title": "Statistics: hypothesis tests and fair experiments",
+      "summary": "Plan a comparison, interpret a p-value cautiously, and distinguish randomized evidence from a causal claim the data cannot support.",
+      "estimated_minutes": 52,
+      "objectives": [
+        "Write a null and alternative hypothesis",
+        "Interpret a p-value as evidence under a model rather than a probability of a hypothesis",
+        "Identify the role and limits of random assignment in an experiment"
+      ],
+      "prerequisites": [
+        "stats-confidence-intervals"
+      ],
+      "body_path": "lessons/statistics/hypothesis-tests-and-experiments.md",
+      "sequence": 25
+    },
+    {
+      "id": "sql-null-and-missing",
+      "level_id": "sql",
+      "unit_id": "u6-sql-querying",
+      "title": "SQL: NULL and missing matches",
+      "summary": "Preserve unmatched rows and distinguish missing values from zero.",
+      "estimated_minutes": 40,
+      "objectives": [
+        "Use IS NULL correctly",
+        "Keep unmatched rows with LEFT JOIN",
+        "Count matched rows including zero"
+      ],
+      "prerequisites": [
+        "sql-join-relational-tables"
+      ],
+      "body_path": "lessons/sql/null-and-missing.md",
+      "sequence": 26
+    },
+    {
+      "id": "sql-ctes-and-query-stages",
+      "level_id": "sql",
+      "unit_id": "u6-sql-querying",
+      "title": "SQL: CTEs and checkable query stages",
+      "summary": "Separate line calculations from grouped summaries and reconcile totals.",
+      "estimated_minutes": 45,
+      "objectives": [
+        "Define a CTE",
+        "Check grain at each stage",
+        "Reconcile grouped revenue totals"
+      ],
+      "prerequisites": [
+        "sql-null-and-missing"
+      ],
+      "body_path": "lessons/sql/ctes-and-query-stages.md",
+      "sequence": 27
+    },
+    {
+      "id": "sql-window-functions",
+      "level_id": "sql",
+      "unit_id": "u6-sql-querying",
+      "title": "SQL: window functions without collapsing rows",
+      "summary": "Number grouped records and calculate ordered running totals.",
+      "estimated_minutes": 50,
+      "objectives": [
+        "Partition row numbering",
+        "Specify a running-total frame",
+        "Distinguish window ordering from display ordering"
+      ],
+      "prerequisites": [
+        "sql-ctes-and-query-stages"
+      ],
+      "body_path": "lessons/sql/window-functions.md",
+      "sequence": 28
+    },
+    {
+      "id": "ml-splits-and-leakage",
+      "level_id": "machine-learning-evaluation",
+      "unit_id": "u9-metrics",
+      "title": "ML evaluation: split data and prevent leakage",
+      "summary": "Separate fitting evidence from evaluation evidence and identify information that arrives too late.",
+      "estimated_minutes": 48,
+      "objectives": [
+        "Assign training, validation, and test roles",
+        "Identify target leakage",
+        "Choose a split rule that fits the prediction moment"
+      ],
+      "prerequisites": [
+        "ml-evaluate-with-errors"
+      ],
+      "body_path": "lessons/ml/splits-and-leakage.md",
+      "sequence": 29
+    },
+    {
+      "id": "ml-confusion-matrix-and-thresholds",
+      "level_id": "machine-learning-evaluation",
+      "unit_id": "u9-metrics",
+      "title": "ML evaluation: confusion matrices and thresholds",
+      "summary": "Calculate error metrics and connect threshold choices to people, capacity, and harm.",
+      "estimated_minutes": 50,
+      "objectives": [
+        "Calculate accuracy and recall from a confusion matrix",
+        "Explain threshold trade-offs",
+        "State a human-review boundary"
+      ],
+      "prerequisites": [
+        "ml-splits-and-leakage"
+      ],
+      "body_path": "lessons/ml/confusion-matrix-and-thresholds.md",
+      "sequence": 30
+    },
+    {
+      "id": "ml-reproducible-evaluation",
+      "level_id": "machine-learning-evaluation",
+      "unit_id": "u9-metrics",
+      "title": "ML evaluation: record a reproducible result",
+      "summary": "Document dataset version, split, baseline, metrics, and limits so another person can inspect an evaluation.",
+      "estimated_minutes": 46,
+      "objectives": [
+        "Record a reproducible evaluation",
+        "Compare a result with a baseline",
+        "Separate reproducibility from deployment readiness"
+      ],
+      "prerequisites": [
+        "ml-confusion-matrix-and-thresholds"
+      ],
+      "body_path": "lessons/ml/reproducible-evaluation.md",
+      "sequence": 31
+    },
+    {
+      "id": "ts-ordered-observations",
+      "level_id": "time-series",
+      "unit_id": "u11-forecasting",
+      "title": "Time series: respect order and seasonality",
+      "summary": "Read ordered observations, define the time grain, and avoid shuffling away the prediction task.",
+      "estimated_minutes": 44,
+      "objectives": [
+        "Identify time grain and gaps",
+        "Describe trend and seasonality carefully",
+        "Choose an order-aware split"
+      ],
+      "prerequisites": [
+        "ml-reproducible-evaluation"
+      ],
+      "body_path": "lessons/time-series/ordered-observations.md",
+      "sequence": 32
+    },
+    {
+      "id": "ts-baseline-forecast",
+      "level_id": "time-series",
+      "unit_id": "u11-forecasting",
+      "title": "Time series: build and evaluate a baseline forecast",
+      "summary": "Use a last-value or seasonal-naive baseline and compare it with a documented error measure.",
+      "estimated_minutes": 48,
+      "objectives": [
+        "Define a forecast horizon",
+        "Build a transparent baseline",
+        "Compare forecast errors without future leakage"
+      ],
+      "prerequisites": [
+        "ts-ordered-observations"
+      ],
+      "body_path": "lessons/time-series/baseline-forecast.md",
+      "sequence": 33
+    },
+    {
+      "id": "mle-feature-contracts",
+      "level_id": "ml-engineering",
+      "unit_id": "u10-pipelines",
+      "title": "ML engineering: define feature contracts",
+      "summary": "Define input meaning, units, missingness, and prediction cutoffs before validating values.",
+      "estimated_minutes": 40,
+      "objectives": [
+        "Write a feature contract",
+        "Validate range and missingness",
+        "Distinguish numerical validation from timing evidence"
+      ],
+      "prerequisites": [
+        "ml-reproducible-evaluation"
+      ],
+      "body_path": "lessons/ml-engineering/feature-contracts.md",
+      "sequence": 34
+    },
+    {
+      "id": "mle-repeatable-pipelines",
+      "level_id": "ml-engineering",
+      "unit_id": "u10-pipelines",
+      "title": "ML engineering: fit and repeat a pipeline",
+      "summary": "Separate training-time fitting from prediction-time application and investigate changed reruns.",
+      "estimated_minutes": 45,
+      "objectives": [
+        "Separate fitting and application",
+        "Reuse preparation parameters",
+        "Diagnose inconsistent reruns"
+      ],
+      "prerequisites": [
+        "mle-feature-contracts"
+      ],
+      "body_path": "lessons/ml-engineering/repeatable-pipelines.md",
+      "sequence": 35
+    },
+    {
+      "id": "mle-model-comparison-records",
+      "level_id": "ml-engineering",
+      "unit_id": "u10-pipelines",
+      "title": "ML engineering: compare and record experiments",
+      "summary": "Compare candidates against a shared baseline and preserve the selection evidence.",
+      "estimated_minutes": 45,
+      "objectives": [
+        "Calculate comparable validation errors",
+        "Write an experiment decision record",
+        "Keep final-test evidence separate from tuning"
+      ],
+      "prerequisites": [
+        "mle-repeatable-pipelines"
+      ],
+      "body_path": "lessons/ml-engineering/model-comparison-records.md",
+      "sequence": 36
+    },
+    {
+      "id": "nlp-text-representation",
+      "level_id": "nlp",
+      "unit_id": "u12-text",
+      "title": "NLP: represent text and preserve its boundaries",
+      "summary": "Use transparent text representations while preserving source, meaning, and review boundaries.",
+      "estimated_minutes": 45,
+      "objectives": [
+        "Describe a text representation",
+        "Count supplied tokens",
+        "Document text-data boundaries"
+      ],
+      "prerequisites": [
+        "mle-model-comparison-records"
+      ],
+      "body_path": "lessons/nlp/text-representation-and-boundaries.md",
+      "sequence": 37
+    },
+    {
+      "id": "nlp-token-signals",
+      "level_id": "nlp",
+      "unit_id": "u12-text",
+      "title": "NLP: inspect transparent token signals",
+      "summary": "Build a visible token rule, expose overlaps, and route unfamiliar text for review.",
+      "estimated_minutes": 42,
+      "objectives": [
+        "Build a token signal",
+        "Explain rule priority",
+        "Preserve a human review path"
+      ],
+      "prerequisites": [
+        "nlp-text-representation"
+      ],
+      "body_path": "lessons/nlp/token-signals-and-review.md",
+      "sequence": 38
+    },
+    {
+      "id": "nlp-error-analysis",
+      "level_id": "nlp",
+      "unit_id": "u12-text",
+      "title": "NLP: inspect text errors with review",
+      "summary": "Break down text-rule errors, inspect representative cases, and record safe changes.",
+      "estimated_minutes": 45,
+      "objectives": [
+        "Calculate false-positive and false-negative counts",
+        "Plan representative error review",
+        "Document a bounded rule change"
+      ],
+      "prerequisites": [
+        "nlp-token-signals"
+      ],
+      "body_path": "lessons/nlp/error-analysis-and-review.md",
+      "sequence": 39
+    },
+    {
+      "id": "dl-neural-units-and-baselines",
+      "level_id": "deep-learning",
+      "unit_id": "u13-neural",
+      "title": "Deep learning: neural units and honest baselines",
+      "summary": "Calculate a transparent neural unit and plan a valid small experiment.",
+      "estimated_minutes": 45,
+      "objectives": [
+        "Calculate a weighted score",
+        "Explain feature order",
+        "Compare a neural model with a baseline"
+      ],
+      "prerequisites": [
+        "nlp-error-analysis"
+      ],
+      "body_path": "lessons/deep-learning/neural-units-and-baselines.md",
+      "sequence": 40
+    },
+    {
+      "id": "dl-activations-and-output-boundaries",
+      "level_id": "deep-learning",
+      "unit_id": "u13-neural",
+      "title": "Deep learning: activations and output boundaries",
+      "summary": "Apply a differentiable-style activation and distinguish scores, probabilities, and decisions.",
+      "estimated_minutes": 42,
+      "objectives": [
+        "Calculate ReLU",
+        "Explain output interpretation",
+        "Plan an output review boundary"
+      ],
+      "prerequisites": [
+        "dl-neural-units-and-baselines"
+      ],
+      "body_path": "lessons/deep-learning/activations-and-output-boundaries.md",
+      "sequence": 41
+    },
+    {
+      "id": "dl-loss-validation-overfitting",
+      "level_id": "deep-learning",
+      "unit_id": "u13-neural",
+      "title": "Deep learning: loss, validation, and overfitting",
+      "summary": "Measure a defined loss, compare training with validation, and protect final-test evidence.",
+      "estimated_minutes": 46,
+      "objectives": [
+        "Calculate mean absolute error",
+        "Identify possible overfitting evidence",
+        "Separate validation from final testing"
+      ],
+      "prerequisites": [
+        "dl-activations-and-output-boundaries"
+      ],
+      "body_path": "lessons/deep-learning/loss-validation-and-overfitting.md",
+      "sequence": 42
+    },
+    {
+      "id": "ai-embeddings-and-retrieval-boundaries",
+      "level_id": "ai-modern-ml",
+      "unit_id": "u14-llms",
+      "title": "AI: embeddings and retrieval boundaries",
+      "summary": "Compare simple representations while keeping source, privacy, and relevance checks visible.",
+      "estimated_minutes": 45,
+      "objectives": [
+        "Calculate a dot-product score",
+        "Describe retrieval boundaries",
+        "Separate retrieval from correctness"
+      ],
+      "prerequisites": [
+        "dl-loss-validation-overfitting"
+      ],
+      "body_path": "lessons/modern-ai/embeddings-and-retrieval-boundaries.md",
+      "sequence": 43
+    },
+    {
+      "id": "ai-retrieval-pipeline-and-citations",
+      "level_id": "ai-modern-ml",
+      "unit_id": "u14-llms",
+      "title": "AI: retrieval pipelines and citations",
+      "summary": "Rank permitted candidates transparently, expose sources, and handle no-match cases safely.",
+      "estimated_minutes": 45,
+      "objectives": [
+        "Apply a deterministic ranking rule",
+        "Explain retrieval citations",
+        "Define a no-result boundary"
+      ],
+      "prerequisites": [
+        "ai-embeddings-and-retrieval-boundaries"
+      ],
+      "body_path": "lessons/modern-ai/retrieval-pipeline-and-citations.md",
+      "sequence": 44
+    },
+    {
+      "id": "ai-retrieval-evaluation-and-safety",
+      "level_id": "ai-modern-ml",
+      "unit_id": "u14-llms",
+      "title": "AI: retrieval evaluation and safety",
+      "summary": "Measure relevant-source coverage and route unsupported or sensitive results safely.",
+      "estimated_minutes": 46,
+      "objectives": [
+        "Calculate retrieval coverage",
+        "Separate retrieval from answer support",
+        "Define no-result and review routes"
+      ],
+      "prerequisites": [
+        "ai-retrieval-pipeline-and-citations"
+      ],
+      "body_path": "lessons/modern-ai/retrieval-evaluation-and-safety.md",
+      "sequence": 45
+    },
+    {
+      "id": "eng-data-contracts-and-row-validation",
+      "level_id": "engineering",
+      "unit_id": "u15-etl",
+      "title": "Data engineering: contracts and row validation",
+      "summary": "Define pipeline expectations, count rejected records, and preserve run lineage.",
+      "estimated_minutes": 45,
+      "objectives": [
+        "Define a data contract",
+        "Validate supplied rows",
+        "Record lineage and failure evidence"
+      ],
+      "prerequisites": [
+        "ai-retrieval-evaluation-and-safety"
+      ],
+      "body_path": "lessons/engineering/data-contracts-and-row-validation.md",
+      "sequence": 46
+    },
+    {
+      "id": "eng-pipeline-stage-reconciliation",
+      "level_id": "engineering",
+      "unit_id": "u15-etl",
+      "title": "Data engineering: reconcile pipeline stages",
+      "summary": "Account for accepted and rejected rows before trusting a pipeline output.",
+      "estimated_minutes": 42,
+      "objectives": [
+        "Check a count invariant",
+        "Record rejection reasons",
+        "Investigate stage mismatches"
+      ],
+      "prerequisites": [
+        "eng-data-contracts-and-row-validation"
+      ],
+      "body_path": "lessons/engineering/pipeline-stage-reconciliation.md",
+      "sequence": 47
+    },
+    {
+      "id": "eng-provenance-manifests-and-reruns",
+      "level_id": "engineering",
+      "unit_id": "u15-etl",
+      "title": "Data engineering: provenance manifests and reruns",
+      "summary": "Record source, rules, counts, output, and limitations so pipeline runs can be explained.",
+      "estimated_minutes": 45,
+      "objectives": [
+        "Create a run manifest",
+        "Explain versioned reruns",
+        "Distinguish provenance from proof"
+      ],
+      "prerequisites": [
+        "eng-pipeline-stage-reconciliation"
+      ],
+      "body_path": "lessons/engineering/provenance-manifests-and-reruns.md",
+      "sequence": 48
+    },
+    {
+      "id": "mlops-release-contracts-and-monitoring",
+      "level_id": "mlops",
+      "unit_id": "u16-serving",
+      "title": "MLOps: release contracts and monitoring signals",
+      "summary": "Record release evidence and investigate monitoring signals with accountable response rules.",
+      "estimated_minutes": 45,
+      "objectives": [
+        "Define a release contract",
+        "Interpret a monitoring signal",
+        "Plan a pause and rollback path"
+      ],
+      "prerequisites": [
+        "eng-provenance-manifests-and-reruns"
+      ],
+      "body_path": "lessons/mlops/release-contracts-and-monitoring-signals.md",
+      "sequence": 49
+    },
+    {
+      "id": "mlops-rollback-and-incident-records",
+      "level_id": "mlops",
+      "unit_id": "u16-serving",
+      "title": "MLOps: rollback and incident records",
+      "summary": "Record accountable rollback decisions, preserve evidence, and investigate without premature conclusions.",
+      "estimated_minutes": 43,
+      "objectives": [
+        "Check a rollback record",
+        "Write an incident observation",
+        "Explain rollback limits"
+      ],
+      "prerequisites": [
+        "mlops-release-contracts-and-monitoring"
+      ],
+      "body_path": "lessons/mlops/rollback-and-incident-records.md",
+      "sequence": 50
+    },
+    {
+      "id": "pro-decision-ready-problem-framing",
+      "level_id": "professional",
+      "unit_id": "u17-consulting",
+      "title": "Professional practice: frame a decision-ready problem",
+      "summary": "Connect a stakeholder decision to evidence, constraints, uncertainty, and accountable next steps.",
+      "estimated_minutes": 45,
+      "objectives": [
+        "Write a decision frame",
+        "Separate evidence and interpretation",
+        "State a recommendation boundary"
+      ],
+      "prerequisites": [
+        "mlops-rollback-and-incident-records"
+      ],
+      "body_path": "lessons/professional/decision-ready-problem-framing.md",
+      "sequence": 51
+    },
+    {
+      "id": "pro-evidence-readiness-and-decision-briefs",
+      "level_id": "professional",
+      "unit_id": "u17-consulting",
+      "title": "Professional practice: evidence readiness and decision briefs",
+      "summary": "Reconcile evidence, expose assumptions, and write a bounded decision brief.",
+      "estimated_minutes": 45,
+      "objectives": [
+        "Check evidence readiness",
+        "Structure a decision brief",
+        "State risks and next measurement"
+      ],
+      "prerequisites": [
+        "pro-decision-ready-problem-framing"
+      ],
+      "body_path": "lessons/professional/evidence-readiness-and-decision-briefs.md",
+      "sequence": 52
+    },
+    {
+      "id": "pro-ethical-review-and-communication",
+      "level_id": "professional",
+      "unit_id": "u17-consulting",
+      "title": "Professional practice: ethical review and communication",
+      "summary": "Review affected people, correction paths, limitations, and accountable decision boundaries.",
+      "estimated_minutes": 45,
+      "objectives": [
+        "Check a review record",
+        "State ethical communication limits",
+        "Plan an escalation path"
+      ],
+      "prerequisites": [
+        "pro-evidence-readiness-and-decision-briefs"
+      ],
+      "body_path": "lessons/professional/ethical-review-and-communication.md",
+      "sequence": 53
+    },
+    {
+      "id": "portfolio-evidence-inventory",
+      "level_id": "portfolio",
+      "unit_id": "u18-capstone",
+      "title": "Portfolio: inventory honest evidence",
+      "summary": "Prepare a local project evidence bundle without overstating scope, review, or credentials.",
+      "estimated_minutes": 42,
+      "objectives": [
+        "Inventory portfolio evidence",
+        "Match claims to artifacts",
+        "State sharing boundaries"
+      ],
+      "prerequisites": [
+        "pro-ethical-review-and-communication"
+      ],
+      "body_path": "lessons/portfolio/evidence-inventory.md",
+      "sequence": 54
+    },
+    {
+      "id": "portfolio-case-study-and-readme",
+      "level_id": "portfolio",
+      "unit_id": "u18-capstone",
+      "title": "Portfolio: write an inspectable local case study",
+      "summary": "Document a local project so its question, evidence, limits, and sharing boundary can be inspected.",
+      "estimated_minutes": 45,
+      "objectives": [
+        "Write an evidence-matched README",
+        "Draft a bounded case study",
+        "Check sharing boundaries"
+      ],
+      "prerequisites": [
+        "portfolio-evidence-inventory"
+      ],
+      "body_path": "lessons/portfolio/case-study-and-readme.md",
+      "sequence": 55
+    },
+    {
+      "id": "portfolio-review-and-interview-evidence",
+      "level_id": "portfolio",
+      "unit_id": "u18-capstone",
+      "title": "Portfolio: prepare review and interview evidence",
+      "summary": "Explain local project evidence clearly while distinguishing artifacts, self-attestation, and external approval.",
+      "estimated_minutes": 42,
+      "objectives": [
+        "Prepare an evidence walkthrough",
+        "State verification boundaries",
+        "Discuss limitations honestly"
+      ],
+      "prerequisites": [
+        "portfolio-case-study-and-readme"
+      ],
+      "body_path": "lessons/portfolio/review-and-interview-evidence.md",
+      "sequence": 56
+    },
+    {
+      "id": "analysis-load-and-profile-local-csv",
+      "level_id": "analysis",
+      "unit_id": "u4-eda",
+      "title": "Analysis: load and profile a local CSV",
+      "summary": "Inspect a local CSV's columns, row grain, and supplied values before calculating a metric.",
+      "estimated_minutes": 42,
+      "objectives": [
+        "Identify row grain",
+        "Profile local CSV fields",
+        "State dataset boundaries"
+      ],
+      "prerequisites": [
+        "analysis-cleaning-and-kpis"
+      ],
+      "body_path": "lessons/analysis/load-and-profile-local-csv.md",
+      "sequence": 57
+    },
+    {
+      "id": "analysis-cleaning-log-and-missingness",
+      "level_id": "analysis",
+      "unit_id": "u4-eda",
+      "title": "Analysis: clean data with a visible decision log",
+      "summary": "Check missingness and record reproducible treatment decisions without silently changing source data.",
+      "estimated_minutes": 45,
+      "objectives": [
+        "Check missing values",
+        "Write a transform log",
+        "State cleaning limits"
+      ],
+      "prerequisites": [
+        "analysis-load-and-profile-local-csv"
+      ],
+      "body_path": "lessons/analysis/cleaning-log-and-missingness.md",
+      "sequence": 58
+    },
+    {
+      "id": "analysis-grouped-metrics-and-evidence-brief",
+      "level_id": "analysis",
+      "unit_id": "u4-eda",
+      "title": "Analysis: grouped metrics and an evidence-bound brief",
+      "summary": "Reconcile grouped totals and communicate an observation, limitation, and next question.",
+      "estimated_minutes": 45,
+      "objectives": [
+        "Reconcile grouped metrics",
+        "Write an evidence brief",
+        "Separate observation from explanation"
+      ],
+      "prerequisites": [
+        "analysis-cleaning-log-and-missingness"
+      ],
+      "body_path": "lessons/analysis/grouped-metrics-and-evidence-brief.md",
+      "sequence": 59
+    },
+    {
+      "id": "analytics-decision-contract",
+      "level_id": "data-analytics",
+      "unit_id": "analytics-questions-unit",
+      "title": "Analytics: define the decision before the dashboard",
+      "summary": "Translate a business request into a question, row grain, metric and checkable decision.",
+      "estimated_minutes": 25,
+      "objectives": [
+        "Translate a business request into a question, row grain, metric and checkable decision.",
+        "Inspect the worked example and explain a limitation.",
+        "Complete the independent knowledge checks."
+      ],
+      "prerequisites": [
+        "fnd-data-formats"
+      ],
+      "body_path": "lessons/analytics/analytics-decision-contract.md",
+      "sequence": 1001
+    },
+    {
+      "id": "analytics-spreadsheet-cleaning",
+      "level_id": "data-analytics",
+      "unit_id": "analytics-spreadsheets-unit",
+      "title": "Spreadsheets: preserve raw data and clean a working table",
+      "summary": "Import a CSV deliberately, preserve identifiers and document cleaning changes.",
+      "estimated_minutes": 25,
+      "objectives": [
+        "Import a CSV deliberately, preserve identifiers and document cleaning changes.",
+        "Inspect the worked example and explain a limitation.",
+        "Complete the independent knowledge checks."
+      ],
+      "prerequisites": [
+        "analytics-decision-contract"
+      ],
+      "body_path": "lessons/analytics/analytics-spreadsheet-cleaning.md",
+      "sequence": 1002
+    },
+    {
+      "id": "analytics-spreadsheet-formulas",
+      "level_id": "data-analytics",
+      "unit_id": "analytics-spreadsheets-unit",
+      "title": "Spreadsheets: formulas, references and defensible KPIs",
+      "summary": "Use SUM, IF, COUNTIF and anchored references while checking denominators.",
+      "estimated_minutes": 25,
+      "objectives": [
+        "Use SUM, IF, COUNTIF and anchored references while checking denominators.",
+        "Inspect the worked example and explain a limitation.",
+        "Complete the independent knowledge checks."
+      ],
+      "prerequisites": [
+        "analytics-spreadsheet-cleaning"
+      ],
+      "body_path": "lessons/analytics/analytics-spreadsheet-formulas.md",
+      "sequence": 1003
+    },
+    {
+      "id": "analytics-spreadsheet-pivots",
+      "level_id": "data-analytics",
+      "unit_id": "analytics-spreadsheets-unit",
+      "title": "Spreadsheets: pivots, lookups and reconciliation",
+      "summary": "Build an auditable pivot summary and detect missing or duplicate lookup keys.",
+      "estimated_minutes": 25,
+      "objectives": [
+        "Build an auditable pivot summary and detect missing or duplicate lookup keys.",
+        "Inspect the worked example and explain a limitation.",
+        "Complete the independent knowledge checks."
+      ],
+      "prerequisites": [
+        "analytics-spreadsheet-formulas"
+      ],
+      "body_path": "lessons/analytics/analytics-spreadsheet-pivots.md",
+      "sequence": 1004
+    },
+    {
+      "id": "analytics-pandas-setup",
+      "level_id": "data-analytics",
+      "unit_id": "analytics-python-unit",
+      "title": "Python analytics: set up pandas outside the Academy",
+      "summary": "Create a separate analysis environment and verify a small CSV without changing the Academy runtime.",
+      "estimated_minutes": 25,
+      "objectives": [
+        "Create a separate analysis environment and verify a small CSV without changing the Academy runtime.",
+        "Inspect the worked example and explain a limitation.",
+        "Complete the independent knowledge checks."
+      ],
+      "prerequisites": [
+        "py-debugging"
+      ],
+      "body_path": "lessons/analytics/analytics-pandas-setup.md",
+      "sequence": 1005
+    },
+    {
+      "id": "analytics-pandas-workflow",
+      "level_id": "data-analytics",
+      "unit_id": "analytics-python-unit",
+      "title": "pandas: inspect, clean and summarise a local dataset",
+      "summary": "Use explicit conversion checks and grouped totals, keeping evidence separate from interpretation.",
+      "estimated_minutes": 25,
+      "objectives": [
+        "Use explicit conversion checks and grouped totals, keeping evidence separate from interpretation.",
+        "Inspect the worked example and explain a limitation.",
+        "Complete the independent knowledge checks."
+      ],
+      "prerequisites": [
+        "analytics-pandas-setup",
+        "analysis-grouped-metrics-and-evidence-brief"
+      ],
+      "body_path": "lessons/analytics/analytics-pandas-workflow.md",
+      "sequence": 1006
+    },
+    {
+      "id": "analytics-pandas-joins",
+      "level_id": "data-analytics",
+      "unit_id": "analytics-python-unit",
+      "title": "pandas: merge tables without inflating the evidence",
+      "summary": "Validate join cardinality, preserve unmatched records and reconcile before reporting.",
+      "estimated_minutes": 25,
+      "objectives": [
+        "Validate join cardinality, preserve unmatched records and reconcile before reporting.",
+        "Inspect the worked example and explain a limitation.",
+        "Complete the independent knowledge checks."
+      ],
+      "prerequisites": [
+        "analytics-pandas-workflow",
+        "sql-join-relational-tables"
+      ],
+      "body_path": "lessons/analytics/analytics-pandas-joins.md",
+      "sequence": 1007
+    },
+    {
+      "id": "analytics-dashboard-design",
+      "level_id": "data-analytics",
+      "unit_id": "analytics-dashboards-unit",
+      "title": "Dashboards: design for a decision and visible filters",
+      "summary": "Specify measures, comparisons, interactions and limitations before choosing a BI tool.",
+      "estimated_minutes": 25,
+      "objectives": [
+        "Specify measures, comparisons, interactions and limitations before choosing a BI tool.",
+        "Inspect the worked example and explain a limitation.",
+        "Complete the independent knowledge checks."
+      ],
+      "prerequisites": [
+        "viz-honest-chart-choice",
+        "analytics-spreadsheet-pivots"
+      ],
+      "body_path": "lessons/analytics/analytics-dashboard-design.md",
+      "sequence": 1008
+    },
+    {
+      "id": "analytics-powerbi-walkthrough",
+      "level_id": "data-analytics",
+      "unit_id": "analytics-dashboards-unit",
+      "title": "BI tools: import, model, build and inspect externally",
+      "summary": "Follow an external Power BI workflow while retaining a spreadsheet/specification alternative.",
+      "estimated_minutes": 25,
+      "objectives": [
+        "Follow an external Power BI workflow while retaining a spreadsheet/specification alternative.",
+        "Inspect the worked example and explain a limitation.",
+        "Complete the independent knowledge checks."
+      ],
+      "prerequisites": [
+        "analytics-dashboard-design"
+      ],
+      "body_path": "lessons/analytics/analytics-powerbi-walkthrough.md",
+      "sequence": 1009
+    },
+    {
+      "id": "analytics-decision-brief",
+      "level_id": "data-analytics",
+      "unit_id": "analytics-brief-unit",
+      "title": "Analytics: deliver a finding, limitation and next decision",
+      "summary": "Package reproducible analysis and communicate what the evidence can and cannot support.",
+      "estimated_minutes": 25,
+      "objectives": [
+        "Package reproducible analysis and communicate what the evidence can and cannot support.",
+        "Inspect the worked example and explain a limitation.",
+        "Complete the independent knowledge checks."
+      ],
+      "prerequisites": [
+        "analytics-pandas-joins",
+        "analytics-powerbi-walkthrough",
+        "stats-hypothesis-tests-and-experiments"
+      ],
+      "body_path": "lessons/analytics/analytics-decision-brief.md",
+      "sequence": 1010
+    }
   ]
 }

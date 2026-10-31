@@ -264,6 +264,22 @@
       "metadata_source": "https://www.youtube.com/watch?v=qfyynHBFOsM",
       "metadata_checked_on": "2026-10-30",
       "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+    },
+    "analytics-excel": {
+      "video_id": "opJgMj1IUrc",
+      "title": "Full Project in Excel | Excel Tutorials for Beginners",
+      "creator": "Alex The Analyst",
+      "metadata_source": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=opJgMj1IUrc&format=json",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Title and creator confirmed using YouTube oEmbed on 2026-10-31. Full playback and chapters have not been independently reviewed."
+    },
+    "analytics-powerbi": {
+      "video_id": "VaOhNqNtGGE",
+      "title": "Power BI Tutorial for Beginners",
+      "creator": "Kevin Stratvert",
+      "metadata_source": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=VaOhNqNtGGE&format=json",
+      "metadata_checked_on": "2026-10-30",
+      "review_basis": "Title and creator confirmed using YouTube oEmbed on 2026-10-31. Full playback and chapters have not been independently reviewed."
     }
   },
   "lessons": {
@@ -914,6 +930,116 @@
         "focus": "Observe aggregation before explaining the meaning of a grouped result.",
         "practice_prompt": "Reconcile grouped totals with the input and write an observation with a clear scope.",
         "compatibility_note": "The video uses pandas in desktop Python. Our built-in runner uses a constrained standard-library subset; run pandas examples in your local notebook and use the supplied lesson code in the lab."
+      }
+    ],
+    "analytics-decision-contract": [
+      {
+        "id": "analytics-decision-contract-video-1",
+        "resource": "data-questions",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Translate a business request into a question, row grain, metric and checkable decision.",
+        "practice_prompt": "Complete the written example, then explain the independent practice result and one limitation.",
+        "compatibility_note": "This is supporting conceptual context or an external-tool walkthrough. Its dataset and interface can differ; use the Academy written definitions and supplied classroom data."
+      }
+    ],
+    "analytics-spreadsheet-cleaning": [
+      {
+        "id": "analytics-spreadsheet-cleaning-video-1",
+        "resource": "analytics-excel",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Import a CSV deliberately, preserve identifiers and document cleaning changes.",
+        "practice_prompt": "Complete the written example, then explain the independent practice result and one limitation.",
+        "compatibility_note": "This is supporting conceptual context or an external-tool walkthrough. Its dataset and interface can differ; use the Academy written definitions and supplied classroom data."
+      }
+    ],
+    "analytics-spreadsheet-formulas": [
+      {
+        "id": "analytics-spreadsheet-formulas-video-1",
+        "resource": "analytics-excel",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Use SUM, IF, COUNTIF and anchored references while checking denominators.",
+        "practice_prompt": "Complete the written example, then explain the independent practice result and one limitation.",
+        "compatibility_note": "This is supporting conceptual context or an external-tool walkthrough. Its dataset and interface can differ; use the Academy written definitions and supplied classroom data."
+      }
+    ],
+    "analytics-spreadsheet-pivots": [
+      {
+        "id": "analytics-spreadsheet-pivots-video-1",
+        "resource": "analytics-excel",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Build an auditable pivot summary and detect missing or duplicate lookup keys.",
+        "practice_prompt": "Complete the written example, then explain the independent practice result and one limitation.",
+        "compatibility_note": "This is supporting conceptual context or an external-tool walkthrough. Its dataset and interface can differ; use the Academy written definitions and supplied classroom data."
+      }
+    ],
+    "analytics-pandas-setup": [
+      {
+        "id": "analytics-pandas-setup-video-1",
+        "resource": "bro-pandas",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Create a separate analysis environment and verify a small CSV without changing the Academy runtime.",
+        "practice_prompt": "Complete the written example, then explain the independent practice result and one limitation.",
+        "compatibility_note": "Bro Code is the primary source for the Python analytics workflow. Run pandas examples only in a separately chosen external environment."
+      }
+    ],
+    "analytics-pandas-workflow": [
+      {
+        "id": "analytics-pandas-workflow-video-1",
+        "resource": "bro-pandas",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Use explicit conversion checks and grouped totals, keeping evidence separate from interpretation.",
+        "practice_prompt": "Complete the written example, then explain the independent practice result and one limitation.",
+        "compatibility_note": "Bro Code is the primary source for the Python analytics workflow. Run pandas examples only in a separately chosen external environment."
+      }
+    ],
+    "analytics-pandas-joins": [
+      {
+        "id": "analytics-pandas-joins-video-1",
+        "resource": "bro-pandas",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Validate join cardinality, preserve unmatched records and reconcile before reporting.",
+        "practice_prompt": "Complete the written example, then explain the independent practice result and one limitation.",
+        "compatibility_note": "Bro Code is the primary source for the Python analytics workflow. Run pandas examples only in a separately chosen external environment."
+      }
+    ],
+    "analytics-dashboard-design": [
+      {
+        "id": "analytics-dashboard-design-video-1",
+        "resource": "bro-matplotlib",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Specify measures, comparisons, interactions and limitations before choosing a BI tool.",
+        "practice_prompt": "Complete the written example, then explain the independent practice result and one limitation.",
+        "compatibility_note": "Bro Code demonstrates Python plotting; the written lesson adds dashboard filter and decision-design requirements."
+      }
+    ],
+    "analytics-powerbi-walkthrough": [
+      {
+        "id": "analytics-powerbi-walkthrough-video-1",
+        "resource": "analytics-powerbi",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Follow an external Power BI workflow while retaining a spreadsheet/specification alternative.",
+        "practice_prompt": "Complete the written example, then explain the independent practice result and one limitation.",
+        "compatibility_note": "This is supporting conceptual context or an external-tool walkthrough. Its dataset and interface can differ; use the Academy written definitions and supplied classroom data."
+      }
+    ],
+    "analytics-decision-brief": [
+      {
+        "id": "analytics-decision-brief-video-1",
+        "resource": "data-questions",
+        "start_seconds": 0,
+        "end_seconds": null,
+        "focus": "Package reproducible analysis and communicate what the evidence can and cannot support.",
+        "practice_prompt": "Complete the written example, then explain the independent practice result and one limitation.",
+        "compatibility_note": "This is supporting conceptual context or an external-tool walkthrough. Its dataset and interface can differ; use the Academy written definitions and supplied classroom data."
       }
     ]
   }
