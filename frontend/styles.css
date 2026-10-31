@@ -101,3 +101,5 @@ h1[tabindex="-1"]:focus { outline: none; }
 .button:disabled{opacity:.45;cursor:not-allowed}.certificate-requirements{margin:8px 0 18px;font-size:13px}.certificate-requirements ul{padding-left:18px}.certificate-frame{width:100%;height:850px;border:1px solid var(--line);background:white;border-radius:8px}.certificate-digest,dd{overflow-wrap:anywhere}dd{margin:5px 0 18px}dt{font-weight:600}
 
 .topbar{flex-wrap:wrap;gap:12px}.appearance{flex-wrap:wrap}.appearance select{max-width:190px}.card pre{overflow:auto}.card textarea{width:100%;min-height:120px;background:var(--surface);color:var(--ink);border:1px solid var(--line);padding:12px}.workshop-fields{display:grid;gap:16px}.workshop-fields label{display:grid;gap:8px}@media(max-width:600px){.topbar-motto{display:none}.appearance{gap:8px}.appearance select{max-width:150px}.appearance label{font-size:12px}}
+
+.certificate-awards .lesson p,.certificate-awards li a,.certificate-awards .journey a{overflow-wrap:anywhere}.certificate-awards details,.certificate-awards .course-card .journey{width:100%;max-width:100%}.certificate-awards .button{max-width:100%;white-space:normal;overflow-wrap:anywhere}

@@ -51,17 +51,36 @@ class AcademyHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(payload)
 
+    def serve_verification(self, path, head=False):
+        from backend.creator_record import public_response
+        from backend import certificate_verification
+        status, content_type, body = public_response(path)
+        if certificate_verification.is_public_path(path):
+            connection = connect(self.database_path)
+            try:
+                status, content_type, body = certificate_verification.public_response(connection, path)
+            finally:
+                connection.close()
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("Content-Security-Policy", "default-src 'none'; img-src data:; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
+        self.end_headers()
+        if not head:
+            self.wfile.write(body.encode("utf-8"))
+
+    def do_HEAD(self):
+        path = urlparse(self.path).path
+        if path.startswith("/verify/"):
+            return self.serve_verification(path, head=True)
+        return self.send_json({"error": "Method not allowed."}, 405)
+
     def do_GET(self) -> None:
         parsed = urlparse(self.path); path = parsed.path; params = parse_qs(parsed.query)
         if path.startswith("/verify/"):
-            from backend.creator_record import public_response
-            status, content_type, body = public_response(path)
-            self.send_response(status)
-            self.send_header("Content-Type", content_type)
-            self.send_header("Cache-Control", "public, max-age=300")
-            self.end_headers()
-            self.wfile.write(body.encode("utf-8"))
-            return
+            return self.serve_verification(path)
         if path == "/api/creator-certificate":
             from backend.creator_record import document
             return self.send_document(document().encode("utf-8"), "text/html; charset=utf-8")
@@ -218,6 +237,8 @@ class AcademyHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         path = urlparse(self.path).path
+        if path.startswith("/verify/"):
+            return self.send_json({"error": "Method not allowed."}, HTTPStatus.METHOD_NOT_ALLOWED)
         if path.startswith("/api/lessons/") and path.endswith("/videos/progress"):
             try:
                 if len(path.strip("/").split("/")) != 5:

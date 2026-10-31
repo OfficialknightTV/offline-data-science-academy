@@ -1,11 +1,11 @@
 [
   {
     "pdf": "MBANI_data-science_Certificate_PREVIEW.pdf",
-    "pdf_bytes": 136613,
-    "pdf_sha256": "a46ffd2db24f1e14441ff43d28de927795c983a814b9971e54ee921cbb39f704",
+    "pdf_bytes": 147099,
+    "pdf_sha256": "0f5dff3f9be5b1e15592b3dd4087cc738a4d11942dc1b5ec6356240442e7cdd9",
     "png": "MBANI_data-science_Certificate_PREVIEW_600dpi.png",
-    "png_bytes": 534707,
-    "png_sha256": "59c269a62d6cc272eb650788f80ac2cffcc32a79a3b63203d25d20cedc6466c7",
+    "png_bytes": 563144,
+    "png_sha256": "2d8d398064c5efa43ce818ba5a96327c21ede5a14f5a05283a69b6b553c72838",
     "pixels": [
       7016,
       4958
@@ -22,15 +22,17 @@
       "/GAAAAA+Consolas": true
     },
     "raster_images_in_pdf": 0,
+    "qr_decoded": true,
+    "qr_destination": "https://offline-data-science-academy.muhammadokouya.workers.dev/verify/certificate/preview",
     "status": "DESIGN PREVIEW - NOT ISSUED"
   },
   {
     "pdf": "MBANI_data-analytics_Certificate_PREVIEW.pdf",
-    "pdf_bytes": 137251,
-    "pdf_sha256": "11bd64676bc506f71de4f0af371dfcc3793c3e3f03c60f4662fb7de29ab28bd0",
+    "pdf_bytes": 147737,
+    "pdf_sha256": "c9280f337445716a17598fd5224b847c65d39e328562c18749d7abb29cf66dd0",
     "png": "MBANI_data-analytics_Certificate_PREVIEW_600dpi.png",
-    "png_bytes": 535587,
-    "png_sha256": "660fd5b771d158135748a81b2c5b078594fef217b18945bac5025243f6aaef3a",
+    "png_bytes": 564436,
+    "png_sha256": "8670b7cd5589179463250d0be7eddc62ad18a84214657da161cbea79f08702b9",
     "pixels": [
       7016,
       4958
@@ -47,15 +49,17 @@
       "/GAAAAA+Consolas": true
     },
     "raster_images_in_pdf": 0,
+    "qr_decoded": true,
+    "qr_destination": "https://offline-data-science-academy.muhammadokouya.workers.dev/verify/certificate/preview",
     "status": "DESIGN PREVIEW - NOT ISSUED"
   },
   {
     "pdf": "MBANI_ai-masterclass_Certificate_PREVIEW.pdf",
-    "pdf_bytes": 137184,
-    "pdf_sha256": "86a1206bd16ee9d362a0eaf358e630d52f5cbfa08c4d968d2f786b06755f9650",
+    "pdf_bytes": 147668,
+    "pdf_sha256": "59b2a55712616afb473666c30db208c746e6fb4355811e52b4b791288be4dec9",
     "png": "MBANI_ai-masterclass_Certificate_PREVIEW_600dpi.png",
-    "png_bytes": 537849,
-    "png_sha256": "47306f15c6e679b8680dc8ab16325d5e1130f462e52a9f24fb224a3cf97cf6d3",
+    "png_bytes": 566618,
+    "png_sha256": "ebe881678a454ddef5efc05d8f2f15058d43f472c31501fc9ba1e2f92ee67a25",
     "pixels": [
       7016,
       4958
@@ -72,15 +76,17 @@
       "/GAAAAA+Consolas": true
     },
     "raster_images_in_pdf": 0,
+    "qr_decoded": true,
+    "qr_destination": "https://offline-data-science-academy.muhammadokouya.workers.dev/verify/certificate/preview",
     "status": "DESIGN PREVIEW - NOT ISSUED"
   },
   {
-    "pdf": "MBANI_Three_Path_Academy_Certificate_PREVIEW.pdf",
-    "pdf_bytes": 140415,
-    "pdf_sha256": "e7222ee034d3bd4e98122e8887e3236d329636fd1d493bc1c312119f757adb2c",
-    "png": "MBANI_Three_Path_Academy_Certificate_PREVIEW_600dpi.png",
-    "png_bytes": 581777,
-    "png_sha256": "1e262945d17fec5b777e555d5eea2c080ef572a392c5ece02ac278aad1150508",
+    "pdf": "MBANI_Academy_Certificate_PREVIEW.pdf",
+    "pdf_bytes": 148913,
+    "pdf_sha256": "251c594305633824e2913a0ddc65cdccf2738ab306d34fa2efad8b484d808c80",
+    "png": "MBANI_Academy_Certificate_PREVIEW_600dpi.png",
+    "png_bytes": 576396,
+    "png_sha256": "ae26045783fb1d8313c536a1199329a07c7bd7004a937013d4b18bdcd964d913",
     "pixels": [
       7016,
       4958
@@ -97,6 +103,8 @@
       "/GAAAAA+Consolas": true
     },
     "raster_images_in_pdf": 0,
+    "qr_decoded": true,
+    "qr_destination": "https://offline-data-science-academy.muhammadokouya.workers.dev/verify/certificate/preview",
     "status": "DESIGN PREVIEW - NOT ISSUED"
   }
 ]

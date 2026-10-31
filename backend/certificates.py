@@ -77,7 +77,7 @@ def eligibility(connection, content):
         "courses_total": len(courses), "courses_completed": sum(item["eligible"] for item in courses),
         "missing_projects": missing_projects, "missing_capstones": missing_capstones, "missing_standalone_exercises": missing_standalone}
     paths = learning_paths.catalog(connection, content)["paths"]
-    academy.update({"title": "MBANI Data Academy: Three-Path Programme", "paths_total": 3,
+    academy.update({"title": "MBANI Data Academy", "paths_total": 3,
         "paths_completed": sum(p["eligible"] for p in paths), "missing_paths": [{"id":p["id"],"title":p["title"]} for p in paths if not p["eligible"]]})
     academy["eligible"] = academy["eligible"] and all(p["eligible"] for p in paths)
     return {"courses": courses, "paths": paths, "academy": academy}
@@ -146,6 +146,8 @@ def issue(connection, content, scope, learner_name):
             "kind": selected["kind"], "scope_key": scope, "title": selected["title"], "learner_name": name,
             "issuer": rules["issuer"], "issued_at": issued_at, "content_hash": content_hash,
             "policy_version": rules["version"], "evidence": evidence}
+        from backend.certificate_verification import verification_url
+        payload["verification_url"] = verification_url(payload["id"])
         digest = hashlib.sha256(canonical(payload)).hexdigest()
         connection.execute("INSERT INTO certificates VALUES (?,?,?,?,?,?,?)", (payload["id"], scope, name, content_hash, issued_at, canonical(payload).decode("utf-8"), digest))
         connection.commit()

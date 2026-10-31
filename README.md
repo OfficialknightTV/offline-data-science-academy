@@ -17,8 +17,10 @@ markers sync with learner data. Written lessons and practice remain usable
 offline. See [video support](docs/VIDEO_SUPPORT.md) and the
 [lesson coverage map](docs/VIDEO_COVERAGE.md).
 
-Open **Certificates** for subject-course, learning-path and whole-Academy requirements,
-earned records and print-ready PDF designs. The separate MBANI creator record
+Open **Certificates** for separate Data Science, Data Analytics and AI Masterclass
+course awards, the existing subject awards and the separate whole-Academy award,
+with saved records and print-ready PDF designs. Every new certificate includes a vector
+QR opening its minimal public verification record. The separate MBANI creator record
 has a public QR verification page. See [certificates](docs/CERTIFICATES.md) for
 completion rules, privacy and print masters.
 

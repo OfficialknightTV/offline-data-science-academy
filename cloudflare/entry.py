@@ -177,14 +177,27 @@ class Default(WorkerEntrypoint):
     async def fetch(self, request):
         parsed = urlparse(request.url)
         if parsed.path.startswith("/verify/"):
-            # The owner explicitly published this creator record. Learner
-            # certificates, app pages and sync remain behind their own gates.
+            # The creator record and explicit certificate capability links expose
+            # only their approved public fields. Learner APIs remain protected.
             if request.method not in {"GET", "HEAD"}:
                 return reply({"error": "Method not allowed."}, 405)
             from backend.creator_record import public_response
             status, content_type, body = public_response(parsed.path, FILES)
+            from backend import certificate_verification
+            if certificate_verification.is_public_path(parsed.path):
+                if parsed.path.split("/")[3] == "preview":
+                    status, content_type, body = certificate_verification.public_response(None, parsed.path)
+                else:
+                    try:
+                        stub = self.env.ACADEMY.getByName(str(self.env.OWNER_EMAIL).lower())
+                        result = json.loads(str(await stub.handle(parsed.path, "GET", "")))
+                        status = int(result["status"])
+                        content_type = result["headers"]["Content-Type"]
+                        body = base64.b64decode(result["data"]).decode("utf-8")
+                    except Exception:
+                        return reply({"error": "Certificate verification is temporarily unavailable."}, 503)
             return Response("" if request.method == "HEAD" else body, status=status, headers={
-                "Content-Type": content_type, "Cache-Control": "public, max-age=300",
+                "Content-Type": content_type, "Cache-Control": "no-store",
                 "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer",
                 "Content-Security-Policy": "default-src 'none'; img-src data:; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"})
         sync = parsed.path.startswith("/api/sync/")

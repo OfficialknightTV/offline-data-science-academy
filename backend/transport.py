@@ -13,7 +13,7 @@ class InProcessHandler(AcademyHandler):
         self.wfile = io.BytesIO()
         self.response_headers = {}
         self.status = 200
-        if method not in {"GET", "POST", "DELETE"}:
+        if method not in {"GET", "HEAD", "POST", "DELETE"}:
             self.send_json({"error": "Method not allowed."}, 405)
         else:
             getattr(self, "do_" + method)()

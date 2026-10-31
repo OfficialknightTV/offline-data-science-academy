@@ -1,8 +1,9 @@
 # MBANI certificates
 
-The **Certificates** page retains the 19 subject-course awards and adds completion
-records for the released Data Science, Data Analytics and AI Masterclass paths.
-New whole-Academy awards require all three paths.
+The **Certificates** page offers an independent course certificate for Data Science,
+Data Analytics and AI Masterclass. Finishing Data Analytics earns a certificate for
+Data Analytics alone. A separate whole-Academy award requires the complete Academy.
+The existing 19 subject awards remain available.
 Certificates describe the currently available curriculum, not the broader planned
 curriculum or an accredited qualification.
 
@@ -11,13 +12,13 @@ curriculum or an accredited qualification.
 Enter the recipient name as it should appear. The server checks the saved evidence
 before issuance; disabled buttons in the interface are only a convenience.
 
-- Course: all available lessons completed, every required linked practice task
+- Subject: all available lessons completed, every required linked practice task
   answered correctly, and the course's mapped checkpoints passed.
-- Path: all mandatory canonical lessons and linked practice; every module checkpoint
+- Full course: all mandatory canonical lessons and linked practice; every module checkpoint
   and final at 80% or above; required project/capstone evidence and a recorded rubric
   review matching the current capstone manifest. AI additionally requires all three
   bounded final calculations.
-- Academy: all three paths plus the retained subject-course/standalone practice and
+- Academy: all Academy courses plus the retained subject/standalone practice and
   project requirements, with reviewed capstones. The new path level containers do
   not provide smaller shortcut awards.
 
@@ -28,9 +29,9 @@ and does not become an independent assessment.
 
 Each issued record freezes the learner name, issue time, curriculum hash and
 evidence identifiers, path requirement/module definitions, required exercise IDs and
-review metadata. New printed path/programme records label self-attested reviews and
+review metadata. Printed course/Academy records label self-attested reviews and
 the limits of a course-completion record. Historical records retain their original
-payload and rendering rules. A SHA-256 digest checks record integrity. Database triggers
+payload and requirements. A SHA-256 digest checks record integrity. Database triggers
 prevent updates and deletion; network synchronization rejects a snapshot that
 removes or alters an already issued record. Repeating issuance for the same
 course, name and curriculum returns the original record. Correct the name before
@@ -45,6 +46,17 @@ behind the Academy's owner access policy; downloaded PDFs can be shared directly
 The course and programme design-preview links are read-only, watermarked and
 never create a completion record. No learning certificate was issued to the real
 learner during development; the six previously completed lessons were preserved.
+
+## QR verification for course and Academy awards
+
+Every new course, subject and whole-Academy certificate contains a vector QR linked
+to its own frozen verification URL. A shared QR exposes only basic award details,
+not notes, answers, scores, contact details, submissions or full evidence. Full
+record downloads and learner APIs retain owner access. The public page checks the
+stored digest and identifies self-attested review where relevant. Preview QRs
+explicitly state no award has been issued. Historical records without explicit
+public verification remain private; their QR is labelled as a saved-record link
+requiring owner sign-in. See [QR update evidence](CERTIFICATE_QR_UPDATE.md).
 
 ## Personal creator certificate
 

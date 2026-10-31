@@ -129,3 +129,12 @@ is therefore not a verified current deployment route. Current Cloudflare Python
 documentation describes pywrangler; migrating the working runtime/toolchain was not
 part of this curriculum change. Preserve existing module metadata and bindings.
 Reference: https://developers.cloudflare.com/workers/languages/python/
+
+## Certificate QR verification
+
+The existing `/verify/*` access policy also permits exact certificate capability
+URLs. The Worker returns a minimal public summary only for a newly issued record
+that explicitly freezes a verification URL. Private certificate APIs, evidence,
+notes and learner routes retain owner protection. Preview links identify an
+unissued design. Public GET/HEAD are read-only; other methods are rejected.
+See `CERTIFICATE_QR_UPDATE.md` for checks and public-field limits.
