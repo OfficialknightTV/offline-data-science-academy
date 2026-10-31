@@ -1,0 +1,27 @@
+{
+  "reviewed_at_utc": "2026-10-31T23:15:31.671905+00:00",
+  "status": "tested; deployment pending",
+  "problem": "Module titles and progress were inline and spread across the summary, with both chevron and plus/minus indicators.",
+  "change": "Three-column header: number, left-aligned stacked title/progress, one stateful chevron; native details/summary and keyboard semantics retained.",
+  "browser_checks": 65,
+  "courses": [
+    "data-analytics",
+    "data-science",
+    "ai-masterclass"
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "widths": [
+    1920,
+    1440,
+    1024,
+    390,
+    320
+  ],
+  "regression_tests": 222,
+  "compressed_css_js_delta_bytes": 73,
+  "curriculum_and_awards": "unchanged",
+  "browser_limits": "Synthetic preview; no independent screen-reader audit or owner-login Cloudflare browser journey."
+}
