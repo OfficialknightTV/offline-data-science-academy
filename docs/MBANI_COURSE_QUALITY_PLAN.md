@@ -1,6 +1,6 @@
 # MBANI course-quality plan
 
-**APPROVED - implementation in progress. Shop pilot released on 31 October 2026; the shared Analytics SQL investigation is built and validated; release status in DEPLOYMENT_STATUS.md.**
+**APPROVED - implementation in progress. Shop pilot released on 31 October 2026; the shared Analytics SQL investigation is released on 1 November 2026; release status in DEPLOYMENT_STATUS.md.**
 
 Build one excellent Analytics learning sequence, validate it, then apply its teaching and design standards across the existing Academy. The goal is a coherent MBANI learning experience with original explanations, cases, reasoning and feedback. More pages, effects or certificates do not establish educational quality.
 

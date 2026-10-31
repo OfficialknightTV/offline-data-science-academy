@@ -50,7 +50,8 @@
   },
   "content_hash": "3acf16aaca419b1cc5ea7a975d6a0f5f1c8e249f1bc791d162e230ec582f622f",
   "sql_case_asset_digest": "fe719c4cf543a4a3d57f8a83d600a0c83a9cd74cfd277fb033bab1ad52c0266f",
-  "source_status": "validated candidate; deployment pending",
+  "source_status": "live locally and on Cloudflare; matching learner records verified at sync revision 17",
   "human_review": "Programmatic author review only; no real learner participation, independent human pedagogy review or third-party GUI execution claimed.",
-  "verified_at_utc": "2026-10-31T22:10:45.116880+00:00"
+  "verified_at_utc": "2026-10-31T22:10:45.116880+00:00",
+  "release_record": "sql-case-release-20261101.json"
 }
