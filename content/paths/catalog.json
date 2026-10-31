@@ -252,7 +252,13 @@
         "intermediate-credit-risk-review",
         "advanced-decision-ready-analysis"
       ],
-      "require_standalone_practice": true
+      "require_standalone_practice": true,
+      "applied_case_ids": [
+        "sql-join-v1"
+      ],
+      "applied_project_ids": [
+        "analytics-sql-cardinality-v1"
+      ]
     },
     {
       "id": "data-analytics",
@@ -370,10 +376,12 @@
         "analytics-guided-sales"
       ],
       "applied_case_ids": [
-        "shop-revenue-v1"
+        "shop-revenue-v1",
+        "sql-join-v1"
       ],
       "applied_project_ids": [
-        "analytics-shop-investigation-v1"
+        "analytics-shop-investigation-v1",
+        "analytics-sql-cardinality-v1"
       ]
     },
     {

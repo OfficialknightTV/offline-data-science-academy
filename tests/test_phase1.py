@@ -470,6 +470,10 @@ class DatabaseAndProgressTests(unittest.TestCase):
                 "shop-guided-sales-v1", "shop-guided-products-v1",
                 "shop-independent-sales-v1", "shop-independent-products-v1",
                 "shop-difficult-sales-v1", "shop-difficult-products-v1",
+                "sql-worked-orders-v1", "sql-worked-prices-v1",
+                "sql-guided-orders-v1", "sql-guided-prices-v1",
+                "sql-independent-orders-v1", "sql-independent-prices-v1",
+                "sql-difficult-orders-v1", "sql-difficult-prices-v1",
             },
         )
         self.assertEqual(len(services.get_dataset(CONTENT_DIR, "starter-student-performance")["preview"]), 8)

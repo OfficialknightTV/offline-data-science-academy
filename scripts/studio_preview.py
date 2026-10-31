@@ -23,7 +23,7 @@ def main():
         if '--case-review' in sys.argv:
             document = json.loads((root/'content/curriculum/curriculum.json').read_text(encoding='utf-8'))
             graph = {lesson['id']:lesson['prerequisites'] for lesson in document['lessons']}
-            pending = ['analytics-decision-contract','analytics-spreadsheet-cleaning','analytics-spreadsheet-formulas','analytics-decision-brief']
+            pending = ['analytics-decision-contract','analytics-spreadsheet-cleaning','analytics-spreadsheet-formulas','analytics-decision-brief','sql-join-relational-tables','sql-ctes-and-query-stages','sql-window-functions']
             prepared = set()
             while pending:
                 lesson = pending.pop()
@@ -42,6 +42,14 @@ def main():
             shutil.copyfile(case_source/'cleaned_sales.csv',target/'analysis.csv')
             shutil.copyfile(case_source/'decision_log.csv',target/'decision-log.csv')
             (target/'brief.md').write_text('Synthetic interface fixture only. Finding: review the supplied independent data. Recommendation: inspect the exact source and calculations. Limitation: this fixture is not a learner or substantive human review. '*2,encoding='utf-8')
+
+        sql_source = root/'content/case-packs/sql-join-v1'
+        if sql_source.is_dir():
+            target = root/'workspace/projects/analytics-sql-cardinality-v1'
+            target.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(sql_source/'solutions/reconcile.sql',target/'analysis.sql')
+            shutil.copyfile(sql_source/'solutions/independent/decision_log.csv',target/'decision-log.csv')
+            (target/'brief.md').write_text('Synthetic UI fixture. Finding: inspect source lines, periods and currency. Recommendation: use the complete query and exception reconciliation. Limitation: this is not a learner or substantive human review. '*2,encoding='utf-8')
 
         evidence = root / 'workspace/projects/analytics-guided-sales'
         evidence.mkdir(parents=True, exist_ok=True)

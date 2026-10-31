@@ -1,0 +1,41 @@
+{
+  "raw_order_lines": 62,
+  "distinct_source_orders": 31,
+  "included_lines": 26,
+  "included_orders": 21,
+  "dispositions": {
+    "blocked_history": 8,
+    "include": 26,
+    "invalid_order": 2,
+    "outside_window": 1,
+    "overlap_history": 9,
+    "unmatched_history": 11,
+    "unsupported_price": 5
+  },
+  "raw_price_rows": 34,
+  "canonical_price_rows": 33,
+  "identical_price_copies_collapsed": 1,
+  "catalogue_value_cents_by_currency": {
+    "USD": 3125,
+    "ZAR": 139498
+  },
+  "monthly": [
+    {
+      "month": "2026-03",
+      "currency": "USD",
+      "catalogue_value_cents": 3125
+    },
+    {
+      "month": "2026-03",
+      "currency": "ZAR",
+      "catalogue_value_cents": 114590
+    },
+    {
+      "month": "2026-04",
+      "currency": "ZAR",
+      "catalogue_value_cents": 24908
+    }
+  ],
+  "naive_product_only_join_rows": 291,
+  "naive_invalid_mixed_currency_sum_cents": 1434036
+}

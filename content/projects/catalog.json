@@ -1249,6 +1249,96 @@
       ],
       "optional_extension": true,
       "case_pack_id": "shop-revenue-v1"
+    },
+    {
+      "id": "analytics-sql-cardinality-v1",
+      "title": "SQL Historical Price Investigation v1",
+      "level_id": "data-analytics",
+      "guidance_level": "independent",
+      "estimated_hours": 5,
+      "skill_ids": [
+        "sql-joins",
+        "sql-query-stages",
+        "sql-window-functions"
+      ],
+      "difficulty": "intermediate",
+      "prerequisite_project_ids": [],
+      "business_problem": "Explain and repair a fictional historical-price join that multiplies lines. Produce a complete changed-data reconciliation and an evidence-bounded catalogue-value brief.",
+      "dataset_ids": [
+        "sql-independent-orders-v1",
+        "sql-independent-prices-v1"
+      ],
+      "requirements": [
+        "Preserve source bytes, versions and the date/currency/grain contract.",
+        "Validate imports and distinguish exact copies from competing intervals.",
+        "Retain every source line with an explicit disposition; do not hide blank prices or missing relationships.",
+        "Export the saved SELECT query, decision log and monthly/currency reconciliation.",
+        "Verify included lines/orders and currency-partitioned running balances.",
+        "Diagnose the difficult partial run and record the complete repair."
+      ],
+      "deliverables": [
+        "Executable SELECT query with its external setup/reproduction command.",
+        "All-line decision log, monthly totals and currency running checks.",
+        "Brief separating supported catalogue value, unresolved population and missing evidence."
+      ],
+      "required_artifacts": [
+        {
+          "name": "analysis",
+          "extensions": [
+            ".sql",
+            ".py",
+            ".ipynb"
+          ],
+          "minimum_bytes": 150,
+          "maximum_bytes": 1000000
+        },
+        {
+          "name": "decision-log",
+          "extensions": [
+            ".csv",
+            ".md",
+            ".txt"
+          ],
+          "minimum_bytes": 150,
+          "maximum_bytes": 1000000
+        },
+        {
+          "name": "decision-brief",
+          "extensions": [
+            ".md",
+            ".txt",
+            ".pdf"
+          ],
+          "minimum_bytes": 180,
+          "maximum_bytes": 1000000
+        }
+      ],
+      "rubric": [
+        {
+          "id": "artifact",
+          "label": "Required files have been supplied",
+          "weight": 60,
+          "minimum": 100,
+          "evidence_required": true
+        },
+        {
+          "id": "reflection",
+          "label": "Reflection structure supplied for review",
+          "weight": 40,
+          "minimum": 100,
+          "evidence_required": true
+        }
+      ],
+      "checklist": [
+        "Raw sources/version preserved",
+        "Product/currency/time relationship justified",
+        "All lines have one disposition",
+        "Null/overlap/invalid interval cases disclosed",
+        "Monthly and running currency amounts reconciled",
+        "Changed independent and difficult repair evidence supplied"
+      ],
+      "optional_extension": true,
+      "case_pack_id": "sql-join-v1"
     }
   ]
 }

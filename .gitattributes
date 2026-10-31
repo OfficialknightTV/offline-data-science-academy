@@ -12,3 +12,6 @@ backend/qrcodegen.py -text -whitespace
 scripts/build_shop_case.py text eol=lf
 scripts/check_shop_case.py text eol=lf
 scripts/build_shop_workbooks.mjs text eol=lf
+
+scripts/build_sql_case.py text eol=lf
+scripts/check_sql_case.py text eol=lf

@@ -1,6 +1,6 @@
 # MBANI course-quality plan
 
-**APPROVED - implementation in progress. Shop pilot built and validated on 31 October 2026; release status in DEPLOYMENT_STATUS.md.**
+**APPROVED - implementation in progress. Shop pilot released on 31 October 2026; the shared Analytics SQL investigation is built and validated; release status in DEPLOYMENT_STATUS.md.**
 
 Build one excellent Analytics learning sequence, validate it, then apply its teaching and design standards across the existing Academy. The goal is a coherent MBANI learning experience with original explanations, cases, reasoning and feedback. More pages, effects or certificates do not establish educational quality.
 
@@ -74,3 +74,5 @@ Release complete reviewed units, not a large unfinished rewrite. Preserve canoni
 For each unit, require an objective/evidence map, checked examples and answer key, original-source/provenance review, useful feedback, an inspectable independent task, accessible responsive behaviour and an honest review record. Run the full validation gate plus focused browser journeys on isolated learner databases. Back up local/cloud state, pause sync during incompatible upgrades, verify matching versions and learner records, then resume it.
 
 The first complete unit is the original Shop Revenue v1 pilot: four changed datasets, worked/guided/independent/difficult tasks, checked spreadsheet files, staged feedback and reviewable deliverables. Its objective map is in SHOP_PILOT_COVERAGE.md and actual checks are in SHOP_PILOT_VALIDATION.json. The broader Analytics, AI and Data Science extensions remain pending; only complete validated units are released. User approval to implement the plan is recorded; online review is not a prerequisite for further work.
+
+The second complete unit is `sql-join-v1`, extending the existing joins, CTE and window lessons. Its original four-stage cases, 249 order lines, historical-price failure/repair, coverage and actual verification are in SQL_CASE_COVERAGE.md and SQL_CASE_VALIDATION.json. Further Analytics/AI/Data Science improvements remain pending.

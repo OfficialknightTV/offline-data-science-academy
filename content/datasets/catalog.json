@@ -898,6 +898,390 @@
       "suggested_projects": [
         "Shop Revenue Investigation v1"
       ]
+    },
+    {
+      "id": "sql-worked-orders-v1",
+      "title": "SQL case: worked orders",
+      "category": "sales",
+      "path": "case-packs/sql-join-v1/raw/worked/orders.csv",
+      "readme_path": "case-packs/sql-join-v1/DATA_DICTIONARY.md",
+      "license": "CC0 1.0 for original synthetic data only; see PROVENANCE_LICENCE.md",
+      "source": "Original deterministic MBANI fictional classroom fixture",
+      "description": "Frozen synthetic order/price-history text fields; validate date, key, currency and numeric support before joining.",
+      "schema": [
+        {
+          "name": "order_line_id",
+          "type": "text",
+          "description": "Raw order line id; see the policy/dictionary."
+        },
+        {
+          "name": "order_id",
+          "type": "text",
+          "description": "Raw order id; see the policy/dictionary."
+        },
+        {
+          "name": "ordered_on",
+          "type": "text",
+          "description": "Raw ordered on; see the policy/dictionary."
+        },
+        {
+          "name": "product_id",
+          "type": "text",
+          "description": "Raw product id; see the policy/dictionary."
+        },
+        {
+          "name": "currency",
+          "type": "text",
+          "description": "Raw currency; see the policy/dictionary."
+        },
+        {
+          "name": "quantity",
+          "type": "text",
+          "description": "Raw quantity; see the policy/dictionary."
+        }
+      ],
+      "suggested_exercises": [
+        "Diagnose fan-out, historical boundaries and unresolved relationships"
+      ],
+      "suggested_projects": [
+        "SQL Historical Price Investigation v1"
+      ]
+    },
+    {
+      "id": "sql-worked-prices-v1",
+      "title": "SQL case: worked prices",
+      "category": "sales",
+      "path": "case-packs/sql-join-v1/raw/worked/price_history.csv",
+      "readme_path": "case-packs/sql-join-v1/DATA_DICTIONARY.md",
+      "license": "CC0 1.0 for original synthetic data only; see PROVENANCE_LICENCE.md",
+      "source": "Original deterministic MBANI fictional classroom fixture",
+      "description": "Frozen synthetic order/price-history text fields; validate date, key, currency and numeric support before joining.",
+      "schema": [
+        {
+          "name": "history_row_id",
+          "type": "text",
+          "description": "Raw history row id; see the policy/dictionary."
+        },
+        {
+          "name": "product_id",
+          "type": "text",
+          "description": "Raw product id; see the policy/dictionary."
+        },
+        {
+          "name": "currency",
+          "type": "text",
+          "description": "Raw currency; see the policy/dictionary."
+        },
+        {
+          "name": "valid_from",
+          "type": "text",
+          "description": "Raw valid from; see the policy/dictionary."
+        },
+        {
+          "name": "valid_to",
+          "type": "text",
+          "description": "Raw valid to; see the policy/dictionary."
+        },
+        {
+          "name": "unit_price_cents",
+          "type": "text",
+          "description": "Raw unit price cents; see the policy/dictionary."
+        }
+      ],
+      "suggested_exercises": [
+        "Diagnose fan-out, historical boundaries and unresolved relationships"
+      ],
+      "suggested_projects": [
+        "SQL Historical Price Investigation v1"
+      ]
+    },
+    {
+      "id": "sql-guided-orders-v1",
+      "title": "SQL case: guided orders",
+      "category": "sales",
+      "path": "case-packs/sql-join-v1/raw/guided/orders.csv",
+      "readme_path": "case-packs/sql-join-v1/DATA_DICTIONARY.md",
+      "license": "CC0 1.0 for original synthetic data only; see PROVENANCE_LICENCE.md",
+      "source": "Original deterministic MBANI fictional classroom fixture",
+      "description": "Frozen synthetic order/price-history text fields; validate date, key, currency and numeric support before joining.",
+      "schema": [
+        {
+          "name": "order_line_id",
+          "type": "text",
+          "description": "Raw order line id; see the policy/dictionary."
+        },
+        {
+          "name": "order_id",
+          "type": "text",
+          "description": "Raw order id; see the policy/dictionary."
+        },
+        {
+          "name": "ordered_on",
+          "type": "text",
+          "description": "Raw ordered on; see the policy/dictionary."
+        },
+        {
+          "name": "product_id",
+          "type": "text",
+          "description": "Raw product id; see the policy/dictionary."
+        },
+        {
+          "name": "currency",
+          "type": "text",
+          "description": "Raw currency; see the policy/dictionary."
+        },
+        {
+          "name": "quantity",
+          "type": "text",
+          "description": "Raw quantity; see the policy/dictionary."
+        }
+      ],
+      "suggested_exercises": [
+        "Diagnose fan-out, historical boundaries and unresolved relationships"
+      ],
+      "suggested_projects": [
+        "SQL Historical Price Investigation v1"
+      ]
+    },
+    {
+      "id": "sql-guided-prices-v1",
+      "title": "SQL case: guided prices",
+      "category": "sales",
+      "path": "case-packs/sql-join-v1/raw/guided/price_history.csv",
+      "readme_path": "case-packs/sql-join-v1/DATA_DICTIONARY.md",
+      "license": "CC0 1.0 for original synthetic data only; see PROVENANCE_LICENCE.md",
+      "source": "Original deterministic MBANI fictional classroom fixture",
+      "description": "Frozen synthetic order/price-history text fields; validate date, key, currency and numeric support before joining.",
+      "schema": [
+        {
+          "name": "history_row_id",
+          "type": "text",
+          "description": "Raw history row id; see the policy/dictionary."
+        },
+        {
+          "name": "product_id",
+          "type": "text",
+          "description": "Raw product id; see the policy/dictionary."
+        },
+        {
+          "name": "currency",
+          "type": "text",
+          "description": "Raw currency; see the policy/dictionary."
+        },
+        {
+          "name": "valid_from",
+          "type": "text",
+          "description": "Raw valid from; see the policy/dictionary."
+        },
+        {
+          "name": "valid_to",
+          "type": "text",
+          "description": "Raw valid to; see the policy/dictionary."
+        },
+        {
+          "name": "unit_price_cents",
+          "type": "text",
+          "description": "Raw unit price cents; see the policy/dictionary."
+        }
+      ],
+      "suggested_exercises": [
+        "Diagnose fan-out, historical boundaries and unresolved relationships"
+      ],
+      "suggested_projects": [
+        "SQL Historical Price Investigation v1"
+      ]
+    },
+    {
+      "id": "sql-independent-orders-v1",
+      "title": "SQL case: independent orders",
+      "category": "sales",
+      "path": "case-packs/sql-join-v1/raw/independent/orders.csv",
+      "readme_path": "case-packs/sql-join-v1/DATA_DICTIONARY.md",
+      "license": "CC0 1.0 for original synthetic data only; see PROVENANCE_LICENCE.md",
+      "source": "Original deterministic MBANI fictional classroom fixture",
+      "description": "Frozen synthetic order/price-history text fields; validate date, key, currency and numeric support before joining.",
+      "schema": [
+        {
+          "name": "order_line_id",
+          "type": "text",
+          "description": "Raw order line id; see the policy/dictionary."
+        },
+        {
+          "name": "order_id",
+          "type": "text",
+          "description": "Raw order id; see the policy/dictionary."
+        },
+        {
+          "name": "ordered_on",
+          "type": "text",
+          "description": "Raw ordered on; see the policy/dictionary."
+        },
+        {
+          "name": "product_id",
+          "type": "text",
+          "description": "Raw product id; see the policy/dictionary."
+        },
+        {
+          "name": "currency",
+          "type": "text",
+          "description": "Raw currency; see the policy/dictionary."
+        },
+        {
+          "name": "quantity",
+          "type": "text",
+          "description": "Raw quantity; see the policy/dictionary."
+        }
+      ],
+      "suggested_exercises": [
+        "Diagnose fan-out, historical boundaries and unresolved relationships"
+      ],
+      "suggested_projects": [
+        "SQL Historical Price Investigation v1"
+      ]
+    },
+    {
+      "id": "sql-independent-prices-v1",
+      "title": "SQL case: independent prices",
+      "category": "sales",
+      "path": "case-packs/sql-join-v1/raw/independent/price_history.csv",
+      "readme_path": "case-packs/sql-join-v1/DATA_DICTIONARY.md",
+      "license": "CC0 1.0 for original synthetic data only; see PROVENANCE_LICENCE.md",
+      "source": "Original deterministic MBANI fictional classroom fixture",
+      "description": "Frozen synthetic order/price-history text fields; validate date, key, currency and numeric support before joining.",
+      "schema": [
+        {
+          "name": "history_row_id",
+          "type": "text",
+          "description": "Raw history row id; see the policy/dictionary."
+        },
+        {
+          "name": "product_id",
+          "type": "text",
+          "description": "Raw product id; see the policy/dictionary."
+        },
+        {
+          "name": "currency",
+          "type": "text",
+          "description": "Raw currency; see the policy/dictionary."
+        },
+        {
+          "name": "valid_from",
+          "type": "text",
+          "description": "Raw valid from; see the policy/dictionary."
+        },
+        {
+          "name": "valid_to",
+          "type": "text",
+          "description": "Raw valid to; see the policy/dictionary."
+        },
+        {
+          "name": "unit_price_cents",
+          "type": "text",
+          "description": "Raw unit price cents; see the policy/dictionary."
+        }
+      ],
+      "suggested_exercises": [
+        "Diagnose fan-out, historical boundaries and unresolved relationships"
+      ],
+      "suggested_projects": [
+        "SQL Historical Price Investigation v1"
+      ]
+    },
+    {
+      "id": "sql-difficult-orders-v1",
+      "title": "SQL case: difficult orders",
+      "category": "sales",
+      "path": "case-packs/sql-join-v1/raw/difficult/orders.csv",
+      "readme_path": "case-packs/sql-join-v1/DATA_DICTIONARY.md",
+      "license": "CC0 1.0 for original synthetic data only; see PROVENANCE_LICENCE.md",
+      "source": "Original deterministic MBANI fictional classroom fixture",
+      "description": "Frozen synthetic order/price-history text fields; validate date, key, currency and numeric support before joining.",
+      "schema": [
+        {
+          "name": "order_line_id",
+          "type": "text",
+          "description": "Raw order line id; see the policy/dictionary."
+        },
+        {
+          "name": "order_id",
+          "type": "text",
+          "description": "Raw order id; see the policy/dictionary."
+        },
+        {
+          "name": "ordered_on",
+          "type": "text",
+          "description": "Raw ordered on; see the policy/dictionary."
+        },
+        {
+          "name": "product_id",
+          "type": "text",
+          "description": "Raw product id; see the policy/dictionary."
+        },
+        {
+          "name": "currency",
+          "type": "text",
+          "description": "Raw currency; see the policy/dictionary."
+        },
+        {
+          "name": "quantity",
+          "type": "text",
+          "description": "Raw quantity; see the policy/dictionary."
+        }
+      ],
+      "suggested_exercises": [
+        "Diagnose fan-out, historical boundaries and unresolved relationships"
+      ],
+      "suggested_projects": [
+        "SQL Historical Price Investigation v1"
+      ]
+    },
+    {
+      "id": "sql-difficult-prices-v1",
+      "title": "SQL case: difficult prices",
+      "category": "sales",
+      "path": "case-packs/sql-join-v1/raw/difficult/price_history.csv",
+      "readme_path": "case-packs/sql-join-v1/DATA_DICTIONARY.md",
+      "license": "CC0 1.0 for original synthetic data only; see PROVENANCE_LICENCE.md",
+      "source": "Original deterministic MBANI fictional classroom fixture",
+      "description": "Frozen synthetic order/price-history text fields; validate date, key, currency and numeric support before joining.",
+      "schema": [
+        {
+          "name": "history_row_id",
+          "type": "text",
+          "description": "Raw history row id; see the policy/dictionary."
+        },
+        {
+          "name": "product_id",
+          "type": "text",
+          "description": "Raw product id; see the policy/dictionary."
+        },
+        {
+          "name": "currency",
+          "type": "text",
+          "description": "Raw currency; see the policy/dictionary."
+        },
+        {
+          "name": "valid_from",
+          "type": "text",
+          "description": "Raw valid from; see the policy/dictionary."
+        },
+        {
+          "name": "valid_to",
+          "type": "text",
+          "description": "Raw valid to; see the policy/dictionary."
+        },
+        {
+          "name": "unit_price_cents",
+          "type": "text",
+          "description": "Raw unit price cents; see the policy/dictionary."
+        }
+      ],
+      "suggested_exercises": [
+        "Diagnose fan-out, historical boundaries and unresolved relationships"
+      ],
+      "suggested_projects": [
+        "SQL Historical Price Investigation v1"
+      ]
     }
   ]
 }

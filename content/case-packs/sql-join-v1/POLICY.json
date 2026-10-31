@@ -1,0 +1,16 @@
+{
+  "id": "sql-join-v1",
+  "version": "1.0.0",
+  "window": {"start_inclusive": "2026-03-01", "end_exclusive": "2026-05-01"},
+  "measure": "Quantity times the uniquely supported catalogue unit price at ordering, separated by currency; this is not booked revenue, profit or cash.",
+  "raw_preservation": "All source fields stay text. Preserve bytes and source IDs. Validate exact ISO calendar dates and positive canonical integer forms before typing.",
+  "source_contract": "Nonblank unique order_line_id and history_row_id are required. Unassignable product/currency history keys stop the workspace; resolve the source before proceeding.",
+  "quantity": "1..1000 in canonical decimal integer text; no leading zero, sign, decimal or exponent.",
+  "price": "1..1000000 integer cents in canonical decimal text; missing/zero are unsupported, not a free-item policy.",
+  "interval": "Inclusive valid_from and exclusive valid_to; blank valid_to means open ended. Equal/reversed endpoints or invalid calendar dates block all in-window valid orders of that product/currency until the source is corrected.",
+  "copies": "Collapse only identical product/currency/from/to/raw-price payloads; retain source records. An overlapping distinct interval remains ambiguous even at the same price.",
+  "candidate_matching": "Product AND currency AND interval; retain unsupported-price rows when counting candidates.",
+  "disposition_precedence": ["invalid_order", "outside_window", "blocked_history", "unmatched_history", "overlap_history", "unsupported_price", "include"],
+  "values": "Null for every non-included line. No imputation, current-price fallback, arbitrary latest-row choice or mixed-currency total.",
+  "review": "Counts, exact arithmetic and file checks are bounded. Written interpretation requires a recorded judgement of the exact submission; self-review is self-attested. Existing Academy awards are unchanged."
+}

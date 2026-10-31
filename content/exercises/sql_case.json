@@ -1,0 +1,388 @@
+{
+  "exercises": [
+    {
+      "id": "sql-case-fanout",
+      "lesson_id": "sql-join-relational-tables",
+      "title": "Diagnose 100 lines becoming 600",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "sql-joins",
+      "tool_id": null,
+      "mastery_weight": 0.25,
+      "prompt": "The guided source has 100 order lines and six price versions per product. A product-only join returns 600 rows. What changed?",
+      "metadata": {
+        "optional": true,
+        "case_pack_id": "sql-join-v1",
+        "options": [
+          {
+            "id": "1",
+            "text": "The query created six historical-price combinations per line."
+          },
+          {
+            "id": "2",
+            "text": "The shop received 500 additional orders."
+          },
+          {
+            "id": "3",
+            "text": "COUNT(DISTINCT order_line_id) repairs every multiplied monetary amount."
+          },
+          {
+            "id": "4",
+            "text": "Dividing the sum by six recovers the historical value."
+          }
+        ],
+        "correct_option": "1",
+        "answer_feedback": {
+          "1": "The relationship is incomplete; date and currency authority still need checking.",
+          "2": "Joined combinations are not new source orders.",
+          "3": "Distinct IDs can recover a count while money remains multiplied.",
+          "4": "The six prices differ; the correct version depends on ordering date."
+        }
+      },
+      "hints": [
+        "Name the source grain.",
+        "Count price versions per product.",
+        "Separate combinations, orders and amounts."
+      ],
+      "solution": "1",
+      "explanation": "The relationship is incomplete; date and currency authority still need checking. This bounded check does not establish SQL competence or assess your written brief."
+    },
+    {
+      "id": "sql-case-boundary",
+      "lesson_id": "sql-join-relational-tables",
+      "title": "Price the exact transition date",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "sql-joins",
+      "tool_id": null,
+      "mastery_weight": 0.25,
+      "prompt": "P001 costs 1000 cents before 1 April and 1200 cents from 1 April. Two units are ordered on 1 April. Intervals are start-inclusive/end-exclusive. What value is supported?",
+      "metadata": {
+        "optional": true,
+        "case_pack_id": "sql-join-v1",
+        "options": [
+          {
+            "id": "1",
+            "text": "2000 cents"
+          },
+          {
+            "id": "2",
+            "text": "2400 cents"
+          },
+          {
+            "id": "3",
+            "text": "4400 cents"
+          },
+          {
+            "id": "4",
+            "text": "Use the newest future price instead."
+          }
+        ],
+        "correct_option": "2",
+        "answer_feedback": {
+          "1": "The old interval ends before this date.",
+          "2": "Only the new interval applies: 2 times 1200 equals 2400 cents.",
+          "3": "Adding both intervals double-prices the line.",
+          "4": "Future/current prices do not authorise a historical choice."
+        }
+      },
+      "hints": [
+        "Locate the boundary date.",
+        "The old end is exclusive.",
+        "Multiply the uniquely applicable price by two."
+      ],
+      "solution": "2",
+      "explanation": "Only the new interval applies: 2 times 1200 equals 2400 cents. This bounded check does not establish SQL competence or assess your written brief."
+    },
+    {
+      "id": "sql-case-distinct",
+      "lesson_id": "sql-join-relational-tables",
+      "title": "Repair the relationship, not equal values",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "sql-joins",
+      "tool_id": null,
+      "mastery_weight": 0.25,
+      "prompt": "Two legitimate order lines each have supported value 2400 cents. What happens if SUM(DISTINCT amount) is used to hide join duplication?",
+      "metadata": {
+        "optional": true,
+        "case_pack_id": "sql-join-v1",
+        "options": [
+          {
+            "id": "1",
+            "text": "It correctly reports 4800 cents."
+          },
+          {
+            "id": "2",
+            "text": "It discards every unresolved source line but keeps the right money."
+          },
+          {
+            "id": "3",
+            "text": "It returns 2400 cents and loses one legitimate equal-valued amount."
+          },
+          {
+            "id": "4",
+            "text": "It proves the lookup side is unique."
+          }
+        ],
+        "correct_option": "3",
+        "answer_feedback": {
+          "1": "DISTINCT operates on equal values, not the identity of real lines.",
+          "2": "The example has two valid equal values; distinct summation loses one.",
+          "3": "The legitimate total is 4800; fix cardinality before aggregation.",
+          "4": "A smaller result is not evidence of a unique relationship."
+        }
+      },
+      "hints": [
+        "Compute 2400 plus 2400.",
+        "List the distinct numeric values.",
+        "Do not confuse amount equality with line identity."
+      ],
+      "solution": "3",
+      "explanation": "The legitimate total is 4800; fix cardinality before aggregation. This bounded check does not establish SQL competence or assess your written brief."
+    },
+    {
+      "id": "sql-case-overlap",
+      "lesson_id": "sql-ctes-and-query-stages",
+      "title": "Keep unsupported candidates visible",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "sql-query-stages",
+      "tool_id": null,
+      "mastery_weight": 0.25,
+      "prompt": "A line matches one valid-price history and one overlapping blank-price history. What treatment follows the supplied policy?",
+      "metadata": {
+        "optional": true,
+        "case_pack_id": "sql-join-v1",
+        "options": [
+          {
+            "id": "1",
+            "text": "Drop the blank history before counting."
+          },
+          {
+            "id": "2",
+            "text": "Use the maximum supported price."
+          },
+          {
+            "id": "3",
+            "text": "Use ROW_NUMBER to pick whichever starts later."
+          },
+          {
+            "id": "4",
+            "text": "Keep both candidates visible and quarantine the overlapping line."
+          }
+        ],
+        "correct_option": "4",
+        "answer_feedback": {
+          "1": "Dropping an unsupported candidate conceals the overlap.",
+          "2": "A numeric maximum does not establish source authority.",
+          "3": "A deterministic ranking cannot authorise a competing interval.",
+          "4": "Candidate cardinality comes before price support; more than one distinct interval is ambiguous."
+        }
+      },
+      "hints": [
+        "Count candidates before validating the price.",
+        "A blank price still has a period and key.",
+        "The policy does not authorise either competing record."
+      ],
+      "solution": "4",
+      "explanation": "Candidate cardinality comes before price support; more than one distinct interval is ambiguous. This bounded check does not establish SQL competence or assess your written brief."
+    },
+    {
+      "id": "sql-case-left-join",
+      "lesson_id": "sql-join-relational-tables",
+      "title": "Retain the missing relationship",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "sql-joins",
+      "tool_id": null,
+      "mastery_weight": 0.25,
+      "prompt": "A LEFT JOIN is followed by WHERE p.valid_from <= o.ordered_on. Why can unmatched order lines disappear?",
+      "metadata": {
+        "optional": true,
+        "case_pack_id": "sql-join-v1",
+        "options": [
+          {
+            "id": "1",
+            "text": "A WHERE condition on NULL right-side fields does not pass."
+          },
+          {
+            "id": "2",
+            "text": "LEFT JOIN guarantees every left row survives any later filter."
+          },
+          {
+            "id": "3",
+            "text": "NULL dates automatically become the first day of the report."
+          },
+          {
+            "id": "4",
+            "text": "SQLite silently creates replacement prices."
+          }
+        ],
+        "correct_option": "1",
+        "answer_feedback": {
+          "1": "Keep interval relationship predicates in ON and record unmatched lines explicitly.",
+          "2": "LEFT JOIN preserves rows at join processing; a later WHERE can remove them.",
+          "3": "No date fallback is authorised.",
+          "4": "No replacement history is created by the query."
+        }
+      },
+      "hints": [
+        "Inspect the right-side fields for an unmatched row.",
+        "Evaluate the WHERE predicate with NULL.",
+        "Separate join construction from later filtering."
+      ],
+      "solution": "1",
+      "explanation": "Keep interval relationship predicates in ON and record unmatched lines explicitly. This bounded check does not establish SQL competence or assess your written brief."
+    },
+    {
+      "id": "sql-case-invalid-history",
+      "lesson_id": "sql-ctes-and-query-stages",
+      "title": "Handle an invalid interval without guessing",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "sql-query-stages",
+      "tool_id": null,
+      "mastery_weight": 0.25,
+      "prompt": "A P004/ZAR history starts on 2026-02-30. Another P004/ZAR history looks usable. What follows the case policy for otherwise valid in-window lines?",
+      "metadata": {
+        "optional": true,
+        "case_pack_id": "sql-join-v1",
+        "options": [
+          {
+            "id": "1",
+            "text": "Drop the invalid row and assume it never applied."
+          },
+          {
+            "id": "2",
+            "text": "Block that key and request a corrected interval."
+          },
+          {
+            "id": "3",
+            "text": "Interpret February 30 as March 2 without recording a change."
+          },
+          {
+            "id": "4",
+            "text": "Use whichever history has the largest row identifier."
+          }
+        ],
+        "correct_option": "2",
+        "answer_feedback": {
+          "1": "An invalid calendar interval has unknown scope; dropping it invents a policy.",
+          "2": "The bounded policy blocks the affected product/currency key until correction.",
+          "3": "A silent calendar normalisation changes source meaning.",
+          "4": "A row identifier is not price authority."
+        }
+      },
+      "hints": [
+        "Validate the actual calendar date.",
+        "Consider the unknown scope of the invalid interval.",
+        "Use the explicit blocked-key rule."
+      ],
+      "solution": "2",
+      "explanation": "The bounded policy blocks the affected product/currency key until correction. This bounded check does not establish SQL competence or assess your written brief."
+    },
+    {
+      "id": "sql-case-window",
+      "lesson_id": "sql-window-functions",
+      "title": "Make the running view inspectable",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "sql-window-functions",
+      "tool_id": null,
+      "mastery_weight": 0.25,
+      "prompt": "Included values may be in ZAR or USD and several lines share a date. Which running window follows the contract?",
+      "metadata": {
+        "optional": true,
+        "case_pack_id": "sql-join-v1",
+        "options": [
+          {
+            "id": "1",
+            "text": "One global SUM ordered by amount."
+          },
+          {
+            "id": "2",
+            "text": "SUM partitioned by product but without date ordering."
+          },
+          {
+            "id": "3",
+            "text": "SUM partitioned by currency, ordered by date and stable line ID, with an explicit cumulative ROWS frame."
+          },
+          {
+            "id": "4",
+            "text": "A ranking of history records followed by choosing the newest."
+          }
+        ],
+        "correct_option": "3",
+        "answer_feedback": {
+          "1": "No exchange-rate policy authorises a mixed-currency amount.",
+          "2": "Product partitions do not answer the supplied currency balance question.",
+          "3": "Currency stays separate; the tie-breaker is reproducible and does not invent intraday timing.",
+          "4": "A ranking does not repair overlapping history authority."
+        }
+      },
+      "hints": [
+        "Keep currencies separate.",
+        "Resolve same-day display order reproducibly.",
+        "State the cumulative row frame."
+      ],
+      "solution": "3",
+      "explanation": "Currency stays separate; the tie-breaker is reproducible and does not invent intraday timing. This bounded check does not establish SQL competence or assess your written brief."
+    },
+    {
+      "id": "sql-case-partial",
+      "lesson_id": "sql-ctes-and-query-stages",
+      "title": "Review a successful-looking partial run",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "sql-query-stages",
+      "tool_id": null,
+      "mastery_weight": 0.25,
+      "prompt": "The difficult input has 62 source lines. A log says complete and exit=0, but the exported query still has LIMIT 5. What evidence is needed?",
+      "metadata": {
+        "optional": true,
+        "case_pack_id": "sql-join-v1",
+        "options": [
+          {
+            "id": "1",
+            "text": "The word complete is sufficient."
+          },
+          {
+            "id": "2",
+            "text": "A screenshot of the five rows proves the source was reconciled."
+          },
+          {
+            "id": "3",
+            "text": "Delete all exceptions so only five supported lines remain."
+          },
+          {
+            "id": "4",
+            "text": "Retain the failed attempt, remove the unintended final limit, rerun all source lines and reconcile dispositions."
+          }
+        ],
+        "correct_option": "4",
+        "answer_feedback": {
+          "1": "A log label is a claim, not count/identity evidence.",
+          "2": "A preview is not an all-source export.",
+          "3": "Deleting exceptions hides missing evidence.",
+          "4": "Reproduce the repair and show all 62 dispositions plus separate supported totals."
+        }
+      },
+      "hints": [
+        "Compare source and output IDs/count.",
+        "Inspect the final query for truncation.",
+        "Rerun the full pipeline and conserve every line."
+      ],
+      "solution": "4",
+      "explanation": "Reproduce the repair and show all 62 dispositions plus separate supported totals. This bounded check does not establish SQL competence or assess your written brief."
+    }
+  ]
+}

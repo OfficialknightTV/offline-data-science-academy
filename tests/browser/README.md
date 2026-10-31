@@ -19,3 +19,5 @@ Run in this order on the same fresh fixture. The workflow checks failed-save rec
 The layout checks cover six connected Analytics screens at 1440, 1024, 390 and 320 CSS pixels in both themes, plus the large-text preference and a 720px reflow layout equivalent to a 1440px window at 200% zoom. This automated layout simulation is not a manual browser-zoom or screen-reader audit.
 
 Screenshots are written to ignored `output/playwright/`. The Python section/cursor regression tests remain part of `python scripts/final_validation.py`.
+
+For the original applied cases, start `python scripts/studio_preview.py --case-review`, then run `tests/browser/shop_pilot.js` and `tests/browser/sql_case.js` with the same CLI. Only synthetic prerequisite completions/evidence files are seeded; no real learner data is read. The case checks verify explicit answer access, Notes recovery, bounded feedback, submission/review separation, responsive layouts and absence of implicit completion/external calls.

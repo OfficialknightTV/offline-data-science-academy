@@ -71,6 +71,8 @@ def main() -> int:
         ("Guided lesson syntax", ["node", "--check", "frontend/guided.js"]),
         ("Case workspace syntax", ["node", "--check", "frontend/cases.js"]),
         ("Shop case independent reconciliation", [python, "scripts/check_shop_case.py"]),
+        ("SQL case independent reconciliation", [python, "scripts/check_sql_case.py"]),
+        ("SQL case portable reproduction", [python, "content/case-packs/sql-join-v1/solutions/reproduce.py", "--compare"]),
         ("Lesson rendering", ["node", "tests/test_lesson_renderer.cjs"]),
         ("Regression suite", [python, "-m", "unittest", "discover", "-s", "tests", "-q"]),
     ]

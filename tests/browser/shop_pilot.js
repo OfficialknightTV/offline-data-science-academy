@@ -9,7 +9,7 @@ async page=>{
  const before=await(await page.request.get(root+'/api/dashboard')).json(),assessBefore=await(await page.request.get(root+'/api/assessments')).json();
  await visit('practice');check(await page.locator('#applied-case-links').count()===1,'Practice surfaces the full applied case');
  check(await page.locator('#applied-case-links').evaluate(el=>el.getBoundingClientRect().top<innerHeight),'Case entry appears before the long practice list');
- await page.locator('#applied-case-links a').click();await page.locator('#case-show-answers').waitFor();await ready();
+ await page.locator('#applied-case-links a[href="#case/'+caseId+'"]').click();await page.locator('#case-show-answers').waitFor();await ready();
  check(await page.locator('main details').count()===4,'Worked guided independent difficult stages are present');
  check(await page.locator('#case-answer-resources').isHidden(),'Answer resources are a separate explicit action');
  const downloadEvent=page.waitForEvent('download');await page.getByRole('link',{name:'Download starter files',exact:true}).click();const download=await downloadEvent;check(download.url()===root+'/api/case-packs/'+caseId+'/bundle','Browser initiates the starter attachment URL');const payload=await page.request.get(root+'/api/case-packs/'+caseId+'/bundle');const bytes=await payload.body();check(payload.ok()&&payload.headers()['content-disposition'].includes('shop-revenue-v1-starter.zip')&&bytes[0]===80&&bytes[1]===75&&bytes.length>90000,'Starter HTTP response contains the complete bounded ZIP payload');

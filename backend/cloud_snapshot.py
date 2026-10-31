@@ -19,7 +19,7 @@ def canonical(value) -> bytes:
 
 def curriculum_digest(content: Path) -> str:
     digest = hashlib.sha256()
-    for path in sorted((item for item in content.rglob("*") if item.is_file()),
+    for path in sorted((item for item in content.rglob("*") if item.is_file() and "__pycache__" not in item.parts and item.suffix != ".pyc"),
                        key=lambda item: item.relative_to(content).as_posix()):
         digest.update(path.relative_to(content).as_posix().encode())
         digest.update(b"\0")

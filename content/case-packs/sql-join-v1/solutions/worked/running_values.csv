@@ -1,0 +1,5 @@
+order_line_id,ordered_on,currency,catalogue_value_cents,running_currency_cents
+W-L001,2026-03-31,ZAR,2000,2000
+W-L002,2026-04-01,ZAR,1200,3200
+W-L003,2026-04-15,ZAR,2100,5300
+W-L004,2026-04-30,ZAR,700,6000
