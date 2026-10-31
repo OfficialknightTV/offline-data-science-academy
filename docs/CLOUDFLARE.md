@@ -97,26 +97,35 @@ Worker does not download or store video files and needs no YouTube API key.
 The sync health response reports catalogue and saved-note counts for deployment
 verification. See `VIDEO_SUPPORT.md` for offline behavior and source maintenance.
 
-## Staged Analytics and AI upgrade (31 October 2026)
+## Completed Analytics and AI upgrade (31 October 2026)
 
-Analytics has an independently validated source candidate at commit `85b92f1`
-(119 tests). The complete AI candidate has a separate isolated validation fixture;
-its normal path status remains planned until the Analytics cloud release is verified.
-The ignored `.academy-sync/upgrade-paused` marker prevents automatic and manual
-snapshot exchange, including explicit local/cloud choices, during this upgrade.
-Remove it only after comparing both versions and learner records.
+Analytics source `85b92f1` passed 119 tests and was deployed first as version
+`e5f92843-658a-4a14-aad9-6c08744d43e7`. Its 8 modules and 36-lesson path were
+verified against a matching local release copy and preserved learner records.
+AI source `9f30aee` passed all offline gates with 130 tests and was then deployed
+as version `ee704e4e-c50f-4bf8-b9d0-84e696600914`.
 
-Cloud publishing is currently blocked by the deployment connection. An authenticated
-read still reaches the preceding cloud curriculum. No claim is made that the new
-paths have been deployed. Existing Access policies and creator verification stay in
-place. Restore the existing Cloudflare connection rather than creating a temporary
-account or changing access to bypass this release hold.
+All three paths are now available. The two actual copies share curriculum hash
+`912f8d27ba0ec6c7772d2b699b06c324dff1290e76ad51c843f2608c2d6e5a2c` and matching
+learner digests. Python/SQL cloud checks, stale-upload rejection and unauthenticated
+sync rejection passed. The existing Durable Object namespace, owner protection and
+public creator verification were retained. Sync resumed after both copies matched.
+See [delivery validation](ADDITION_DELIVERY_VALIDATION.md) for evidence and limits.
 
-The previously verified upload route uses Python modules through the authenticated
-Workers API. The legacy configuration's PythonModule rule was rejected by stock
-Wrangler 4.156.0 during a CLI check; that CLI was also unauthenticated. The npm deploy
-sequence above is therefore not a verified current deployment route. Current
-Cloudflare Python documentation describes pywrangler; migrating the existing working
-runtime/toolchain has not been attempted as part of this curriculum change. Preserve
-the existing module metadata and bindings when using the restored deployment route.
+During future curriculum upgrades, the ignored `.academy-sync/upgrade-paused`
+marker prevents automatic and manual snapshot exchange, including explicit
+local/cloud choices. Back up both copies and remove it only after comparing their
+versions and learner records.
+
+The verified upload route used the authenticated Workers API with Python multipart
+modules. To avoid a large connector argument, compressed source-only bundles were
+staged in a temporary private KV namespace on the same account, checked against
+SHA-256 before upload, then the namespace was deleted. It is not an app binding or
+runtime dependency. No database, workspace, backup or device token was uploaded.
+
+The legacy configuration's PythonModule rule was rejected by stock Wrangler 4.156.0
+during a CLI check; that CLI was also unauthenticated. The npm deploy sequence above
+is therefore not a verified current deployment route. Current Cloudflare Python
+documentation describes pywrangler; migrating the working runtime/toolchain was not
+part of this curriculum change. Preserve existing module metadata and bindings.
 Reference: https://developers.cloudflare.com/workers/languages/python/

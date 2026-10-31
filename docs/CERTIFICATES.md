@@ -1,9 +1,8 @@
 # MBANI certificates
 
 The **Certificates** page retains the 19 subject-course awards and adds completion
-records for Data Science, Data Analytics and AI Masterclass. The AI path is held as
-planned until its staged release; its certificate remains disabled. New whole-Academy
-awards require all three paths.
+records for the released Data Science, Data Analytics and AI Masterclass paths.
+New whole-Academy awards require all three paths.
 Certificates describe the currently available curriculum, not the broader planned
 curriculum or an accredited qualification.
 
@@ -90,4 +89,4 @@ desired dark background, paper and trim.
 The new path and three-path programme previews have separate 600 DPI exports.
 `path-certificate-export-manifest.json` records their one-page/font checks and hashes.
 Large exports stay outside the app bundle. See `AI_MASTERCLASS_RELEASE.md` for the
-current release hold and validation limits.
+release verification and validation limits.

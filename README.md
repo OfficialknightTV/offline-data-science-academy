@@ -5,9 +5,8 @@ A lightweight, offline-first learning platform built with Python's standard libr
 ## Learning workspace
 
 The MBANI dashboard brings together continue learning, a daily study plan, course
-progress, recent activity and mastery evidence. Select Data Science or Data Analytics;
-the complete AI Masterclass is prepared and held as a planned release until Analytics
-is verified on Cloudflare. The 19 retained subject courses also have search/stage filters; open the coding laboratory for Python, SQL and knowledge
+progress, recent activity and mastery evidence. Select Data Science, Data Analytics or AI Masterclass. All three paths are available
+on the installed PC copy and Cloudflare, with shared learner progress. The 19 retained subject courses also have search/stage filters; open the coding laboratory for Python, SQL and knowledge
 checks. Lessons link directly to practice and retain prerequisite gates.
 
 Data Science and Analytics lessons include optional **Watch this explanation** cards
@@ -91,4 +90,4 @@ This foundation includes the local web app, SQLite migrations, structured curric
 
 Run tests with `python -m unittest discover -s tests -v`.
 
-See [Analytics and AI delivery validation](docs/ADDITION_DELIVERY_VALIDATION.md) for the tested candidate, learner preservation evidence and pending Cloudflare release.
+See [Analytics and AI delivery validation](docs/ADDITION_DELIVERY_VALIDATION.md) for release verification, learner preservation evidence and Cloudflare deployment details.

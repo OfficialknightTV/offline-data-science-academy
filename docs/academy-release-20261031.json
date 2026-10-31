@@ -1,0 +1,53 @@
+{
+  "verified_at_utc": "2026-10-31T02:45:39.307155+00:00",
+  "url": "https://offline-data-science-academy.muhammadokouya.workers.dev",
+  "source_commit": "9f30aee",
+  "curriculum_hash": "912f8d27ba0ec6c7772d2b699b06c324dff1290e76ad51c843f2608c2d6e5a2c",
+  "curriculum_matches": true,
+  "learner_digest_matches": true,
+  "learner_tables_preserved": 17,
+  "workspace_files_preserved": true,
+  "completed_lessons": 6,
+  "issued_learning_certificates": 0,
+  "released_lessons": 93,
+  "paths": [
+    {
+      "id": "data-science",
+      "status": "available",
+      "lessons": 59,
+      "modules": 19,
+      "video_enabled": true
+    },
+    {
+      "id": "data-analytics",
+      "status": "available",
+      "lessons": 36,
+      "modules": 8,
+      "video_enabled": true
+    },
+    {
+      "id": "ai-masterclass",
+      "status": "available",
+      "lessons": 56,
+      "modules": 24,
+      "video_enabled": false
+    }
+  ],
+  "sync_state": "synced",
+  "last_synced": "2026-10-31T02:45:38.424683+00:00",
+  "cloud_revision": 10,
+  "python_ok": true,
+  "sql_ok": true,
+  "video_support": {
+    "lessons": 69,
+    "sources": 35,
+    "saved_notes": 1
+  },
+  "locked_svg_sha256": "78b9d207ef1d5425bddf3ae41ac1c8d567c2b84827c9f9170d3e899a3e16879f",
+  "analytics_version": "e5f92843-658a-4a14-aad9-6c08744d43e7",
+  "ai_version": "ee704e4e-c50f-4bf8-b9d0-84e696600914",
+  "offline_tests_passed": 130,
+  "focused_browser_checks_passed": 47,
+  "public_http_checks_passed": 7,
+  "temporary_staging_deleted": true
+}

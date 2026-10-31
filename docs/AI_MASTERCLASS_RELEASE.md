@@ -1,6 +1,6 @@
-# AI Masterclass release candidate - 31 October 2026
+# AI Masterclass release - 31 October 2026
 
-The complete written candidate is authored and tested. It remains marked **planned** in the normal path catalogue, and its path certificate remains disabled, until Analytics is verified locally, on GitHub and on Cloudflare. Cloud delivery is waiting for the Cloudflare connection to be restored. This document does not claim a completed cloud release.
+The complete written AI Masterclass is released locally, on GitHub and on Cloudflare. Analytics was deployed and verified first. Both the AI canonical level and learning path are now available; certificates require the recorded completion evidence. Local and cloud curriculum hashes and learner digests match, and sync has resumed.
 
 ## Included teaching and tools
 
@@ -28,12 +28,12 @@ The three path awards freeze curriculum digest, requirement IDs, module/checkpoi
 
 New vector previews and separate 600 DPI exports are in `output/pdf/`. The four new previews are one-page PDFs with embedded fonts and no raster images. Their lossless PNGs are 7016 x 4958 pixels. `path-certificate-export-manifest.json` records sizes and SHA-256 hashes. Large exports are outside the app bundle.
 
-## Verification and remaining release work
+## Verification and release
 
-The complete released-candidate fixture passed all offline gates with 130 tests. The addition passed 47 focused browser checks: ten Analytics checks, 19 workshop/library checks, 12 lesson/context/certificate checks, five worksheet-record checks and one initial-request draft recovery check. Seven live HTTP checks separately confirmed public creator verification and protected learner routes. See [the delivery validation report](ADDITION_DELIVERY_VALIDATION.md) for evidence, limits and the current cloud hold. Synthetic certificates and learner completions exist only in isolated fixtures.
+The complete released-candidate fixture passed all offline gates with 130 tests. The addition passed 47 focused browser checks: ten Analytics checks, 19 workshop/library checks, 12 lesson/context/certificate checks, five worksheet-record checks and one initial-request draft recovery check. Seven live HTTP checks separately confirmed public creator verification and protected learner routes. See [the delivery validation report](ADDITION_DELIVERY_VALIDATION.md) for evidence, limits and live cloud verification. Synthetic certificates and learner completions exist only in isolated fixtures.
 
-A separate exact Analytics source candidate at commit `85b92f1` passed all offline gates with 119 tests. The normal planned-AI state also passed its full gate with one deliberately skipped positive-issuance case; the complete isolated released candidate exercises positive AI and whole-Academy issuance.
+A separate exact Analytics source candidate at commit `85b92f1` passed all offline gates with 119 tests. The earlier planned-AI state also passed its full gate with one deliberately skipped positive-issuance case; the complete isolated released candidate exercises positive AI and whole-Academy issuance.
 
 A small localhost comparison used five warm dashboard reloads with fresh synthetic profiles. Previous median readiness was 126 ms (125-134); candidate median was 112 ms (111-143). Observed initial API requests were 11 versus 6, with 105261 versus 99719 transferred bytes. These are local observations including browser automation/frame scheduling, not Cloudflare measurements, formal Core Web Vitals or a broad performance guarantee.
 
-Before publishing: restore the existing Cloudflare deployment connection; deploy and verify Analytics first; back up both matching learner states; suspend sync again; release the complete AI candidate; verify matching curriculum and learner records; then remove the upgrade pause. Retain existing Access policies and public creator verification. Do not clear the pause based solely on an uploaded script or a successful local test.
+The released source at `9f30aee` passed the full gate with 130 tests in 211.869 seconds. Analytics cloud version `e5f92843-658a-4a14-aad9-6c08744d43e7` was verified before AI version `ee704e4e-c50f-4bf8-b9d0-84e696600914`. Live Python/SQL checks passed, curriculum and learner digests matched, stale and unauthenticated sync requests were rejected, and all seven public creator/access checks passed after both releases. All 17 learner tables, the workspace and locked artwork were preserved. The upgrade pause was removed only after verification; the PC then reported synced. Existing Access policies and Durable Object storage were retained.

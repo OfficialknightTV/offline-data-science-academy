@@ -182,7 +182,7 @@ For a deeper developer-level verification, run `python -m unittest discover -s t
 Choose a learning path above the dashboard, then open Courses for its roadmap.
 Data Analytics starts from its own foundations and does not require unrelated
 Data Science or engineering work. Shared lessons keep one completion record.
-AI Masterclass remains marked planned while its release is staged.
+AI Masterclass is released with 24 modules, practical written tools and technical foundations.
 
 Prompt workshop builds text locally. Complete goal, context, inputs, constraints,
 output and checks; use the interview/profile/fresh-test/revision fields for a master
