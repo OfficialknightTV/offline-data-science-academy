@@ -32,4 +32,4 @@ The 720px reflow check simulates the CSS layout width of a 1440px window at 200%
 
 The screenshots in `studio/` use synthetic learner activity. Production learner backups, deployment staging and detailed local logs are ignored by Git. The cloud learner UI uses the same bundled frontend checked locally; owner-login browser testing is recorded separately from device-authenticated runtime/sync verification.
 
-Current release location and live preservation checks are recorded in `DEPLOYMENT_STATUS.md` after deployment. Existing Cloudflare Access and public creator-verification policies are retained. The local/cloud rollout uses backups and a sync pause until both versions and records are verified.
+Studio is live at the canonical site. The exact version and live preservation checks are recorded in `DEPLOYMENT_STATUS.md` and `studio-release-20261031.json`. Existing Cloudflare Access and public creator-verification policies are retained. The local/cloud rollout uses backups and a sync pause until both versions and records are verified.

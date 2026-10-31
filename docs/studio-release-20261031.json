@@ -1,0 +1,32 @@
+{
+  "verified_at_utc": "2026-10-31T12:14:19.784669+00:00",
+  "source_commit": "3cb8d3e",
+  "cloud_version": "ece4b4d5-036a-4c11-ac97-00900f28be50",
+  "cloud_deployment": "a290d4bc-95f0-4d0f-b08e-86e260696c2d",
+  "ui_version": "mbani-studio-amber-v1",
+  "website": "https://offline-data-science-academy.muhammadokouya.workers.dev/#dashboard",
+  "learner_records_preserved": true,
+  "learner_tables": 17,
+  "workspace_preserved": true,
+  "completed_lessons": 6,
+  "cloud_revision": 14,
+  "curriculum_hash": "912f8d27ba0ec6c7772d2b699b06c324dff1290e76ad51c843f2608c2d6e5a2c",
+  "guided_reading": {
+    "sections": 14,
+    "position_ready": true
+  },
+  "public_creator_verification": "passed",
+  "cloud_python": "passed",
+  "cloud_sql": "passed",
+  "stale_upload": "rejected",
+  "unauthenticated_sync": "rejected",
+  "sync_state": "synced",
+  "protected_files_unchanged": 32,
+  "durable_namespace": "bb70e01f9ffb4943903a2f438f626200",
+  "regression_tests_passed": 147,
+  "connected_browser_assertions_passed": 95,
+  "temporary_staging_removed": true,
+  "issued_learning_certificates": 0,
+  "protected_artwork_and_certificate_hashes_match": true,
+  "source_bundle_sha256": "6da682fda6fc58dfc9217ecdca350bce81dea22f97b0593a4de4d80159d44f1c"
+}
