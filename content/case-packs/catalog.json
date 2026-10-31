@@ -1,0 +1,237 @@
+{
+  "version": 1,
+  "release": "shop-pilot-1.0.0",
+  "packs": [
+    {
+      "id": "shop-revenue-v1",
+      "version": "1.0.0",
+      "title": "Why the shop dashboard cannot be trusted yet",
+      "summary": "Investigate duplicate exports, conflicting lookups, missing amounts and returns using a fictional shop and four changed datasets.",
+      "course_ids": [
+        "data-analytics"
+      ],
+      "lesson_ids": [
+        "analytics-decision-contract",
+        "analytics-spreadsheet-cleaning",
+        "analytics-spreadsheet-formulas",
+        "analytics-decision-brief"
+      ],
+      "project_ids": [
+        "analytics-shop-investigation-v1"
+      ],
+      "question": "What March/April net merchandise-activity comparison can the supplied records support, and what evidence is missing from the confident draft dashboard?",
+      "boundary": "This is an optional applied extension. File presence, a matching total or a quiz does not establish analytical or spreadsheet competence.",
+      "offline_instructions": "Download and extract the starter ZIP. Use an installed free spreadsheet such as LibreOffice Calc, or your local SQL/Python tools. Full reference reproduction uses only Python standard-library modules. No API key, external AI call or internet access is required after the files/tools are installed.",
+      "licence_note": "Original synthetic raw/reference records use CC0 1.0; protected MBANI assets and other content retain their existing terms.",
+      "completion_policy": "Existing course certificates and saved lesson achievements are unchanged. This extension records files and self-attested review separately; it does not automatically grant a new certificate.",
+      "review_rubric": [
+        {
+          "criterion": "Reproducibility",
+          "evidence": "Frozen sources, pack/policy version and a complete rerun trail."
+        },
+        {
+          "criterion": "Metric correctness",
+          "evidence": "Correct grain, eligible population, price authority, signs, denominator and reconciled counts/totals."
+        },
+        {
+          "criterion": "Evidence and interpretation",
+          "evidence": "Claims trace to supplied outputs, with unresolved rows and assumptions disclosed."
+        },
+        {
+          "criterion": "Recommendation boundaries",
+          "evidence": "No unsupported profit, causal promotion or real-customer demand claim."
+        },
+        {
+          "criterion": "Communication",
+          "evidence": "A concise brief makes the question, finding, limitation and next evidence easy to inspect."
+        }
+      ],
+      "stages": [
+        {
+          "id": "worked",
+          "title": "Trace the worked example",
+          "task": "Start with raw/worked. Read the contract and policy, then inspect one included sale, a supported return and each quarantine. Follow the worked workbook and decision log only after predicting the treatment. Check why recorded transaction price takes precedence over catalogue price.",
+          "deliverables": [
+            "A short analysis contract",
+            "Three hand-traced rows with price/amount origins",
+            "A reconciled row partition and monthly net summary"
+          ],
+          "hints": [
+            "Name the export-row, transaction-line and order grains separately.",
+            "W-E0001 needs a supported product lookup; W-E0004 has an explicit transaction price.",
+            "W-E0017 uses the original 17.99 price once-negative. Reconcile 25 physical rows before interpreting a chart."
+          ],
+          "flawed_attempt": "The draft dashboard treats export rows as unique sales and adds positive return amounts.",
+          "repair_prompt": "Identify each assumption, show the corrected relationship and retain a limitation. Do not claim the broken draft proves a real doubling.",
+          "recall": "Tomorrow, explain why an exact lookup can still return the wrong price.",
+          "checks": [
+            {
+              "id": "shop-grain-contract",
+              "title": "Separate export copies, lines and orders"
+            },
+            {
+              "id": "shop-original-return-price",
+              "title": "Use the original transaction price"
+            }
+          ]
+        },
+        {
+          "id": "guided",
+          "title": "Build a guided investigation",
+          "task": "Use raw/guided and the blank analysis-plan/decision-log/brief templates. Preserve source files, import IDs and date text deliberately, classify repeated business keys, build a coherent unique Lookup table and calculate supported March/April net activity. Use staged hints before opening answers.",
+          "deliverables": [
+            "Working workbook/query/notebook",
+            "Row-level decisions and issue reasons",
+            "Monthly gross/refund/net reconciliation and a draft brief"
+          ],
+          "hints": [
+            "Profile physical rows, unique business keys and lookup-key multiplicity before joining.",
+            "Separate missing values, conflicting amounts, unhinted dates and unsupported returns.",
+            "Partition every raw row into include, duplicate, quarantine or exclude, then reconcile signed activity from included lines."
+          ],
+          "flawed_attempt": "The supplied broken lookup sorts products and takes the first matching conflicting price.",
+          "repair_prompt": "Explain why matching is not authority. Resolve coherent duplicates and quarantine conflicting keys before lookup.",
+          "recall": "After two days, write the conditions needed before filling a missing line amount.",
+          "checks": [
+            {
+              "id": "shop-conflicting-line",
+              "title": "Repair a conflicting transaction key"
+            },
+            {
+              "id": "shop-date-ambiguity",
+              "title": "Preserve unresolved date ambiguity"
+            },
+            {
+              "id": "shop-lookup-cardinality",
+              "title": "Diagnose a confident lookup"
+            },
+            {
+              "id": "shop-blank-is-not-zero",
+              "title": "Repair hidden missing prices"
+            }
+          ]
+        },
+        {
+          "id": "independent",
+          "title": "Transfer to changed data",
+          "task": "Use raw/independent and learner_template.xlsx. Prices, quantities, dates and export copies differ from the worked data. Build your own approved lookup, review every action/date and produce the full independent deliverables. An empty or partially reviewed template must remain unavailable.",
+          "deliverables": [
+            "Completed independent analysis artifact",
+            "A source-linked decision log and exception list",
+            "An evidence-bounded decision brief",
+            "A recorded rubric review of this exact submission"
+          ],
+          "hints": [
+            "The independent dataset is a separate input version. Do not paste worked totals.",
+            "Check source authority, refund linkage and the reporting window before comparing months.",
+            "Use the supplied reconciliation equation and net/gross/refund relationship, then inspect distinct order grain if you use an order denominator."
+          ],
+          "flawed_attempt": "A copied solution keeps the worked total even though the independent source prices and rows changed.",
+          "repair_prompt": "Reproduce from the independent raw files and cite the exact output supporting each observation.",
+          "recall": "A week later, predict which results change when one supported return moves month.",
+          "checks": [
+            {
+              "id": "shop-independent-row-partition",
+              "title": "Reconcile the changed export"
+            },
+            {
+              "id": "shop-independent-net-revenue",
+              "title": "Reconcile the independent net amount"
+            },
+            {
+              "id": "shop-independent-order-grain",
+              "title": "Count actual accepted sale orders"
+            },
+            {
+              "id": "shop-independent-growth-denominator",
+              "title": "Recall the comparison denominator"
+            }
+          ]
+        },
+        {
+          "id": "difficult",
+          "title": "Recover a failed workflow",
+          "task": "Use raw/difficult plus flawed_attempts/partial-run-log.txt and partial_rows.csv. The partial output contains only five rows and the internet is unavailable. Preserve it as incomplete evidence, diagnose the failure, then reproduce the complete investigation from the bundled snapshot. Validate conflicting line keys, lookup conflicts and grouped over-returns before deriving a recommendation.",
+          "deliverables": [
+            "A failure diagnosis and reproducible rerun procedure",
+            "A full row partition with no unexplained dropped records",
+            "A corrected summary and explicit unresolved issues"
+          ],
+          "hints": [
+            "A readable output file is not proof the complete input was processed.",
+            "Compare processed IDs/row count with the frozen raw manifest, without editing the raw source.",
+            "Rerun all rows under the supplied policy. Quarantine whole unsupported return groups rather than allocating by export order."
+          ],
+          "flawed_attempt": "A five-row partial output is labelled final because its formulas contain no errors.",
+          "repair_prompt": "Mark the partial artifact incomplete, locate the missing inputs/step and show a complete rerun with reconciled counts.",
+          "recall": "Explain the difference between a successful file save, a complete run and a defensible analysis.",
+          "checks": [
+            {
+              "id": "shop-return-group-repair",
+              "title": "Diagnose an over-return group"
+            },
+            {
+              "id": "shop-brief-boundary",
+              "title": "Repair an unsupported business recommendation"
+            }
+          ]
+        }
+      ],
+      "starter_files": [
+        "DATA_DICTIONARY.md",
+        "HINTS.md",
+        "MANIFEST.json",
+        "POLICY.json",
+        "PROVENANCE.md",
+        "README.md",
+        "START_HERE.md",
+        "flawed_attempts/broken-lookup.csv",
+        "flawed_attempts/draft-dashboard.md",
+        "flawed_attempts/partial-run-log.txt",
+        "flawed_attempts/partial_rows.csv",
+        "raw/difficult/product_prices.csv",
+        "raw/difficult/sales_export.csv",
+        "raw/guided/product_prices.csv",
+        "raw/guided/sales_export.csv",
+        "raw/independent/product_prices.csv",
+        "raw/independent/sales_export.csv",
+        "raw/worked/product_prices.csv",
+        "raw/worked/sales_export.csv",
+        "templates/analysis-plan.md",
+        "templates/decision-brief.md",
+        "templates/decision-log.csv",
+        "templates/review-rubric.md",
+        "templates/learner_template.xlsx.b64",
+        "teaching/shop-question-and-source.md",
+        "teaching/shop-cleaning-and-reconciliation.md",
+        "teaching/shop-lookups-and-kpis.md",
+        "teaching/shop-independent-investigation.md"
+      ],
+      "solution_files": [
+        "solutions/answer_key.md",
+        "solutions/difficult/cleaned_sales.csv",
+        "solutions/difficult/decision_log.csv",
+        "solutions/difficult/expected_metrics.json",
+        "solutions/difficult/resolved_product_lookup.csv",
+        "solutions/difficult/worked_brief.md",
+        "solutions/guided/cleaned_sales.csv",
+        "solutions/guided/decision_log.csv",
+        "solutions/guided/expected_metrics.json",
+        "solutions/guided/resolved_product_lookup.csv",
+        "solutions/guided/worked_brief.md",
+        "solutions/independent/cleaned_sales.csv",
+        "solutions/independent/decision_log.csv",
+        "solutions/independent/expected_metrics.json",
+        "solutions/independent/resolved_product_lookup.csv",
+        "solutions/independent/worked_brief.md",
+        "solutions/worked/cleaned_sales.csv",
+        "solutions/worked/decision_log.csv",
+        "solutions/worked/expected_metrics.json",
+        "solutions/worked/resolved_product_lookup.csv",
+        "solutions/worked/worked_brief.md",
+        "solutions/reproduce.py",
+        "solutions/worked_sales.xlsx.b64"
+      ]
+    }
+  ]
+}

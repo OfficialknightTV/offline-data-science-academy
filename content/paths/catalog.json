@@ -368,6 +368,12 @@
       ],
       "project_ids": [
         "analytics-guided-sales"
+      ],
+      "applied_case_ids": [
+        "shop-revenue-v1"
+      ],
+      "applied_project_ids": [
+        "analytics-shop-investigation-v1"
       ]
     },
     {

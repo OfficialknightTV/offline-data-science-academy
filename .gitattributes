@@ -7,3 +7,8 @@ output/pdf/*.png binary
 
 # Retain the vendored encoder exactly as supplied upstream.
 backend/qrcodegen.py -text -whitespace
+
+# Reproducible classroom case build and verification sources.
+scripts/build_shop_case.py text eol=lf
+scripts/check_shop_case.py text eol=lf
+scripts/build_shop_workbooks.mjs text eol=lf

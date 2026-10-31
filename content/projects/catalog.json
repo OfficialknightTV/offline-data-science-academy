@@ -1156,6 +1156,99 @@
           }
         }
       ]
+    },
+    {
+      "id": "analytics-shop-investigation-v1",
+      "title": "Shop Revenue Investigation v1",
+      "level_id": "data-analytics",
+      "guidance_level": "independent",
+      "estimated_hours": 5,
+      "skill_ids": [
+        "data-inspection",
+        "aggregation",
+        "evidence-based-finding"
+      ],
+      "difficulty": "intermediate",
+      "prerequisite_project_ids": [],
+      "business_problem": "Investigate a fictional shop export using the changed independent files. Explain which March/April activity comparison is supported and why a confident draft dashboard is unreliable.",
+      "dataset_ids": [
+        "shop-independent-sales-v1",
+        "shop-independent-products-v1"
+      ],
+      "requirements": [
+        "Preserve frozen raw files and identify pack/policy versions.",
+        "Define the transaction-line grain, signed net-activity metric and reporting window.",
+        "Log duplicate, quarantine, excluded and included rows with reproducible reasons.",
+        "Build and audit a canonical product lookup, retaining missing/conflicting cases.",
+        "Reconcile raw counts and accepted monthly gross sales, refunds and net activity.",
+        "Produce an evidence-bounded brief and diagnose the difficult partial-run failure."
+      ],
+      "deliverables": [
+        "Workbook, SQL, Python/notebook or inspectable cleaned calculation package.",
+        "A row-level decision log with IDs, decisions, reasons and checks.",
+        "A brief separating observation, recommendation, limitations and missing evidence."
+      ],
+      "required_artifacts": [
+        {
+          "name": "analysis",
+          "extensions": [
+            ".xlsx",
+            ".ods",
+            ".sql",
+            ".py",
+            ".ipynb",
+            ".csv"
+          ],
+          "minimum_bytes": 150,
+          "maximum_bytes": 1000000
+        },
+        {
+          "name": "decision-log",
+          "extensions": [
+            ".csv",
+            ".md",
+            ".txt"
+          ],
+          "minimum_bytes": 150,
+          "maximum_bytes": 1000000
+        },
+        {
+          "name": "decision-brief",
+          "extensions": [
+            ".md",
+            ".txt",
+            ".pdf"
+          ],
+          "minimum_bytes": 180,
+          "maximum_bytes": 1000000
+        }
+      ],
+      "rubric": [
+        {
+          "id": "artifact",
+          "label": "Required files have been supplied",
+          "weight": 60,
+          "minimum": 100,
+          "evidence_required": true
+        },
+        {
+          "id": "reflection",
+          "label": "Reflection structure supplied for review",
+          "weight": 40,
+          "minimum": 100,
+          "evidence_required": true
+        }
+      ],
+      "checklist": [
+        "Raw sources and versions preserved",
+        "Question, window and row grain defined",
+        "All raw rows assigned a disposition",
+        "Lookup conflicts and missing amounts logged",
+        "Gross/refunds/net and units reconciled",
+        "Independent brief and difficult-case repair written"
+      ],
+      "optional_extension": true,
+      "case_pack_id": "shop-revenue-v1"
     }
   ]
 }

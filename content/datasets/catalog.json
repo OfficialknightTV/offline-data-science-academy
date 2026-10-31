@@ -10,16 +10,49 @@
       "source": "Synthetic local dataset",
       "description": "Six synthetic retail orders for beginner CSV and revenue analysis.",
       "schema": [
-        {"name":"order_id","type":"integer","description":"Unique order identifier"},
-        {"name":"order_date","type":"date","description":"Date the order was placed"},
-        {"name":"region","type":"text","description":"Sales region"},
-        {"name":"category","type":"text","description":"Product category"},
-        {"name":"product","type":"text","description":"Product name"},
-        {"name":"units","type":"integer","description":"Units in the order"},
-        {"name":"revenue","type":"decimal","description":"Order revenue in local currency"}
+        {
+          "name": "order_id",
+          "type": "integer",
+          "description": "Unique order identifier"
+        },
+        {
+          "name": "order_date",
+          "type": "date",
+          "description": "Date the order was placed"
+        },
+        {
+          "name": "region",
+          "type": "text",
+          "description": "Sales region"
+        },
+        {
+          "name": "category",
+          "type": "text",
+          "description": "Product category"
+        },
+        {
+          "name": "product",
+          "type": "text",
+          "description": "Product name"
+        },
+        {
+          "name": "units",
+          "type": "integer",
+          "description": "Units in the order"
+        },
+        {
+          "name": "revenue",
+          "type": "decimal",
+          "description": "Order revenue in local currency"
+        }
       ],
-      "suggested_exercises": ["Inspect CSV columns", "Sum revenue by region"],
-      "suggested_projects": ["Beginner sales analysis"]
+      "suggested_exercises": [
+        "Inspect CSV columns",
+        "Sum revenue by region"
+      ],
+      "suggested_projects": [
+        "Beginner sales analysis"
+      ]
     },
     {
       "id": "starter-student-performance",
@@ -31,14 +64,39 @@
       "source": "Synthetic local dataset",
       "description": "Eight synthetic student records for beginner grouping and evidence-bound education analysis; it contains no real learners.",
       "schema": [
-        {"name":"student_id","type":"text","description":"Synthetic learner identifier"},
-        {"name":"study_hours","type":"decimal","description":"Self-reported study hours in the period"},
-        {"name":"attendance_percent","type":"decimal","description":"Attendance percentage in the period"},
-        {"name":"assessment_score","type":"decimal","description":"Synthetic assessment score out of 100"},
-        {"name":"support_group","type":"text","description":"Synthetic support grouping, not a personal attribute"}
+        {
+          "name": "student_id",
+          "type": "text",
+          "description": "Synthetic learner identifier"
+        },
+        {
+          "name": "study_hours",
+          "type": "decimal",
+          "description": "Self-reported study hours in the period"
+        },
+        {
+          "name": "attendance_percent",
+          "type": "decimal",
+          "description": "Attendance percentage in the period"
+        },
+        {
+          "name": "assessment_score",
+          "type": "decimal",
+          "description": "Synthetic assessment score out of 100"
+        },
+        {
+          "name": "support_group",
+          "type": "text",
+          "description": "Synthetic support grouping, not a personal attribute"
+        }
       ],
-      "suggested_exercises": ["Inspect missing values", "Compare average score by support group"],
-      "suggested_projects": ["Beginner student performance analysis"]
+      "suggested_exercises": [
+        "Inspect missing values",
+        "Compare average score by support group"
+      ],
+      "suggested_projects": [
+        "Beginner student performance analysis"
+      ]
     },
     {
       "id": "starter-movie-catalog",
@@ -50,38 +108,796 @@
       "source": "Synthetic local dataset",
       "description": "Eight synthetic movie-catalog rows for beginner category summaries and careful interpretation.",
       "schema": [
-        {"name":"title","type":"text","description":"Synthetic title"},
-        {"name":"genre","type":"text","description":"Primary genre label"},
-        {"name":"runtime_minutes","type":"integer","description":"Runtime in minutes"},
-        {"name":"viewer_rating","type":"decimal","description":"Synthetic viewer rating out of 10"},
-        {"name":"views_thousands","type":"integer","description":"Synthetic views in thousands"}
+        {
+          "name": "title",
+          "type": "text",
+          "description": "Synthetic title"
+        },
+        {
+          "name": "genre",
+          "type": "text",
+          "description": "Primary genre label"
+        },
+        {
+          "name": "runtime_minutes",
+          "type": "integer",
+          "description": "Runtime in minutes"
+        },
+        {
+          "name": "viewer_rating",
+          "type": "decimal",
+          "description": "Synthetic viewer rating out of 10"
+        },
+        {
+          "name": "views_thousands",
+          "type": "integer",
+          "description": "Synthetic views in thousands"
+        }
       ],
-      "suggested_exercises": ["Summarize ratings by genre", "Check the dataset grain"],
-      "suggested_projects": ["Beginner movie catalog analysis"]
+      "suggested_exercises": [
+        "Summarize ratings by genre",
+        "Check the dataset grain"
+      ],
+      "suggested_projects": [
+        "Beginner movie catalog analysis"
+      ]
     },
     {
-      "id": "starter-customer-churn", "title": "Starter Customer Churn", "category": "customer analytics", "path": "datasets/business/starter_customer_churn.csv", "readme_path": "datasets/business/README.md", "license": "Academy-generated educational data", "source": "Synthetic local dataset", "description": "Synthetic customer-account rows for local churn-risk exploration; not real customer data.",
-      "schema": [{"name":"customer_id","type":"text","description":"Synthetic customer identifier"},{"name":"tenure_months","type":"integer","description":"Months active"},{"name":"monthly_fee","type":"decimal","description":"Synthetic monthly fee"},{"name":"support_tickets","type":"integer","description":"Tickets in the period"},{"name":"churned","type":"integer","description":"Synthetic historical churn outcome"}], "suggested_exercises":["Check churn rate by tenure band"], "suggested_projects":["Customer churn investigation"]
+      "id": "starter-customer-churn",
+      "title": "Starter Customer Churn",
+      "category": "customer analytics",
+      "path": "datasets/business/starter_customer_churn.csv",
+      "readme_path": "datasets/business/README.md",
+      "license": "Academy-generated educational data",
+      "source": "Synthetic local dataset",
+      "description": "Synthetic customer-account rows for local churn-risk exploration; not real customer data.",
+      "schema": [
+        {
+          "name": "customer_id",
+          "type": "text",
+          "description": "Synthetic customer identifier"
+        },
+        {
+          "name": "tenure_months",
+          "type": "integer",
+          "description": "Months active"
+        },
+        {
+          "name": "monthly_fee",
+          "type": "decimal",
+          "description": "Synthetic monthly fee"
+        },
+        {
+          "name": "support_tickets",
+          "type": "integer",
+          "description": "Tickets in the period"
+        },
+        {
+          "name": "churned",
+          "type": "integer",
+          "description": "Synthetic historical churn outcome"
+        }
+      ],
+      "suggested_exercises": [
+        "Check churn rate by tenure band"
+      ],
+      "suggested_projects": [
+        "Customer churn investigation"
+      ]
     },
     {
-      "id": "starter-customer-segments", "title": "Starter Customer Segments", "category": "customer analytics", "path": "datasets/business/starter_customer_segments.csv", "readme_path": "datasets/business/README.md", "license": "Academy-generated educational data", "source": "Synthetic local dataset", "description": "Synthetic customer behavior rows for careful local segmentation practice.",
-      "schema": [{"name":"customer_id","type":"text","description":"Synthetic customer identifier"},{"name":"orders","type":"integer","description":"Orders in period"},{"name":"average_order_value","type":"decimal","description":"Average synthetic order value"},{"name":"days_since_order","type":"integer","description":"Days since latest order"},{"name":"segment_hint","type":"text","description":"Teaching-only segment hint"}], "suggested_exercises":["Compare segment behavior"], "suggested_projects":["Customer segmentation brief"]
+      "id": "starter-customer-segments",
+      "title": "Starter Customer Segments",
+      "category": "customer analytics",
+      "path": "datasets/business/starter_customer_segments.csv",
+      "readme_path": "datasets/business/README.md",
+      "license": "Academy-generated educational data",
+      "source": "Synthetic local dataset",
+      "description": "Synthetic customer behavior rows for careful local segmentation practice.",
+      "schema": [
+        {
+          "name": "customer_id",
+          "type": "text",
+          "description": "Synthetic customer identifier"
+        },
+        {
+          "name": "orders",
+          "type": "integer",
+          "description": "Orders in period"
+        },
+        {
+          "name": "average_order_value",
+          "type": "decimal",
+          "description": "Average synthetic order value"
+        },
+        {
+          "name": "days_since_order",
+          "type": "integer",
+          "description": "Days since latest order"
+        },
+        {
+          "name": "segment_hint",
+          "type": "text",
+          "description": "Teaching-only segment hint"
+        }
+      ],
+      "suggested_exercises": [
+        "Compare segment behavior"
+      ],
+      "suggested_projects": [
+        "Customer segmentation brief"
+      ]
     },
     {
-      "id": "starter-fraud-review", "title": "Starter Transaction Review", "category": "risk", "path": "datasets/business/starter_fraud_review.csv", "readme_path": "datasets/business/README.md", "license": "Academy-generated educational data", "source": "Synthetic local dataset", "description": "Synthetic transaction-review rows for risk triage reasoning; not a production fraud model dataset.",
-      "schema": [{"name":"transaction_id","type":"text","description":"Synthetic transaction identifier"},{"name":"amount","type":"decimal","description":"Synthetic transaction value"},{"name":"hour","type":"integer","description":"Hour of transaction"},{"name":"new_account","type":"integer","description":"Synthetic new-account flag"},{"name":"review_flag","type":"integer","description":"Teaching-only review label"}], "suggested_exercises":["State false-positive cost"], "suggested_projects":["Fraud review triage"]
+      "id": "starter-fraud-review",
+      "title": "Starter Transaction Review",
+      "category": "risk",
+      "path": "datasets/business/starter_fraud_review.csv",
+      "readme_path": "datasets/business/README.md",
+      "license": "Academy-generated educational data",
+      "source": "Synthetic local dataset",
+      "description": "Synthetic transaction-review rows for risk triage reasoning; not a production fraud model dataset.",
+      "schema": [
+        {
+          "name": "transaction_id",
+          "type": "text",
+          "description": "Synthetic transaction identifier"
+        },
+        {
+          "name": "amount",
+          "type": "decimal",
+          "description": "Synthetic transaction value"
+        },
+        {
+          "name": "hour",
+          "type": "integer",
+          "description": "Hour of transaction"
+        },
+        {
+          "name": "new_account",
+          "type": "integer",
+          "description": "Synthetic new-account flag"
+        },
+        {
+          "name": "review_flag",
+          "type": "integer",
+          "description": "Teaching-only review label"
+        }
+      ],
+      "suggested_exercises": [
+        "State false-positive cost"
+      ],
+      "suggested_projects": [
+        "Fraud review triage"
+      ]
     },
     {
-      "id": "starter-marketing-campaigns", "title": "Starter Marketing Campaigns", "category": "marketing", "path": "datasets/business/starter_marketing_campaigns.csv", "readme_path": "datasets/business/README.md", "license": "Academy-generated educational data", "source": "Synthetic local dataset", "description": "Synthetic campaign metrics for local channel comparison and uncertainty discussion.",
-      "schema": [{"name":"campaign_id","type":"text","description":"Synthetic campaign identifier"},{"name":"channel","type":"text","description":"Campaign channel"},{"name":"spend","type":"decimal","description":"Synthetic spend"},{"name":"clicks","type":"integer","description":"Synthetic clicks"},{"name":"conversions","type":"integer","description":"Synthetic conversions"}], "suggested_exercises":["Calculate conversion rate"], "suggested_projects":["Marketing analysis brief"]
+      "id": "starter-marketing-campaigns",
+      "title": "Starter Marketing Campaigns",
+      "category": "marketing",
+      "path": "datasets/business/starter_marketing_campaigns.csv",
+      "readme_path": "datasets/business/README.md",
+      "license": "Academy-generated educational data",
+      "source": "Synthetic local dataset",
+      "description": "Synthetic campaign metrics for local channel comparison and uncertainty discussion.",
+      "schema": [
+        {
+          "name": "campaign_id",
+          "type": "text",
+          "description": "Synthetic campaign identifier"
+        },
+        {
+          "name": "channel",
+          "type": "text",
+          "description": "Campaign channel"
+        },
+        {
+          "name": "spend",
+          "type": "decimal",
+          "description": "Synthetic spend"
+        },
+        {
+          "name": "clicks",
+          "type": "integer",
+          "description": "Synthetic clicks"
+        },
+        {
+          "name": "conversions",
+          "type": "integer",
+          "description": "Synthetic conversions"
+        }
+      ],
+      "suggested_exercises": [
+        "Calculate conversion rate"
+      ],
+      "suggested_projects": [
+        "Marketing analysis brief"
+      ]
     },
     {
-      "id": "starter-sales-forecast", "title": "Starter Sales Time Series", "category": "forecasting", "path": "datasets/business/starter_sales_forecast.csv", "readme_path": "datasets/business/README.md", "license": "Academy-generated educational data", "source": "Synthetic local dataset", "description": "Synthetic monthly sales history for transparent baseline forecasting practice.",
-      "schema": [{"name":"month","type":"date","description":"Month start"},{"name":"region","type":"text","description":"Synthetic sales region"},{"name":"units","type":"integer","description":"Units sold"},{"name":"revenue","type":"decimal","description":"Synthetic revenue"}], "suggested_exercises":["Plot a time series"], "suggested_projects":["Sales forecasting baseline"]
+      "id": "starter-sales-forecast",
+      "title": "Starter Sales Time Series",
+      "category": "forecasting",
+      "path": "datasets/business/starter_sales_forecast.csv",
+      "readme_path": "datasets/business/README.md",
+      "license": "Academy-generated educational data",
+      "source": "Synthetic local dataset",
+      "description": "Synthetic monthly sales history for transparent baseline forecasting practice.",
+      "schema": [
+        {
+          "name": "month",
+          "type": "date",
+          "description": "Month start"
+        },
+        {
+          "name": "region",
+          "type": "text",
+          "description": "Synthetic sales region"
+        },
+        {
+          "name": "units",
+          "type": "integer",
+          "description": "Units sold"
+        },
+        {
+          "name": "revenue",
+          "type": "decimal",
+          "description": "Synthetic revenue"
+        }
+      ],
+      "suggested_exercises": [
+        "Plot a time series"
+      ],
+      "suggested_projects": [
+        "Sales forecasting baseline"
+      ]
     },
     {
-      "id": "starter-credit-risk", "title": "Starter Credit Risk Review", "category": "risk", "path": "datasets/business/starter_credit_risk.csv", "readme_path": "datasets/business/README.md", "license": "Academy-generated educational data", "source": "Synthetic local dataset", "description": "Synthetic application rows for responsible credit-risk analysis; never use as a real lending rule.",
-      "schema": [{"name":"application_id","type":"text","description":"Synthetic application identifier"},{"name":"income_band","type":"text","description":"Coarse synthetic income band"},{"name":"debt_ratio","type":"decimal","description":"Synthetic debt ratio"},{"name":"late_payments","type":"integer","description":"Synthetic historical count"},{"name":"defaulted","type":"integer","description":"Synthetic historical outcome"}], "suggested_exercises":["Discuss fairness and error costs"], "suggested_projects":["Credit-risk analysis review"]
+      "id": "starter-credit-risk",
+      "title": "Starter Credit Risk Review",
+      "category": "risk",
+      "path": "datasets/business/starter_credit_risk.csv",
+      "readme_path": "datasets/business/README.md",
+      "license": "Academy-generated educational data",
+      "source": "Synthetic local dataset",
+      "description": "Synthetic application rows for responsible credit-risk analysis; never use as a real lending rule.",
+      "schema": [
+        {
+          "name": "application_id",
+          "type": "text",
+          "description": "Synthetic application identifier"
+        },
+        {
+          "name": "income_band",
+          "type": "text",
+          "description": "Coarse synthetic income band"
+        },
+        {
+          "name": "debt_ratio",
+          "type": "decimal",
+          "description": "Synthetic debt ratio"
+        },
+        {
+          "name": "late_payments",
+          "type": "integer",
+          "description": "Synthetic historical count"
+        },
+        {
+          "name": "defaulted",
+          "type": "integer",
+          "description": "Synthetic historical outcome"
+        }
+      ],
+      "suggested_exercises": [
+        "Discuss fairness and error costs"
+      ],
+      "suggested_projects": [
+        "Credit-risk analysis review"
+      ]
+    },
+    {
+      "id": "shop-worked-sales-v1",
+      "title": "Shop case: worked sales",
+      "category": "sales",
+      "path": "case-packs/shop-revenue-v1/raw/worked/sales_export.csv",
+      "readme_path": "case-packs/shop-revenue-v1/DATA_DICTIONARY.md",
+      "license": "CC0 1.0 for synthetic data only; see PROVENANCE.md",
+      "source": "Original deterministic MBANI fictional classroom fixture",
+      "description": "Frozen raw worked sales records with intentional data-quality issues. Import as text before reviewing types.",
+      "schema": [
+        {
+          "name": "export_row_id",
+          "type": "text",
+          "description": "Raw export row id; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "transaction_line_id",
+          "type": "text",
+          "description": "Raw transaction line id; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "order_id",
+          "type": "text",
+          "description": "Raw order id; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "date_text",
+          "type": "text",
+          "description": "Raw date text; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "date_format_hint",
+          "type": "text",
+          "description": "Raw date format hint; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "record_type",
+          "type": "text",
+          "description": "Raw record type; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "original_transaction_line_id",
+          "type": "text",
+          "description": "Raw original transaction line id; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "product_id",
+          "type": "text",
+          "description": "Raw product id; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "quantity",
+          "type": "text",
+          "description": "Raw quantity; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "unit_price",
+          "type": "text",
+          "description": "Raw unit price; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "line_amount",
+          "type": "text",
+          "description": "Raw line amount; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "currency",
+          "type": "text",
+          "description": "Raw currency; see the pack dictionary and policy before interpretation."
+        }
+      ],
+      "suggested_exercises": [
+        "Investigate duplicate keys, unresolved amounts and returns using the case policy"
+      ],
+      "suggested_projects": [
+        "Shop Revenue Investigation v1"
+      ]
+    },
+    {
+      "id": "shop-worked-products-v1",
+      "title": "Shop case: worked products",
+      "category": "sales",
+      "path": "case-packs/shop-revenue-v1/raw/worked/product_prices.csv",
+      "readme_path": "case-packs/shop-revenue-v1/DATA_DICTIONARY.md",
+      "license": "CC0 1.0 for synthetic data only; see PROVENANCE.md",
+      "source": "Original deterministic MBANI fictional classroom fixture",
+      "description": "Frozen raw worked products records with intentional data-quality issues. Import as text before reviewing types.",
+      "schema": [
+        {
+          "name": "price_record_id",
+          "type": "text",
+          "description": "Raw price record id; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "product_id",
+          "type": "text",
+          "description": "Raw product id; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "product_name",
+          "type": "text",
+          "description": "Raw product name; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "category",
+          "type": "text",
+          "description": "Raw category; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "unit_price",
+          "type": "text",
+          "description": "Raw unit price; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "currency",
+          "type": "text",
+          "description": "Raw currency; see the pack dictionary and policy before interpretation."
+        }
+      ],
+      "suggested_exercises": [
+        "Investigate duplicate keys, unresolved amounts and returns using the case policy"
+      ],
+      "suggested_projects": [
+        "Shop Revenue Investigation v1"
+      ]
+    },
+    {
+      "id": "shop-guided-sales-v1",
+      "title": "Shop case: guided sales",
+      "category": "sales",
+      "path": "case-packs/shop-revenue-v1/raw/guided/sales_export.csv",
+      "readme_path": "case-packs/shop-revenue-v1/DATA_DICTIONARY.md",
+      "license": "CC0 1.0 for synthetic data only; see PROVENANCE.md",
+      "source": "Original deterministic MBANI fictional classroom fixture",
+      "description": "Frozen raw guided sales records with intentional data-quality issues. Import as text before reviewing types.",
+      "schema": [
+        {
+          "name": "export_row_id",
+          "type": "text",
+          "description": "Raw export row id; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "transaction_line_id",
+          "type": "text",
+          "description": "Raw transaction line id; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "order_id",
+          "type": "text",
+          "description": "Raw order id; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "date_text",
+          "type": "text",
+          "description": "Raw date text; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "date_format_hint",
+          "type": "text",
+          "description": "Raw date format hint; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "record_type",
+          "type": "text",
+          "description": "Raw record type; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "original_transaction_line_id",
+          "type": "text",
+          "description": "Raw original transaction line id; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "product_id",
+          "type": "text",
+          "description": "Raw product id; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "quantity",
+          "type": "text",
+          "description": "Raw quantity; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "unit_price",
+          "type": "text",
+          "description": "Raw unit price; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "line_amount",
+          "type": "text",
+          "description": "Raw line amount; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "currency",
+          "type": "text",
+          "description": "Raw currency; see the pack dictionary and policy before interpretation."
+        }
+      ],
+      "suggested_exercises": [
+        "Investigate duplicate keys, unresolved amounts and returns using the case policy"
+      ],
+      "suggested_projects": [
+        "Shop Revenue Investigation v1"
+      ]
+    },
+    {
+      "id": "shop-guided-products-v1",
+      "title": "Shop case: guided products",
+      "category": "sales",
+      "path": "case-packs/shop-revenue-v1/raw/guided/product_prices.csv",
+      "readme_path": "case-packs/shop-revenue-v1/DATA_DICTIONARY.md",
+      "license": "CC0 1.0 for synthetic data only; see PROVENANCE.md",
+      "source": "Original deterministic MBANI fictional classroom fixture",
+      "description": "Frozen raw guided products records with intentional data-quality issues. Import as text before reviewing types.",
+      "schema": [
+        {
+          "name": "price_record_id",
+          "type": "text",
+          "description": "Raw price record id; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "product_id",
+          "type": "text",
+          "description": "Raw product id; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "product_name",
+          "type": "text",
+          "description": "Raw product name; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "category",
+          "type": "text",
+          "description": "Raw category; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "unit_price",
+          "type": "text",
+          "description": "Raw unit price; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "currency",
+          "type": "text",
+          "description": "Raw currency; see the pack dictionary and policy before interpretation."
+        }
+      ],
+      "suggested_exercises": [
+        "Investigate duplicate keys, unresolved amounts and returns using the case policy"
+      ],
+      "suggested_projects": [
+        "Shop Revenue Investigation v1"
+      ]
+    },
+    {
+      "id": "shop-independent-sales-v1",
+      "title": "Shop case: independent sales",
+      "category": "sales",
+      "path": "case-packs/shop-revenue-v1/raw/independent/sales_export.csv",
+      "readme_path": "case-packs/shop-revenue-v1/DATA_DICTIONARY.md",
+      "license": "CC0 1.0 for synthetic data only; see PROVENANCE.md",
+      "source": "Original deterministic MBANI fictional classroom fixture",
+      "description": "Frozen raw independent sales records with intentional data-quality issues. Import as text before reviewing types.",
+      "schema": [
+        {
+          "name": "export_row_id",
+          "type": "text",
+          "description": "Raw export row id; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "transaction_line_id",
+          "type": "text",
+          "description": "Raw transaction line id; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "order_id",
+          "type": "text",
+          "description": "Raw order id; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "date_text",
+          "type": "text",
+          "description": "Raw date text; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "date_format_hint",
+          "type": "text",
+          "description": "Raw date format hint; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "record_type",
+          "type": "text",
+          "description": "Raw record type; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "original_transaction_line_id",
+          "type": "text",
+          "description": "Raw original transaction line id; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "product_id",
+          "type": "text",
+          "description": "Raw product id; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "quantity",
+          "type": "text",
+          "description": "Raw quantity; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "unit_price",
+          "type": "text",
+          "description": "Raw unit price; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "line_amount",
+          "type": "text",
+          "description": "Raw line amount; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "currency",
+          "type": "text",
+          "description": "Raw currency; see the pack dictionary and policy before interpretation."
+        }
+      ],
+      "suggested_exercises": [
+        "Investigate duplicate keys, unresolved amounts and returns using the case policy"
+      ],
+      "suggested_projects": [
+        "Shop Revenue Investigation v1"
+      ]
+    },
+    {
+      "id": "shop-independent-products-v1",
+      "title": "Shop case: independent products",
+      "category": "sales",
+      "path": "case-packs/shop-revenue-v1/raw/independent/product_prices.csv",
+      "readme_path": "case-packs/shop-revenue-v1/DATA_DICTIONARY.md",
+      "license": "CC0 1.0 for synthetic data only; see PROVENANCE.md",
+      "source": "Original deterministic MBANI fictional classroom fixture",
+      "description": "Frozen raw independent products records with intentional data-quality issues. Import as text before reviewing types.",
+      "schema": [
+        {
+          "name": "price_record_id",
+          "type": "text",
+          "description": "Raw price record id; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "product_id",
+          "type": "text",
+          "description": "Raw product id; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "product_name",
+          "type": "text",
+          "description": "Raw product name; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "category",
+          "type": "text",
+          "description": "Raw category; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "unit_price",
+          "type": "text",
+          "description": "Raw unit price; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "currency",
+          "type": "text",
+          "description": "Raw currency; see the pack dictionary and policy before interpretation."
+        }
+      ],
+      "suggested_exercises": [
+        "Investigate duplicate keys, unresolved amounts and returns using the case policy"
+      ],
+      "suggested_projects": [
+        "Shop Revenue Investigation v1"
+      ]
+    },
+    {
+      "id": "shop-difficult-sales-v1",
+      "title": "Shop case: difficult sales",
+      "category": "sales",
+      "path": "case-packs/shop-revenue-v1/raw/difficult/sales_export.csv",
+      "readme_path": "case-packs/shop-revenue-v1/DATA_DICTIONARY.md",
+      "license": "CC0 1.0 for synthetic data only; see PROVENANCE.md",
+      "source": "Original deterministic MBANI fictional classroom fixture",
+      "description": "Frozen raw difficult sales records with intentional data-quality issues. Import as text before reviewing types.",
+      "schema": [
+        {
+          "name": "export_row_id",
+          "type": "text",
+          "description": "Raw export row id; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "transaction_line_id",
+          "type": "text",
+          "description": "Raw transaction line id; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "order_id",
+          "type": "text",
+          "description": "Raw order id; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "date_text",
+          "type": "text",
+          "description": "Raw date text; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "date_format_hint",
+          "type": "text",
+          "description": "Raw date format hint; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "record_type",
+          "type": "text",
+          "description": "Raw record type; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "original_transaction_line_id",
+          "type": "text",
+          "description": "Raw original transaction line id; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "product_id",
+          "type": "text",
+          "description": "Raw product id; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "quantity",
+          "type": "text",
+          "description": "Raw quantity; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "unit_price",
+          "type": "text",
+          "description": "Raw unit price; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "line_amount",
+          "type": "text",
+          "description": "Raw line amount; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "currency",
+          "type": "text",
+          "description": "Raw currency; see the pack dictionary and policy before interpretation."
+        }
+      ],
+      "suggested_exercises": [
+        "Investigate duplicate keys, unresolved amounts and returns using the case policy"
+      ],
+      "suggested_projects": [
+        "Shop Revenue Investigation v1"
+      ]
+    },
+    {
+      "id": "shop-difficult-products-v1",
+      "title": "Shop case: difficult products",
+      "category": "sales",
+      "path": "case-packs/shop-revenue-v1/raw/difficult/product_prices.csv",
+      "readme_path": "case-packs/shop-revenue-v1/DATA_DICTIONARY.md",
+      "license": "CC0 1.0 for synthetic data only; see PROVENANCE.md",
+      "source": "Original deterministic MBANI fictional classroom fixture",
+      "description": "Frozen raw difficult products records with intentional data-quality issues. Import as text before reviewing types.",
+      "schema": [
+        {
+          "name": "price_record_id",
+          "type": "text",
+          "description": "Raw price record id; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "product_id",
+          "type": "text",
+          "description": "Raw product id; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "product_name",
+          "type": "text",
+          "description": "Raw product name; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "category",
+          "type": "text",
+          "description": "Raw category; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "unit_price",
+          "type": "text",
+          "description": "Raw unit price; see the pack dictionary and policy before interpretation."
+        },
+        {
+          "name": "currency",
+          "type": "text",
+          "description": "Raw currency; see the pack dictionary and policy before interpretation."
+        }
+      ],
+      "suggested_exercises": [
+        "Investigate duplicate keys, unresolved amounts and returns using the case policy"
+      ],
+      "suggested_projects": [
+        "Shop Revenue Investigation v1"
+      ]
     }
   ]
 }

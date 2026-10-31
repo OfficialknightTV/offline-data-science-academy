@@ -1,6 +1,7 @@
 """Serve an isolated, disposable Studio learner for the connected browser checks."""
 from pathlib import Path
 import os
+import json
 import shutil
 import sys
 import tempfile
@@ -19,8 +20,29 @@ def main():
         connection = initialise_database()
         connection.executemany('INSERT OR REPLACE INTO settings(key,value) VALUES (?,?)',
                                [('learning_path', 'data-analytics'), ('appearance', 'light')])
+        if '--case-review' in sys.argv:
+            document = json.loads((root/'content/curriculum/curriculum.json').read_text(encoding='utf-8'))
+            graph = {lesson['id']:lesson['prerequisites'] for lesson in document['lessons']}
+            pending = ['analytics-decision-contract','analytics-spreadsheet-cleaning','analytics-spreadsheet-formulas','analytics-decision-brief']
+            prepared = set()
+            while pending:
+                lesson = pending.pop()
+                for prerequisite in graph[lesson]:
+                    if prerequisite not in prepared:
+                        prepared.add(prerequisite)
+                        pending.append(prerequisite)
+            connection.executemany('INSERT OR REPLACE INTO lesson_progress(lesson_id,completed_at) VALUES (?,?)',
+                                  [(lesson,'2026-10-31T12:00:00+00:00') for lesson in prepared])
         connection.commit()
         connection.close()
+        case_source = root/'content/case-packs/shop-revenue-v1/solutions/independent'
+        if case_source.is_dir():
+            target = root/'workspace/projects/analytics-shop-investigation-v1'
+            target.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(case_source/'cleaned_sales.csv',target/'analysis.csv')
+            shutil.copyfile(case_source/'decision_log.csv',target/'decision-log.csv')
+            (target/'brief.md').write_text('Synthetic interface fixture only. Finding: review the supplied independent data. Recommendation: inspect the exact source and calculations. Limitation: this fixture is not a learner or substantive human review. '*2,encoding='utf-8')
+
         evidence = root / 'workspace/projects/analytics-guided-sales'
         evidence.mkdir(parents=True, exist_ok=True)
         (evidence / 'studio-calculations.sql').write_text(

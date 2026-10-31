@@ -69,6 +69,8 @@ def main() -> int:
         ("Video UI syntax", ["node", "--check", "frontend/videos.js"]),
         ("Studio shell syntax", ["node", "--check", "frontend/studio.js"]),
         ("Guided lesson syntax", ["node", "--check", "frontend/guided.js"]),
+        ("Case workspace syntax", ["node", "--check", "frontend/cases.js"]),
+        ("Shop case independent reconciliation", [python, "scripts/check_shop_case.py"]),
         ("Lesson rendering", ["node", "tests/test_lesson_renderer.cjs"]),
         ("Regression suite", [python, "-m", "unittest", "discover", "-s", "tests", "-q"]),
     ]

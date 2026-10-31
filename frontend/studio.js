@@ -2,7 +2,7 @@
 (() => {
   const known=new Set(['home','book-open','code','folder-open','award','more','search','arrow-right','arrow-left','chevron-right','chevron-down','check-circle','clock','play','panel-left','notes','settings','sync','close','chart','layers','list','download','menu']);
   const icon=name=>`<svg class="studio-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/studio-icons.svg#${known.has(name)?name:'arrow-right'}"></use></svg>`;
-  const sections={dashboard:'dashboard',courses:'courses',subjects:'courses',path:'courses',course:'courses',lesson:'courses',practice:'practice',exercise:'practice',projects:'projects',project:'projects',capstone:'projects',certificates:'certificates',certificate:'certificates'};
+  const sections={dashboard:'dashboard',courses:'courses',subjects:'courses',path:'courses',course:'courses',lesson:'courses',practice:'practice',exercise:'practice',case:'practice',projects:'projects',project:'projects',capstone:'projects',certificates:'certificates',certificate:'certificates'};
   let invoker=null,dialog=null,lastRoute='',restoreAfterClose=true;
   const menuButtons=()=>document.querySelectorAll('[data-studio-more]');
   const restoreFocus=()=>{if(invoker?.isConnected&&invoker.getClientRects().length)invoker.focus();};

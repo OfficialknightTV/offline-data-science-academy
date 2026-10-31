@@ -15,6 +15,7 @@ from backend import certificates
 from backend import lesson_videos
 from backend import learning_paths
 from backend import ai_content
+from backend import case_packs
 
 
 def initialise_database(database_path: Path = DATABASE_PATH):
@@ -22,6 +23,7 @@ def initialise_database(database_path: Path = DATABASE_PATH):
     validate_career_content(CONTENT_DIR)
     validate_capstones(CONTENT_DIR)
     ai_content.validate(CONTENT_DIR)
+    case_packs.validate(CONTENT_DIR)
     connection = connect(database_path)
     migrate(connection)
     seed_curriculum(connection, CONTENT_DIR)
@@ -79,6 +81,31 @@ class AcademyHandler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:
         parsed = urlparse(self.path); path = parsed.path; params = parse_qs(parsed.query)
+        if path == "/api/case-packs":
+            return self.send_json(case_packs.listing(CONTENT_DIR, params.get("path", [None])[0]))
+        if path.startswith("/api/case-packs/"):
+            parts = path.strip("/").split("/")
+            try:
+                item = case_packs.detail(CONTENT_DIR, parts[2]) if len(parts) in {3, 4} else None
+            except (OSError, ValueError, KeyError) as error:
+                return self.send_json({"error": "Case resources are temporarily unavailable."}, HTTPStatus.SERVICE_UNAVAILABLE)
+            if item is None:
+                return self.send_json({"error": "Case pack not found."}, HTTPStatus.NOT_FOUND)
+            if len(parts) == 3:
+                return self.send_json(item)
+            if parts[3] != "bundle":
+                return self.send_json({"error": "Not found."}, HTTPStatus.NOT_FOUND)
+            try:
+                data = case_packs.bundle(CONTENT_DIR, parts[2], params.get("solutions", ["0"])[0] == "1")
+            except ValueError as error:
+                return self.send_json({"error": str(error)}, HTTPStatus.BAD_REQUEST)
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", "application/zip")
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Content-Disposition", 'attachment; filename="' + parts[2] + ('-answers' if params.get("solutions", ["0"])[0] == "1" else '-starter') + '.zip"')
+            self.end_headers()
+            self.wfile.write(data)
+            return
         if path.startswith("/verify/"):
             return self.serve_verification(path)
         if path == "/api/creator-certificate":

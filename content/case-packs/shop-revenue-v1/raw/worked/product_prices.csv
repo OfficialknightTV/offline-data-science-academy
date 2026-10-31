@@ -1,0 +1,12 @@
+price_record_id,product_id,product_name,category,unit_price,currency
+W-P04,P004,Staple pack,Stationery,18.99,ZAR
+W-P01,P001,Exercise book,Stationery,25.99,ZAR
+W-P07,P007,Cable clips,Accessories,21.99,ZAR
+W-P02,P002,Pen pack,Stationery,12.50,ZAR
+W-P08,P008,Reusable cup,Home,49.90,ZAR
+W-P03,P003,Refill bottle,Home,39.95,ZAR
+W-P06,P006,Cleaning cloth,Home,7.50,ZAR
+W-P05,P005,Desk folder,Stationery,14.50,ZAR
+W-P09, p002 ,Pen pack,Stationery,12.5,ZAR
+W-P10,PX90,Unresolved item,Unresolved,12.00,ZAR
+W-P11,PX90,Unresolved item,Unresolved,18.00,ZAR

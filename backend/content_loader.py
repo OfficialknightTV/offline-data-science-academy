@@ -348,6 +348,8 @@ def validate_projects(content_dir: Path) -> list[dict]:
             raise ContentValidationError(f"Project {project['id']} is missing required metadata.")
         if project["level_id"] not in level_ids or project["guidance_level"] not in {"guided", "partially_guided", "independent", "professional"} or project["difficulty"] not in {"beginner", "intermediate", "advanced"}:
             raise ContentValidationError(f"Project {project['id']} has invalid level or guidance.")
+        if "optional_extension" in project and type(project["optional_extension"]) is not bool:
+            raise ContentValidationError(f"Project {project['id']} has an invalid optional-extension flag.")
         if not isinstance(project["estimated_hours"], int) or project["estimated_hours"] <= 0:
             raise ContentValidationError(f"Project {project['id']} has invalid estimated hours.")
         if not set(project["dataset_ids"]) <= dataset_ids or not all(isinstance(project[key], list) and project[key] for key in ("skill_ids", "requirements", "deliverables", "required_artifacts", "rubric", "checklist")):

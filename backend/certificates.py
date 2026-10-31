@@ -58,10 +58,12 @@ def eligibility(connection, content):
             "missing_lessons": missing_lessons, "missing_exercises": missing_exercises,
             "missing_assessments": missing_assessments})
     missing_projects, missing_capstones = [], []
-    for project in connection.execute("SELECT id,title FROM projects ORDER BY id"):
+    for project in connection.execute("SELECT id,title,metadata_json FROM projects ORDER BY id"):
+        if json.loads(project["metadata_json"]).get("optional_extension", False) is True:
+            continue
         latest = connection.execute("SELECT status,artifact_manifest_json FROM project_submissions WHERE project_id=? ORDER BY id DESC LIMIT 1", (project["id"],)).fetchone()
         if not latest or latest[0] not in {"submitted", "passed"} or not _manifest_ready(latest[1]):
-            missing_projects.append(dict(project))
+            missing_projects.append({"id": project["id"], "title": project["title"]})
     for capstone in connection.execute("SELECT id,title FROM capstones ORDER BY id"):
         latest = connection.execute("SELECT id,status,artifact_manifest_json FROM capstone_submissions WHERE capstone_id=? ORDER BY id DESC LIMIT 1", (capstone["id"],)).fetchone()
         reviewed = False

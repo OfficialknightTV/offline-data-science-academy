@@ -1,0 +1,244 @@
+{
+  "files": {
+    "DATA_DICTIONARY.md": {
+      "bytes": 3944,
+      "sha256": "c971944948de39e928d66696fa8bd01bf3d82f502d0f0236ffb7e1035e6952dc"
+    },
+    "HINTS.md": {
+      "bytes": 2383,
+      "sha256": "5551bda8e9f307c215ffcf4e7ff5229c5d4e8724554e043e4aa71ac4b50574c3"
+    },
+    "POLICY.json": {
+      "bytes": 5981,
+      "sha256": "381d02a13234650350f83b48ef0cb1bcdbc17c5456d34c7f3a420da07fed8d24"
+    },
+    "PROVENANCE.md": {
+      "bytes": 1785,
+      "sha256": "0fe7dbd9a2f4a98857bc52aa3ad65d61a376df655ab020084a675b537c88d53f"
+    },
+    "README.md": {
+      "bytes": 2198,
+      "sha256": "d69befd313f08b65c0e7b7819d0226df61f4a7175d56acc77bc5b2916a4e2876"
+    },
+    "START_HERE.md": {
+      "bytes": 4299,
+      "sha256": "bbdfb83d3a7618314dab2f4116e41e12c4dc3ea465a6a8cdd343afe47d21d84c"
+    },
+    "flawed_attempts/broken-lookup.csv": {
+      "bytes": 112,
+      "sha256": "7fb63fa93a5fe6639e4f00d17a57b0ede26805c4272862eafee5e212e9bf9fce"
+    },
+    "flawed_attempts/draft-dashboard.md": {
+      "bytes": 689,
+      "sha256": "831b277ecb3e632100485b5a22dd634a8ba8fe5f97ae64a4411c94f0ed48c3ba"
+    },
+    "flawed_attempts/partial-run-log.txt": {
+      "bytes": 500,
+      "sha256": "c7f2123e9dbbdbb725f423c0685fb5e01736cbc63785c8c5335eb4c525a35712"
+    },
+    "flawed_attempts/partial_rows.csv": {
+      "bytes": 493,
+      "sha256": "5cab0bd87537120f5e6b702a7e03ab44afe75ac0f49d12f3f44b53fefe79d79a"
+    },
+    "raw/difficult/product_prices.csv": {
+      "bytes": 548,
+      "sha256": "37d7902e21d7cc49fbf29a99a851844fd6f065b0bc50d409279f8adad9a5b5fb"
+    },
+    "raw/difficult/sales_export.csv": {
+      "bytes": 18782,
+      "sha256": "518a2cd820beab008a69d3f2338e5ab1c9cd28045b6dcdddd2cf13434d5989c5"
+    },
+    "raw/guided/product_prices.csv": {
+      "bytes": 547,
+      "sha256": "2c5422a1d28d09d148cc5b34ab0e4a6aa8523595145964becff6cbc834987f86"
+    },
+    "raw/guided/sales_export.csv": {
+      "bytes": 14796,
+      "sha256": "e715c05447ed69e64f5c0c7243073636014019393acc8491cf62fab0dc1260b3"
+    },
+    "raw/independent/product_prices.csv": {
+      "bytes": 545,
+      "sha256": "5b344874800d8dbea14477fe62bd6b5c7c942a642a8c62e761fed79d9e8ae87a"
+    },
+    "raw/independent/sales_export.csv": {
+      "bytes": 14620,
+      "sha256": "fc467503f1a1daa50767a451bd17ce43568e2d3ed3e257408462d3ffab10f03c"
+    },
+    "raw/worked/product_prices.csv": {
+      "bytes": 546,
+      "sha256": "39705ea5a1578479b67247b3d2fb2d9dc8664beaa9d3822038854c9aa28be745"
+    },
+    "raw/worked/sales_export.csv": {
+      "bytes": 1834,
+      "sha256": "0cda68d316c4b439dad0034a90124f50884c5cb0ff9f41657285858cf617ce03"
+    },
+    "solutions/answer_key.md": {
+      "bytes": 1455,
+      "sha256": "0702788a9a3f0d52633381d4ba192fa3ce5b38f61b446ef504468f27e2a7c50d"
+    },
+    "solutions/difficult/cleaned_sales.csv": {
+      "bytes": 20717,
+      "sha256": "bd8a1d0870672af3f068adeff21a70bb2ebf6ff04cbc105f7e1cf857ede738e4"
+    },
+    "solutions/difficult/decision_log.csv": {
+      "bytes": 29646,
+      "sha256": "c135a0a01648cdcbb638d744c711ef00829ea373a84f1a7d133740421389d857"
+    },
+    "solutions/difficult/expected_metrics.json": {
+      "bytes": 1964,
+      "sha256": "0285e547d06229be41cda87c02ffb9d3f9e9e70bcf13f19d011ead9004362ef1"
+    },
+    "solutions/difficult/resolved_product_lookup.csv": {
+      "bytes": 407,
+      "sha256": "71f53c0c848340e25888ec6b53ca80c2120d86735b8a3705fc73e9d084be2abe"
+    },
+    "solutions/difficult/worked_brief.md": {
+      "bytes": 1857,
+      "sha256": "86487c71240fd5b2b1ea1b1d0b5e8ccc7defea9ac5206fd027e302a5db9a8a11"
+    },
+    "solutions/guided/cleaned_sales.csv": {
+      "bytes": 16206,
+      "sha256": "7119bece2807cc4bbab5f096f356b3d2128aadd7f509de0e7cade571a506f81d"
+    },
+    "solutions/guided/decision_log.csv": {
+      "bytes": 23413,
+      "sha256": "6d4ba565768cedb551529092a046c9e55f7aa869b585ce6107c67ace9486984c"
+    },
+    "solutions/guided/expected_metrics.json": {
+      "bytes": 1724,
+      "sha256": "830796151ab1ee192c21e94c4cec4568e91db92e8e71d0154408f649b573ed69"
+    },
+    "solutions/guided/resolved_product_lookup.csv": {
+      "bytes": 406,
+      "sha256": "a0d904e3422dd22a1dfa2dda82bfaeab80274005d681ac55c242ad972edf4805"
+    },
+    "solutions/guided/worked_brief.md": {
+      "bytes": 1851,
+      "sha256": "c0a72c128555eef10eed74cb389311fd03bbd57735b446c4398492734d2c9250"
+    },
+    "solutions/independent/cleaned_sales.csv": {
+      "bytes": 18286,
+      "sha256": "e86032a8fdb8d974955efe55a8d9647c41bf4758412762f57fdeb6c23eb0ff8e"
+    },
+    "solutions/independent/decision_log.csv": {
+      "bytes": 22719,
+      "sha256": "b9e1658f4022057382c10b57498bd2db719ae5b58fcf5f0f5e92c679a2f4ef10"
+    },
+    "solutions/independent/expected_metrics.json": {
+      "bytes": 1869,
+      "sha256": "6962fa5c10f9589cc45f6919c28d4ca24397e6788f4f4804641b025cc7ede6ee"
+    },
+    "solutions/independent/resolved_product_lookup.csv": {
+      "bytes": 407,
+      "sha256": "b0a8ef8c4fcaac24e0b266d56f2019943bc6d9996b3603d09089b6942dbfb492"
+    },
+    "solutions/independent/worked_brief.md": {
+      "bytes": 1860,
+      "sha256": "4840b1b3ec2f7cd873be82825db5e0646c110f5ef1c994796392905e64964920"
+    },
+    "solutions/worked/cleaned_sales.csv": {
+      "bytes": 2277,
+      "sha256": "d08a89e5a3b38f7089158dd1ce5f9e318e29e833849b6107b4566fe36fb855ac"
+    },
+    "solutions/worked/decision_log.csv": {
+      "bytes": 2751,
+      "sha256": "fea5e94f91af8e50f4b132d6ce1132756fa53dc0d7403f72a81557f2a770a405"
+    },
+    "solutions/worked/expected_metrics.json": {
+      "bytes": 1481,
+      "sha256": "f5f0bd10d37cc636aa69cced5270278ec2fc2339b5a07c33bb506d42ac84e4db"
+    },
+    "solutions/worked/resolved_product_lookup.csv": {
+      "bytes": 406,
+      "sha256": "bb06630fba5ca0d0ce887ceebb51323e060d323cd5fcdb0d202b2b5da7581fcf"
+    },
+    "solutions/worked/worked_brief.md": {
+      "bytes": 1843,
+      "sha256": "46824805743474fa1b2b911f803bbb70c494a5115fd64582f5493f300ed1ef46"
+    },
+    "templates/analysis-plan.md": {
+      "bytes": 463,
+      "sha256": "4cfdf09d4eef0924482773d70308d0ac796cd6900a35077d208e231173a6d111"
+    },
+    "templates/decision-brief.md": {
+      "bytes": 840,
+      "sha256": "749de37250b48d41791196354a130ab7af6d35fc2282d953b151aff4c75a4a7b"
+    },
+    "templates/decision-log.csv": {
+      "bytes": 231,
+      "sha256": "e614d2a4d94558c393db352379f1c3db1b6d2c2e4a587df4769a16a8c2b6ac27"
+    },
+    "templates/review-rubric.md": {
+      "bytes": 1623,
+      "sha256": "02e8fcde9ca935cdedbc1dbb131a3c799b0124c662d647c388dc9a7aca6ee156"
+    }
+  },
+  "generation": "Deterministic standard-library raw/reference build; instructional Markdown is source. Manifest omits its own hash to avoid circularity. Raw bytes cannot be overwritten by --write.",
+  "pack_id": "shop-revenue-v1",
+  "policy_version": "1.0.0",
+  "raw_sha256": {
+    "raw/difficult/product_prices.csv": "37d7902e21d7cc49fbf29a99a851844fd6f065b0bc50d409279f8adad9a5b5fb",
+    "raw/difficult/sales_export.csv": "518a2cd820beab008a69d3f2338e5ab1c9cd28045b6dcdddd2cf13434d5989c5",
+    "raw/guided/product_prices.csv": "2c5422a1d28d09d148cc5b34ab0e4a6aa8523595145964becff6cbc834987f86",
+    "raw/guided/sales_export.csv": "e715c05447ed69e64f5c0c7243073636014019393acc8491cf62fab0dc1260b3",
+    "raw/independent/product_prices.csv": "5b344874800d8dbea14477fe62bd6b5c7c942a642a8c62e761fed79d9e8ae87a",
+    "raw/independent/sales_export.csv": "fc467503f1a1daa50767a451bd17ce43568e2d3ed3e257408462d3ffab10f03c",
+    "raw/worked/product_prices.csv": "39705ea5a1578479b67247b3d2fb2d9dc8664beaa9d3822038854c9aa28be745",
+    "raw/worked/sales_export.csv": "0cda68d316c4b439dad0034a90124f50884c5cb0ff9f41657285858cf617ce03"
+  },
+  "review_boundary": "Independent calculation comparison, spreadsheet-engine execution and learner usability review are recorded separately; a generated key alone does not establish them.",
+  "solution_files": [
+    "solutions/answer_key.md",
+    "solutions/difficult/cleaned_sales.csv",
+    "solutions/difficult/decision_log.csv",
+    "solutions/difficult/expected_metrics.json",
+    "solutions/difficult/resolved_product_lookup.csv",
+    "solutions/difficult/worked_brief.md",
+    "solutions/guided/cleaned_sales.csv",
+    "solutions/guided/decision_log.csv",
+    "solutions/guided/expected_metrics.json",
+    "solutions/guided/resolved_product_lookup.csv",
+    "solutions/guided/worked_brief.md",
+    "solutions/independent/cleaned_sales.csv",
+    "solutions/independent/decision_log.csv",
+    "solutions/independent/expected_metrics.json",
+    "solutions/independent/resolved_product_lookup.csv",
+    "solutions/independent/worked_brief.md",
+    "solutions/worked/cleaned_sales.csv",
+    "solutions/worked/decision_log.csv",
+    "solutions/worked/expected_metrics.json",
+    "solutions/worked/resolved_product_lookup.csv",
+    "solutions/worked/worked_brief.md"
+  ],
+  "starter_files": [
+    "DATA_DICTIONARY.md",
+    "HINTS.md",
+    "MANIFEST.json",
+    "POLICY.json",
+    "PROVENANCE.md",
+    "README.md",
+    "START_HERE.md",
+    "flawed_attempts/broken-lookup.csv",
+    "flawed_attempts/draft-dashboard.md",
+    "flawed_attempts/partial-run-log.txt",
+    "flawed_attempts/partial_rows.csv",
+    "raw/difficult/product_prices.csv",
+    "raw/difficult/sales_export.csv",
+    "raw/guided/product_prices.csv",
+    "raw/guided/sales_export.csv",
+    "raw/independent/product_prices.csv",
+    "raw/independent/sales_export.csv",
+    "raw/worked/product_prices.csv",
+    "raw/worked/sales_export.csv",
+    "templates/analysis-plan.md",
+    "templates/decision-brief.md",
+    "templates/decision-log.csv",
+    "templates/review-rubric.md"
+  ],
+  "variants": [
+    "worked",
+    "guided",
+    "independent",
+    "difficult"
+  ]
+}

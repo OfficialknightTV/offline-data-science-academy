@@ -1,0 +1,500 @@
+{
+  "exercises": [
+    {
+      "id": "shop-grain-contract",
+      "lesson_id": "analytics-decision-contract",
+      "title": "Separate export copies, lines and orders",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "analytics-spreadsheets",
+      "tool_id": null,
+      "mastery_weight": 0.25,
+      "prompt": "You receive repeated exports of a shop with several products per order. Which contract supports a March/April comparison of net recorded merchandise activity?",
+      "metadata": {
+        "optional": true,
+        "case_pack_id": "shop-revenue-v1",
+        "options": [
+          {
+            "id": "1",
+            "text": "Count each exported row as an order and sum positive amounts."
+          },
+          {
+            "id": "2",
+            "text": "Deduplicate by order_id, keeping one arbitrary product row."
+          },
+          {
+            "id": "3",
+            "text": "Resolve transaction_line_id payloads, keep distinct valid lines and sign supported returns once within the declared window."
+          },
+          {
+            "id": "4",
+            "text": "Replace every missing amount with zero before comparing totals."
+          }
+        ],
+        "correct_option": "3",
+        "answer_feedback": {
+          "1": "An export row is not necessarily an order or a unique event.",
+          "2": "Order-level deduplication removes legitimate product lines.",
+          "4": "An unresolved amount is unknown, not an observed zero."
+        }
+      },
+      "hints": [
+        "Name the three grains before choosing a key.",
+        "Several legitimate line IDs can share one order_id. Repeated exports can share a line ID.",
+        "The metric needs one valid transaction line once, a date window and a return-sign policy."
+      ],
+      "solution": "3",
+      "explanation": "The contract measures valid transaction-line activity once. It neither collapses multi-line orders nor treats an export copy as another sale."
+    },
+    {
+      "id": "shop-conflicting-line",
+      "lesson_id": "analytics-spreadsheet-cleaning",
+      "title": "Repair a conflicting transaction key",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "analytics-spreadsheets",
+      "tool_id": null,
+      "mastery_weight": 0.25,
+      "prompt": "Two rows share transaction_line_id but disagree on quantity. The later row has a larger export ID and no revision timestamp. What should you do?",
+      "metadata": {
+        "optional": true,
+        "case_pack_id": "shop-revenue-v1",
+        "options": [
+          {
+            "id": "1",
+            "text": "Keep the later export ID as the newest truth."
+          },
+          {
+            "id": "2",
+            "text": "Quarantine the conflicting group and record the missing authority."
+          },
+          {
+            "id": "3",
+            "text": "Average quantities, then retain one row."
+          },
+          {
+            "id": "4",
+            "text": "Keep both as distinct sales because their export IDs differ."
+          }
+        ],
+        "correct_option": "2",
+        "answer_feedback": {
+          "1": "Export order is not a revision guarantee.",
+          "3": "Averaging invents a transaction that was never supplied.",
+          "4": "Different physical export IDs do not make the business event distinct."
+        }
+      },
+      "hints": [
+        "Compare the business payload, not only the key.",
+        "An export sequence identifies a copy, not a business revision.",
+        "Policy requires an exact duplicate before discarding a copy; conflicts require quarantine."
+      ],
+      "solution": "2",
+      "explanation": "There is no supplied authority for choosing a revised value. Both conflicting rows remain traceable in quarantine."
+    },
+    {
+      "id": "shop-date-ambiguity",
+      "lesson_id": "analytics-spreadsheet-cleaning",
+      "title": "Preserve unresolved date ambiguity",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "analytics-spreadsheets",
+      "tool_id": null,
+      "mastery_weight": 0.25,
+      "prompt": "A supplied row contains 04/05/2026 and has no date-format hint. Either interpretation is a valid date. How do you repair an import that silently chose April 5?",
+      "metadata": {
+        "optional": true,
+        "case_pack_id": "shop-revenue-v1",
+        "options": [
+          {
+            "id": "1",
+            "text": "Keep April 5 because the file was opened on an English PC."
+          },
+          {
+            "id": "2",
+            "text": "Choose May 4 because the Academy is used in South Africa."
+          },
+          {
+            "id": "3",
+            "text": "Inspect a neighbouring row and copy its format to every source."
+          },
+          {
+            "id": "4",
+            "text": "Restore the raw text, quarantine the date and request source format evidence."
+          }
+        ],
+        "correct_option": "4",
+        "answer_feedback": {
+          "1": "PC locale does not establish the sender's date convention.",
+          "2": "The learner's location does not establish the export format.",
+          "3": "Adjacent rows can come from different exports and do not prove this row's convention."
+        }
+      },
+      "hints": [
+        "A locale is a parser setting, not source evidence.",
+        "Both dates are valid, but one is outside the declared March/April window.",
+        "Use an authoritative supplied hint; without it retain the ambiguity."
+      ],
+      "solution": "4",
+      "explanation": "Restoring the source text prevents an unsupported parser choice from moving activity between months."
+    },
+    {
+      "id": "shop-lookup-cardinality",
+      "lesson_id": "analytics-spreadsheet-formulas",
+      "title": "Diagnose a confident lookup",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "analytics-spreadsheets",
+      "tool_id": null,
+      "mastery_weight": 0.25,
+      "prompt": "A product key appears twice with prices 12 and 18. VLOOKUP with FALSE returns 12 and no error. What has actually been established?",
+      "metadata": {
+        "optional": true,
+        "case_pack_id": "shop-revenue-v1",
+        "options": [
+          {
+            "id": "1",
+            "text": "The price 12 is correct because exact matching was requested."
+          },
+          {
+            "id": "2",
+            "text": "The first matching row was found; key uniqueness and price authority remain unresolved."
+          },
+          {
+            "id": "3",
+            "text": "Both prices should be added to calculate the unit price."
+          },
+          {
+            "id": "4",
+            "text": "The lookup is safe if the result is numeric."
+          }
+        ],
+        "correct_option": "2",
+        "answer_feedback": {
+          "1": "FALSE prevents approximate key matching; it does not resolve duplicate keys.",
+          "3": "Summing conflicting unit prices invents a price.",
+          "4": "A numeric value is not evidence that the relationship is valid."
+        }
+      },
+      "hints": [
+        "Exact matching controls how a key is matched.",
+        "It does not choose between conflicting records carrying the same key.",
+        "Count key matches and resolve conflicts before creating the approved Lookup table."
+      ],
+      "solution": "2",
+      "explanation": "An error-free lookup can still be analytically wrong. Quarantine the conflict rather than treating the first result as authority."
+    },
+    {
+      "id": "shop-blank-is-not-zero",
+      "lesson_id": "analytics-spreadsheet-formulas",
+      "title": "Repair hidden missing prices",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "analytics-spreadsheets",
+      "tool_id": null,
+      "mastery_weight": 0.25,
+      "prompt": "A learner uses IFERROR(VLOOKUP(...),0). An unmatched product now contributes zero to revenue. Which repair protects the result?",
+      "metadata": {
+        "optional": true,
+        "case_pack_id": "shop-revenue-v1",
+        "options": [
+          {
+            "id": "1",
+            "text": "Replace zero with the average product price."
+          },
+          {
+            "id": "2",
+            "text": "Keep zero and mention it only if the chart looks unusual."
+          },
+          {
+            "id": "3",
+            "text": "Expose unmatched/conflicting/blank-price states and resolve or quarantine them under the policy."
+          },
+          {
+            "id": "4",
+            "text": "Change every zero result to a return."
+          }
+        ],
+        "correct_option": "3",
+        "answer_feedback": {
+          "1": "The data do not authorise mean-price imputation.",
+          "2": "A plausible chart does not validate the inputs.",
+          "4": "A missing price says nothing about the transaction type."
+        }
+      },
+      "hints": [
+        "Separate observed zero, missing source value and failed match.",
+        "Check source-key count and required price population before multiplying.",
+        "The provided policy authorises fallback only to a supported unique price."
+      ],
+      "solution": "3",
+      "explanation": "A visible unresolved state keeps uncertainty in the row log and prevents understated totals from appearing complete."
+    },
+    {
+      "id": "shop-original-return-price",
+      "lesson_id": "analytics-spreadsheet-formulas",
+      "title": "Use the original transaction price",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "analytics-spreadsheets",
+      "tool_id": null,
+      "mastery_weight": 0.25,
+      "prompt": "Worked W-E0004 sold two units at 17.99. The catalogue says 18.99. W-E0017 returns one of those units. What is its signed merchandise amount?",
+      "metadata": {
+        "optional": true,
+        "case_pack_id": "shop-revenue-v1",
+        "options": [
+          {
+            "id": "1",
+            "text": "-18.99"
+          },
+          {
+            "id": "2",
+            "text": "17.99"
+          },
+          {
+            "id": "3",
+            "text": "-17.99"
+          },
+          {
+            "id": "4",
+            "text": "-35.98"
+          }
+        ],
+        "correct_option": "3",
+        "answer_feedback": {
+          "1": "This incorrectly applies the catalogue instead of the original sale price.",
+          "2": "Returns decrease signed activity under this case policy.",
+          "4": "Only one of the two originally sold units is returned."
+        }
+      },
+      "hints": [
+        "Follow the return's original_transaction_line_id.",
+        "A catalogue fallback must not overwrite the supplied original promotion price.",
+        "One unit is returned. Apply the negative sign once to 17.99."
+      ],
+      "solution": "3",
+      "explanation": "The supported return is -17.99. Catalogue price and full original-line total are the wrong bases."
+    },
+    {
+      "id": "shop-return-group-repair",
+      "lesson_id": "analytics-spreadsheet-cleaning",
+      "title": "Diagnose an over-return group",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "analytics-spreadsheets",
+      "tool_id": null,
+      "mastery_weight": 0.25,
+      "prompt": "One sale contains two units. Two otherwise eligible return lines each claim two units. Neither return has evidence of priority. Which treatment matches policy?",
+      "metadata": {
+        "optional": true,
+        "case_pack_id": "shop-revenue-v1",
+        "options": [
+          {
+            "id": "1",
+            "text": "Accept the first and discard the second by export order."
+          },
+          {
+            "id": "2",
+            "text": "Accept both because each is no larger than the sale."
+          },
+          {
+            "id": "3",
+            "text": "Quarantine the otherwise eligible return group and record the four-versus-two conflict."
+          },
+          {
+            "id": "4",
+            "text": "Double the original sale quantity so all records reconcile."
+          }
+        ],
+        "correct_option": "3",
+        "answer_feedback": {
+          "1": "Export ordering provides no authority for allocating the limited return quantity.",
+          "2": "Individual checks miss the aggregate violation.",
+          "4": "Changing original raw quantity destroys the evidence."
+        }
+      },
+      "hints": [
+        "Validate return groups against the original sale.",
+        "Checking each return in isolation misses cumulative over-returning.",
+        "No arbitrary first-come allocation is supplied. Keep the conflict explicit."
+      ],
+      "solution": "3",
+      "explanation": "The group claims four units against a two-unit sale. The declared all-or-none treatment avoids inventing which return was valid."
+    },
+    {
+      "id": "shop-brief-boundary",
+      "lesson_id": "analytics-decision-brief",
+      "title": "Repair an unsupported business recommendation",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "analytics-spreadsheets",
+      "tool_id": null,
+      "mastery_weight": 0.25,
+      "prompt": "A brief says the April promotion caused weaker demand and should be cancelled because accepted net merchandise activity fell. Which revision is supported?",
+      "metadata": {
+        "optional": true,
+        "case_pack_id": "shop-revenue-v1",
+        "options": [
+          {
+            "id": "1",
+            "text": "Keep the causal claim because the percentage is independently checked."
+          },
+          {
+            "id": "2",
+            "text": "State the observed signed activity change, disclose quarantines/refunds and identify the evidence needed to study demand or promotion effects."
+          },
+          {
+            "id": "3",
+            "text": "Describe the entire decline as lost profit."
+          },
+          {
+            "id": "4",
+            "text": "Delete limitations to keep the decision brief concise."
+          }
+        ],
+        "correct_option": "2",
+        "answer_feedback": {
+          "1": "An independently checked total does not supply a causal counterfactual.",
+          "3": "Costs are absent, so profit is not measured.",
+          "4": "Material limits change the meaning of the recommendation and must remain visible."
+        }
+      },
+      "hints": [
+        "Correct arithmetic does not establish causation.",
+        "Net activity includes returns and has no cost or causal comparison design.",
+        "Trace the observation, then separate interpretation, limitation and next evidence."
+      ],
+      "solution": "2",
+      "explanation": "The pack supports a bounded descriptive comparison. It cannot establish profit, demand or causal promotion impact."
+    },
+    {
+      "id": "shop-independent-row-partition",
+      "lesson_id": "analytics-spreadsheet-formulas",
+      "title": "Reconcile the changed export",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "analytics-spreadsheets",
+      "tool_id": null,
+      "mastery_weight": 0.25,
+      "prompt": "Use the independent variant, not the 25-row worked example. After applying the policy, how many physical rows are included? Enter an integer.",
+      "metadata": {
+        "optional": true,
+        "case_pack_id": "shop-revenue-v1",
+        "accepted_answers": [
+          "158"
+        ],
+        "answer_feedback": {
+          "214": "That is the raw export count, before duplicates, quarantine and outside-window records.",
+          "18": "That is the worked example count; the independent data changed."
+        }
+      },
+      "hints": [
+        "Identify the independent raw files and write the metric grain before calculating.",
+        "Apply the supplied issue policy, record row dispositions and retain only supported in-period events.",
+        "Reconcile raw rows and gross-minus-refunds, then compute the requested quantity using its exact population."
+      ],
+      "solution": "158",
+      "explanation": "214 physical rows partition into 158 included, 38 duplicate copies, 16 quarantined and 2 outside-window lines. This bounded check does not assess the quality of your workbook or brief."
+    },
+    {
+      "id": "shop-independent-net-revenue",
+      "lesson_id": "analytics-spreadsheet-formulas",
+      "title": "Reconcile the independent net amount",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "analytics-spreadsheets",
+      "tool_id": null,
+      "mastery_weight": 0.25,
+      "prompt": "Complete the independent investigation. What is total accepted March plus April net merchandise activity in ZAR? Enter a number with a decimal point.",
+      "metadata": {
+        "optional": true,
+        "case_pack_id": "shop-revenue-v1",
+        "accepted_answers": [
+          "9505.75"
+        ],
+        "answer_feedback": {
+          "748.34": "That is the worked total, not the changed independent data.",
+          "9992.45": "That is gross sales. Supported refunds must be subtracted once."
+        }
+      },
+      "hints": [
+        "Identify the independent raw files and write the metric grain before calculating.",
+        "Apply the supplied issue policy, record row dispositions and retain only supported in-period events.",
+        "Reconcile raw rows and gross-minus-refunds, then compute the requested quantity using its exact population."
+      ],
+      "solution": "9505.75",
+      "explanation": "Independent accepted gross sales are R9,992.45 and refunds R486.70; net activity is R9,505.75. This is not profit. This bounded check does not assess the quality of your workbook or brief."
+    },
+    {
+      "id": "shop-independent-order-grain",
+      "lesson_id": "analytics-spreadsheet-formulas",
+      "title": "Count actual accepted sale orders",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "analytics-spreadsheets",
+      "tool_id": null,
+      "mastery_weight": 0.25,
+      "prompt": "In the independent variant, how many distinct in-period sale order IDs occur among accepted sales? Do not count export rows, product lines or return IDs.",
+      "metadata": {
+        "optional": true,
+        "case_pack_id": "shop-revenue-v1",
+        "accepted_answers": [
+          "73"
+        ],
+        "answer_feedback": {
+          "145": "145 counts accepted sale lines; several lines share an order ID.",
+          "214": "214 counts physical export rows, including copies and exceptions."
+        }
+      },
+      "hints": [
+        "Identify the independent raw files and write the metric grain before calculating.",
+        "Apply the supplied issue policy, record row dispositions and retain only supported in-period events.",
+        "Reconcile raw rows and gross-minus-refunds, then compute the requested quantity using its exact population."
+      ],
+      "solution": "73",
+      "explanation": "The accepted sale-line relation contains 73 distinct in-period order IDs. Counting a different grain changes the denominator. This bounded check does not assess the quality of your workbook or brief."
+    },
+    {
+      "id": "shop-independent-growth-denominator",
+      "lesson_id": "analytics-spreadsheet-formulas",
+      "title": "Recall the comparison denominator",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "analytics-spreadsheets",
+      "tool_id": null,
+      "mastery_weight": 0.25,
+      "prompt": "After working the independent case, what is April net activity percentage change relative to March net activity? Enter the signed percentage, without the percent sign.",
+      "metadata": {
+        "optional": true,
+        "case_pack_id": "shop-revenue-v1",
+        "accepted_answers": [
+          "-9.15"
+        ],
+        "answer_feedback": {
+          "-30.73": "That is the worked case percentage; independent prices and records differ.",
+          "9.15": "The April net amount is lower; retain the negative sign."
+        }
+      },
+      "hints": [
+        "Identify the independent raw files and write the metric grain before calculating.",
+        "Apply the supplied issue policy, record row dispositions and retain only supported in-period events.",
+        "Reconcile raw rows and gross-minus-refunds, then compute the requested quantity using its exact population."
+      ],
+      "solution": "-9.15",
+      "explanation": "Use (4525.02 / 4980.73 - 1) \u00d7 100 = -9.15% to two decimals. March net activity is the comparison denominator. This bounded check does not assess the quality of your workbook or brief."
+    }
+  ]
+}

@@ -57,5 +57,6 @@
     ]
   },
   "academy_projects": "all",
-  "academy_capstones": "all_with_recorded_rubric_review"
+  "academy_capstones": "all_with_recorded_rubric_review",
+  "applied_extension_boundary": "Optional applied case projects and practice are excluded from existing award requirements. They record evidence and self-attested review separately."
 }

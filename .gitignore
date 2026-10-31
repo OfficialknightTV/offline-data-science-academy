@@ -29,3 +29,6 @@ output/pdf/*
 !output/pdf/certificate-export-manifest.json
 
 !output/pdf/path-certificate-export-manifest.json
+
+# Local authoring previews; downloadable workbook bytes are versioned in case packs.
+outputs/
