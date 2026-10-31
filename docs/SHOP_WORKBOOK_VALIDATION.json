@@ -1,7 +1,7 @@
 {
   "engine": "Microsoft Excel",
   "version": "16.0",
-  "checks_passed": 27,
+  "checks_passed": 31,
   "checks": [
     "Native March net",
     "Native April net",
@@ -29,7 +29,11 @@
     "Native CSV import column count",
     "Ambiguous date preserved as text during import",
     "Product identifier preserved during import",
-    "Missing price preserved during import"
+    "Missing price preserved during import",
+    "Displayed INDEX/MATCH positive lookup",
+    "Displayed INDEX/MATCH blank-price guard",
+    "Displayed INDEX/MATCH zero-price guard",
+    "Displayed INDEX/MATCH duplicate-key guard"
   ],
   "calc_route": "Documentation reviewed; LibreOffice is not installed",
   "csv_import": "UTF-8, comma delimiter, all original columns forced to text",

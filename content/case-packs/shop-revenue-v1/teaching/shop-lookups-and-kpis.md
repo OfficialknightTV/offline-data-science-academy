@@ -8,7 +8,7 @@ A lookup maps a key to attributes. For this case, one usable product ID must lea
 
 ## Shop worked setup: construct the lookup before using it
 
-Keep Raw_Products unchanged. Normalize IDs in a working copy with `UPPER(TRIM(...))`, parse valid prices as exact cents, and compare product name, category, price and currency within each product-ID group. Record the retained source record for coherent duplicates. Put conflicted keys in an issue list and keep their source rows. Do not delete one conflicting row to make COUNTIF equal one.
+Keep Products raw unchanged. Normalize IDs in a working copy with `UPPER(TRIM(...))`, parse valid prices as exact cents, and compare product name, category, price and currency within each product-ID group. Record the retained source record for coherent duplicates. Put conflicted keys in an issue list and keep their source rows. Do not delete one conflicting row to make COUNTIF equal one.
 
 For the worked variant, construct a sheet named Lookup with five columns: A product_id, B product_name, C category, D unit_price, E currency. The eight coherent products P001 through P008 occupy rows 2 through 9; headers occupy row 1. P002 keeps the coherent record under the policy. PX90 is unresolved and is not in this approved lookup. A missing canonical key therefore means “unresolved”; inspect the source issue list to distinguish an unknown product from a conflicted one.
 
@@ -25,7 +25,7 @@ Working retains source columns A:L, so H is `product_id`. Check the normalized k
 A result of one permits this lookup; zero requires an issue decision; more than one means the lookup has not satisfied the one-record-per-key rule. A return value does not remove that rule.
 
 ```text
-=IF(COUNTIF(Lookup!$A$2:$A$9,UPPER(TRIM(H2)))=1,VLOOKUP(UPPER(TRIM(H2)),Lookup!$A$2:$E$9,4,FALSE),"UNRESOLVED")
+=IF(COUNTIF(Lookup!$A$2:$A$9,UPPER(TRIM(H2)))=1,IF(COUNTIFS(Lookup!$A$2:$A$9,UPPER(TRIM(H2)),Lookup!$D$2:$D$9,">0")=1,VLOOKUP(UPPER(TRIM(H2)),Lookup!$A$2:$E$9,4,FALSE),"UNRESOLVED"),"UNRESOLVED")
 ```
 
 The final FALSE requests an exact match. Column four of A:E is D, the price. The fixed range must cover the complete approved table when you fill down. These eight rows describe the worked version; inspect the actual last row before adapting the formula to another file.
@@ -33,8 +33,10 @@ The final FALSE requests an exact match. Column four of A:E is D, the price. The
 An alternative retrieves from the price column using an exact position:
 
 ```text
-=IF(COUNTIF(Lookup!$A$2:$A$9,UPPER(TRIM(H2)))=1,INDEX(Lookup!$D$2:$D$9,MATCH(UPPER(TRIM(H2)),Lookup!$A$2:$A$9,0)),"UNRESOLVED")
+=IF(COUNTIF(Lookup!$A$2:$A$9,UPPER(TRIM(H2)))=1,IF(COUNTIFS(Lookup!$A$2:$A$9,UPPER(TRIM(H2)),Lookup!$D$2:$D$9,">0")=1,INDEX(Lookup!$D$2:$D$9,MATCH(UPPER(TRIM(H2)),Lookup!$A$2:$A$9,0)),"UNRESOLVED"),"UNRESOLVED")
 ```
+
+The supplied policy permits only positive unit prices. The COUNTIFS guard therefore requires both the single key and a populated positive price. A blank matched price can otherwise be returned as zero. As a failure check, clear P001's approved price: both formulas must show UNRESOLVED. Restore the supported price and explain the repair in the decision log.
 
 MATCH's zero requests an exact position. INDEX/MATCH does not resolve duplicate keys; retain the count guard. Formula examples use English names, Excel A1 sheet references and commas. Calc supports configurable formula syntax/names/separators: use its Excel A1 syntax for these examples, or adapt sheet references to Calc notation and commas to your configured semicolons. If a formula is rejected, inspect syntax/settings before changing a business rule.
 

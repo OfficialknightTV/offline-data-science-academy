@@ -388,3 +388,5 @@ html[data-motion="reduce"] .mbani-studio *,html[data-motion="reduce"] .mbani-stu
 
 /* Applied investigations share the existing reading and evidence components. */
 .case-reading{max-width:68ch;font-size:17px;line-height:1.7;margin-top:24px}.case-reading li{margin-bottom:8px}#case-working-log{display:block;width:100%;margin-top:8px}html[data-reading-size="large"] .case-reading{font-size:19px}
+
+body[data-view="case"] #app li code{white-space:normal;overflow-wrap:anywhere}

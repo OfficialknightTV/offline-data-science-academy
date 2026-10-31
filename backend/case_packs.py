@@ -21,6 +21,11 @@ def catalog(content):
     return data["packs"]
 
 
+def release(content):
+    source = content / "case-packs/catalog.json"
+    return json.loads(source.read_text(encoding="utf-8")).get("release") if source.exists() else None
+
+
 def definition(content, pack_id):
     return next((p for p in catalog(content) if p["id"] == pack_id), None)
 

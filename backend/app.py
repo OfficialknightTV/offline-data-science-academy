@@ -119,7 +119,7 @@ class AcademyHandler(BaseHTTPRequestHandler):
             from backend.lesson_sections import UI_VERSION
             info = manager.status() if manager else {"mode": "local", "configured": False,
                 "state": "local", "message": "Progress is saved on this PC. Cloud sync has not been configured."}
-            return self.send_json({**info, "ui_version": UI_VERSION})
+            return self.send_json({**info, "ui_version": UI_VERSION, "content_release": case_packs.release(CONTENT_DIR)})
         connection = connect(self.database_path)
         try:
             if path == "/api/paths":

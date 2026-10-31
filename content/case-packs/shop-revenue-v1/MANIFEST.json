@@ -1,28 +1,28 @@
 {
   "files": {
     "DATA_DICTIONARY.md": {
-      "bytes": 3944,
-      "sha256": "c971944948de39e928d66696fa8bd01bf3d82f502d0f0236ffb7e1035e6952dc"
+      "bytes": 3901,
+      "sha256": "1b7493fcd3075809d1189e478a9cce8228b85db885dc8c0f5da8f55882dbf208"
     },
     "HINTS.md": {
-      "bytes": 2383,
-      "sha256": "5551bda8e9f307c215ffcf4e7ff5229c5d4e8724554e043e4aa71ac4b50574c3"
+      "bytes": 2348,
+      "sha256": "bafea0af2f44e48eed1048bb4bcc269457301e177e441b42ae40ba3aa313794d"
     },
     "POLICY.json": {
       "bytes": 5981,
       "sha256": "381d02a13234650350f83b48ef0cb1bcdbc17c5456d34c7f3a420da07fed8d24"
     },
     "PROVENANCE.md": {
-      "bytes": 1785,
-      "sha256": "0fe7dbd9a2f4a98857bc52aa3ad65d61a376df655ab020084a675b537c88d53f"
+      "bytes": 1770,
+      "sha256": "5c373df26e00d77761c3a91c6a1320e13201cd3292a6e42c1a391f0afead4ac3"
     },
     "README.md": {
-      "bytes": 2198,
-      "sha256": "d69befd313f08b65c0e7b7819d0226df61f4a7175d56acc77bc5b2916a4e2876"
+      "bytes": 2179,
+      "sha256": "9cfcbf91e782140dfdc5f835207a9758a63b1ab769aef51c6eee2a12e4090c9e"
     },
     "START_HERE.md": {
-      "bytes": 4299,
-      "sha256": "bbdfb83d3a7618314dab2f4116e41e12c4dc3ea465a6a8cdd343afe47d21d84c"
+      "bytes": 4312,
+      "sha256": "6d4ad6ec05d52a75cdf8029dcf8d9880077b9cd09ee52caad260140fcc639e6a"
     },
     "flawed_attempts/broken-lookup.csv": {
       "bytes": 112,
@@ -157,20 +157,20 @@
       "sha256": "46824805743474fa1b2b911f803bbb70c494a5115fd64582f5493f300ed1ef46"
     },
     "templates/analysis-plan.md": {
-      "bytes": 463,
-      "sha256": "4cfdf09d4eef0924482773d70308d0ac796cd6900a35077d208e231173a6d111"
+      "bytes": 451,
+      "sha256": "d26277d06936e37b90a4735e5681d39a5b3bad768df1df878ad970dc723a5c1e"
     },
     "templates/decision-brief.md": {
-      "bytes": 840,
-      "sha256": "749de37250b48d41791196354a130ab7af6d35fc2282d953b151aff4c75a4a7b"
+      "bytes": 824,
+      "sha256": "f2a35353511f56425bb33fe0efdc9e3e840a6d79d31605a42f1244bde0ed675d"
     },
     "templates/decision-log.csv": {
       "bytes": 231,
       "sha256": "e614d2a4d94558c393db352379f1c3db1b6d2c2e4a587df4769a16a8c2b6ac27"
     },
     "templates/review-rubric.md": {
-      "bytes": 1623,
-      "sha256": "02e8fcde9ca935cdedbc1dbb131a3c799b0124c662d647c388dc9a7aca6ee156"
+      "bytes": 1606,
+      "sha256": "4c540302f33b1a11d5d454931257364af15aa16bd50b25dd315e182b956a129e"
     }
   },
   "generation": "Deterministic standard-library raw/reference build; instructional Markdown is source. Manifest omits its own hash to avoid circularity. Raw bytes cannot be overwritten by --write.",

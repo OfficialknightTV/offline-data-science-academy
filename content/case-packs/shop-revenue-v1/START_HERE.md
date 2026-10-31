@@ -8,7 +8,7 @@ Write source filenames/checksums, row grain, date window, currency, rules and co
 
 ## Worked → guided → independent → difficult
 
-1. Inspect worked raw files, the dictionary and policy. Import comma-separated CSV with decimal-point money and text ID/date columns. Check each source row has a traceable export_row_id. Keep mixed date_text as text until its metadata is reviewed; your tool's locale is not evidence.
+1. Inspect worked raw files, the dictionary and policy. Import every raw column as Text. Validate original forms before converting supported quantity/money values in Working. Check each source row has a traceable export_row_id. Keep mixed date_text as text until its metadata is reviewed; your tool's locale is not evidence.
 2. On a working sheet, normalize IDs and group transaction_line_id before removing rows. Compare all business fields: repeated identical payloads and conflicting payloads require different decisions. Preserve source identities in your log.
 3. Inspect the product lookup before joining. Equal business duplicate records can collapse; conflicting keys cannot be resolved by taking the first match. Build a reviewed unique lookup. Use exact matching and explicit NOT FOUND/UNRESOLVED states rather than replacing errors with zero.
 4. Parse dates from supplied hints or genuinely unambiguous text. Quarantine unresolved ambiguity. Use integer cents. Explicit valid transaction prices take priority; otherwise use the coherent lookup. Recover a missing amount only when a declared rule supplies the evidence. A recorded amount must reconcile with quantity times effective price.

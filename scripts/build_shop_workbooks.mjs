@@ -1,9 +1,18 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { Workbook, SpreadsheetFile } from '@oai/artifact-tool';
 const repo=process.env.MBANI_SHOP_REPO;
 if(!repo)throw Error('Set MBANI_SHOP_REPO to the Academy repository.');
-const input=JSON.parse(await fs.readFile(path.join(repo,'.academy-sync/shop-workbook-input.json'),'utf8'));
+const python=process.env.MBANI_SHOP_PYTHON||path.resolve(path.dirname(process.execPath),'../../python/python.exe');
+const prepare=String.raw`import csv,json,os
+from pathlib import Path
+root=Path(os.environ['MBANI_SHOP_REPO'])/'content/case-packs/shop-revenue-v1'
+def rows(p):
+ with p.open(encoding='utf-8',newline='') as f:return list(csv.DictReader(f))
+print(json.dumps({v:{'sales':rows(root/'raw'/v/'sales_export.csv'),'products':rows(root/'raw'/v/'product_prices.csv'),'decisions':rows(root/'solutions'/v/'decision_log.csv'),'lookup':rows(root/'solutions'/v/'resolved_product_lookup.csv'),'expected':json.loads((root/'solutions'/v/'expected_metrics.json').read_text(encoding='utf-8'))} for v in ['worked','independent']}))
+`;
+const input=JSON.parse(execFileSync(python,['-c',prepare],{encoding:'utf8',env:process.env,maxBuffer:2_000_000}));
 const output=path.join(repo,'outputs','01a18c5c-a701-7ae2-b3b7-a5b3d6814992','shop');
 await fs.mkdir(output,{recursive:true});
 const headers=['export_row_id','transaction_line_id','order_id','date_text','date_format_hint','record_type','original_transaction_line_id','product_id','quantity','unit_price','line_amount','currency'];

@@ -466,6 +466,10 @@ class DatabaseAndProgressTests(unittest.TestCase):
                 "starter-sales", "starter-student-performance", "starter-movie-catalog",
                 "starter-customer-churn", "starter-customer-segments", "starter-fraud-review",
                 "starter-marketing-campaigns", "starter-sales-forecast", "starter-credit-risk",
+                "shop-worked-sales-v1", "shop-worked-products-v1",
+                "shop-guided-sales-v1", "shop-guided-products-v1",
+                "shop-independent-sales-v1", "shop-independent-products-v1",
+                "shop-difficult-sales-v1", "shop-difficult-products-v1",
             },
         )
         self.assertEqual(len(services.get_dataset(CONTENT_DIR, "starter-student-performance")["preview"]), 8)

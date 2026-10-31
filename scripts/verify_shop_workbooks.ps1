@@ -1,5 +1,5 @@
 $ErrorActionPreference = 'Stop'
-$repoPath = 'C:\Users\muham\OneDrive\Documents\apps\offline-data-science-academy'
+$repoPath = Split-Path -Parent $PSScriptRoot
 $outputPath = Join-Path $repoPath 'outputs\01a18c5c-a701-7ae2-b3b7-a5b3d6814992\shop'
 $nativePath = Join-Path $repoPath '.academy-sync\shop-native'
 New-Item -ItemType Directory -Path $nativePath -Force | Out-Null
