@@ -138,3 +138,7 @@ that explicitly freezes a verification URL. Private certificate APIs, evidence,
 notes and learner routes retain owner protection. Preview links identify an
 unissued design. Public GET/HEAD are read-only; other methods are rejected.
 See `CERTIFICATE_QR_UPDATE.md` for checks and public-field limits.
+
+The QR certificate update is live as version
+`cbf1562e-5991-46e8-a1c1-74880e97406a`, superseding the initial AI deployment
+without changing curriculum or learner state.

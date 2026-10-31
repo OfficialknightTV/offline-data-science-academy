@@ -59,7 +59,7 @@ Seven published small Python calculation blocks and the fixed convolution arithm
 
 1. The existing Cloudflare connection was restored. Fresh backups confirmed matching learner records before either upload.
 2. Analytics commit `85b92f1` was deployed and verified first, including its matching local release copy. Cloud version `e5f92843-658a-4a14-aad9-6c08744d43e7` was created at 02:38:41 UTC.
-3. Both AI release flags were enabled. Released source `9f30aee` passed all offline gates, was pushed to GitHub, then deployed. Active version `ee704e4e-c50f-4bf8-b9d0-84e696600914` was created at 02:44:39 UTC and serves 100 percent of traffic.
+3. Both AI release flags were enabled. Released source `9f30aee` passed all offline gates, was pushed to GitHub, then deployed. The initial AI version `ee704e4e-c50f-4bf8-b9d0-84e696600914` was created at 02:44:39 UTC and initially served 100 percent of traffic.
 4. Live checks confirmed 93 lessons and all three paths, Python and SQL execution, identical curriculum hash and learner digest, rejected stale upload and rejected unauthenticated sync. All seven creator/access HTTP checks passed again after AI deployment.
 5. All 17 learner tables and workspace files matched the pre-rollout backup. The real learner still has six completed lessons and zero issued learning certificates. Locked SVG bytes and the existing Durable Object namespace were preserved.
 6. Only after these comparisons, the upgrade pause was removed. The PC reported synced at 02:45:38 UTC; cloud revision was 10. The temporary private deployment-staging namespace was deleted. It adds no app dependency.
@@ -67,3 +67,11 @@ Seven published small Python calculation blocks and the fixed convolution arithm
 Matching curriculum SHA-256: `912f8d27ba0ec6c7772d2b699b06c324dff1290e76ad51c843f2608c2d6e5a2c`.
 
 Live private learner pages retain owner authentication. The focused browser journeys used isolated local copies; a fresh human login and independent educational review are not represented as completed by these API checks. No new real learning certificate was issued during release verification. See [machine-readable release evidence](academy-release-20261031.json).
+
+## Subsequent certificate update
+
+The initial release above was followed by the separate course/Academy certificate
+and vector QR update. Current certificate source is `c0b3ebe`, deployed as version
+`cbf1562e-5991-46e8-a1c1-74880e97406a`. Curriculum and learner evidence remain
+unchanged; sync is restored. See [the certificate release checks](CERTIFICATE_QR_UPDATE.md).
+The earlier API, test and performance observations above retain their original scope.

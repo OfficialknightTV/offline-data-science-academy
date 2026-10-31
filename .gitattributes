@@ -4,3 +4,6 @@ frontend/assets/*.svg -text -whitespace
 docs/previews/*.png binary
 output/pdf/*.pdf binary
 output/pdf/*.png binary
+
+# Retain the vendored encoder exactly as supplied upstream.
+backend/qrcodegen.py -text -whitespace

@@ -20,4 +20,10 @@ Historical issued payloads are not modified or automatically published. If an ol
 - Separate 600 DPI exports measure 7016 x 4958 pixels, with embedded fonts and vector QR artwork. Updated manifests include hashes and successful decode checks.
 - Synthetic course certificates exist only in isolated QA databases. No course award was issued to the real learner during testing.
 
-Runtime/deployment readback is recorded after publishing below.
+## Published result
+
+Published source `c0b3ebe` as Cloudflare version `cbf1562e-5991-46e8-a1c1-74880e97406a` at 04:06:49 UTC. The new public preview QR page, JSON and HEAD return 200; POST is rejected. Unknown certificate IDs return 404 through the live learner Durable Object. Private Notes and certificate APIs still redirect to owner login. Eight new live certificate HTTP checks and all seven existing creator/access checks passed.
+
+Python/SQL, matching curriculum and learner digests, stale-upload rejection and unauthenticated-sync rejection passed. All 17 learner tables, workspace files, six completions, zero real course awards and locked artwork were preserved. The original Durable Object namespace was retained. Sync resumed after verification. The temporary private upload namespace was deleted.
+
+The positive issued-record QR journey was tested on isolated local learner data; no synthetic award was published in the real cloud learner database. The live cloud probes cover the public preview and missing-record branches, alongside the deployment source/digest checks. See [machine-readable evidence](certificate-qr-release-20261031.json).
