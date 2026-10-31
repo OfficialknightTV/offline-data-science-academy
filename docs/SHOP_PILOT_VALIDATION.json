@@ -22,6 +22,7 @@
   "template_answer_cells_blank": true,
   "portable_reference_reproduction": "passed",
   "browser_download_persistence": "Playwright-controlled browser canceled disk saves and reported bundle.txt; complete ZIP delivery, filename headers and CRC validated via direct HTTP client.",
-  "source_status": "validated pilot; deployment pending",
-  "case_asset_digest": "afe0deedfe4cd5a1f0c6a51b1b75ffcdce8a64286480e0511ba54a31935e90ef"
+  "source_status": "live locally and on Cloudflare; learner equality verified at sync revision 16",
+  "case_asset_digest": "afe0deedfe4cd5a1f0c6a51b1b75ffcdce8a64286480e0511ba54a31935e90ef",
+  "release_record": "shop-pilot-release-20261031.json"
 }
