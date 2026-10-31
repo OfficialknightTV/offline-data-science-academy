@@ -8,9 +8,9 @@
 - Local installation: `START_ACADEMY.cmd` / http://127.0.0.1:8000/#dashboard
 - Isolated synthetic preview: `python scripts/studio_preview.py --case-review` / http://127.0.0.1:8001/#dashboard
 - UI version: `mbani-studio-amber-v1`. Content release: `applied-cases-1.1.0`.
-- Worker version: `28d3fe99-9c44-4134-936f-b0269b54d945` at 100%.
-- Deployment: `dea8de5f-7387-4c78-a75e-de6f487cddc6`.
-- Application source: `c885a6d` on `academy/mbani-learning-experience`.
+- Worker version: `c48d6b11-b2e0-4926-8e29-e4e954a2ab62` at 100%.
+- Deployment: `7701a930-b72a-4607-b7e3-0585d68648c0`.
+- Application source: `05d188c` on `academy/mbani-learning-experience`.
 - Review: https://github.com/OfficialknightTV/offline-data-science-academy/pull/1
 
 Fresh local/cloud backups preceded deployment. All 17 learner tables and workspace evidence were retained. The PC acquired ordinary navigation/course/reading-position changes while paused; the cloud still matched the old checkpoint. Those newer PC records were backed up and uploaded through the existing optimistic-concurrency sync. The subsequent SQL release retained both copies exactly; both snapshots match at revision 17, with six completed lessons and no issued learning certificates. Sync is resumed. Intermittent connection timeouts remain; the app retains local work and automatically retries. The matching readback is evidence of the successful transfer, not a guarantee of uninterrupted connectivity.
@@ -22,3 +22,5 @@ The complete gate passed 222 tests, including 27 new numerical/failure/cache tes
 The initial pilot controlled browser canceled disk saves. In the SQL-release retest, both starter archives saved in the real browser with correct filenames and exact bytes matching the HTTP payload/CRC; the earlier record remains historical. Calc GUI, learner participation, independent human pedagogy review and an owner-login cloud UI journey were not executed. See `SQL_CASE_RELEASE.md`, `SQL_CASE_VALIDATION.json`, `sql-case-release-20261101.json`, `SHOP_PILOT_RELEASE.md`, `SHOP_PILOT_VALIDATION.json`, `SHOP_WORKBOOK_VALIDATION.json` and `shop-pilot-release-20261031.json` for evidence and limits. The earlier Studio's 95 browser assertions and design/performance evidence remain in `STUDIO_VALIDATION.md`.
 
 The approved course-quality work continues in `MBANI_COURSE_QUALITY_PLAN.md`. The shop pilot and the SQL investigation are complete released units; further Analytics, AI and Data Science improvements are still pending.
+
+The roadmap header repair is live on this version: titles/progress use separate left-aligned lines and one native-state chevron. It passed 65 focused browser assertions across all three courses at 1920/1440/1024/390/320px in both themes, plus the full 222-test gate. Cloudflare source readback confirms the text column/cache marker and absence of the old duplicate indicator. Fresh backups and exact learner/workspace comparisons passed; sync is restored. See ROADMAP_LAYOUT_FIX.md and ROADMAP_LAYOUT_FIX.json.

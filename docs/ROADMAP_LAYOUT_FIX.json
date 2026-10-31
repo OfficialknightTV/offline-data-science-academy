@@ -1,6 +1,6 @@
 {
   "reviewed_at_utc": "2026-10-31T23:15:31.671905+00:00",
-  "status": "tested; deployment pending",
+  "status": "live locally and on Cloudflare",
   "problem": "Module titles and progress were inline and spread across the summary, with both chevron and plus/minus indicators.",
   "change": "Three-column header: number, left-aligned stacked title/progress, one stateful chevron; native details/summary and keyboard semantics retained.",
   "browser_checks": 65,
@@ -23,5 +23,21 @@
   "regression_tests": 222,
   "compressed_css_js_delta_bytes": 73,
   "curriculum_and_awards": "unchanged",
-  "browser_limits": "Synthetic preview; no independent screen-reader audit or owner-login Cloudflare browser journey."
+  "browser_limits": "Synthetic preview; no independent screen-reader audit or owner-login Cloudflare browser journey.",
+  "verified_at_utc": "2026-10-31T23:23:41.497615+00:00",
+  "source_commit": "05d188c",
+  "cloud_version": "c48d6b11-b2e0-4926-8e29-e4e954a2ab62",
+  "cloud_deployment": "7701a930-b72a-4607-b7e3-0585d68648c0",
+  "cloud_traffic_percent": 100,
+  "source_bundle_sha256": "f46f38620bc8bca7066d04910ef51832fb9a9370d4a4228875a7b442d30b1b9f",
+  "cloud_source_readback": {
+    "new_text_column": true,
+    "cache_version": true,
+    "old_duplicate_indicator": false
+  },
+  "learner_rows_preserved": true,
+  "workspace_preserved": true,
+  "completed_lessons": 6,
+  "sync_state": "synced",
+  "temporary_staging_removed": true
 }
