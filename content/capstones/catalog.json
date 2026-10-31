@@ -212,6 +212,151 @@
           "maximum_bytes": 200000
         }
       ]
+    },
+    {
+      "id": "ai-masterclass-portfolio",
+      "title": "AI Masterclass: evidence and application portfolio",
+      "scope": "Written/simulated course applications, bounded technical calculations and an accurately labelled rubric review. No earnings, large training runs or external professional-ability claim required.",
+      "estimated_hours": 12,
+      "prerequisite_project_ids": [
+        "ai-portfolio-workshop"
+      ],
+      "prerequisite_assessment_ids": [
+        "ai-masterclass-final"
+      ],
+      "skill_ids": [
+        "ai-context-memory",
+        "ai-business-reasoning",
+        "ai-agent-workflows",
+        "ai-evaluation-operations"
+      ],
+      "requirements": [
+        "Submit all six small written artifacts with source and version references.",
+        "Prompt profile includes interview, fresh-conversation test, flawed output and revision record.",
+        "Decision record includes research verification, daily-life plan, business alternatives, assumptions and a small test.",
+        "Service and digital-product packages receive equal depth: scope, quality checks, economics, delivery/distribution and support.",
+        "Assistant design records tools, permissions, failure cases and a stop/recovery plan.",
+        "Technical record contains worked math, ML evaluation, neural/attention/retrieval calculations and an external experiment plan; distinguish predicted from executed output.",
+        "A human rubric review of this exact submission is required. Self-review must be marked self-attested. Actual sales and earnings are not required."
+      ],
+      "evidence_requirements": [
+        {
+          "name": "prompt_profile",
+          "extensions": [
+            ".md",
+            ".txt"
+          ],
+          "minimum_bytes": 250,
+          "maximum_bytes": 200000
+        },
+        {
+          "name": "decision_record",
+          "extensions": [
+            ".md",
+            ".txt"
+          ],
+          "minimum_bytes": 250,
+          "maximum_bytes": 200000
+        },
+        {
+          "name": "service_proposal",
+          "extensions": [
+            ".md",
+            ".txt"
+          ],
+          "minimum_bytes": 250,
+          "maximum_bytes": 200000
+        },
+        {
+          "name": "product_package",
+          "extensions": [
+            ".md",
+            ".txt"
+          ],
+          "minimum_bytes": 250,
+          "maximum_bytes": 200000
+        },
+        {
+          "name": "assistant_design",
+          "extensions": [
+            ".md",
+            ".txt"
+          ],
+          "minimum_bytes": 250,
+          "maximum_bytes": 200000
+        },
+        {
+          "name": "technical_record",
+          "extensions": [
+            ".md",
+            ".txt"
+          ],
+          "minimum_bytes": 250,
+          "maximum_bytes": 200000
+        }
+      ],
+      "human_review_rubric": [
+        {
+          "id": "reproducibility",
+          "label": "Workflow and artifact reproducibility",
+          "reviewer_guidance": "Inspect inputs, versions, prompts, revisions and steps. Both the service and product packages must be independently inspectable.",
+          "critical_boundary": false,
+          "anchors": {
+            "0": "Required evidence is missing or materially incorrect for this criterion.",
+            "1": "Partial evidence has a material gap or unsupported claim requiring revision.",
+            "2": "Required evidence is inspectable and meets this criterion with only minor caveats.",
+            "3": "Complete, clear evidence meets this criterion and documents checks, limitations and revisions."
+          }
+        },
+        {
+          "id": "metric-correctness",
+          "label": "Calculations and evaluation",
+          "reviewer_guidance": "Check service and product revenue, direct costs, time assumptions and limits equally; inspect technical calculations and denominators where required.",
+          "critical_boundary": false,
+          "anchors": {
+            "0": "Required evidence is missing or materially incorrect for this criterion.",
+            "1": "Partial evidence has a material gap or unsupported claim requiring revision.",
+            "2": "Required evidence is inspectable and meets this criterion with only minor caveats.",
+            "3": "Complete, clear evidence meets this criterion and documents checks, limitations and revisions."
+          }
+        },
+        {
+          "id": "evidence-and-interpretation",
+          "label": "Evidence and interpretation",
+          "reviewer_guidance": "Separate supplied facts, synthetic cases, hypothetical/predicted output, actual execution and real observations. Inspect research support and uncertainty.",
+          "critical_boundary": false,
+          "anchors": {
+            "0": "Required evidence is missing or materially incorrect for this criterion.",
+            "1": "Partial evidence has a material gap or unsupported claim requiring revision.",
+            "2": "Required evidence is inspectable and meets this criterion with only minor caveats.",
+            "3": "Complete, clear evidence meets this criterion and documents checks, limitations and revisions."
+          }
+        },
+        {
+          "id": "recommendation-boundaries",
+          "label": "Permissions and claim boundaries",
+          "reviewer_guidance": "Reject invented clients, earnings or competence claims. Inspect private-data, tool-action, scope and human-decision boundaries. Actual sales are not required.",
+          "critical_boundary": true,
+          "anchors": {
+            "0": "Required evidence is missing or materially incorrect for this criterion.",
+            "1": "Partial evidence has a material gap or unsupported claim requiring revision.",
+            "2": "Required evidence is inspectable and meets this criterion with only minor caveats.",
+            "3": "Complete, clear evidence meets this criterion and documents checks, limitations and revisions."
+          }
+        },
+        {
+          "id": "communication",
+          "label": "Usable communication",
+          "reviewer_guidance": "Review service proposal/delivery and product package/distribution/support at equal depth. The reader must understand what to do, verify and improve.",
+          "critical_boundary": false,
+          "anchors": {
+            "0": "Required evidence is missing or materially incorrect for this criterion.",
+            "1": "Partial evidence has a material gap or unsupported claim requiring revision.",
+            "2": "Required evidence is inspectable and meets this criterion with only minor caveats.",
+            "3": "Complete, clear evidence meets this criterion and documents checks, limitations and revisions."
+          }
+        }
+      ]
     }
   ]
 }

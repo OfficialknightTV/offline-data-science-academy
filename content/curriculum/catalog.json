@@ -139,6 +139,13 @@
       "title": "Data Analytics",
       "description": "Spreadsheets, SQL, analysis, dashboards and decision-ready communication.",
       "status": "available"
+    },
+    {
+      "id": "ai-masterclass",
+      "number": 20,
+      "title": "AI Masterclass",
+      "description": "Practical AI, business and income, coding assistants, mathematical foundations and advanced AI.",
+      "status": "planned"
     }
   ],
   "modules": [
@@ -330,6 +337,174 @@
       "title": "Communication and capstone",
       "description": "Communication and capstone for evidence-bound analysis.",
       "sequence": 8
+    },
+    {
+      "id": "ai-module-01",
+      "level_id": "ai-masterclass",
+      "title": "AI foundations: capabilities, uncertainty and human judgement",
+      "description": "Explain generation, prediction and tool use.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-02",
+      "level_id": "ai-masterclass",
+      "title": "Choose an AI tool and mode for the actual task",
+      "description": "Compare task fit, access, cost, connectivity and privacy.",
+      "sequence": 2
+    },
+    {
+      "id": "ai-module-03",
+      "level_id": "ai-masterclass",
+      "title": "Effective conversations and an editable master prompt",
+      "description": "Build a prompt from goal, context, inputs, constraints, output and checks.",
+      "sequence": 3
+    },
+    {
+      "id": "ai-module-04",
+      "level_id": "ai-masterclass",
+      "title": "Context, files, memory and reusable working instructions",
+      "description": "Separate instructions, source material and retained memory.",
+      "sequence": 4
+    },
+    {
+      "id": "ai-module-05",
+      "level_id": "ai-masterclass",
+      "title": "Research with AI: sources, uncertainty and verification",
+      "description": "Turn a question into an evidence plan.",
+      "sequence": 5
+    },
+    {
+      "id": "ai-module-06",
+      "level_id": "ai-masterclass",
+      "title": "AI for learning, career and everyday administration",
+      "description": "Use tutoring, role-play and administrative drafting with clear boundaries.",
+      "sequence": 6
+    },
+    {
+      "id": "ai-module-07",
+      "level_id": "ai-masterclass",
+      "title": "Think with AI in business: customers, assumptions and small tests",
+      "description": "Separate a customer problem from an attractive AI idea.",
+      "sequence": 7
+    },
+    {
+      "id": "ai-module-08",
+      "level_id": "ai-masterclass",
+      "title": "Documents, presentations, images and useful creative work",
+      "description": "Turn a communication goal into an inspectable creative brief.",
+      "sequence": 8
+    },
+    {
+      "id": "ai-module-09",
+      "level_id": "ai-masterclass",
+      "title": "Income through services: find a problem, scope an offer and price the work",
+      "description": "Build a service offer from a specific customer problem.",
+      "sequence": 9
+    },
+    {
+      "id": "ai-module-10",
+      "level_id": "ai-masterclass",
+      "title": "Find, deliver and retain clients through useful, accountable work",
+      "description": "Design ethical outreach and discovery without fabricated social proof.",
+      "sequence": 10
+    },
+    {
+      "id": "ai-module-11",
+      "level_id": "ai-masterclass",
+      "title": "Income through digital products: validate and package a useful product",
+      "description": "Distinguish a reusable product from a custom service.",
+      "sequence": 11
+    },
+    {
+      "id": "ai-module-12",
+      "level_id": "ai-masterclass",
+      "title": "Digital-product distribution, storefronts, support and improvement",
+      "description": "Write a factual product listing and choose a suitable distribution test.",
+      "sequence": 12
+    },
+    {
+      "id": "ai-module-13",
+      "level_id": "ai-masterclass",
+      "title": "Build and change software with Codex",
+      "description": "Give a coding assistant repository context and acceptance criteria.",
+      "sequence": 13
+    },
+    {
+      "id": "ai-module-14",
+      "level_id": "ai-masterclass",
+      "title": "Claude Code and Jarvis-style assistants: components, context and control",
+      "description": "Compare a coding assistant, a workspace assistant and a voice workflow.",
+      "sequence": 14
+    },
+    {
+      "id": "ai-module-15",
+      "level_id": "ai-masterclass",
+      "title": "APIs, connectors, MCP and bounded automation",
+      "description": "Explain request/response data, credentials and tool schemas.",
+      "sequence": 15
+    },
+    {
+      "id": "ai-module-16",
+      "level_id": "ai-masterclass",
+      "title": "Agent workflows: planning, permissions, failure handling and evaluation",
+      "description": "Choose a deterministic workflow before adding open-ended agency.",
+      "sequence": 16
+    },
+    {
+      "id": "ai-module-17",
+      "level_id": "ai-masterclass",
+      "title": "External Python and data environment: setup and reproducibility",
+      "description": "Create a separate environment for external practical work.",
+      "sequence": 17
+    },
+    {
+      "id": "ai-module-18",
+      "level_id": "ai-masterclass",
+      "title": "Linear algebra, calculus and optimisation for AI",
+      "description": "Calculate dot products and a small matrix transformation.",
+      "sequence": 18
+    },
+    {
+      "id": "ai-module-19",
+      "level_id": "ai-masterclass",
+      "title": "Probability, statistics and experimental evaluation for AI",
+      "description": "Calculate conditional rates and confusion-matrix metrics.",
+      "sequence": 19
+    },
+    {
+      "id": "ai-module-20",
+      "level_id": "ai-masterclass",
+      "title": "Supervised and unsupervised machine-learning workflows",
+      "description": "Frame targets, features, splits and baselines.",
+      "sequence": 20
+    },
+    {
+      "id": "ai-module-21",
+      "level_id": "ai-masterclass",
+      "title": "Neural networks, backpropagation and convolutional networks",
+      "description": "Trace a forward pass and chain-rule gradient.",
+      "sequence": 21
+    },
+    {
+      "id": "ai-module-22",
+      "level_id": "ai-masterclass",
+      "title": "NLP, transformers and generative-model principles",
+      "description": "Trace tokenisation, embeddings and attention.",
+      "sequence": 22
+    },
+    {
+      "id": "ai-module-23",
+      "level_id": "ai-masterclass",
+      "title": "Embeddings, retrieval-augmented generation and fine-tuning",
+      "description": "Design a retrieval pipeline with provenance and access controls.",
+      "sequence": 23
+    },
+    {
+      "id": "ai-module-24",
+      "level_id": "ai-masterclass",
+      "title": "Evaluate, deploy and monitor AI with privacy and operating costs",
+      "description": "Define a release gate and a rollback plan.",
+      "sequence": 24
     }
   ],
   "units": [
@@ -520,6 +695,174 @@
       "module_id": "analytics-brief",
       "title": "Communication and capstone",
       "description": "Worked examples, external walkthroughs and lightweight checks.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-01-unit",
+      "module_id": "ai-module-01",
+      "title": "AI foundations: capabilities, uncertainty and human judgement",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-02-unit",
+      "module_id": "ai-module-02",
+      "title": "Choose an AI tool and mode for the actual task",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-03-unit",
+      "module_id": "ai-module-03",
+      "title": "Effective conversations and an editable master prompt",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-04-unit",
+      "module_id": "ai-module-04",
+      "title": "Context, files, memory and reusable working instructions",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-05-unit",
+      "module_id": "ai-module-05",
+      "title": "Research with AI: sources, uncertainty and verification",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-06-unit",
+      "module_id": "ai-module-06",
+      "title": "AI for learning, career and everyday administration",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-07-unit",
+      "module_id": "ai-module-07",
+      "title": "Think with AI in business: customers, assumptions and small tests",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-08-unit",
+      "module_id": "ai-module-08",
+      "title": "Documents, presentations, images and useful creative work",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-09-unit",
+      "module_id": "ai-module-09",
+      "title": "Income through services: find a problem, scope an offer and price the work",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-10-unit",
+      "module_id": "ai-module-10",
+      "title": "Find, deliver and retain clients through useful, accountable work",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-11-unit",
+      "module_id": "ai-module-11",
+      "title": "Income through digital products: validate and package a useful product",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-12-unit",
+      "module_id": "ai-module-12",
+      "title": "Digital-product distribution, storefronts, support and improvement",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-13-unit",
+      "module_id": "ai-module-13",
+      "title": "Build and change software with Codex",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-14-unit",
+      "module_id": "ai-module-14",
+      "title": "Claude Code and Jarvis-style assistants: components, context and control",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-15-unit",
+      "module_id": "ai-module-15",
+      "title": "APIs, connectors, MCP and bounded automation",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-16-unit",
+      "module_id": "ai-module-16",
+      "title": "Agent workflows: planning, permissions, failure handling and evaluation",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-17-unit",
+      "module_id": "ai-module-17",
+      "title": "External Python and data environment: setup and reproducibility",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-18-unit",
+      "module_id": "ai-module-18",
+      "title": "Linear algebra, calculus and optimisation for AI",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-19-unit",
+      "module_id": "ai-module-19",
+      "title": "Probability, statistics and experimental evaluation for AI",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-20-unit",
+      "module_id": "ai-module-20",
+      "title": "Supervised and unsupervised machine-learning workflows",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-21-unit",
+      "module_id": "ai-module-21",
+      "title": "Neural networks, backpropagation and convolutional networks",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-22-unit",
+      "module_id": "ai-module-22",
+      "title": "NLP, transformers and generative-model principles",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-23-unit",
+      "module_id": "ai-module-23",
+      "title": "Embeddings, retrieval-augmented generation and fine-tuning",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-24-unit",
+      "module_id": "ai-module-24",
+      "title": "Evaluate, deploy and monitor AI with privacy and operating costs",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
       "sequence": 1
     }
   ]

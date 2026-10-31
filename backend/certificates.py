@@ -24,13 +24,13 @@ def _manifest_ready(value):
 
 def policy(connection, content):
     result = json.loads((content / "certificates/policy.json").read_text(encoding="utf-8"))
-    levels = {row[0] for row in connection.execute("SELECT id FROM curriculum_levels WHERE status='available'")}
+    levels = {row[0] for row in connection.execute("SELECT id FROM curriculum_levels")}
     assessments = {row[0] for row in connection.execute("SELECT id FROM assessments")}
     mapping = result.get("course_assessments", {})
     if (result.get("version") not in {1, 2} or result.get("issuer") != "MBANI Data Academy"
             or set(mapping) != levels or any(not isinstance(items, list) or not set(items) <= assessments for items in mapping.values())
             or result.get("academy_projects") != "all" or result.get("academy_capstones") != "all_with_recorded_rubric_review"):
-        raise ValueError("The certificate completion policy does not match the available curriculum.")
+        raise ValueError("The certificate completion policy does not match the authored curriculum.")
     return result
 
 

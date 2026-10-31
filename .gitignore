@@ -27,3 +27,5 @@ output/pdf/*
 !output/pdf/*.pdf
 !output/pdf/*_600dpi.png
 !output/pdf/certificate-export-manifest.json
+
+!output/pdf/path-certificate-export-manifest.json

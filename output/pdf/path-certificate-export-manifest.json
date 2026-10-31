@@ -1,0 +1,102 @@
+[
+  {
+    "pdf": "MBANI_data-science_Certificate_PREVIEW.pdf",
+    "pdf_bytes": 136613,
+    "pdf_sha256": "a46ffd2db24f1e14441ff43d28de927795c983a814b9971e54ee921cbb39f704",
+    "png": "MBANI_data-science_Certificate_PREVIEW_600dpi.png",
+    "png_bytes": 534707,
+    "png_sha256": "59c269a62d6cc272eb650788f80ac2cffcc32a79a3b63203d25d20cedc6466c7",
+    "pixels": [
+      7016,
+      4958
+    ],
+    "dpi": 600,
+    "pages": 1,
+    "fonts_embedded": {
+      "/AAAAAA+ArialMT": true,
+      "/BAAAAA+Arial-BoldMT": true,
+      "/CAAAAA+Arial-BoldMT": true,
+      "/DAAAAA+Georgia": true,
+      "/EAAAAA+Georgia-Bold": true,
+      "/FAAAAA+ArialMT": true,
+      "/GAAAAA+Consolas": true
+    },
+    "raster_images_in_pdf": 0,
+    "status": "DESIGN PREVIEW - NOT ISSUED"
+  },
+  {
+    "pdf": "MBANI_data-analytics_Certificate_PREVIEW.pdf",
+    "pdf_bytes": 137251,
+    "pdf_sha256": "11bd64676bc506f71de4f0af371dfcc3793c3e3f03c60f4662fb7de29ab28bd0",
+    "png": "MBANI_data-analytics_Certificate_PREVIEW_600dpi.png",
+    "png_bytes": 535587,
+    "png_sha256": "660fd5b771d158135748a81b2c5b078594fef217b18945bac5025243f6aaef3a",
+    "pixels": [
+      7016,
+      4958
+    ],
+    "dpi": 600,
+    "pages": 1,
+    "fonts_embedded": {
+      "/AAAAAA+ArialMT": true,
+      "/BAAAAA+Arial-BoldMT": true,
+      "/CAAAAA+Arial-BoldMT": true,
+      "/DAAAAA+Georgia": true,
+      "/EAAAAA+Georgia-Bold": true,
+      "/FAAAAA+ArialMT": true,
+      "/GAAAAA+Consolas": true
+    },
+    "raster_images_in_pdf": 0,
+    "status": "DESIGN PREVIEW - NOT ISSUED"
+  },
+  {
+    "pdf": "MBANI_ai-masterclass_Certificate_PREVIEW.pdf",
+    "pdf_bytes": 137184,
+    "pdf_sha256": "86a1206bd16ee9d362a0eaf358e630d52f5cbfa08c4d968d2f786b06755f9650",
+    "png": "MBANI_ai-masterclass_Certificate_PREVIEW_600dpi.png",
+    "png_bytes": 537849,
+    "png_sha256": "47306f15c6e679b8680dc8ab16325d5e1130f462e52a9f24fb224a3cf97cf6d3",
+    "pixels": [
+      7016,
+      4958
+    ],
+    "dpi": 600,
+    "pages": 1,
+    "fonts_embedded": {
+      "/AAAAAA+ArialMT": true,
+      "/BAAAAA+Arial-BoldMT": true,
+      "/CAAAAA+Arial-BoldMT": true,
+      "/DAAAAA+Georgia": true,
+      "/EAAAAA+Georgia-Bold": true,
+      "/FAAAAA+ArialMT": true,
+      "/GAAAAA+Consolas": true
+    },
+    "raster_images_in_pdf": 0,
+    "status": "DESIGN PREVIEW - NOT ISSUED"
+  },
+  {
+    "pdf": "MBANI_Three_Path_Academy_Certificate_PREVIEW.pdf",
+    "pdf_bytes": 140415,
+    "pdf_sha256": "e7222ee034d3bd4e98122e8887e3236d329636fd1d493bc1c312119f757adb2c",
+    "png": "MBANI_Three_Path_Academy_Certificate_PREVIEW_600dpi.png",
+    "png_bytes": 581777,
+    "png_sha256": "1e262945d17fec5b777e555d5eea2c080ef572a392c5ece02ac278aad1150508",
+    "pixels": [
+      7016,
+      4958
+    ],
+    "dpi": 600,
+    "pages": 1,
+    "fonts_embedded": {
+      "/AAAAAA+ArialMT": true,
+      "/BAAAAA+Arial-BoldMT": true,
+      "/CAAAAA+Arial-BoldMT": true,
+      "/DAAAAA+Georgia": true,
+      "/EAAAAA+Georgia-Bold": true,
+      "/FAAAAA+ArialMT": true,
+      "/GAAAAA+Consolas": true
+    },
+    "raster_images_in_pdf": 0,
+    "status": "DESIGN PREVIEW - NOT ISSUED"
+  }
+]

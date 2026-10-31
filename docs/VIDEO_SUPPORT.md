@@ -1,7 +1,7 @@
 # Video support
 
 Every current lesson has a **Watch this explanation** card between the written
-material and practice. The 59 lesson references use 33 source videos. Bro Code is
+material and practice. The 69 eligible lesson references use 35 source videos. Bro Code is
 preferred for Python, SQL, NumPy, pandas and Matplotlib; specialist creators
 support statistics, ML, operations and professional context.
 
@@ -47,7 +47,7 @@ Changing that content changes the curriculum digest, so both app copies must be
 updated before syncing.
 
 `docs/VIDEO_COVERAGE.md` lists the mappings. `docs/VIDEO_SOURCE_CHECKS.json` records
-the YouTube oEmbed identity/title readback for all 33 selected source videos.
+the YouTube oEmbed identity/title readback for the selected source videos (including the two Analytics additions).
 Creator descriptions, published chapter lists and the official StatQuest video
 index informed the mappings. These checks establish metadata and topic fit; they
 are not a claim that all videos were watched end to end, that each covers every
@@ -69,3 +69,7 @@ These screenshots use isolated QA bookmarks.
 ![Desktop video card](previews/video-support-desktop.png)
 
 ![Phone video card](previews/video-support-mobile.png)
+
+## Learning path context
+
+Data Science and Analytics show eligible references. AI-only lessons have no video assignment; shared lessons return an empty video list in AI context. Existing video IDs and bookmarks are preserved. The AI research register can link to creator material, but AI lesson pages contain no video player.

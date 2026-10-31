@@ -17,6 +17,7 @@ def validate(connection, content):
     lessons = {r[0]: json.loads(r[1]) for r in connection.execute("SELECT id,prerequisites_json FROM lessons")}
     assessments = {r[0] for r in connection.execute("SELECT id FROM assessments")}
     capstones = {r[0] for r in connection.execute("SELECT id FROM capstones")}
+    released = {r[0] for r in connection.execute("SELECT l.id FROM lessons l JOIN curriculum_levels c ON c.id=l.level_id WHERE c.status='available'")}
     for path in document["paths"]:
         if path.get("status") not in {"available", "planned"} or type(path.get("video_enabled")) is not bool:
             raise ValueError("Invalid path release or video policy.")
@@ -26,6 +27,8 @@ def validate(connection, content):
         if any(not set(lessons[item]) <= set(ids) for item in ids):
             raise ValueError("A path is missing a required foundation lesson.")
         if path["status"] == "available":
+            if not set(ids) <= released:
+                raise ValueError("A path cannot release before its lessons are released.")
             checks = assessment_ids(path)
             if not ids or not path.get("final_assessment_id") or not path["capstone_ids"] or not set(checks) <= assessments or not set(path["capstone_ids"]) <= capstones:
                 raise ValueError("Released paths require authored lessons, checkpoints and capstones.")

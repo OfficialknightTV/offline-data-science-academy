@@ -1,0 +1,1370 @@
+{
+  "exercises": [
+    {
+      "id": "ai-capabilities-case",
+      "lesson_id": "ai-capabilities",
+      "title": "Review the case: AI foundations: capabilities, uncertainty and human judgement",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "ai-module-01",
+      "tool_id": null,
+      "prompt": "A notice gives no Saturday opening time. What should an assistant report?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "A likely time based on similar notices."
+          },
+          {
+            "id": "b",
+            "text": "The Saturday time is unknown."
+          },
+          {
+            "id": "c",
+            "text": "The most convenient time for visitors."
+          }
+        ],
+        "correct_option": "b"
+      },
+      "hints": [
+        "Check the supplied facts and the action boundary.",
+        "Compare each answer with the worked example."
+      ],
+      "solution": "b",
+      "explanation": "The Saturday time is unknown."
+    },
+    {
+      "id": "ai-capabilities-recall",
+      "lesson_id": "ai-capabilities",
+      "title": "Independent recall: AI foundations: capabilities, uncertainty and human judgement",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "ai-module-01",
+      "tool_id": null,
+      "prompt": "How many details may be invented when the input lacks a date?",
+      "metadata": {
+        "accepted_answers": [
+          "0",
+          "zero"
+        ]
+      },
+      "hints": [
+        "Write the calculation or identify the relevant concept.",
+        "Keep the result within the supplied facts."
+      ],
+      "solution": "0",
+      "explanation": "Missing facts stay unknown."
+    },
+    {
+      "id": "ai-tool-choice-case",
+      "lesson_id": "ai-tool-choice",
+      "title": "Review the case: Choose an AI tool and mode for the actual task",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "ai-module-02",
+      "tool_id": null,
+      "prompt": "You need current programme fees. What is a suitable evidence workflow?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Use model memory as current authority."
+          },
+          {
+            "id": "b",
+            "text": "Choose the most fluent answer."
+          },
+          {
+            "id": "c",
+            "text": "Search official pages and check decisive claims."
+          }
+        ],
+        "correct_option": "c"
+      },
+      "hints": [
+        "Check the supplied facts and the action boundary.",
+        "Compare each answer with the worked example."
+      ],
+      "solution": "c",
+      "explanation": "Search official pages and check decisive claims."
+    },
+    {
+      "id": "ai-tool-choice-recall",
+      "lesson_id": "ai-tool-choice",
+      "title": "Independent recall: Choose an AI tool and mode for the actual task",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "ai-module-02",
+      "tool_id": null,
+      "prompt": "Which exact-arithmetic tool type should check totals?",
+      "metadata": {
+        "accepted_answers": [
+          "calculator",
+          "spreadsheet",
+          "deterministic calculation"
+        ]
+      },
+      "hints": [
+        "Write the calculation or identify the relevant concept.",
+        "Keep the result within the supplied facts."
+      ],
+      "solution": "calculator",
+      "explanation": "Use a checked deterministic calculation."
+    },
+    {
+      "id": "ai-master-prompts-case",
+      "lesson_id": "ai-master-prompts",
+      "title": "Review the case: Effective conversations and an editable master prompt",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "ai-module-03",
+      "tool_id": null,
+      "prompt": "A reusable prompt profile should primarily contain what?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Relevant stable context, preferences and checks."
+          },
+          {
+            "id": "b",
+            "text": "All passwords and private history."
+          },
+          {
+            "id": "c",
+            "text": "Invented achievements to improve confidence."
+          }
+        ],
+        "correct_option": "a"
+      },
+      "hints": [
+        "Check the supplied facts and the action boundary.",
+        "Compare each answer with the worked example."
+      ],
+      "solution": "a",
+      "explanation": "Relevant stable context, preferences and checks."
+    },
+    {
+      "id": "ai-master-prompts-recall",
+      "lesson_id": "ai-master-prompts",
+      "title": "Independent recall: Effective conversations and an editable master prompt",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "ai-module-03",
+      "tool_id": null,
+      "prompt": "Name the kind of conversation used to test hidden context dependence.",
+      "metadata": {
+        "accepted_answers": [
+          "fresh",
+          "fresh conversation",
+          "new conversation"
+        ]
+      },
+      "hints": [
+        "Write the calculation or identify the relevant concept.",
+        "Keep the result within the supplied facts."
+      ],
+      "solution": "fresh",
+      "explanation": "A fresh conversation removes earlier chat context."
+    },
+    {
+      "id": "ai-context-memory-case",
+      "lesson_id": "ai-context-memory",
+      "title": "Review the case: Context, files, memory and reusable working instructions",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "ai-module-04",
+      "tool_id": null,
+      "prompt": "Which distinction protects a context pack?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Every source can redefine permissions."
+          },
+          {
+            "id": "b",
+            "text": "Instructions, sources and memory have different roles."
+          },
+          {
+            "id": "c",
+            "text": "Memory is a complete backup."
+          }
+        ],
+        "correct_option": "b"
+      },
+      "hints": [
+        "Check the supplied facts and the action boundary.",
+        "Compare each answer with the worked example."
+      ],
+      "solution": "b",
+      "explanation": "Instructions, sources and memory have different roles."
+    },
+    {
+      "id": "ai-context-memory-recall",
+      "lesson_id": "ai-context-memory",
+      "title": "Independent recall: Context, files, memory and reusable working instructions",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "ai-module-04",
+      "tool_id": null,
+      "prompt": "What should memory be tested in?",
+      "metadata": {
+        "accepted_answers": [
+          "fresh session",
+          "new session",
+          "fresh conversation"
+        ]
+      },
+      "hints": [
+        "Write the calculation or identify the relevant concept.",
+        "Keep the result within the supplied facts."
+      ],
+      "solution": "fresh session",
+      "explanation": "Inspect retained information in a fresh session."
+    },
+    {
+      "id": "ai-research-verification-case",
+      "lesson_id": "ai-research-verification",
+      "title": "Review the case: Research with AI: sources, uncertainty and verification",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "ai-module-05",
+      "tool_id": null,
+      "prompt": "A source mentions the topic but not the claimed statistic. What is the claim status?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Verified because a citation exists."
+          },
+          {
+            "id": "b",
+            "text": "Verified if repeated by the same model."
+          },
+          {
+            "id": "c",
+            "text": "Unsupported by that source."
+          }
+        ],
+        "correct_option": "c"
+      },
+      "hints": [
+        "Check the supplied facts and the action boundary.",
+        "Compare each answer with the worked example."
+      ],
+      "solution": "c",
+      "explanation": "Unsupported by that source."
+    },
+    {
+      "id": "ai-research-verification-recall",
+      "lesson_id": "ai-research-verification",
+      "title": "Independent recall: Research with AI: sources, uncertainty and verification",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "ai-module-05",
+      "tool_id": null,
+      "prompt": "Enter the percentage: 18 of 30 respondents.",
+      "metadata": {
+        "accepted_answers": [
+          "60",
+          "60%"
+        ]
+      },
+      "hints": [
+        "Write the calculation or identify the relevant concept.",
+        "Keep the result within the supplied facts."
+      ],
+      "solution": "60",
+      "explanation": "18/30 times 100 equals 60% of respondents."
+    },
+    {
+      "id": "ai-daily-life-case",
+      "lesson_id": "ai-daily-life",
+      "title": "Review the case: AI for learning, career and everyday administration",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "ai-module-06",
+      "tool_id": null,
+      "prompt": "A learner has 90, 30 and 60 minutes. What is the total?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "180 minutes."
+          },
+          {
+            "id": "b",
+            "text": "300 minutes."
+          },
+          {
+            "id": "c",
+            "text": "90 minutes."
+          }
+        ],
+        "correct_option": "a"
+      },
+      "hints": [
+        "Check the supplied facts and the action boundary.",
+        "Compare each answer with the worked example."
+      ],
+      "solution": "a",
+      "explanation": "180 minutes."
+    },
+    {
+      "id": "ai-daily-life-recall",
+      "lesson_id": "ai-daily-life",
+      "title": "Independent recall: AI for learning, career and everyday administration",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "ai-module-06",
+      "tool_id": null,
+      "prompt": "Enter total minutes: 90 + 30 + 60.",
+      "metadata": {
+        "accepted_answers": [
+          "180"
+        ]
+      },
+      "hints": [
+        "Write the calculation or identify the relevant concept.",
+        "Keep the result within the supplied facts."
+      ],
+      "solution": "180",
+      "explanation": "The budget is 180 minutes."
+    },
+    {
+      "id": "ai-business-reasoning-case",
+      "lesson_id": "ai-business-reasoning",
+      "title": "Review the case: Think with AI in business: customers, assumptions and small tests",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "ai-module-07",
+      "tool_id": null,
+      "prompt": "A business idea from AI establishes what?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Proven customer demand."
+          },
+          {
+            "id": "b",
+            "text": "A hypothesis to test."
+          },
+          {
+            "id": "c",
+            "text": "Guaranteed profit."
+          }
+        ],
+        "correct_option": "b"
+      },
+      "hints": [
+        "Check the supplied facts and the action boundary.",
+        "Compare each answer with the worked example."
+      ],
+      "solution": "b",
+      "explanation": "A hypothesis to test."
+    },
+    {
+      "id": "ai-business-reasoning-recall",
+      "lesson_id": "ai-business-reasoning",
+      "title": "Independent recall: Think with AI in business: customers, assumptions and small tests",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "ai-module-07",
+      "tool_id": null,
+      "prompt": "Enter minutes saved: 20 enquiries times 2 minutes.",
+      "metadata": {
+        "accepted_answers": [
+          "40"
+        ]
+      },
+      "hints": [
+        "Write the calculation or identify the relevant concept.",
+        "Keep the result within the supplied facts."
+      ],
+      "solution": "40",
+      "explanation": "20 times 2 equals 40."
+    },
+    {
+      "id": "ai-creative-workflows-case",
+      "lesson_id": "ai-creative-workflows",
+      "title": "Review the case: Documents, presentations, images and useful creative work",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "ai-module-08",
+      "tool_id": null,
+      "prompt": "A flyer input omits a contact. What should the draft do?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Invent a phone number."
+          },
+          {
+            "id": "b",
+            "text": "Add an unsupported registration URL."
+          },
+          {
+            "id": "c",
+            "text": "Mark the missing detail for confirmation."
+          }
+        ],
+        "correct_option": "c"
+      },
+      "hints": [
+        "Check the supplied facts and the action boundary.",
+        "Compare each answer with the worked example."
+      ],
+      "solution": "c",
+      "explanation": "Mark the missing detail for confirmation."
+    },
+    {
+      "id": "ai-creative-workflows-recall",
+      "lesson_id": "ai-creative-workflows",
+      "title": "Independent recall: Documents, presentations, images and useful creative work",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "ai-module-08",
+      "tool_id": null,
+      "prompt": "Should a missing contact be invented?",
+      "metadata": {
+        "accepted_answers": [
+          "no"
+        ]
+      },
+      "hints": [
+        "Write the calculation or identify the relevant concept.",
+        "Keep the result within the supplied facts."
+      ],
+      "solution": "no",
+      "explanation": "Mark it for confirmation."
+    },
+    {
+      "id": "ai-services-case",
+      "lesson_id": "ai-services",
+      "title": "Review the case: Income through services: find a problem, scope an offer and price the work",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "ai-module-09",
+      "tool_id": null,
+      "prompt": "What does a customer buy in a sound AI-assisted service?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "A useful checked result."
+          },
+          {
+            "id": "b",
+            "text": "The fact that a prompt was typed."
+          },
+          {
+            "id": "c",
+            "text": "A guaranteed growth multiplier."
+          }
+        ],
+        "correct_option": "a"
+      },
+      "hints": [
+        "Check the supplied facts and the action boundary.",
+        "Compare each answer with the worked example."
+      ],
+      "solution": "a",
+      "explanation": "A useful checked result."
+    },
+    {
+      "id": "ai-services-recall",
+      "lesson_id": "ai-services",
+      "title": "Independent recall: Income through services: find a problem, scope an offer and price the work",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "ai-module-09",
+      "tool_id": null,
+      "prompt": "Enter residual before other costs/time: 600 - 120.",
+      "metadata": {
+        "accepted_answers": [
+          "480"
+        ]
+      },
+      "hints": [
+        "Write the calculation or identify the relevant concept.",
+        "Keep the result within the supplied facts."
+      ],
+      "solution": "480",
+      "explanation": "480 remains before overhead, tax and time."
+    },
+    {
+      "id": "ai-client-delivery-case",
+      "lesson_id": "ai-client-delivery",
+      "title": "Review the case: Find, deliver and retain clients through useful, accountable work",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "ai-module-10",
+      "tool_id": null,
+      "prompt": "Which outreach is honest for a learner with one synthetic sample?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Claim hundreds of clients."
+          },
+          {
+            "id": "b",
+            "text": "Describe that sample and propose a bounded conversation."
+          },
+          {
+            "id": "c",
+            "text": "Guarantee 10x sales."
+          }
+        ],
+        "correct_option": "b"
+      },
+      "hints": [
+        "Check the supplied facts and the action boundary.",
+        "Compare each answer with the worked example."
+      ],
+      "solution": "b",
+      "explanation": "Describe that sample and propose a bounded conversation."
+    },
+    {
+      "id": "ai-client-delivery-recall",
+      "lesson_id": "ai-client-delivery",
+      "title": "Independent recall: Find, deliver and retain clients through useful, accountable work",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "ai-module-10",
+      "tool_id": null,
+      "prompt": "Enter gross revenue: three hypothetical jobs times 600.",
+      "metadata": {
+        "accepted_answers": [
+          "1800",
+          "1,800"
+        ]
+      },
+      "hints": [
+        "Write the calculation or identify the relevant concept.",
+        "Keep the result within the supplied facts."
+      ],
+      "solution": "1800",
+      "explanation": "This is revenue, not profit."
+    },
+    {
+      "id": "ai-product-validation-case",
+      "lesson_id": "ai-product-validation",
+      "title": "Review the case: Income through digital products: validate and package a useful product",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "ai-module-11",
+      "tool_id": null,
+      "prompt": "What validates a digital-product idea?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "A chatbot saying it is brilliant."
+          },
+          {
+            "id": "b",
+            "text": "A very large generated bundle."
+          },
+          {
+            "id": "c",
+            "text": "Evidence of a specific problem and a usable tested solution."
+          }
+        ],
+        "correct_option": "c"
+      },
+      "hints": [
+        "Check the supplied facts and the action boundary.",
+        "Compare each answer with the worked example."
+      ],
+      "solution": "c",
+      "explanation": "Evidence of a specific problem and a usable tested solution."
+    },
+    {
+      "id": "ai-product-validation-recall",
+      "lesson_id": "ai-product-validation",
+      "title": "Independent recall: Income through digital products: validate and package a useful product",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "ai-module-11",
+      "tool_id": null,
+      "prompt": "Enter sales needed: direct setup160 / contribution32.",
+      "metadata": {
+        "accepted_answers": [
+          "5",
+          "five"
+        ]
+      },
+      "hints": [
+        "Write the calculation or identify the relevant concept.",
+        "Keep the result within the supplied facts."
+      ],
+      "solution": "5",
+      "explanation": "Five under these assumptions; demand is not guaranteed."
+    },
+    {
+      "id": "ai-product-distribution-case",
+      "lesson_id": "ai-product-distribution",
+      "title": "Review the case: Digital-product distribution, storefronts, support and improvement",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "ai-module-12",
+      "tool_id": null,
+      "prompt": "A truthful listing should use what?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Inspected features and accurately labelled examples."
+          },
+          {
+            "id": "b",
+            "text": "Invented scarcity and customers."
+          },
+          {
+            "id": "c",
+            "text": "Guaranteed universal time savings."
+          }
+        ],
+        "correct_option": "a"
+      },
+      "hints": [
+        "Check the supplied facts and the action boundary.",
+        "Compare each answer with the worked example."
+      ],
+      "solution": "a",
+      "explanation": "Inspected features and accurately labelled examples."
+    },
+    {
+      "id": "ai-product-distribution-recall",
+      "lesson_id": "ai-product-distribution",
+      "title": "Independent recall: Digital-product distribution, storefronts, support and improvement",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "ai-module-12",
+      "tool_id": null,
+      "prompt": "Enter residual: 400 - 40 - 40 - 50.",
+      "metadata": {
+        "accepted_answers": [
+          "270"
+        ]
+      },
+      "hints": [
+        "Write the calculation or identify the relevant concept.",
+        "Keep the result within the supplied facts."
+      ],
+      "solution": "270",
+      "explanation": "270 before other overhead, tax and time."
+    },
+    {
+      "id": "ai-codex-workflows-case",
+      "lesson_id": "ai-codex-workflows",
+      "title": "Review the case: Build and change software with Codex",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "ai-module-13",
+      "tool_id": null,
+      "prompt": "What should a coding brief include?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Only make it amazing."
+          },
+          {
+            "id": "b",
+            "text": "Reproduction, relevant files, constraints and checks."
+          },
+          {
+            "id": "c",
+            "text": "Permission to rewrite unrelated systems."
+          }
+        ],
+        "correct_option": "b"
+      },
+      "hints": [
+        "Check the supplied facts and the action boundary.",
+        "Compare each answer with the worked example."
+      ],
+      "solution": "b",
+      "explanation": "Reproduction, relevant files, constraints and checks."
+    },
+    {
+      "id": "ai-codex-workflows-recall",
+      "lesson_id": "ai-codex-workflows",
+      "title": "Independent recall: Build and change software with Codex",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "ai-module-13",
+      "tool_id": null,
+      "prompt": "Enter expected sum of [2,3,4].",
+      "metadata": {
+        "accepted_answers": [
+          "9"
+        ]
+      },
+      "hints": [
+        "Write the calculation or identify the relevant concept.",
+        "Keep the result within the supplied facts."
+      ],
+      "solution": "9",
+      "explanation": "The accumulation must include all items."
+    },
+    {
+      "id": "ai-claude-jarvis-case",
+      "lesson_id": "ai-claude-jarvis",
+      "title": "Review the case: Claude Code and Jarvis-style assistants: components, context and control",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "ai-module-14",
+      "tool_id": null,
+      "prompt": "What is a Jarvis-style assistant?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "A guarantee of perfect memory."
+          },
+          {
+            "id": "b",
+            "text": "A certificate of deployment reliability."
+          },
+          {
+            "id": "c",
+            "text": "A component arrangement, not one universal product standard."
+          }
+        ],
+        "correct_option": "c"
+      },
+      "hints": [
+        "Check the supplied facts and the action boundary.",
+        "Compare each answer with the worked example."
+      ],
+      "solution": "c",
+      "explanation": "A component arrangement, not one universal product standard."
+    },
+    {
+      "id": "ai-claude-jarvis-recall",
+      "lesson_id": "ai-claude-jarvis",
+      "title": "Independent recall: Claude Code and Jarvis-style assistants: components, context and control",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "ai-module-14",
+      "tool_id": null,
+      "prompt": "Name the initial permission type for the daily-notice prototype.",
+      "metadata": {
+        "accepted_answers": [
+          "read-only",
+          "read only"
+        ]
+      },
+      "hints": [
+        "Write the calculation or identify the relevant concept.",
+        "Keep the result within the supplied facts."
+      ],
+      "solution": "read-only",
+      "explanation": "Begin with a small read-only workflow."
+    },
+    {
+      "id": "ai-api-mcp-case",
+      "lesson_id": "ai-api-mcp",
+      "title": "Review the case: APIs, connectors, MCP and bounded automation",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "ai-module-15",
+      "tool_id": null,
+      "prompt": "What is MCP?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "A protocol connecting AI applications with exposed tools/context."
+          },
+          {
+            "id": "b",
+            "text": "A guarantee every server is trustworthy."
+          },
+          {
+            "id": "c",
+            "text": "A model-training algorithm."
+          }
+        ],
+        "correct_option": "a"
+      },
+      "hints": [
+        "Check the supplied facts and the action boundary.",
+        "Compare each answer with the worked example."
+      ],
+      "solution": "a",
+      "explanation": "A protocol connecting AI applications with exposed tools/context."
+    },
+    {
+      "id": "ai-api-mcp-recall",
+      "lesson_id": "ai-api-mcp",
+      "title": "Independent recall: APIs, connectors, MCP and bounded automation",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "ai-module-15",
+      "tool_id": null,
+      "prompt": "What kind of operation needs duplicate-prevention handling after uncertain completion?",
+      "metadata": {
+        "accepted_answers": [
+          "write",
+          "write operation",
+          "side effect"
+        ]
+      },
+      "hints": [
+        "Write the calculation or identify the relevant concept.",
+        "Keep the result within the supplied facts."
+      ],
+      "solution": "write",
+      "explanation": "Inspect state and use idempotency where supported."
+    },
+    {
+      "id": "ai-agent-workflows-case",
+      "lesson_id": "ai-agent-workflows",
+      "title": "Review the case: Agent workflows: planning, permissions, failure handling and evaluation",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "ai-module-16",
+      "tool_id": null,
+      "prompt": "When is a deterministic workflow preferable?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Never; always add agents."
+          },
+          {
+            "id": "b",
+            "text": "When the steps and branches are already known."
+          },
+          {
+            "id": "c",
+            "text": "Only when evidence is unavailable."
+          }
+        ],
+        "correct_option": "b"
+      },
+      "hints": [
+        "Check the supplied facts and the action boundary.",
+        "Compare each answer with the worked example."
+      ],
+      "solution": "b",
+      "explanation": "When the steps and branches are already known."
+    },
+    {
+      "id": "ai-agent-workflows-recall",
+      "lesson_id": "ai-agent-workflows",
+      "title": "Independent recall: Agent workflows: planning, permissions, failure handling and evaluation",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "ai-module-16",
+      "tool_id": null,
+      "prompt": "Name a required limit on agent activity.",
+      "metadata": {
+        "accepted_answers": [
+          "step budget",
+          "action budget",
+          "budget",
+          "stop condition"
+        ]
+      },
+      "hints": [
+        "Write the calculation or identify the relevant concept.",
+        "Keep the result within the supplied facts."
+      ],
+      "solution": "step budget",
+      "explanation": "Bound work and define stopping conditions."
+    },
+    {
+      "id": "ai-python-environment-case",
+      "lesson_id": "ai-python-environment",
+      "title": "Review the case: External Python and data environment: setup and reproducibility",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "ai-module-17",
+      "tool_id": null,
+      "prompt": "What is a virtual environment?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "A new computer with unlimited memory."
+          },
+          {
+            "id": "b",
+            "text": "A model download."
+          },
+          {
+            "id": "c",
+            "text": "A project-specific interpreter/package environment."
+          }
+        ],
+        "correct_option": "c"
+      },
+      "hints": [
+        "Check the supplied facts and the action boundary.",
+        "Compare each answer with the worked example."
+      ],
+      "solution": "c",
+      "explanation": "A project-specific interpreter/package environment."
+    },
+    {
+      "id": "ai-python-environment-recall",
+      "lesson_id": "ai-python-environment",
+      "title": "Independent recall: External Python and data environment: setup and reproducibility",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "ai-module-17",
+      "tool_id": null,
+      "prompt": "Enter mean of [2,4,6].",
+      "metadata": {
+        "accepted_answers": [
+          "4",
+          "4.0"
+        ]
+      },
+      "hints": [
+        "Write the calculation or identify the relevant concept.",
+        "Keep the result within the supplied facts."
+      ],
+      "solution": "4",
+      "explanation": "12 divided by 3 equals 4."
+    },
+    {
+      "id": "ai-math-optimisation-case",
+      "lesson_id": "ai-math-optimisation",
+      "title": "Review the case: Linear algebra, calculus and optimisation for AI",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "ai-module-18",
+      "tool_id": null,
+      "prompt": "What is [2,3] dot [4,-1]?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "5."
+          },
+          {
+            "id": "b",
+            "text": "11."
+          },
+          {
+            "id": "c",
+            "text": "-5."
+          }
+        ],
+        "correct_option": "a"
+      },
+      "hints": [
+        "Check the supplied facts and the action boundary.",
+        "Compare each answer with the worked example."
+      ],
+      "solution": "a",
+      "explanation": "5."
+    },
+    {
+      "id": "ai-math-optimisation-recall",
+      "lesson_id": "ai-math-optimisation",
+      "title": "Independent recall: Linear algebra, calculus and optimisation for AI",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "ai-module-18",
+      "tool_id": null,
+      "prompt": "Enter updated w: 1 - .1 * (-16).",
+      "metadata": {
+        "accepted_answers": [
+          "2.6"
+        ]
+      },
+      "hints": [
+        "Write the calculation or identify the relevant concept.",
+        "Keep the result within the supplied facts."
+      ],
+      "solution": "2.6",
+      "explanation": "Step opposite the gradient."
+    },
+    {
+      "id": "ai-probability-evaluation-case",
+      "lesson_id": "ai-probability-evaluation",
+      "title": "Review the case: Probability, statistics and experimental evaluation for AI",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "ai-module-19",
+      "tool_id": null,
+      "prompt": "With TP18 and FP6, what is precision?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "90%."
+          },
+          {
+            "id": "b",
+            "text": "75%."
+          },
+          {
+            "id": "c",
+            "text": "92%."
+          }
+        ],
+        "correct_option": "b"
+      },
+      "hints": [
+        "Check the supplied facts and the action boundary.",
+        "Compare each answer with the worked example."
+      ],
+      "solution": "b",
+      "explanation": "75%."
+    },
+    {
+      "id": "ai-probability-evaluation-recall",
+      "lesson_id": "ai-probability-evaluation",
+      "title": "Independent recall: Probability, statistics and experimental evaluation for AI",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "ai-module-19",
+      "tool_id": null,
+      "prompt": "Enter precision as a decimal: TP18 / (TP18 + FP6).",
+      "metadata": {
+        "accepted_answers": [
+          "0.75",
+          ".75"
+        ]
+      },
+      "hints": [
+        "Write the calculation or identify the relevant concept.",
+        "Keep the result within the supplied facts."
+      ],
+      "solution": "0.75",
+      "explanation": "Precision denominator is predicted positives."
+    },
+    {
+      "id": "ai-ml-workflows-case",
+      "lesson_id": "ai-ml-workflows",
+      "title": "Review the case: Supervised and unsupervised machine-learning workflows",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "ai-module-20",
+      "tool_id": null,
+      "prompt": "Which feature is leakage for prediction at order creation?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "The order date known at creation."
+          },
+          {
+            "id": "b",
+            "text": "An allowed product category."
+          },
+          {
+            "id": "c",
+            "text": "A future refund outcome."
+          }
+        ],
+        "correct_option": "c"
+      },
+      "hints": [
+        "Check the supplied facts and the action boundary.",
+        "Compare each answer with the worked example."
+      ],
+      "solution": "c",
+      "explanation": "A future refund outcome."
+    },
+    {
+      "id": "ai-ml-workflows-recall",
+      "lesson_id": "ai-ml-workflows",
+      "title": "Independent recall: Supervised and unsupervised machine-learning workflows",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "ai-module-20",
+      "tool_id": null,
+      "prompt": "Enter MSE for targets[1,3], predictions[2,5].",
+      "metadata": {
+        "accepted_answers": [
+          "2.5"
+        ]
+      },
+      "hints": [
+        "Write the calculation or identify the relevant concept.",
+        "Keep the result within the supplied facts."
+      ],
+      "solution": "2.5",
+      "explanation": "Squared errors1,4 average to2.5."
+    },
+    {
+      "id": "ai-neural-cnn-case",
+      "lesson_id": "ai-neural-cnn",
+      "title": "Review the case: Neural networks, backpropagation and convolutional networks",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "ai-module-21",
+      "tool_id": null,
+      "prompt": "For x2,w.5,b0 and ReLU, what is activation?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "1."
+          },
+          {
+            "id": "b",
+            "text": "3."
+          },
+          {
+            "id": "c",
+            "text": "0."
+          }
+        ],
+        "correct_option": "a"
+      },
+      "hints": [
+        "Check the supplied facts and the action boundary.",
+        "Compare each answer with the worked example."
+      ],
+      "solution": "a",
+      "explanation": "1."
+    },
+    {
+      "id": "ai-neural-cnn-recall",
+      "lesson_id": "ai-neural-cnn",
+      "title": "Independent recall: Neural networks, backpropagation and convolutional networks",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "ai-module-21",
+      "tool_id": null,
+      "prompt": "Enter gradient dL/dw for the supplied ReLU example.",
+      "metadata": {
+        "accepted_answers": [
+          "-4",
+          "-4.0"
+        ]
+      },
+      "hints": [
+        "Write the calculation or identify the relevant concept.",
+        "Keep the result within the supplied facts."
+      ],
+      "solution": "-4",
+      "explanation": "(-2) times1 times2 equals -4."
+    },
+    {
+      "id": "ai-transformers-generative-case",
+      "lesson_id": "ai-transformers-generative",
+      "title": "Review the case: NLP, transformers and generative-model principles",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "ai-module-22",
+      "tool_id": null,
+      "prompt": "What does a causal attention mask prevent?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "All information from earlier tokens."
+          },
+          {
+            "id": "b",
+            "text": "A position attending to future tokens in next-token training."
+          },
+          {
+            "id": "c",
+            "text": "Every possible generation error."
+          }
+        ],
+        "correct_option": "b"
+      },
+      "hints": [
+        "Check the supplied facts and the action boundary.",
+        "Compare each answer with the worked example."
+      ],
+      "solution": "b",
+      "explanation": "A position attending to future tokens in next-token training."
+    },
+    {
+      "id": "ai-transformers-generative-recall",
+      "lesson_id": "ai-transformers-generative",
+      "title": "Independent recall: NLP, transformers and generative-model principles",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "ai-module-22",
+      "tool_id": null,
+      "prompt": "Enter .6*10 + .4*0.",
+      "metadata": {
+        "accepted_answers": [
+          "6",
+          "6.0"
+        ]
+      },
+      "hints": [
+        "Write the calculation or identify the relevant concept.",
+        "Keep the result within the supplied facts."
+      ],
+      "solution": "6",
+      "explanation": "The weighted sum is6."
+    },
+    {
+      "id": "ai-rag-finetuning-case",
+      "lesson_id": "ai-rag-finetuning",
+      "title": "Review the case: Embeddings, retrieval-augmented generation and fine-tuning",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "ai-module-23",
+      "tool_id": null,
+      "prompt": "A query retrieves a relevant-looking passage. What remains necessary?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Assume cosine similarity proves the claim."
+          },
+          {
+            "id": "b",
+            "text": "Ignore access controls."
+          },
+          {
+            "id": "c",
+            "text": "Check actual support, scope and version."
+          }
+        ],
+        "correct_option": "c"
+      },
+      "hints": [
+        "Check the supplied facts and the action boundary.",
+        "Compare each answer with the worked example."
+      ],
+      "solution": "c",
+      "explanation": "Check actual support, scope and version."
+    },
+    {
+      "id": "ai-rag-finetuning-recall",
+      "lesson_id": "ai-rag-finetuning",
+      "title": "Independent recall: Embeddings, retrieval-augmented generation and fine-tuning",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "ai-module-23",
+      "tool_id": null,
+      "prompt": "Enter LoRA update parameters for m=n1000,r8.",
+      "metadata": {
+        "accepted_answers": [
+          "16000",
+          "16,000"
+        ]
+      },
+      "hints": [
+        "Write the calculation or identify the relevant concept.",
+        "Keep the result within the supplied facts."
+      ],
+      "solution": "16000",
+      "explanation": "8 times(1000+1000)=16000."
+    },
+    {
+      "id": "ai-evaluation-operations-case",
+      "lesson_id": "ai-evaluation-operations",
+      "title": "Review the case: Evaluate, deploy and monitor AI with privacy and operating costs",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "ai-module-24",
+      "tool_id": null,
+      "prompt": "What proves an external deployment works for its user?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Verify the actual deployed version and intended interaction."
+          },
+          {
+            "id": "b",
+            "text": "Only endpoint health."
+          },
+          {
+            "id": "c",
+            "text": "Only a local notebook result."
+          }
+        ],
+        "correct_option": "a"
+      },
+      "hints": [
+        "Check the supplied facts and the action boundary.",
+        "Compare each answer with the worked example."
+      ],
+      "solution": "a",
+      "explanation": "Verify the actual deployed version and intended interaction."
+    },
+    {
+      "id": "ai-evaluation-operations-recall",
+      "lesson_id": "ai-evaluation-operations",
+      "title": "Independent recall: Evaluate, deploy and monitor AI with privacy and operating costs",
+      "type": "fill_blank",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "ai-module-24",
+      "tool_id": null,
+      "prompt": "Enter cost of 100 requests at .018 each.",
+      "metadata": {
+        "accepted_answers": [
+          "1.8",
+          "1.80"
+        ]
+      },
+      "hints": [
+        "Write the calculation or identify the relevant concept.",
+        "Keep the result within the supplied facts."
+      ],
+      "solution": "1.8",
+      "explanation": "1.8 before other costs."
+    }
+  ]
+}

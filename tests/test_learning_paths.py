@@ -106,3 +106,13 @@ class LearningPathTests(unittest.TestCase):
         self.connection.commit()
         self.assertFalse(learning_paths.status(self.connection,CONTENT_DIR,p['id'])['eligible'])
         self.assertEqual(record,certificates.read(self.connection,record['certificate']['id']))
+
+    def test_path_release_requires_released_canonical_lessons(self):
+        folder=Path(self.temp.name)/'release-check'
+        (folder/'paths').mkdir(parents=True)
+        document=learning_paths.definition(CONTENT_DIR)
+        next(p for p in document['paths'] if p['id']=='ai-masterclass')['status']='available'
+        (folder/'paths/catalog.json').write_text(json.dumps(document),encoding='utf-8')
+        self.connection.execute("UPDATE curriculum_levels SET status='planned' WHERE id='ai-masterclass'")
+        with self.assertRaises(ValueError):learning_paths.validate(self.connection,folder)
+        self.connection.rollback()

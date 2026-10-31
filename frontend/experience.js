@@ -11,12 +11,12 @@ const courseCard = (level, lessons) => {
 async function catalogPage() {
   nav('courses');
   const [dashboard, lessons] = await Promise.all([api('/dashboard'), api('/lessons')]);
-  app.innerHTML = `<div class="hero"><div><div class="eyebrow">19 learning paths</div><h1>Find your next skill</h1><p>Start with foundations. Build toward independent data science work.</p></div></div><div class="filters"><label>Search courses<input id="course-search" type="search" placeholder="Python, statistics, SQL…"></label><label>Stage<select id="course-stage"><option value="all">All stages</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></label><label>Progress<select id="course-progress"><option value="all">All courses</option><option value="started">Started</option><option value="new">Not started</option><option value="complete">Completed</option></select></label></div><p id="course-count" class="label" role="status"></p><section id="course-grid" class="course-grid" aria-label="Course catalogue"></section>`;
+  app.innerHTML = `<div class="hero"><div><div class="eyebrow">19 subject courses</div><h1>Find your next skill</h1><p>Start with foundations. Build toward independent data science work.</p></div></div><div class="filters"><label>Search courses<input id="course-search" type="search" placeholder="Python, statistics, SQL…"></label><label>Stage<select id="course-stage"><option value="all">All stages</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></label><label>Progress<select id="course-progress"><option value="all">All courses</option><option value="started">Started</option><option value="new">Not started</option><option value="complete">Completed</option></select></label></div><p id="course-count" class="label" role="status"></p><section id="course-grid" class="course-grid" aria-label="Course catalogue"></section>`;
   const render = () => {
     const query = document.querySelector('#course-search').value.toLowerCase().trim();
     const stage = document.querySelector('#course-stage').value;
     const progress = document.querySelector('#course-progress').value;
-    const items = dashboard.levels.filter(level => {
+    const items = dashboard.levels.filter(level => !["data-analytics","ai-masterclass"].includes(level.id)).filter(level => {
       const count = level.completed_count || 0;
       return `${level.title} ${level.description}`.toLowerCase().includes(query) && (stage === 'all' || courseBand(level.number) === stage) && (progress === 'all' || progress === 'started' && count > 0 && count < level.lesson_count || progress === 'new' && !count || progress === 'complete' && level.lesson_count > 0 && count === level.lesson_count);
     });
@@ -28,6 +28,7 @@ async function catalogPage() {
 }
 
 async function coursePage(id) {
+  if(["data-analytics","ai-masterclass"].includes(id)){await pathPage(id);return;}
   nav('courses');
   const [dashboard, lessons] = await Promise.all([api('/dashboard'), api('/lessons')]);
   const level = dashboard.levels.find(item => item.id === id);

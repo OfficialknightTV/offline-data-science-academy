@@ -1,7 +1,9 @@
 # MBANI certificates
 
-The **Certificates** sidebar page provides course completion records for the 19
-available course paths and a separate whole-Academy programme completion record.
+The **Certificates** page retains the 19 subject-course awards and adds completion
+records for Data Science, Data Analytics and AI Masterclass. The AI path is held as
+planned until its staged release; its certificate remains disabled. New whole-Academy
+awards require all three paths.
 Certificates describe the currently available curriculum, not the broader planned
 curriculum or an accredited qualification.
 
@@ -12,9 +14,13 @@ before issuance; disabled buttons in the interface are only a convenience.
 
 - Course: all available lessons completed, every required linked practice task
   answered correctly, and the course's mapped checkpoints passed.
-- Academy: every course requirement, required standalone practice, project
-  submissions with nonempty artifact manifests, and submitted capstones with a
-  recorded `meets_rubric` review matching the artifact manifest.
+- Path: all mandatory canonical lessons and linked practice; every module checkpoint
+  and final at 80% or above; required project/capstone evidence and a recorded rubric
+  review matching the current capstone manifest. AI additionally requires all three
+  bounded final calculations.
+- Academy: all three paths plus the retained subject-course/standalone practice and
+  project requirements, with reviewed capstones. The new path level containers do
+  not provide smaller shortcut awards.
 
 The explicit checkpoint mapping lives in `content/certificates/policy.json` and is
 validated against the seeded curriculum at startup. Optional practice does not
@@ -22,7 +28,10 @@ block a certificate. A review may be self-attested; this remains recorded as suc
 and does not become an independent assessment.
 
 Each issued record freezes the learner name, issue time, curriculum hash and
-evidence identifiers. A SHA-256 digest checks record integrity. Database triggers
+evidence identifiers, path requirement/module definitions, required exercise IDs and
+review metadata. New printed path/programme records label self-attested reviews and
+the limits of a course-completion record. Historical records retain their original
+payload and rendering rules. A SHA-256 digest checks record integrity. Database triggers
 prevent updates and deletion; network synchronization rejects a snapshot that
 removes or alters an already issued record. Repeating issuance for the same
 course, name and curriculum returns the original record. Correct the name before
@@ -77,3 +86,8 @@ content and lossless compression rather than padded to a target number of MB.
 sizes and SHA-256 file hashes. Original locked MBANI artwork remains byte-for-byte
 unchanged. The black page is intentional; use a print service that supports the
 desired dark background, paper and trim.
+
+The new path and three-path programme previews have separate 600 DPI exports.
+`path-certificate-export-manifest.json` records their one-page/font checks and hashes.
+Large exports stay outside the app bundle. See `AI_MASTERCLASS_RELEASE.md` for the
+current release hold and validation limits.

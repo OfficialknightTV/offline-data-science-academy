@@ -1016,6 +1016,146 @@
         "Dashboard states specified",
         "Finding and limitation written"
       ]
+    },
+    {
+      "id": "ai-portfolio-workshop",
+      "title": "AI Portfolio Workshop: service and digital product",
+      "level_id": "ai-masterclass",
+      "guidance_level": "guided",
+      "estimated_hours": 6,
+      "skill_ids": [
+        "ai-business-reasoning",
+        "ai-services",
+        "ai-product-validation"
+      ],
+      "difficulty": "beginner",
+      "prerequisite_project_ids": [],
+      "business_problem": "Prepare a truthful service proposal and a usable digital-product package for the supplied synthetic cases.",
+      "dataset_ids": [
+        "starter-sales"
+      ],
+      "requirements": [
+        "Label all synthetic/hypothetical evidence.",
+        "Prepare a service proposal and delivery checklist with scope and cost/time assumptions.",
+        "Prepare a digital-product package, quick start, compatibility limits and distribution/support plan.",
+        "Record a finding, recommendation, limitation and proposed independent tests."
+      ],
+      "deliverables": [
+        "Service proposal and delivery plan.",
+        "Digital-product brief, sample, instructions and distribution plan."
+      ],
+      "required_artifacts": [
+        {
+          "name": "service_proposal",
+          "extensions": [
+            ".md",
+            ".txt"
+          ],
+          "minimum_bytes": 200,
+          "maximum_bytes": 200000
+        },
+        {
+          "name": "product_package",
+          "extensions": [
+            ".md",
+            ".txt"
+          ],
+          "minimum_bytes": 200,
+          "maximum_bytes": 200000
+        }
+      ],
+      "rubric": [
+        {
+          "id": "artifact",
+          "label": "A reproducible analysis artifact is present",
+          "weight": 25,
+          "minimum": 100,
+          "evidence_required": true
+        },
+        {
+          "id": "reflection",
+          "label": "Reflection explains a finding and limitation",
+          "weight": 25,
+          "minimum": 100,
+          "evidence_required": true
+        },
+        {
+          "id": "analysis-quality",
+          "label": "Aggregation and conclusion are defensible",
+          "weight": 50,
+          "minimum": 0,
+          "evidence_required": false
+        }
+      ],
+      "checklist": [
+        "Service scope and acceptance tests",
+        "Service costs and time",
+        "Product files and usability test",
+        "Product distribution and support",
+        "Claims and limitations reviewed"
+      ],
+      "human_review_rubric": [
+        {
+          "id": "reproducibility",
+          "label": "Workflow and artifact reproducibility",
+          "reviewer_guidance": "Inspect inputs, versions, prompts, revisions and steps. Both the service and product packages must be independently inspectable.",
+          "critical_boundary": false,
+          "anchors": {
+            "0": "Required evidence is missing or materially incorrect for this criterion.",
+            "1": "Partial evidence has a material gap or unsupported claim requiring revision.",
+            "2": "Required evidence is inspectable and meets this criterion with only minor caveats.",
+            "3": "Complete, clear evidence meets this criterion and documents checks, limitations and revisions."
+          }
+        },
+        {
+          "id": "metric-correctness",
+          "label": "Calculations and evaluation",
+          "reviewer_guidance": "Check service and product revenue, direct costs, time assumptions and limits equally; inspect technical calculations and denominators where required.",
+          "critical_boundary": false,
+          "anchors": {
+            "0": "Required evidence is missing or materially incorrect for this criterion.",
+            "1": "Partial evidence has a material gap or unsupported claim requiring revision.",
+            "2": "Required evidence is inspectable and meets this criterion with only minor caveats.",
+            "3": "Complete, clear evidence meets this criterion and documents checks, limitations and revisions."
+          }
+        },
+        {
+          "id": "evidence-and-interpretation",
+          "label": "Evidence and interpretation",
+          "reviewer_guidance": "Separate supplied facts, synthetic cases, hypothetical/predicted output, actual execution and real observations. Inspect research support and uncertainty.",
+          "critical_boundary": false,
+          "anchors": {
+            "0": "Required evidence is missing or materially incorrect for this criterion.",
+            "1": "Partial evidence has a material gap or unsupported claim requiring revision.",
+            "2": "Required evidence is inspectable and meets this criterion with only minor caveats.",
+            "3": "Complete, clear evidence meets this criterion and documents checks, limitations and revisions."
+          }
+        },
+        {
+          "id": "recommendation-boundaries",
+          "label": "Permissions and claim boundaries",
+          "reviewer_guidance": "Reject invented clients, earnings or competence claims. Inspect private-data, tool-action, scope and human-decision boundaries. Actual sales are not required.",
+          "critical_boundary": true,
+          "anchors": {
+            "0": "Required evidence is missing or materially incorrect for this criterion.",
+            "1": "Partial evidence has a material gap or unsupported claim requiring revision.",
+            "2": "Required evidence is inspectable and meets this criterion with only minor caveats.",
+            "3": "Complete, clear evidence meets this criterion and documents checks, limitations and revisions."
+          }
+        },
+        {
+          "id": "communication",
+          "label": "Usable communication",
+          "reviewer_guidance": "Review service proposal/delivery and product package/distribution/support at equal depth. The reader must understand what to do, verify and improve.",
+          "critical_boundary": false,
+          "anchors": {
+            "0": "Required evidence is missing or materially incorrect for this criterion.",
+            "1": "Partial evidence has a material gap or unsupported claim requiring revision.",
+            "2": "Required evidence is inspectable and meets this criterion with only minor caveats.",
+            "3": "Complete, clear evidence meets this criterion and documents checks, limitations and revisions."
+          }
+        }
+      ]
     }
   ]
 }

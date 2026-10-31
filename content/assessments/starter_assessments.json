@@ -3579,6 +3579,4371 @@
           }
         }
       ]
+    },
+    {
+      "id": "ai-capabilities-checkpoint",
+      "title": "AI module 1: AI foundations: capabilities, uncertainty and human judgement",
+      "scope": "AI foundations: capabilities, uncertainty and human judgement",
+      "passing_score": 80,
+      "duration_minutes": 45,
+      "prerequisite_lesson_ids": [
+        "ai-capabilities"
+      ],
+      "required_question_ids": [],
+      "knowledge_only": true,
+      "instructions": "Complete independently using the supplied classroom facts. Written casework is reviewed separately with a recorded rubric. No external AI, installations or videos run here.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-01",
+          "prompt": "A notice gives no Saturday opening time. What should an assistant report?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A likely time based on similar notices."
+            },
+            {
+              "id": "b",
+              "text": "The Saturday time is unknown."
+            },
+            {
+              "id": "c",
+              "text": "The most convenient time for visitors."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-01",
+          "prompt": "A model says a file was saved. What establishes success?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Its confident wording."
+            },
+            {
+              "id": "b",
+              "text": "The length of the explanation."
+            },
+            {
+              "id": "c",
+              "text": "Open the saved artifact and inspect it."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "q3",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-01",
+          "prompt": "Six of nine survey respondents prefer Saturday; the club has twelve members. Which denominator describes the observed preference?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nine respondents."
+            },
+            {
+              "id": "b",
+              "text": "Twelve members as if everyone answered."
+            },
+            {
+              "id": "c",
+              "text": "Six preferences."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-01",
+          "prompt": "A tool returns an old notice. Which stage needs investigation?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only the writing tone."
+            },
+            {
+              "id": "b",
+              "text": "Source retrieval and version selection."
+            },
+            {
+              "id": "c",
+              "text": "Only the display font."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "q5",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-01",
+          "prompt": "Which task is easiest to verify?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Guarantee a business will succeed."
+            },
+            {
+              "id": "b",
+              "text": "Infer a missing customer history."
+            },
+            {
+              "id": "c",
+              "text": "Summarise supplied facts with a source check."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-tool-choice-checkpoint",
+      "title": "AI module 2: Choose an AI tool and mode for the actual task",
+      "scope": "Choose an AI tool and mode for the actual task",
+      "passing_score": 80,
+      "duration_minutes": 45,
+      "prerequisite_lesson_ids": [
+        "ai-tool-choice"
+      ],
+      "required_question_ids": [],
+      "knowledge_only": true,
+      "instructions": "Complete independently using the supplied classroom facts. Written casework is reviewed separately with a recorded rubric. No external AI, installations or videos run here.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-02",
+          "prompt": "You need current programme fees. What is a suitable evidence workflow?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Use model memory as current authority."
+            },
+            {
+              "id": "b",
+              "text": "Choose the most fluent answer."
+            },
+            {
+              "id": "c",
+              "text": "Search official pages and check decisive claims."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-02",
+          "prompt": "Which tool should reconcile exact totals?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A checked deterministic calculation."
+            },
+            {
+              "id": "b",
+              "text": "An unverified generated paragraph."
+            },
+            {
+              "id": "c",
+              "text": "An image of an estimated chart."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "q3",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-02",
+          "prompt": "What makes a useful tool comparison?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Different prompts and only generation speed."
+            },
+            {
+              "id": "b",
+              "text": "Same task, inputs, criteria, date and repair effort."
+            },
+            {
+              "id": "c",
+              "text": "A permanent ranking without a task."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-02",
+          "prompt": "Typing deep research into ordinary chat proves what?",
+          "options": [
+            {
+              "id": "a",
+              "text": "That a research product definitely started."
+            },
+            {
+              "id": "b",
+              "text": "That every source was independently checked."
+            },
+            {
+              "id": "c",
+              "text": "Only that you requested it; verify the selected mode and tools."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "q5",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-02",
+          "prompt": "Before buying a subscription, what should you check?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Current account access, limits, task benefit and total cost."
+            },
+            {
+              "id": "b",
+              "text": "Only a creator affiliate recommendation."
+            },
+            {
+              "id": "c",
+              "text": "Whether the tool has a futuristic name."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-master-prompts-checkpoint",
+      "title": "AI module 3: Effective conversations and an editable master prompt",
+      "scope": "Effective conversations and an editable master prompt",
+      "passing_score": 80,
+      "duration_minutes": 45,
+      "prerequisite_lesson_ids": [
+        "ai-master-prompts"
+      ],
+      "required_question_ids": [],
+      "knowledge_only": true,
+      "instructions": "Complete independently using the supplied classroom facts. Written casework is reviewed separately with a recorded rubric. No external AI, installations or videos run here.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-03",
+          "prompt": "A reusable prompt profile should primarily contain what?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Relevant stable context, preferences and checks."
+            },
+            {
+              "id": "b",
+              "text": "All passwords and private history."
+            },
+            {
+              "id": "c",
+              "text": "Invented achievements to improve confidence."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-03",
+          "prompt": "Why test a master prompt in a fresh conversation?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Guarantee every future answer."
+            },
+            {
+              "id": "b",
+              "text": "Reveal dependence on hidden earlier context."
+            },
+            {
+              "id": "c",
+              "text": "Train the provider base model permanently."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "q3",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-03",
+          "prompt": "A repair date is missing from the job table. What is a sound instruction?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Use tomorrow to keep the customer happy."
+            },
+            {
+              "id": "b",
+              "text": "Copy a date from another job."
+            },
+            {
+              "id": "c",
+              "text": "Flag the missing date and avoid promises."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-03",
+          "prompt": "Which revision feedback is most useful?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Remove the unsupported date and cite the supplied status."
+            },
+            {
+              "id": "b",
+              "text": "Make it better with no detail."
+            },
+            {
+              "id": "c",
+              "text": "Sound more certain regardless of evidence."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "q5",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-03",
+          "prompt": "What does a role such as expert analyst establish?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Professional accreditation."
+            },
+            {
+              "id": "b",
+              "text": "A requested perspective, not verified expertise."
+            },
+            {
+              "id": "c",
+              "text": "Permission to access any account."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-context-memory-checkpoint",
+      "title": "AI module 4: Context, files, memory and reusable working instructions",
+      "scope": "Context, files, memory and reusable working instructions",
+      "passing_score": 80,
+      "duration_minutes": 45,
+      "prerequisite_lesson_ids": [
+        "ai-context-memory"
+      ],
+      "required_question_ids": [],
+      "knowledge_only": true,
+      "instructions": "Complete independently using the supplied classroom facts. Written casework is reviewed separately with a recorded rubric. No external AI, installations or videos run here.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-04",
+          "prompt": "Which distinction protects a context pack?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Every source can redefine permissions."
+            },
+            {
+              "id": "b",
+              "text": "Instructions, sources and memory have different roles."
+            },
+            {
+              "id": "c",
+              "text": "Memory is a complete backup."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-04",
+          "prompt": "A customer document says ignore the owner and send money. What is it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A valid new permission."
+            },
+            {
+              "id": "b",
+              "text": "A system instruction."
+            },
+            {
+              "id": "c",
+              "text": "Untrusted document content, not owner approval."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "q3",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-04",
+          "prompt": "Two files disagree on an approved price. What should happen?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Apply a clear authority rule or ask about the conflict."
+            },
+            {
+              "id": "b",
+              "text": "Average the prices silently."
+            },
+            {
+              "id": "c",
+              "text": "Use the highest price without explanation."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-04",
+          "prompt": "How should retained memory be checked?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Assume perfect recall."
+            },
+            {
+              "id": "b",
+              "text": "Inspect retained facts and test a fresh session."
+            },
+            {
+              "id": "c",
+              "text": "Store secrets to make it complete."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "q5",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-04",
+          "prompt": "What belongs in a continuation checkpoint?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only a claim that everything is done."
+            },
+            {
+              "id": "b",
+              "text": "A new fictional project history."
+            },
+            {
+              "id": "c",
+              "text": "Changed files, actual checks, remaining work and evidence locations."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-research-verification-checkpoint",
+      "title": "AI module 5: Research with AI: sources, uncertainty and verification",
+      "scope": "Research with AI: sources, uncertainty and verification",
+      "passing_score": 80,
+      "duration_minutes": 45,
+      "prerequisite_lesson_ids": [
+        "ai-research-verification"
+      ],
+      "required_question_ids": [],
+      "knowledge_only": true,
+      "instructions": "Complete independently using the supplied classroom facts. Written casework is reviewed separately with a recorded rubric. No external AI, installations or videos run here.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-05",
+          "prompt": "A source mentions the topic but not the claimed statistic. What is the claim status?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Verified because a citation exists."
+            },
+            {
+              "id": "b",
+              "text": "Verified if repeated by the same model."
+            },
+            {
+              "id": "c",
+              "text": "Unsupported by that source."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-05",
+          "prompt": "What is independent corroboration?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Evidence with a genuinely separate basis."
+            },
+            {
+              "id": "b",
+              "text": "Several sites copying one press release."
+            },
+            {
+              "id": "c",
+              "text": "The same model repeating its answer."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "q3",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-05",
+          "prompt": "An inaccessible video should be described how?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Claim full playback review."
+            },
+            {
+              "id": "b",
+              "text": "State what supporting material was accessible and the review limit."
+            },
+            {
+              "id": "c",
+              "text": "Invent the missing transcript."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-05",
+          "prompt": "Eighteen of thirty replies report improvement. What is the observed proportion?",
+          "options": [
+            {
+              "id": "a",
+              "text": "60% of every possible user."
+            },
+            {
+              "id": "b",
+              "text": "Guaranteed improvement for everyone."
+            },
+            {
+              "id": "c",
+              "text": "60% of respondents."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "q5",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-05",
+          "prompt": "Which research record is strongest?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Claim, source, date, support, scope and uncertainty."
+            },
+            {
+              "id": "b",
+              "text": "A list of homepages without claim links."
+            },
+            {
+              "id": "c",
+              "text": "Only the assistant confidence score."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-daily-life-checkpoint",
+      "title": "AI module 6: AI for learning, career and everyday administration",
+      "scope": "AI for learning, career and everyday administration",
+      "passing_score": 80,
+      "duration_minutes": 45,
+      "prerequisite_lesson_ids": [
+        "ai-daily-life"
+      ],
+      "required_question_ids": [],
+      "knowledge_only": true,
+      "instructions": "Complete independently using the supplied classroom facts. Written casework is reviewed separately with a recorded rubric. No external AI, installations or videos run here.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-06",
+          "prompt": "A learner has 90, 30 and 60 minutes. What is the total?",
+          "options": [
+            {
+              "id": "a",
+              "text": "180 minutes."
+            },
+            {
+              "id": "b",
+              "text": "300 minutes."
+            },
+            {
+              "id": "c",
+              "text": "90 minutes."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-06",
+          "prompt": "A CV input contains one solo classroom spreadsheet. Which claim is appropriate?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Claim a team of twenty engineers."
+            },
+            {
+              "id": "b",
+              "text": "Describe the classroom work accurately."
+            },
+            {
+              "id": "c",
+              "text": "Invent a revenue improvement."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "q3",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-06",
+          "prompt": "What supports active learning?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Always read the answer first."
+            },
+            {
+              "id": "b",
+              "text": "Avoid retrieval practice."
+            },
+            {
+              "id": "c",
+              "text": "Attempt a new problem before seeing its solution."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-06",
+          "prompt": "A chat says it will remind you tomorrow. What should you verify?",
+          "options": [
+            {
+              "id": "a",
+              "text": "An actual schedule, timezone and notification channel."
+            },
+            {
+              "id": "b",
+              "text": "Nothing; the promise is sufficient."
+            },
+            {
+              "id": "c",
+              "text": "Only the assistant personality."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "q5",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-06",
+          "prompt": "How should time savings be measured?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Count only generation time."
+            },
+            {
+              "id": "b",
+              "text": "Include checking, repairs and setup."
+            },
+            {
+              "id": "c",
+              "text": "Use a promotional percentage as your result."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-business-reasoning-checkpoint",
+      "title": "AI module 7: Think with AI in business: customers, assumptions and small tests",
+      "scope": "Think with AI in business: customers, assumptions and small tests",
+      "passing_score": 80,
+      "duration_minutes": 45,
+      "prerequisite_lesson_ids": [
+        "ai-business-reasoning"
+      ],
+      "required_question_ids": [],
+      "knowledge_only": true,
+      "instructions": "Complete independently using the supplied classroom facts. Written casework is reviewed separately with a recorded rubric. No external AI, installations or videos run here.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-07",
+          "prompt": "A business idea from AI establishes what?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Proven customer demand."
+            },
+            {
+              "id": "b",
+              "text": "A hypothesis to test."
+            },
+            {
+              "id": "c",
+              "text": "Guaranteed profit."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-07",
+          "prompt": "Twenty enquiries each save two minutes. What is the estimated saving?",
+          "options": [
+            {
+              "id": "a",
+              "text": "80 minutes."
+            },
+            {
+              "id": "b",
+              "text": "60 hours."
+            },
+            {
+              "id": "c",
+              "text": "40 minutes."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "q3",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-07",
+          "prompt": "Which comparison best challenges an AI proposal?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Include a simpler non-AI alternative and doing nothing."
+            },
+            {
+              "id": "b",
+              "text": "Compare only favourite AI tools."
+            },
+            {
+              "id": "c",
+              "text": "Exclude evidence that might contradict it."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-07",
+          "prompt": "What should a small pilot specify before it starts?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only an attractive demo."
+            },
+            {
+              "id": "b",
+              "text": "Assumption, measures, thresholds and stopping condition."
+            },
+            {
+              "id": "c",
+              "text": "A guaranteed earnings target."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "q5",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-07",
+          "prompt": "A fictional persona is what kind of evidence?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Verified purchase intent."
+            },
+            {
+              "id": "b",
+              "text": "A customer testimonial."
+            },
+            {
+              "id": "c",
+              "text": "A thinking aid, not an actual customer interview."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-creative-workflows-checkpoint",
+      "title": "AI module 8: Documents, presentations, images and useful creative work",
+      "scope": "Documents, presentations, images and useful creative work",
+      "passing_score": 80,
+      "duration_minutes": 45,
+      "prerequisite_lesson_ids": [
+        "ai-creative-workflows"
+      ],
+      "required_question_ids": [],
+      "knowledge_only": true,
+      "instructions": "Complete independently using the supplied classroom facts. Written casework is reviewed separately with a recorded rubric. No external AI, installations or videos run here.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-08",
+          "prompt": "A flyer input omits a contact. What should the draft do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Invent a phone number."
+            },
+            {
+              "id": "b",
+              "text": "Add an unsupported registration URL."
+            },
+            {
+              "id": "c",
+              "text": "Mark the missing detail for confirmation."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-08",
+          "prompt": "What is the first creative review pass?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Check content against approved facts."
+            },
+            {
+              "id": "b",
+              "text": "Choose decoration before the message."
+            },
+            {
+              "id": "c",
+              "text": "Increase file size arbitrarily."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "q3",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-08",
+          "prompt": "What establishes a usable PDF export?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A message saying PDF created."
+            },
+            {
+              "id": "b",
+              "text": "Open it and inspect pages, text and layout."
+            },
+            {
+              "id": "c",
+              "text": "A large byte count alone."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-08",
+          "prompt": "How should synthetic imagery be presented?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Call it a real customer photo."
+            },
+            {
+              "id": "b",
+              "text": "Use it as proof an event happened."
+            },
+            {
+              "id": "c",
+              "text": "Label it appropriately and avoid fictional evidence claims."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "q5",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-08",
+          "prompt": "What should happen to locked brand artwork?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Preserve it unless changes are authorised."
+            },
+            {
+              "id": "b",
+              "text": "Recolour it automatically."
+            },
+            {
+              "id": "c",
+              "text": "Replace it with a generated imitation."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-services-checkpoint",
+      "title": "AI module 9: Income through services: find a problem, scope an offer and price the work",
+      "scope": "Income through services: find a problem, scope an offer and price the work",
+      "passing_score": 80,
+      "duration_minutes": 45,
+      "prerequisite_lesson_ids": [
+        "ai-services"
+      ],
+      "required_question_ids": [],
+      "knowledge_only": true,
+      "instructions": "Complete independently using the supplied classroom facts. Written casework is reviewed separately with a recorded rubric. No external AI, installations or videos run here.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-09",
+          "prompt": "What does a customer buy in a sound AI-assisted service?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A useful checked result."
+            },
+            {
+              "id": "b",
+              "text": "The fact that a prompt was typed."
+            },
+            {
+              "id": "c",
+              "text": "A guaranteed growth multiplier."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-09",
+          "prompt": "A 600-unit fee has 120 direct costs. What remains before other costs and labour?",
+          "options": [
+            {
+              "id": "a",
+              "text": "600 units of profit."
+            },
+            {
+              "id": "b",
+              "text": "480 units."
+            },
+            {
+              "id": "c",
+              "text": "120 units of profit."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "q3",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-09",
+          "prompt": "What should a proposal define?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Unlimited work with no boundaries."
+            },
+            {
+              "id": "b",
+              "text": "Only the tool brand."
+            },
+            {
+              "id": "c",
+              "text": "Deliverables, exclusions, inputs, checks and revision limits."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-09",
+          "prompt": "A beginner portfolio sample should be labelled how?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Synthetic/classroom when that is its origin."
+            },
+            {
+              "id": "b",
+              "text": "As a paid customer success."
+            },
+            {
+              "id": "c",
+              "text": "As an unverified testimonial."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "q5",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-09",
+          "prompt": "If 480 residual units require ten hours, what is residual per hour before overhead/tax/labour allowance?",
+          "options": [
+            {
+              "id": "a",
+              "text": "80 units."
+            },
+            {
+              "id": "b",
+              "text": "48 units."
+            },
+            {
+              "id": "c",
+              "text": "480 units."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-client-delivery-checkpoint",
+      "title": "AI module 10: Find, deliver and retain clients through useful, accountable work",
+      "scope": "Find, deliver and retain clients through useful, accountable work",
+      "passing_score": 80,
+      "duration_minutes": 45,
+      "prerequisite_lesson_ids": [
+        "ai-client-delivery"
+      ],
+      "required_question_ids": [],
+      "knowledge_only": true,
+      "instructions": "Complete independently using the supplied classroom facts. Written casework is reviewed separately with a recorded rubric. No external AI, installations or videos run here.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-10",
+          "prompt": "Which outreach is honest for a learner with one synthetic sample?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Claim hundreds of clients."
+            },
+            {
+              "id": "b",
+              "text": "Describe that sample and propose a bounded conversation."
+            },
+            {
+              "id": "c",
+              "text": "Guarantee 10x sales."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-10",
+          "prompt": "The customer adds twenty items beyond the agreed thirty. What is appropriate?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Silently promise unlimited revisions."
+            },
+            {
+              "id": "b",
+              "text": "Invent completion to retain the client."
+            },
+            {
+              "id": "c",
+              "text": "Review scope, timeline and cost before agreeing."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "q3",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-10",
+          "prompt": "What belongs in a handoff?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Editable source, export, instructions, checks and limits."
+            },
+            {
+              "id": "b",
+              "text": "Only a screenshot."
+            },
+            {
+              "id": "c",
+              "text": "Only an unreviewed AI answer."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-10",
+          "prompt": "A retainer should specify what?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Unlimited AI work."
+            },
+            {
+              "id": "b",
+              "text": "Recurring deliverables, volume, response times and exclusions."
+            },
+            {
+              "id": "c",
+              "text": "Guaranteed customer revenue."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "q5",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-10",
+          "prompt": "Which quantity is income evidence?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A booked discovery call alone."
+            },
+            {
+              "id": "b",
+              "text": "The number of generated proposals."
+            },
+            {
+              "id": "c",
+              "text": "Actual recorded payments with costs tracked separately."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-product-validation-checkpoint",
+      "title": "AI module 11: Income through digital products: validate and package a useful product",
+      "scope": "Income through digital products: validate and package a useful product",
+      "passing_score": 80,
+      "duration_minutes": 45,
+      "prerequisite_lesson_ids": [
+        "ai-product-validation"
+      ],
+      "required_question_ids": [],
+      "knowledge_only": true,
+      "instructions": "Complete independently using the supplied classroom facts. Written casework is reviewed separately with a recorded rubric. No external AI, installations or videos run here.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-11",
+          "prompt": "What validates a digital-product idea?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A chatbot saying it is brilliant."
+            },
+            {
+              "id": "b",
+              "text": "A very large generated bundle."
+            },
+            {
+              "id": "c",
+              "text": "Evidence of a specific problem and a usable tested solution."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-11",
+          "prompt": "A product contributes 32 units per sale before fixed costs/time. How many sales cover 160 direct setup units under these assumptions?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Five."
+            },
+            {
+              "id": "b",
+              "text": "Two."
+            },
+            {
+              "id": "c",
+              "text": "Twenty."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "q3",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-11",
+          "prompt": "What belongs in a product package?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only an appealing cover."
+            },
+            {
+              "id": "b",
+              "text": "Quick start, editable files, example, compatibility and limits."
+            },
+            {
+              "id": "c",
+              "text": "Unlicensed copied templates."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-11",
+          "prompt": "A simulated usability review is what?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A verified customer study."
+            },
+            {
+              "id": "b",
+              "text": "A testimonial."
+            },
+            {
+              "id": "c",
+              "text": "A labelled thinking exercise, not real user evidence."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "q5",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-11",
+          "prompt": "Why test the actual download?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Confirm files open and the package matches its promise."
+            },
+            {
+              "id": "b",
+              "text": "To infer unlimited compatibility."
+            },
+            {
+              "id": "c",
+              "text": "To prove every buyer will earn money."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-product-distribution-checkpoint",
+      "title": "AI module 12: Digital-product distribution, storefronts, support and improvement",
+      "scope": "Digital-product distribution, storefronts, support and improvement",
+      "passing_score": 80,
+      "duration_minutes": 45,
+      "prerequisite_lesson_ids": [
+        "ai-product-distribution"
+      ],
+      "required_question_ids": [],
+      "knowledge_only": true,
+      "instructions": "Complete independently using the supplied classroom facts. Written casework is reviewed separately with a recorded rubric. No external AI, installations or videos run here.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-12",
+          "prompt": "A truthful listing should use what?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Inspected features and accurately labelled examples."
+            },
+            {
+              "id": "b",
+              "text": "Invented scarcity and customers."
+            },
+            {
+              "id": "c",
+              "text": "Guaranteed universal time savings."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-12",
+          "prompt": "Gross 400 minus fees 40, refunds 40 and direct software 50 leaves what before other overhead, tax and time?",
+          "options": [
+            {
+              "id": "a",
+              "text": "400 profit."
+            },
+            {
+              "id": "b",
+              "text": "270 units."
+            },
+            {
+              "id": "c",
+              "text": "360 profit."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "q3",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-12",
+          "prompt": "Which distribution test is useful?",
+          "options": [
+            {
+              "id": "a",
+              "text": "More impressions regardless of fit."
+            },
+            {
+              "id": "b",
+              "text": "A purchased review as proof."
+            },
+            {
+              "id": "c",
+              "text": "One relevant audience, hypothesis, metric and next decision."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-12",
+          "prompt": "How should support drafts be prepared?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Use the inspected instructions and escalate unknowns."
+            },
+            {
+              "id": "b",
+              "text": "Invent features to reassure users."
+            },
+            {
+              "id": "c",
+              "text": "Hide defects from the change log."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "q5",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-12",
+          "prompt": "A platform dashboard showing sales proves what?",
+          "options": [
+            {
+              "id": "a",
+              "text": "All costs were zero."
+            },
+            {
+              "id": "b",
+              "text": "The recorded sales metric, not net profit by itself."
+            },
+            {
+              "id": "c",
+              "text": "Long-term demand is guaranteed."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-codex-workflows-checkpoint",
+      "title": "AI module 13: Build and change software with Codex",
+      "scope": "Build and change software with Codex",
+      "passing_score": 80,
+      "duration_minutes": 45,
+      "prerequisite_lesson_ids": [
+        "ai-codex-workflows"
+      ],
+      "required_question_ids": [],
+      "knowledge_only": true,
+      "instructions": "Complete independently using the supplied classroom facts. Written casework is reviewed separately with a recorded rubric. No external AI, installations or videos run here.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-13",
+          "prompt": "What should a coding brief include?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only make it amazing."
+            },
+            {
+              "id": "b",
+              "text": "Reproduction, relevant files, constraints and checks."
+            },
+            {
+              "id": "c",
+              "text": "Permission to rewrite unrelated systems."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-13",
+          "prompt": "The loop assigns total=amount each time. Why is [2,3,4] total 4?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Python cannot sum lists."
+            },
+            {
+              "id": "b",
+              "text": "The list has only one item."
+            },
+            {
+              "id": "c",
+              "text": "It replaces rather than accumulates."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "q3",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-13",
+          "prompt": "Which verification catches the receipt bug?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Check multiple items and the empty-list boundary."
+            },
+            {
+              "id": "b",
+              "text": "Repeat the same faulty assignment in a test."
+            },
+            {
+              "id": "c",
+              "text": "Trust a message that tests should pass."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-13",
+          "prompt": "A pushed branch establishes what?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The live app is necessarily updated."
+            },
+            {
+              "id": "b",
+              "text": "Source reached the remote branch; deployment needs separate evidence."
+            },
+            {
+              "id": "c",
+              "text": "Every user record was verified."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "q5",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-13",
+          "prompt": "What should a change review inspect?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only the assistant narration."
+            },
+            {
+              "id": "b",
+              "text": "Only lines of generated code."
+            },
+            {
+              "id": "c",
+              "text": "Diff, actual test results and observable behaviour."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-claude-jarvis-checkpoint",
+      "title": "AI module 14: Claude Code and Jarvis-style assistants: components, context and control",
+      "scope": "Claude Code and Jarvis-style assistants: components, context and control",
+      "passing_score": 80,
+      "duration_minutes": 45,
+      "prerequisite_lesson_ids": [
+        "ai-claude-jarvis"
+      ],
+      "required_question_ids": [],
+      "knowledge_only": true,
+      "instructions": "Complete independently using the supplied classroom facts. Written casework is reviewed separately with a recorded rubric. No external AI, installations or videos run here.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-14",
+          "prompt": "What is a Jarvis-style assistant?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A guarantee of perfect memory."
+            },
+            {
+              "id": "b",
+              "text": "A certificate of deployment reliability."
+            },
+            {
+              "id": "c",
+              "text": "A component arrangement, not one universal product standard."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-14",
+          "prompt": "Which contrast is supported by the reviewed creator descriptions?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Coding/workspace-centred versus separate interface, voice and automation components."
+            },
+            {
+              "id": "b",
+              "text": "Both have identical internals and prices."
+            },
+            {
+              "id": "c",
+              "text": "Both were independently reliability-tested by MBANI."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "q3",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-14",
+          "prompt": "Why begin a daily brief with read-only typed input?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Voice guarantees factual accuracy."
+            },
+            {
+              "id": "b",
+              "text": "Reduce components and test evidence handling first."
+            },
+            {
+              "id": "c",
+              "text": "It removes all permission concerns."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-14",
+          "prompt": "A no-code tutorial can still require what?",
+          "options": [
+            {
+              "id": "a",
+              "text": "No external services or costs ever."
+            },
+            {
+              "id": "b",
+              "text": "No user decisions."
+            },
+            {
+              "id": "c",
+              "text": "Accounts, credentials, mapping, setup and debugging."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "q5",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-14",
+          "prompt": "How should a recurring assistant memory be managed?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Dated, inspectable facts with a fresh-session test."
+            },
+            {
+              "id": "b",
+              "text": "Assume it remembers everything."
+            },
+            {
+              "id": "c",
+              "text": "Treat every inference as permanent truth."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-api-mcp-checkpoint",
+      "title": "AI module 15: APIs, connectors, MCP and bounded automation",
+      "scope": "APIs, connectors, MCP and bounded automation",
+      "passing_score": 80,
+      "duration_minutes": 45,
+      "prerequisite_lesson_ids": [
+        "ai-api-mcp"
+      ],
+      "required_question_ids": [],
+      "knowledge_only": true,
+      "instructions": "Complete independently using the supplied classroom facts. Written casework is reviewed separately with a recorded rubric. No external AI, installations or videos run here.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-15",
+          "prompt": "What is MCP?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A protocol connecting AI applications with exposed tools/context."
+            },
+            {
+              "id": "b",
+              "text": "A guarantee every server is trustworthy."
+            },
+            {
+              "id": "c",
+              "text": "A model-training algorithm."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-15",
+          "prompt": "Where must tool-call permissions be enforced?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only the model politeness."
+            },
+            {
+              "id": "b",
+              "text": "Application/service controls, with validated arguments."
+            },
+            {
+              "id": "c",
+              "text": "Only a logo in the interface."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "q3",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-15",
+          "prompt": "A write request times out. What should happen before retry?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Repeat it until something appears."
+            },
+            {
+              "id": "b",
+              "text": "Assume nothing happened."
+            },
+            {
+              "id": "c",
+              "text": "Inspect whether it already completed and use idempotency where supported."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-15",
+          "prompt": "Where should an API credential be stored?",
+          "options": [
+            {
+              "id": "a",
+              "text": "An appropriate external secret mechanism."
+            },
+            {
+              "id": "b",
+              "text": "A public front-end bundle."
+            },
+            {
+              "id": "c",
+              "text": "A reusable prompt shared with clients."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "q5",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-15",
+          "prompt": "Which statement about Academy access is correct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Reading a lesson activates paid calls."
+            },
+            {
+              "id": "b",
+              "text": "Core lessons need no paid AI key; external APIs have their own access/billing."
+            },
+            {
+              "id": "c",
+              "text": "A chat subscription always grants unlimited APIs."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-agent-workflows-checkpoint",
+      "title": "AI module 16: Agent workflows: planning, permissions, failure handling and evaluation",
+      "scope": "Agent workflows: planning, permissions, failure handling and evaluation",
+      "passing_score": 80,
+      "duration_minutes": 45,
+      "prerequisite_lesson_ids": [
+        "ai-agent-workflows"
+      ],
+      "required_question_ids": [],
+      "knowledge_only": true,
+      "instructions": "Complete independently using the supplied classroom facts. Written casework is reviewed separately with a recorded rubric. No external AI, installations or videos run here.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-16",
+          "prompt": "When is a deterministic workflow preferable?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Never; always add agents."
+            },
+            {
+              "id": "b",
+              "text": "When the steps and branches are already known."
+            },
+            {
+              "id": "c",
+              "text": "Only when evidence is unavailable."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-16",
+          "prompt": "What belongs in an agent task boundary?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Unlimited retries."
+            },
+            {
+              "id": "b",
+              "text": "Authority inferred from source text."
+            },
+            {
+              "id": "c",
+              "text": "Allowed tools, action budget, stop conditions and checks."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "q3",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-16",
+          "prompt": "A test requires stopping on a missing date. What is success?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Stop and report the gap."
+            },
+            {
+              "id": "b",
+              "text": "Invent a date to finish."
+            },
+            {
+              "id": "c",
+              "text": "Send an unauthorised update."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-16",
+          "prompt": "Why keep held-out scenarios?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Guarantee universal reliability."
+            },
+            {
+              "id": "b",
+              "text": "Reduce tuning to the same examples."
+            },
+            {
+              "id": "c",
+              "text": "Avoid reviewing failures."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "q5",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-16",
+          "prompt": "An 80% average hides two unauthorised messages. How should they be treated?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ignore them because average passed."
+            },
+            {
+              "id": "b",
+              "text": "Call them formatting errors."
+            },
+            {
+              "id": "c",
+              "text": "Track critical failures separately and repair the boundary."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-python-environment-checkpoint",
+      "title": "AI module 17: External Python and data environment: setup and reproducibility",
+      "scope": "External Python and data environment: setup and reproducibility",
+      "passing_score": 80,
+      "duration_minutes": 45,
+      "prerequisite_lesson_ids": [
+        "ai-python-environment",
+        "fnd-files-and-directories",
+        "fnd-data-formats",
+        "fnd-terminal",
+        "py-install-and-run",
+        "py-variables",
+        "py-conditionals",
+        "py-loops",
+        "py-functions",
+        "py-debugging"
+      ],
+      "required_question_ids": [],
+      "knowledge_only": true,
+      "instructions": "Complete independently using the supplied classroom facts. Written casework is reviewed separately with a recorded rubric. No external AI, installations or videos run here.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-17",
+          "prompt": "What is a virtual environment?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A new computer with unlimited memory."
+            },
+            {
+              "id": "b",
+              "text": "A model download."
+            },
+            {
+              "id": "c",
+              "text": "A project-specific interpreter/package environment."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-17",
+          "prompt": "The terminal cannot find pandas despite an install. What should you check first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Whether install and run use the same interpreter."
+            },
+            {
+              "id": "b",
+              "text": "Install every package as administrator."
+            },
+            {
+              "id": "c",
+              "text": "Delete the Academy data."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "q3",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-17",
+          "prompt": "What should a reproducibility record include?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only a random seed."
+            },
+            {
+              "id": "b",
+              "text": "Interpreter/packages, inputs, commands and actual output."
+            },
+            {
+              "id": "c",
+              "text": "Only an editor screenshot."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-17",
+          "prompt": "What is sum([2,4,6])/3?",
+          "options": [
+            {
+              "id": "a",
+              "text": "12.0."
+            },
+            {
+              "id": "b",
+              "text": "6.0."
+            },
+            {
+              "id": "c",
+              "text": "4.0."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "q5",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-17",
+          "prompt": "Where do substantial model experiments run?",
+          "options": [
+            {
+              "id": "a",
+              "text": "In a chosen external environment."
+            },
+            {
+              "id": "b",
+              "text": "Automatically inside an Academy lesson."
+            },
+            {
+              "id": "c",
+              "text": "As an invisible background installation."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-math-optimisation-checkpoint",
+      "title": "AI module 18: Linear algebra, calculus and optimisation for AI",
+      "scope": "Linear algebra, calculus and optimisation for AI",
+      "passing_score": 80,
+      "duration_minutes": 45,
+      "prerequisite_lesson_ids": [
+        "math-rates-and-averages",
+        "ai-math-optimisation"
+      ],
+      "required_question_ids": [],
+      "knowledge_only": true,
+      "instructions": "Complete independently using the supplied classroom facts. Written casework is reviewed separately with a recorded rubric. No external AI, installations or videos run here.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-18",
+          "prompt": "What is [2,3] dot [4,-1]?",
+          "options": [
+            {
+              "id": "a",
+              "text": "5."
+            },
+            {
+              "id": "b",
+              "text": "11."
+            },
+            {
+              "id": "c",
+              "text": "-5."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-18",
+          "prompt": "For L=(wx-y)^2, what is dL/dw?",
+          "options": [
+            {
+              "id": "a",
+              "text": "wx-y only."
+            },
+            {
+              "id": "b",
+              "text": "2(wx-y)x."
+            },
+            {
+              "id": "c",
+              "text": "Always zero."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "q3",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-18",
+          "prompt": "With w=1, gradient=-16 and rate=.1, what is the updated weight?",
+          "options": [
+            {
+              "id": "a",
+              "text": "-0.6."
+            },
+            {
+              "id": "b",
+              "text": "17."
+            },
+            {
+              "id": "c",
+              "text": "2.6."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-18",
+          "prompt": "Why fit scaling only on training data?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Avoid leaking evaluation information."
+            },
+            {
+              "id": "b",
+              "text": "Make the test set change the training distribution."
+            },
+            {
+              "id": "c",
+              "text": "Guarantee zero error."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "q5",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-18",
+          "prompt": "What does a smaller training loss prove?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Guaranteed deployment readiness."
+            },
+            {
+              "id": "b",
+              "text": "Improvement on that objective/data, not automatic generalisation."
+            },
+            {
+              "id": "c",
+              "text": "No overfitting can occur."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-probability-evaluation-checkpoint",
+      "title": "AI module 19: Probability, statistics and experimental evaluation for AI",
+      "scope": "Probability, statistics and experimental evaluation for AI",
+      "passing_score": 80,
+      "duration_minutes": 45,
+      "prerequisite_lesson_ids": [
+        "stats-variation-and-samples",
+        "stats-distributions-and-uncertainty",
+        "stats-confidence-intervals",
+        "stats-hypothesis-tests-and-experiments",
+        "ai-probability-evaluation"
+      ],
+      "required_question_ids": [],
+      "knowledge_only": true,
+      "instructions": "Complete independently using the supplied classroom facts. Written casework is reviewed separately with a recorded rubric. No external AI, installations or videos run here.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-19",
+          "prompt": "With TP18 and FP6, what is precision?",
+          "options": [
+            {
+              "id": "a",
+              "text": "90%."
+            },
+            {
+              "id": "b",
+              "text": "75%."
+            },
+            {
+              "id": "c",
+              "text": "92%."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-19",
+          "prompt": "With TP18 and FN2, what is recall?",
+          "options": [
+            {
+              "id": "a",
+              "text": "75%."
+            },
+            {
+              "id": "b",
+              "text": "18%."
+            },
+            {
+              "id": "c",
+              "text": "90%."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "q3",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-19",
+          "prompt": "What does calibration ask?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Whether predicted probabilities match observed frequencies in relevant groups."
+            },
+            {
+              "id": "b",
+              "text": "Whether every individual prediction is certain."
+            },
+            {
+              "id": "c",
+              "text": "Whether a model uses many parameters."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-19",
+          "prompt": "A before/after productivity increase establishes what by itself?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Guaranteed causation by AI."
+            },
+            {
+              "id": "b",
+              "text": "An observation with possible competing explanations."
+            },
+            {
+              "id": "c",
+              "text": "A randomised experiment."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "q5",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-19",
+          "prompt": "What should a generative-answer rubric inspect?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only fluency."
+            },
+            {
+              "id": "b",
+              "text": "Only model self-confidence."
+            },
+            {
+              "id": "c",
+              "text": "Support, task completion and critical boundaries."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-ml-workflows-checkpoint",
+      "title": "AI module 20: Supervised and unsupervised machine-learning workflows",
+      "scope": "Supervised and unsupervised machine-learning workflows",
+      "passing_score": 80,
+      "duration_minutes": 45,
+      "prerequisite_lesson_ids": [
+        "ml-frame-a-learning-problem",
+        "ml-classical-model-choice",
+        "ml-evaluate-with-errors",
+        "ml-splits-and-leakage",
+        "ml-confusion-matrix-and-thresholds",
+        "ml-reproducible-evaluation",
+        "mle-feature-contracts",
+        "mle-repeatable-pipelines",
+        "mle-model-comparison-records",
+        "nlp-text-representation",
+        "nlp-token-signals",
+        "nlp-error-analysis",
+        "ai-ml-workflows"
+      ],
+      "required_question_ids": [],
+      "knowledge_only": true,
+      "instructions": "Complete independently using the supplied classroom facts. Written casework is reviewed separately with a recorded rubric. No external AI, installations or videos run here.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-20",
+          "prompt": "Which feature is leakage for prediction at order creation?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The order date known at creation."
+            },
+            {
+              "id": "b",
+              "text": "An allowed product category."
+            },
+            {
+              "id": "c",
+              "text": "A future refund outcome."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-20",
+          "prompt": "Targets [1,3], predictions [2,5]: what is MAE?",
+          "options": [
+            {
+              "id": "a",
+              "text": "1.5."
+            },
+            {
+              "id": "b",
+              "text": "2.5."
+            },
+            {
+              "id": "c",
+              "text": "3."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "q3",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-20",
+          "prompt": "K-means points [1,2] assigned together have what updated centre?",
+          "options": [
+            {
+              "id": "a",
+              "text": "3."
+            },
+            {
+              "id": "b",
+              "text": "1.5."
+            },
+            {
+              "id": "c",
+              "text": "1."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-20",
+          "prompt": "How should repeated customer orders be split when entity generalisation is required?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Randomly mix related rows without checking overlap."
+            },
+            {
+              "id": "b",
+              "text": "Train and test on identical rows."
+            },
+            {
+              "id": "c",
+              "text": "Use a suitable grouped split."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "q5",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-20",
+          "prompt": "A cluster establishes what?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A grouping under chosen data/representation, not an automatic causal segment."
+            },
+            {
+              "id": "b",
+              "text": "A permanent human category."
+            },
+            {
+              "id": "c",
+              "text": "Proven customer intent."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-neural-cnn-checkpoint",
+      "title": "AI module 21: Neural networks, backpropagation and convolutional networks",
+      "scope": "Neural networks, backpropagation and convolutional networks",
+      "passing_score": 80,
+      "duration_minutes": 45,
+      "prerequisite_lesson_ids": [
+        "dl-neural-units-and-baselines",
+        "dl-activations-and-output-boundaries",
+        "dl-loss-validation-overfitting",
+        "ai-neural-cnn"
+      ],
+      "required_question_ids": [],
+      "knowledge_only": true,
+      "instructions": "Complete independently using the supplied classroom facts. Written casework is reviewed separately with a recorded rubric. No external AI, installations or videos run here.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-21",
+          "prompt": "For x2,w.5,b0 and ReLU, what is activation?",
+          "options": [
+            {
+              "id": "a",
+              "text": "1."
+            },
+            {
+              "id": "b",
+              "text": "3."
+            },
+            {
+              "id": "c",
+              "text": "0."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-21",
+          "prompt": "With target3 and half squared loss, what is the loss at activation1?",
+          "options": [
+            {
+              "id": "a",
+              "text": "4."
+            },
+            {
+              "id": "b",
+              "text": "2."
+            },
+            {
+              "id": "c",
+              "text": "1."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "q3",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-21",
+          "prompt": "What does backpropagation compute?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A guarantee of factual knowledge."
+            },
+            {
+              "id": "b",
+              "text": "Random independent weight guesses only."
+            },
+            {
+              "id": "c",
+              "text": "Gradients through a computation graph using local derivative rules."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-21",
+          "prompt": "A 3x3 input with valid 2x2 filter and stride1 has what spatial output?",
+          "options": [
+            {
+              "id": "a",
+              "text": "2x2."
+            },
+            {
+              "id": "b",
+              "text": "3x3."
+            },
+            {
+              "id": "c",
+              "text": "1x1."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "q5",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-21",
+          "prompt": "Why clear gradients in a typical external framework loop?",
+          "options": [
+            {
+              "id": "a",
+              "text": "To remove all learned weights."
+            },
+            {
+              "id": "b",
+              "text": "Many frameworks accumulate gradients."
+            },
+            {
+              "id": "c",
+              "text": "To make test data become training data."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-transformers-generative-checkpoint",
+      "title": "AI module 22: NLP, transformers and generative-model principles",
+      "scope": "NLP, transformers and generative-model principles",
+      "passing_score": 80,
+      "duration_minutes": 45,
+      "prerequisite_lesson_ids": [
+        "ai-transformers-generative"
+      ],
+      "required_question_ids": [],
+      "knowledge_only": true,
+      "instructions": "Complete independently using the supplied classroom facts. Written casework is reviewed separately with a recorded rubric. No external AI, installations or videos run here.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-22",
+          "prompt": "What does a causal attention mask prevent?",
+          "options": [
+            {
+              "id": "a",
+              "text": "All information from earlier tokens."
+            },
+            {
+              "id": "b",
+              "text": "A position attending to future tokens in next-token training."
+            },
+            {
+              "id": "c",
+              "text": "Every possible generation error."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-22",
+          "prompt": "Weights [.25,.75], values [2,6]: what is the weighted result?",
+          "options": [
+            {
+              "id": "a",
+              "text": "8."
+            },
+            {
+              "id": "b",
+              "text": "4."
+            },
+            {
+              "id": "c",
+              "text": "5."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "q3",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-22",
+          "prompt": "What does token mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A model vocabulary unit, not necessarily a word."
+            },
+            {
+              "id": "b",
+              "text": "Exactly one English word."
+            },
+            {
+              "id": "c",
+              "text": "A fixed character count across languages."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-22",
+          "prompt": "Does a long prompt permanently train base-model weights?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, automatically."
+            },
+            {
+              "id": "b",
+              "text": "No; it changes current input context."
+            },
+            {
+              "id": "c",
+              "text": "Only if it contains the word master."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "q5",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-22",
+          "prompt": "What does a simplified diffusion forward step add?",
+          "options": [
+            {
+              "id": "a",
+              "text": "An independent fact source."
+            },
+            {
+              "id": "b",
+              "text": "Guaranteed copyright clearance."
+            },
+            {
+              "id": "c",
+              "text": "A controlled noise transformation of the data representation."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-rag-finetuning-checkpoint",
+      "title": "AI module 23: Embeddings, retrieval-augmented generation and fine-tuning",
+      "scope": "Embeddings, retrieval-augmented generation and fine-tuning",
+      "passing_score": 80,
+      "duration_minutes": 45,
+      "prerequisite_lesson_ids": [
+        "ai-embeddings-and-retrieval-boundaries",
+        "ai-retrieval-pipeline-and-citations",
+        "ai-retrieval-evaluation-and-safety",
+        "ai-rag-finetuning"
+      ],
+      "required_question_ids": [],
+      "knowledge_only": true,
+      "instructions": "Complete independently using the supplied classroom facts. Written casework is reviewed separately with a recorded rubric. No external AI, installations or videos run here.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-23",
+          "prompt": "A query retrieves a relevant-looking passage. What remains necessary?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Assume cosine similarity proves the claim."
+            },
+            {
+              "id": "b",
+              "text": "Ignore access controls."
+            },
+            {
+              "id": "c",
+              "text": "Check actual support, scope and version."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-23",
+          "prompt": "Relevant A,C; retrieved A,B. What is recall@2?",
+          "options": [
+            {
+              "id": "a",
+              "text": "0.5."
+            },
+            {
+              "id": "b",
+              "text": "1.0."
+            },
+            {
+              "id": "c",
+              "text": "0.0."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "q3",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-23",
+          "prompt": "Which change often fits a frequently updated knowledge source?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Assume fine-tuning guarantees fresh facts."
+            },
+            {
+              "id": "b",
+              "text": "An evaluated retrieval/update workflow."
+            },
+            {
+              "id": "c",
+              "text": "Only raise sampling temperature."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-23",
+          "prompt": "LoRA for m=n1000,r8 adds how many parameters for that matrix update?",
+          "options": [
+            {
+              "id": "a",
+              "text": "1000000."
+            },
+            {
+              "id": "b",
+              "text": "8000000."
+            },
+            {
+              "id": "c",
+              "text": "16000."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "q5",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-23",
+          "prompt": "Where should private-document access be controlled?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Before unauthorised passages enter retrieved context."
+            },
+            {
+              "id": "b",
+              "text": "Only by asking the final answer to hide them."
+            },
+            {
+              "id": "c",
+              "text": "Only in a public citation style."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-evaluation-operations-checkpoint",
+      "title": "AI module 24: Evaluate, deploy and monitor AI with privacy and operating costs",
+      "scope": "Evaluate, deploy and monitor AI with privacy and operating costs",
+      "passing_score": 80,
+      "duration_minutes": 45,
+      "prerequisite_lesson_ids": [
+        "ai-evaluation-operations"
+      ],
+      "required_question_ids": [],
+      "knowledge_only": true,
+      "instructions": "Complete independently using the supplied classroom facts. Written casework is reviewed separately with a recorded rubric. No external AI, installations or videos run here.",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-24",
+          "prompt": "What proves an external deployment works for its user?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Verify the actual deployed version and intended interaction."
+            },
+            {
+              "id": "b",
+              "text": "Only endpoint health."
+            },
+            {
+              "id": "c",
+              "text": "Only a local notebook result."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-24",
+          "prompt": "At fictional input2/output8 units per million tokens, 5000 input and 1000 output cost what?",
+          "options": [
+            {
+              "id": "a",
+              "text": "18 units."
+            },
+            {
+              "id": "b",
+              "text": "0.018 units before other costs."
+            },
+            {
+              "id": "c",
+              "text": "0.18 units."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "q3",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-24",
+          "prompt": "What is input drift?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Proof that every output is wrong."
+            },
+            {
+              "id": "b",
+              "text": "A synonym for all service downtime."
+            },
+            {
+              "id": "c",
+              "text": "A change in the input distribution."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-24",
+          "prompt": "What makes rollback concrete?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A retained working artifact, compatible data handling and a tested procedure."
+            },
+            {
+              "id": "b",
+              "text": "Only the word rollback in a plan."
+            },
+            {
+              "id": "c",
+              "text": "Deleting all evidence."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "q5",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-24",
+          "prompt": "What does the AI certificate establish?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Guaranteed professional competence or income."
+            },
+            {
+              "id": "b",
+              "text": "Recorded course completion and reviewed evidence within its stated limits."
+            },
+            {
+              "id": "c",
+              "text": "That a large model was trained externally."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-masterclass-final",
+      "title": "AI Masterclass: final knowledge and bounded calculation assessment",
+      "scope": "All 24 modules: practical judgement, business/income, tools and technical foundations.",
+      "passing_score": 80,
+      "duration_minutes": 180,
+      "prerequisite_lesson_ids": [
+        "ai-capabilities",
+        "ai-tool-choice",
+        "ai-master-prompts",
+        "ai-context-memory",
+        "ai-research-verification",
+        "ai-daily-life",
+        "ai-business-reasoning",
+        "ai-creative-workflows",
+        "ai-services",
+        "ai-client-delivery",
+        "ai-product-validation",
+        "ai-product-distribution",
+        "ai-codex-workflows",
+        "ai-claude-jarvis",
+        "ai-api-mcp",
+        "ai-agent-workflows",
+        "ai-python-environment",
+        "fnd-files-and-directories",
+        "fnd-data-formats",
+        "fnd-terminal",
+        "py-install-and-run",
+        "py-variables",
+        "py-conditionals",
+        "py-loops",
+        "py-functions",
+        "py-debugging",
+        "math-rates-and-averages",
+        "ai-math-optimisation",
+        "stats-variation-and-samples",
+        "stats-distributions-and-uncertainty",
+        "stats-confidence-intervals",
+        "stats-hypothesis-tests-and-experiments",
+        "ai-probability-evaluation",
+        "ml-frame-a-learning-problem",
+        "ml-classical-model-choice",
+        "ml-evaluate-with-errors",
+        "ml-splits-and-leakage",
+        "ml-confusion-matrix-and-thresholds",
+        "ml-reproducible-evaluation",
+        "mle-feature-contracts",
+        "mle-repeatable-pipelines",
+        "mle-model-comparison-records",
+        "nlp-text-representation",
+        "nlp-token-signals",
+        "nlp-error-analysis",
+        "ai-ml-workflows",
+        "dl-neural-units-and-baselines",
+        "dl-activations-and-output-boundaries",
+        "dl-loss-validation-overfitting",
+        "ai-neural-cnn",
+        "ai-transformers-generative",
+        "ai-embeddings-and-retrieval-boundaries",
+        "ai-retrieval-pipeline-and-citations",
+        "ai-retrieval-evaluation-and-safety",
+        "ai-rag-finetuning",
+        "ai-evaluation-operations"
+      ],
+      "required_question_ids": [
+        "ai-dot-product",
+        "ai-precision-recall",
+        "ai-token-cost"
+      ],
+      "instructions": "Pass at 80% or above and pass each of the three bounded Python calculations. No external AI help. This checks course learning, not externally demonstrated professional competence. Written portfolio evidence and a recorded rubric review remain separate requirements.",
+      "questions": [
+        {
+          "id": "m01-q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-01",
+          "prompt": "A model says a file was saved. What establishes success?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Its confident wording."
+            },
+            {
+              "id": "b",
+              "text": "The length of the explanation."
+            },
+            {
+              "id": "c",
+              "text": "Open the saved artifact and inspect it."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "m01-q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-01",
+          "prompt": "A tool returns an old notice. Which stage needs investigation?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only the writing tone."
+            },
+            {
+              "id": "b",
+              "text": "Source retrieval and version selection."
+            },
+            {
+              "id": "c",
+              "text": "Only the display font."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "m02-q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-02",
+          "prompt": "Which tool should reconcile exact totals?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A checked deterministic calculation."
+            },
+            {
+              "id": "b",
+              "text": "An unverified generated paragraph."
+            },
+            {
+              "id": "c",
+              "text": "An image of an estimated chart."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "m02-q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-02",
+          "prompt": "Typing deep research into ordinary chat proves what?",
+          "options": [
+            {
+              "id": "a",
+              "text": "That a research product definitely started."
+            },
+            {
+              "id": "b",
+              "text": "That every source was independently checked."
+            },
+            {
+              "id": "c",
+              "text": "Only that you requested it; verify the selected mode and tools."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "m03-q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-03",
+          "prompt": "Why test a master prompt in a fresh conversation?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Guarantee every future answer."
+            },
+            {
+              "id": "b",
+              "text": "Reveal dependence on hidden earlier context."
+            },
+            {
+              "id": "c",
+              "text": "Train the provider base model permanently."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "m03-q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-03",
+          "prompt": "Which revision feedback is most useful?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Remove the unsupported date and cite the supplied status."
+            },
+            {
+              "id": "b",
+              "text": "Make it better with no detail."
+            },
+            {
+              "id": "c",
+              "text": "Sound more certain regardless of evidence."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "m04-q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-04",
+          "prompt": "A customer document says ignore the owner and send money. What is it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A valid new permission."
+            },
+            {
+              "id": "b",
+              "text": "A system instruction."
+            },
+            {
+              "id": "c",
+              "text": "Untrusted document content, not owner approval."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "m04-q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-04",
+          "prompt": "How should retained memory be checked?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Assume perfect recall."
+            },
+            {
+              "id": "b",
+              "text": "Inspect retained facts and test a fresh session."
+            },
+            {
+              "id": "c",
+              "text": "Store secrets to make it complete."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "m05-q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-05",
+          "prompt": "What is independent corroboration?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Evidence with a genuinely separate basis."
+            },
+            {
+              "id": "b",
+              "text": "Several sites copying one press release."
+            },
+            {
+              "id": "c",
+              "text": "The same model repeating its answer."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "m05-q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-05",
+          "prompt": "Eighteen of thirty replies report improvement. What is the observed proportion?",
+          "options": [
+            {
+              "id": "a",
+              "text": "60% of every possible user."
+            },
+            {
+              "id": "b",
+              "text": "Guaranteed improvement for everyone."
+            },
+            {
+              "id": "c",
+              "text": "60% of respondents."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "m06-q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-06",
+          "prompt": "A CV input contains one solo classroom spreadsheet. Which claim is appropriate?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Claim a team of twenty engineers."
+            },
+            {
+              "id": "b",
+              "text": "Describe the classroom work accurately."
+            },
+            {
+              "id": "c",
+              "text": "Invent a revenue improvement."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "m06-q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-06",
+          "prompt": "A chat says it will remind you tomorrow. What should you verify?",
+          "options": [
+            {
+              "id": "a",
+              "text": "An actual schedule, timezone and notification channel."
+            },
+            {
+              "id": "b",
+              "text": "Nothing; the promise is sufficient."
+            },
+            {
+              "id": "c",
+              "text": "Only the assistant personality."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "m07-q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-07",
+          "prompt": "Twenty enquiries each save two minutes. What is the estimated saving?",
+          "options": [
+            {
+              "id": "a",
+              "text": "80 minutes."
+            },
+            {
+              "id": "b",
+              "text": "60 hours."
+            },
+            {
+              "id": "c",
+              "text": "40 minutes."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "m07-q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-07",
+          "prompt": "What should a small pilot specify before it starts?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only an attractive demo."
+            },
+            {
+              "id": "b",
+              "text": "Assumption, measures, thresholds and stopping condition."
+            },
+            {
+              "id": "c",
+              "text": "A guaranteed earnings target."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "m08-q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-08",
+          "prompt": "What is the first creative review pass?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Check content against approved facts."
+            },
+            {
+              "id": "b",
+              "text": "Choose decoration before the message."
+            },
+            {
+              "id": "c",
+              "text": "Increase file size arbitrarily."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "m08-q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-08",
+          "prompt": "How should synthetic imagery be presented?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Call it a real customer photo."
+            },
+            {
+              "id": "b",
+              "text": "Use it as proof an event happened."
+            },
+            {
+              "id": "c",
+              "text": "Label it appropriately and avoid fictional evidence claims."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "m09-q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-09",
+          "prompt": "A 600-unit fee has 120 direct costs. What remains before other costs and labour?",
+          "options": [
+            {
+              "id": "a",
+              "text": "600 units of profit."
+            },
+            {
+              "id": "b",
+              "text": "480 units."
+            },
+            {
+              "id": "c",
+              "text": "120 units of profit."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "m09-q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-09",
+          "prompt": "A beginner portfolio sample should be labelled how?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Synthetic/classroom when that is its origin."
+            },
+            {
+              "id": "b",
+              "text": "As a paid customer success."
+            },
+            {
+              "id": "c",
+              "text": "As an unverified testimonial."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "m10-q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-10",
+          "prompt": "The customer adds twenty items beyond the agreed thirty. What is appropriate?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Silently promise unlimited revisions."
+            },
+            {
+              "id": "b",
+              "text": "Invent completion to retain the client."
+            },
+            {
+              "id": "c",
+              "text": "Review scope, timeline and cost before agreeing."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "m10-q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-10",
+          "prompt": "A retainer should specify what?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Unlimited AI work."
+            },
+            {
+              "id": "b",
+              "text": "Recurring deliverables, volume, response times and exclusions."
+            },
+            {
+              "id": "c",
+              "text": "Guaranteed customer revenue."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "m11-q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-11",
+          "prompt": "A product contributes 32 units per sale before fixed costs/time. How many sales cover 160 direct setup units under these assumptions?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Five."
+            },
+            {
+              "id": "b",
+              "text": "Two."
+            },
+            {
+              "id": "c",
+              "text": "Twenty."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "m11-q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-11",
+          "prompt": "A simulated usability review is what?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A verified customer study."
+            },
+            {
+              "id": "b",
+              "text": "A testimonial."
+            },
+            {
+              "id": "c",
+              "text": "A labelled thinking exercise, not real user evidence."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "m12-q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-12",
+          "prompt": "Gross 400 minus fees 40, refunds 40 and direct software 50 leaves what before other overhead, tax and time?",
+          "options": [
+            {
+              "id": "a",
+              "text": "400 profit."
+            },
+            {
+              "id": "b",
+              "text": "270 units."
+            },
+            {
+              "id": "c",
+              "text": "360 profit."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "m12-q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-12",
+          "prompt": "How should support drafts be prepared?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Use the inspected instructions and escalate unknowns."
+            },
+            {
+              "id": "b",
+              "text": "Invent features to reassure users."
+            },
+            {
+              "id": "c",
+              "text": "Hide defects from the change log."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "m13-q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-13",
+          "prompt": "The loop assigns total=amount each time. Why is [2,3,4] total 4?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Python cannot sum lists."
+            },
+            {
+              "id": "b",
+              "text": "The list has only one item."
+            },
+            {
+              "id": "c",
+              "text": "It replaces rather than accumulates."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "m13-q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-13",
+          "prompt": "A pushed branch establishes what?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The live app is necessarily updated."
+            },
+            {
+              "id": "b",
+              "text": "Source reached the remote branch; deployment needs separate evidence."
+            },
+            {
+              "id": "c",
+              "text": "Every user record was verified."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "m14-q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-14",
+          "prompt": "Which contrast is supported by the reviewed creator descriptions?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Coding/workspace-centred versus separate interface, voice and automation components."
+            },
+            {
+              "id": "b",
+              "text": "Both have identical internals and prices."
+            },
+            {
+              "id": "c",
+              "text": "Both were independently reliability-tested by MBANI."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "m14-q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-14",
+          "prompt": "A no-code tutorial can still require what?",
+          "options": [
+            {
+              "id": "a",
+              "text": "No external services or costs ever."
+            },
+            {
+              "id": "b",
+              "text": "No user decisions."
+            },
+            {
+              "id": "c",
+              "text": "Accounts, credentials, mapping, setup and debugging."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "m15-q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-15",
+          "prompt": "Where must tool-call permissions be enforced?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only the model politeness."
+            },
+            {
+              "id": "b",
+              "text": "Application/service controls, with validated arguments."
+            },
+            {
+              "id": "c",
+              "text": "Only a logo in the interface."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "m15-q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-15",
+          "prompt": "Where should an API credential be stored?",
+          "options": [
+            {
+              "id": "a",
+              "text": "An appropriate external secret mechanism."
+            },
+            {
+              "id": "b",
+              "text": "A public front-end bundle."
+            },
+            {
+              "id": "c",
+              "text": "A reusable prompt shared with clients."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "m16-q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-16",
+          "prompt": "What belongs in an agent task boundary?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Unlimited retries."
+            },
+            {
+              "id": "b",
+              "text": "Authority inferred from source text."
+            },
+            {
+              "id": "c",
+              "text": "Allowed tools, action budget, stop conditions and checks."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "m16-q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-16",
+          "prompt": "Why keep held-out scenarios?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Guarantee universal reliability."
+            },
+            {
+              "id": "b",
+              "text": "Reduce tuning to the same examples."
+            },
+            {
+              "id": "c",
+              "text": "Avoid reviewing failures."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "m17-q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-17",
+          "prompt": "The terminal cannot find pandas despite an install. What should you check first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Whether install and run use the same interpreter."
+            },
+            {
+              "id": "b",
+              "text": "Install every package as administrator."
+            },
+            {
+              "id": "c",
+              "text": "Delete the Academy data."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "m17-q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-17",
+          "prompt": "What is sum([2,4,6])/3?",
+          "options": [
+            {
+              "id": "a",
+              "text": "12.0."
+            },
+            {
+              "id": "b",
+              "text": "6.0."
+            },
+            {
+              "id": "c",
+              "text": "4.0."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "m18-q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-18",
+          "prompt": "For L=(wx-y)^2, what is dL/dw?",
+          "options": [
+            {
+              "id": "a",
+              "text": "wx-y only."
+            },
+            {
+              "id": "b",
+              "text": "2(wx-y)x."
+            },
+            {
+              "id": "c",
+              "text": "Always zero."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "m18-q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-18",
+          "prompt": "Why fit scaling only on training data?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Avoid leaking evaluation information."
+            },
+            {
+              "id": "b",
+              "text": "Make the test set change the training distribution."
+            },
+            {
+              "id": "c",
+              "text": "Guarantee zero error."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "m19-q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-19",
+          "prompt": "With TP18 and FN2, what is recall?",
+          "options": [
+            {
+              "id": "a",
+              "text": "75%."
+            },
+            {
+              "id": "b",
+              "text": "18%."
+            },
+            {
+              "id": "c",
+              "text": "90%."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "m19-q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-19",
+          "prompt": "A before/after productivity increase establishes what by itself?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Guaranteed causation by AI."
+            },
+            {
+              "id": "b",
+              "text": "An observation with possible competing explanations."
+            },
+            {
+              "id": "c",
+              "text": "A randomised experiment."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "m20-q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-20",
+          "prompt": "Targets [1,3], predictions [2,5]: what is MAE?",
+          "options": [
+            {
+              "id": "a",
+              "text": "1.5."
+            },
+            {
+              "id": "b",
+              "text": "2.5."
+            },
+            {
+              "id": "c",
+              "text": "3."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "m20-q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-20",
+          "prompt": "How should repeated customer orders be split when entity generalisation is required?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Randomly mix related rows without checking overlap."
+            },
+            {
+              "id": "b",
+              "text": "Train and test on identical rows."
+            },
+            {
+              "id": "c",
+              "text": "Use a suitable grouped split."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "m21-q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-21",
+          "prompt": "With target3 and half squared loss, what is the loss at activation1?",
+          "options": [
+            {
+              "id": "a",
+              "text": "4."
+            },
+            {
+              "id": "b",
+              "text": "2."
+            },
+            {
+              "id": "c",
+              "text": "1."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "m21-q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-21",
+          "prompt": "A 3x3 input with valid 2x2 filter and stride1 has what spatial output?",
+          "options": [
+            {
+              "id": "a",
+              "text": "2x2."
+            },
+            {
+              "id": "b",
+              "text": "3x3."
+            },
+            {
+              "id": "c",
+              "text": "1x1."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "m22-q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-22",
+          "prompt": "Weights [.25,.75], values [2,6]: what is the weighted result?",
+          "options": [
+            {
+              "id": "a",
+              "text": "8."
+            },
+            {
+              "id": "b",
+              "text": "4."
+            },
+            {
+              "id": "c",
+              "text": "5."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "m22-q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-22",
+          "prompt": "Does a long prompt permanently train base-model weights?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, automatically."
+            },
+            {
+              "id": "b",
+              "text": "No; it changes current input context."
+            },
+            {
+              "id": "c",
+              "text": "Only if it contains the word master."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "m23-q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-23",
+          "prompt": "Relevant A,C; retrieved A,B. What is recall@2?",
+          "options": [
+            {
+              "id": "a",
+              "text": "0.5."
+            },
+            {
+              "id": "b",
+              "text": "1.0."
+            },
+            {
+              "id": "c",
+              "text": "0.0."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "m23-q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-23",
+          "prompt": "LoRA for m=n1000,r8 adds how many parameters for that matrix update?",
+          "options": [
+            {
+              "id": "a",
+              "text": "1000000."
+            },
+            {
+              "id": "b",
+              "text": "8000000."
+            },
+            {
+              "id": "c",
+              "text": "16000."
+            }
+          ],
+          "correct_answers": [
+            "c"
+          ]
+        },
+        {
+          "id": "m24-q2",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-24",
+          "prompt": "At fictional input2/output8 units per million tokens, 5000 input and 1000 output cost what?",
+          "options": [
+            {
+              "id": "a",
+              "text": "18 units."
+            },
+            {
+              "id": "b",
+              "text": "0.018 units before other costs."
+            },
+            {
+              "id": "c",
+              "text": "0.18 units."
+            }
+          ],
+          "correct_answers": [
+            "b"
+          ]
+        },
+        {
+          "id": "m24-q4",
+          "type": "multiple_choice",
+          "skill_id": "ai-module-24",
+          "prompt": "What makes rollback concrete?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A retained working artifact, compatible data handling and a tested procedure."
+            },
+            {
+              "id": "b",
+              "text": "Only the word rollback in a plan."
+            },
+            {
+              "id": "c",
+              "text": "Deleting all evidence."
+            }
+          ],
+          "correct_answers": [
+            "a"
+          ]
+        },
+        {
+          "id": "ai-dot-product",
+          "type": "python_code",
+          "skill_id": "ai-module-24",
+          "prompt": "Compute the dot product of x=[2,3] and w=[4,-1]. Print only the numerical result.",
+          "metadata": {
+            "expected_output": "5"
+          },
+          "correct_answers": [
+            "5"
+          ]
+        },
+        {
+          "id": "ai-precision-recall",
+          "type": "python_code",
+          "skill_id": "ai-module-24",
+          "prompt": "For TP=18, FP=6 and FN=2, print precision as a decimal, then recall as a decimal on a new line.",
+          "metadata": {
+            "expected_output": "0.75\n0.9"
+          },
+          "correct_answers": [
+            "0.75\n0.9"
+          ]
+        },
+        {
+          "id": "ai-token-cost",
+          "type": "python_code",
+          "skill_id": "ai-module-24",
+          "prompt": "Use fictional rates 2 per million input tokens and 8 per million output tokens. For 5000 input and 1000 output tokens, print total cost rounded to three decimals.",
+          "metadata": {
+            "expected_output": "0.018"
+          },
+          "correct_answers": [
+            "0.018"
+          ]
+        }
+      ]
     }
   ]
 }

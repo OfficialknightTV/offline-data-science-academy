@@ -1246,6 +1246,543 @@
       ],
       "body_path": "lessons/analytics/analytics-decision-brief.md",
       "sequence": 1010
+    },
+    {
+      "id": "ai-capabilities",
+      "level_id": "ai-masterclass",
+      "unit_id": "ai-module-01-unit",
+      "title": "AI foundations: capabilities, uncertainty and human judgement",
+      "summary": "Explain generation, prediction and tool use.",
+      "estimated_minutes": 45,
+      "objectives": [
+        "Explain generation, prediction and tool use.",
+        "Distinguish a plausible answer from supported evidence.",
+        "Design a bounded task with a checkable result."
+      ],
+      "prerequisites": [],
+      "body_path": "lessons/ai-masterclass/ai-capabilities.md",
+      "sequence": 2001,
+      "source_ids": [
+        "microsoft-genai",
+        "openai-prompts"
+      ]
+    },
+    {
+      "id": "ai-tool-choice",
+      "level_id": "ai-masterclass",
+      "unit_id": "ai-module-02-unit",
+      "title": "Choose an AI tool and mode for the actual task",
+      "summary": "Compare task fit, access, cost, connectivity and privacy.",
+      "estimated_minutes": 45,
+      "objectives": [
+        "Compare task fit, access, cost, connectivity and privacy.",
+        "Choose chat, search, research, code or a deterministic tool.",
+        "Run a small comparison instead of trusting a universal ranking."
+      ],
+      "prerequisites": [
+        "ai-capabilities"
+      ],
+      "body_path": "lessons/ai-masterclass/ai-tool-choice.md",
+      "sequence": 2002,
+      "source_ids": [
+        "openai-start",
+        "claude-code"
+      ]
+    },
+    {
+      "id": "ai-master-prompts",
+      "level_id": "ai-masterclass",
+      "unit_id": "ai-module-03-unit",
+      "title": "Effective conversations and an editable master prompt",
+      "summary": "Build a prompt from goal, context, inputs, constraints, output and checks.",
+      "estimated_minutes": 45,
+      "objectives": [
+        "Build a prompt from goal, context, inputs, constraints, output and checks.",
+        "Interview yourself to create a reusable context profile.",
+        "Test and revise a prompt in a fresh conversation."
+      ],
+      "prerequisites": [
+        "ai-tool-choice"
+      ],
+      "body_path": "lessons/ai-masterclass/ai-master-prompts.md",
+      "sequence": 2003,
+      "source_ids": [
+        "dan-martell",
+        "openai-prompts"
+      ]
+    },
+    {
+      "id": "ai-context-memory",
+      "level_id": "ai-masterclass",
+      "unit_id": "ai-module-04-unit",
+      "title": "Context, files, memory and reusable working instructions",
+      "summary": "Separate instructions, source material and retained memory.",
+      "estimated_minutes": 45,
+      "objectives": [
+        "Separate instructions, source material and retained memory.",
+        "Create a small context pack with provenance and a revision log.",
+        "Test what an assistant actually sees and remembers."
+      ],
+      "prerequisites": [
+        "ai-master-prompts"
+      ],
+      "body_path": "lessons/ai-masterclass/ai-context-memory.md",
+      "sequence": 2004,
+      "source_ids": [
+        "jeff-su",
+        "cole-medin",
+        "claude-memory"
+      ]
+    },
+    {
+      "id": "ai-research-verification",
+      "level_id": "ai-masterclass",
+      "unit_id": "ai-module-05-unit",
+      "title": "Research with AI: sources, uncertainty and verification",
+      "summary": "Turn a question into an evidence plan.",
+      "estimated_minutes": 45,
+      "objectives": [
+        "Turn a question into an evidence plan.",
+        "Check source dates, direct support and competing explanations.",
+        "Build a claim register and an evidence-bounded brief."
+      ],
+      "prerequisites": [
+        "ai-context-memory"
+      ],
+      "body_path": "lessons/ai-masterclass/ai-research-verification.md",
+      "sequence": 2005,
+      "source_ids": [
+        "microsoft-genai",
+        "openai-prompts"
+      ]
+    },
+    {
+      "id": "ai-daily-life",
+      "level_id": "ai-masterclass",
+      "unit_id": "ai-module-06-unit",
+      "title": "AI for learning, career and everyday administration",
+      "summary": "Use tutoring, role-play and administrative drafting with clear boundaries.",
+      "estimated_minutes": 45,
+      "objectives": [
+        "Use tutoring, role-play and administrative drafting with clear boundaries.",
+        "Verify career claims and exact calculations.",
+        "Create a recurring workflow with a useful stopping point."
+      ],
+      "prerequisites": [
+        "ai-master-prompts"
+      ],
+      "body_path": "lessons/ai-masterclass/ai-daily-life.md",
+      "sequence": 2006,
+      "source_ids": [
+        "openai-prompts"
+      ]
+    },
+    {
+      "id": "ai-business-reasoning",
+      "level_id": "ai-masterclass",
+      "unit_id": "ai-module-07-unit",
+      "title": "Think with AI in business: customers, assumptions and small tests",
+      "summary": "Separate a customer problem from an attractive AI idea.",
+      "estimated_minutes": 45,
+      "objectives": [
+        "Separate a customer problem from an attractive AI idea.",
+        "Compare options using evidence, costs and reversible tests.",
+        "Write a decision record with a review trigger."
+      ],
+      "prerequisites": [
+        "ai-research-verification"
+      ],
+      "body_path": "lessons/ai-masterclass/ai-business-reasoning.md",
+      "sequence": 2007,
+      "source_ids": [
+        "dan-martell"
+      ]
+    },
+    {
+      "id": "ai-creative-workflows",
+      "level_id": "ai-masterclass",
+      "unit_id": "ai-module-08-unit",
+      "title": "Documents, presentations, images and useful creative work",
+      "summary": "Turn a communication goal into an inspectable creative brief.",
+      "estimated_minutes": 45,
+      "objectives": [
+        "Turn a communication goal into an inspectable creative brief.",
+        "Review facts, layout and accessibility separately.",
+        "Package an editable deliverable with source and usage notes."
+      ],
+      "prerequisites": [
+        "ai-context-memory"
+      ],
+      "body_path": "lessons/ai-masterclass/ai-creative-workflows.md",
+      "sequence": 2008,
+      "source_ids": [
+        "microsoft-genai"
+      ]
+    },
+    {
+      "id": "ai-services",
+      "level_id": "ai-masterclass",
+      "unit_id": "ai-module-09-unit",
+      "title": "Income through services: find a problem, scope an offer and price the work",
+      "summary": "Build a service offer from a specific customer problem.",
+      "estimated_minutes": 45,
+      "objectives": [
+        "Build a service offer from a specific customer problem.",
+        "Separate revenue, delivery costs, time and profit.",
+        "Write a proposal with acceptance criteria and revision boundaries."
+      ],
+      "prerequisites": [
+        "ai-business-reasoning"
+      ],
+      "body_path": "lessons/ai-masterclass/ai-services.md",
+      "sequence": 2009,
+      "source_ids": [
+        "dan-martell"
+      ]
+    },
+    {
+      "id": "ai-client-delivery",
+      "level_id": "ai-masterclass",
+      "unit_id": "ai-module-10-unit",
+      "title": "Find, deliver and retain clients through useful, accountable work",
+      "summary": "Design ethical outreach and discovery without fabricated social proof.",
+      "estimated_minutes": 45,
+      "objectives": [
+        "Design ethical outreach and discovery without fabricated social proof.",
+        "Run a bounded delivery process with quality control.",
+        "Review retention using customer outcomes and actual costs."
+      ],
+      "prerequisites": [
+        "ai-services"
+      ],
+      "body_path": "lessons/ai-masterclass/ai-client-delivery.md",
+      "sequence": 2010,
+      "source_ids": [
+        "microsoft-genai"
+      ]
+    },
+    {
+      "id": "ai-product-validation",
+      "level_id": "ai-masterclass",
+      "unit_id": "ai-module-11-unit",
+      "title": "Income through digital products: validate and package a useful product",
+      "summary": "Distinguish a reusable product from a custom service.",
+      "estimated_minutes": 45,
+      "objectives": [
+        "Distinguish a reusable product from a custom service.",
+        "Test a product problem without inventing demand.",
+        "Create a product package with examples, limits and usage instructions."
+      ],
+      "prerequisites": [
+        "ai-business-reasoning",
+        "ai-creative-workflows"
+      ],
+      "body_path": "lessons/ai-masterclass/ai-product-validation.md",
+      "sequence": 2011,
+      "source_ids": [
+        "microsoft-genai"
+      ]
+    },
+    {
+      "id": "ai-product-distribution",
+      "level_id": "ai-masterclass",
+      "unit_id": "ai-module-12-unit",
+      "title": "Digital-product distribution, storefronts, support and improvement",
+      "summary": "Write a factual product listing and choose a suitable distribution test.",
+      "estimated_minutes": 45,
+      "objectives": [
+        "Write a factual product listing and choose a suitable distribution test.",
+        "Account for fees, refunds, support and time.",
+        "Improve a product using evidence instead of vanity metrics."
+      ],
+      "prerequisites": [
+        "ai-product-validation"
+      ],
+      "body_path": "lessons/ai-masterclass/ai-product-distribution.md",
+      "sequence": 2012,
+      "source_ids": [
+        "microsoft-genai"
+      ]
+    },
+    {
+      "id": "ai-codex-workflows",
+      "level_id": "ai-masterclass",
+      "unit_id": "ai-module-13-unit",
+      "title": "Build and change software with Codex",
+      "summary": "Give a coding assistant repository context and acceptance criteria.",
+      "estimated_minutes": 45,
+      "objectives": [
+        "Give a coding assistant repository context and acceptance criteria.",
+        "Inspect diffs, tests and observable behaviour.",
+        "Distinguish a local change, a commit and a deployment."
+      ],
+      "prerequisites": [
+        "ai-context-memory"
+      ],
+      "body_path": "lessons/ai-masterclass/ai-codex-workflows.md",
+      "sequence": 2013,
+      "source_ids": [
+        "openai-prompts",
+        "openai-start",
+        "cole-medin"
+      ]
+    },
+    {
+      "id": "ai-claude-jarvis",
+      "level_id": "ai-masterclass",
+      "unit_id": "ai-module-14-unit",
+      "title": "Claude Code and Jarvis-style assistants: components, context and control",
+      "summary": "Compare a coding assistant, a workspace assistant and a voice workflow.",
+      "estimated_minutes": 45,
+      "objectives": [
+        "Compare a coding assistant, a workspace assistant and a voice workflow.",
+        "Explain two contrasting Jarvis architectures without treating demos as reliability proof.",
+        "Design a minimal read-only prototype and permission boundary."
+      ],
+      "prerequisites": [
+        "ai-codex-workflows"
+      ],
+      "body_path": "lessons/ai-masterclass/ai-claude-jarvis.md",
+      "sequence": 2014,
+      "source_ids": [
+        "jeff-su",
+        "zubair",
+        "nate-herk",
+        "claude-code"
+      ]
+    },
+    {
+      "id": "ai-api-mcp",
+      "level_id": "ai-masterclass",
+      "unit_id": "ai-module-15-unit",
+      "title": "APIs, connectors, MCP and bounded automation",
+      "summary": "Explain request/response data, credentials and tool schemas.",
+      "estimated_minutes": 45,
+      "objectives": [
+        "Explain request/response data, credentials and tool schemas.",
+        "Distinguish an API, connector, MCP server and automated workflow.",
+        "Validate inputs and outputs before allowing actions."
+      ],
+      "prerequisites": [
+        "ai-claude-jarvis"
+      ],
+      "body_path": "lessons/ai-masterclass/ai-api-mcp.md",
+      "sequence": 2015,
+      "source_ids": [
+        "mcp",
+        "openai-mcp",
+        "claude-permissions"
+      ]
+    },
+    {
+      "id": "ai-agent-workflows",
+      "level_id": "ai-masterclass",
+      "unit_id": "ai-module-16-unit",
+      "title": "Agent workflows: planning, permissions, failure handling and evaluation",
+      "summary": "Choose a deterministic workflow before adding open-ended agency.",
+      "estimated_minutes": 45,
+      "objectives": [
+        "Choose a deterministic workflow before adding open-ended agency.",
+        "Define action budgets, approval boundaries and recovery steps.",
+        "Evaluate outcomes using a trace and held-out scenarios."
+      ],
+      "prerequisites": [
+        "ai-api-mcp"
+      ],
+      "body_path": "lessons/ai-masterclass/ai-agent-workflows.md",
+      "sequence": 2016,
+      "source_ids": [
+        "claude-permissions",
+        "openai-mcp"
+      ]
+    },
+    {
+      "id": "ai-python-environment",
+      "level_id": "ai-masterclass",
+      "unit_id": "ai-module-17-unit",
+      "title": "External Python and data environment: setup and reproducibility",
+      "summary": "Create a separate environment for external practical work.",
+      "estimated_minutes": 75,
+      "objectives": [
+        "Create a separate environment for external practical work.",
+        "Verify the interpreter, a small script and a local CSV.",
+        "Record versions, inputs and expected outputs."
+      ],
+      "prerequisites": [
+        "ai-capabilities"
+      ],
+      "body_path": "lessons/ai-masterclass/ai-python-environment.md",
+      "sequence": 2017,
+      "source_ids": [
+        "python-env",
+        "pandas"
+      ]
+    },
+    {
+      "id": "ai-math-optimisation",
+      "level_id": "ai-masterclass",
+      "unit_id": "ai-module-18-unit",
+      "title": "Linear algebra, calculus and optimisation for AI",
+      "summary": "Calculate dot products and a small matrix transformation.",
+      "estimated_minutes": 75,
+      "objectives": [
+        "Calculate dot products and a small matrix transformation.",
+        "Use a derivative to perform one gradient step.",
+        "Explain dimensions, learning rate and loss without running training."
+      ],
+      "prerequisites": [
+        "py-debugging",
+        "math-rates-and-averages",
+        "ai-python-environment"
+      ],
+      "body_path": "lessons/ai-masterclass/ai-math-optimisation.md",
+      "sequence": 2018,
+      "source_ids": [
+        "3blue1brown",
+        "fastai"
+      ]
+    },
+    {
+      "id": "ai-probability-evaluation",
+      "level_id": "ai-masterclass",
+      "unit_id": "ai-module-19-unit",
+      "title": "Probability, statistics and experimental evaluation for AI",
+      "summary": "Calculate conditional rates and confusion-matrix metrics.",
+      "estimated_minutes": 75,
+      "objectives": [
+        "Calculate conditional rates and confusion-matrix metrics.",
+        "Distinguish calibration, discrimination and causal evidence.",
+        "Design an evaluation split and a small comparative experiment."
+      ],
+      "prerequisites": [
+        "ai-math-optimisation",
+        "stats-hypothesis-tests-and-experiments"
+      ],
+      "body_path": "lessons/ai-masterclass/ai-probability-evaluation.md",
+      "sequence": 2019,
+      "source_ids": [
+        "statquest",
+        "sklearn"
+      ]
+    },
+    {
+      "id": "ai-ml-workflows",
+      "level_id": "ai-masterclass",
+      "unit_id": "ai-module-20-unit",
+      "title": "Supervised and unsupervised machine-learning workflows",
+      "summary": "Frame targets, features, splits and baselines.",
+      "estimated_minutes": 75,
+      "objectives": [
+        "Frame targets, features, splits and baselines.",
+        "Explain regression, classification and clustering with small examples.",
+        "Build and evaluate an external pipeline without leakage."
+      ],
+      "prerequisites": [
+        "ai-probability-evaluation",
+        "ml-reproducible-evaluation"
+      ],
+      "body_path": "lessons/ai-masterclass/ai-ml-workflows.md",
+      "sequence": 2020,
+      "source_ids": [
+        "sklearn",
+        "statquest",
+        "fastai"
+      ]
+    },
+    {
+      "id": "ai-neural-cnn",
+      "level_id": "ai-masterclass",
+      "unit_id": "ai-module-21-unit",
+      "title": "Neural networks, backpropagation and convolutional networks",
+      "summary": "Trace a forward pass and chain-rule gradient.",
+      "estimated_minutes": 75,
+      "objectives": [
+        "Trace a forward pass and chain-rule gradient.",
+        "Explain training, validation and gradient updates.",
+        "Calculate a tiny convolution and interpret tensor shapes."
+      ],
+      "prerequisites": [
+        "ai-ml-workflows",
+        "dl-loss-validation-overfitting"
+      ],
+      "body_path": "lessons/ai-masterclass/ai-neural-cnn.md",
+      "sequence": 2021,
+      "source_ids": [
+        "3blue1brown",
+        "torch-conv",
+        "torch-install",
+        "fastai"
+      ]
+    },
+    {
+      "id": "ai-transformers-generative",
+      "level_id": "ai-masterclass",
+      "unit_id": "ai-module-22-unit",
+      "title": "NLP, transformers and generative-model principles",
+      "summary": "Trace tokenisation, embeddings and attention.",
+      "estimated_minutes": 75,
+      "objectives": [
+        "Trace tokenisation, embeddings and attention.",
+        "Explain causal masking, next-token training and generation.",
+        "Compare language generation with diffusion and other generative approaches."
+      ],
+      "prerequisites": [
+        "ai-neural-cnn",
+        "nlp-error-analysis"
+      ],
+      "body_path": "lessons/ai-masterclass/ai-transformers-generative.md",
+      "sequence": 2022,
+      "source_ids": [
+        "transformer",
+        "diffusion",
+        "microsoft-genai"
+      ]
+    },
+    {
+      "id": "ai-rag-finetuning",
+      "level_id": "ai-masterclass",
+      "unit_id": "ai-module-23-unit",
+      "title": "Embeddings, retrieval-augmented generation and fine-tuning",
+      "summary": "Design a retrieval pipeline with provenance and access controls.",
+      "estimated_minutes": 75,
+      "objectives": [
+        "Design a retrieval pipeline with provenance and access controls.",
+        "Calculate similarity and retrieval metrics.",
+        "Choose prompting, RAG or fine-tuning based on measured failure."
+      ],
+      "prerequisites": [
+        "ai-transformers-generative",
+        "ai-retrieval-evaluation-and-safety"
+      ],
+      "body_path": "lessons/ai-masterclass/ai-rag-finetuning.md",
+      "sequence": 2023,
+      "source_ids": [
+        "rag",
+        "lora"
+      ]
+    },
+    {
+      "id": "ai-evaluation-operations",
+      "level_id": "ai-masterclass",
+      "unit_id": "ai-module-24-unit",
+      "title": "Evaluate, deploy and monitor AI with privacy and operating costs",
+      "summary": "Define a release gate and a rollback plan.",
+      "estimated_minutes": 75,
+      "objectives": [
+        "Define a release gate and a rollback plan.",
+        "Monitor quality, drift, latency, cost and critical failures.",
+        "Create an evidence-bounded final portfolio review."
+      ],
+      "prerequisites": [
+        "ai-rag-finetuning",
+        "ai-agent-workflows"
+      ],
+      "body_path": "lessons/ai-masterclass/ai-evaluation-operations.md",
+      "sequence": 2024,
+      "source_ids": [
+        "sklearn",
+        "openai-mcp"
+      ]
     }
   ]
 }

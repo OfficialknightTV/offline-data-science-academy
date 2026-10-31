@@ -229,5 +229,21 @@
     "creator": "Alex The Analyst",
     "author_url": "https://www.youtube.com/@AlexTheAnalyst",
     "checked_at": "2026-10-30T19:56:39.977751+00:00"
+  },
+  "analytics-excel": {
+    "status": "metadata_confirmed",
+    "title": "Full Project in Excel | Excel Tutorials for Beginners",
+    "creator": "Alex The Analyst",
+    "author_url": "https://www.youtube.com/@AlexTheAnalyst",
+    "checked_at": "2026-10-31T02:06:57.858928+00:00",
+    "limits": "Metadata review; full playback and chapter coverage not independently reviewed."
+  },
+  "analytics-powerbi": {
+    "status": "metadata_confirmed",
+    "title": "Power BI Tutorial for Beginners",
+    "creator": "Kevin Stratvert",
+    "author_url": "https://www.youtube.com/@KevinStratvert",
+    "checked_at": "2026-10-31T02:06:57.861978+00:00",
+    "limits": "Metadata review; full playback and chapter coverage not independently reviewed."
   }
 }

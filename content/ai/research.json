@@ -1,0 +1,265 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "openai-prompts",
+      "creator": "OpenAI",
+      "url": "https://learn.chatgpt.com/docs/prompting",
+      "review_date": "2026-10-31",
+      "topics": "Official prompting and coding-task workflows.",
+      "accessible_supporting_material": "Official documentation read; no external account behaviour or plan entitlement tested.",
+      "limitations": "Product details change; verify the current interface/account.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "openai-start",
+      "creator": "OpenAI",
+      "url": "https://learn.chatgpt.com/docs/quickstart",
+      "review_date": "2026-10-31",
+      "topics": "Current starting points for ChatGPT/Codex surfaces.",
+      "accessible_supporting_material": "Official quickstart read.",
+      "limitations": "Account access and OS setup must be checked externally.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "openai-mcp",
+      "creator": "OpenAI",
+      "url": "https://developers.openai.com/api/docs/guides/tools-connectors-mcp",
+      "review_date": "2026-10-31",
+      "topics": "Remote MCP configuration, approval and data-sharing concepts.",
+      "accessible_supporting_material": "Official documentation read.",
+      "limitations": "No live paid API call or third-party server was tested for this course.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "claude-code",
+      "creator": "Anthropic",
+      "url": "https://code.claude.com/docs/en/quickstart",
+      "review_date": "2026-10-31",
+      "topics": "Claude Code installation, account and first-project workflow.",
+      "accessible_supporting_material": "Official quickstart read.",
+      "limitations": "Entitlements and platform support vary; check current documentation.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "claude-permissions",
+      "creator": "Anthropic",
+      "url": "https://code.claude.com/docs/en/permissions",
+      "review_date": "2026-10-31",
+      "topics": "Permissions and sandbox boundaries.",
+      "accessible_supporting_material": "Official documentation read.",
+      "limitations": "Example permissions are not a universal safe configuration.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "claude-memory",
+      "creator": "Anthropic",
+      "url": "https://code.claude.com/docs/en/memory",
+      "review_date": "2026-10-31",
+      "topics": "Project instructions and memory behaviour.",
+      "accessible_supporting_material": "Official documentation read.",
+      "limitations": "Memory is not guaranteed perfect recall or a backup.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "mcp",
+      "creator": "MCP project",
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro",
+      "review_date": "2026-10-31",
+      "topics": "Protocol roles and connections to external tools/context.",
+      "accessible_supporting_material": "Official introduction read.",
+      "limitations": "Protocol support does not establish trust or grant account permission.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "dan-martell",
+      "creator": "Dan Martell",
+      "url": "https://www.danmartell.com/master-prompts-system-prompts-and-custom-gpts/",
+      "review_date": "2026-10-31",
+      "topics": "Context interviews, reusable prompts and fresh-conversation tests.",
+      "accessible_supporting_material": "Creator written companion read.",
+      "limitations": "Business-growth, reliability and income claims were not independently established; no paid template imported.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "jeff-su",
+      "creator": "Jeff Su",
+      "url": "https://www.jeffsu.org/claude-cowork-build-your-own-jarvis/",
+      "review_date": "2026-10-31",
+      "topics": "Instruction/memory files, workspaces and recurring personal workflows.",
+      "accessible_supporting_material": "Creator written companion read.",
+      "limitations": "Full video, paid materials, perfect-memory and productivity claims were not independently verified; original MBANI worksheets used.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "zubair",
+      "creator": "Zubair Trabzada | AI Workshop",
+      "url": "https://www.youtube.com/watch?v=2od7tPirPYE",
+      "review_date": "2026-10-31",
+      "topics": "Coding/workspace-centred Jarvis components: voice, notes, research and tools.",
+      "accessible_supporting_material": "Public YouTube title, creator description and chapter metadata retrieved.",
+      "limitations": "Full playback, source code, paid resources, model-superiority and earnings claims not independently verified. Architecture discussion is limited to described components.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "nate-herk",
+      "creator": "Nate Herk | AI Automation",
+      "url": "https://www.youtube.com/watch?v=KUvSzvFeZls",
+      "review_date": "2026-10-31",
+      "topics": "Separate Lovable interface, ElevenLabs voice and n8n workflow components.",
+      "accessible_supporting_material": "Public YouTube title, creator description and chapter metadata retrieved.",
+      "limitations": "Full playback and end-to-end reliability not independently verified. Description includes affiliate/commercial links; no income guarantee is adopted.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "cole-medin",
+      "creator": "Cole Medin",
+      "url": "https://github.com/coleam00/context-engineering-intro",
+      "review_date": "2026-10-31",
+      "topics": "Project requirements, examples, documentation and validation context.",
+      "accessible_supporting_material": "Public original repository README and structure reviewed.",
+      "limitations": "Custom commands are repository-specific; reliability claims are promotional, not a benchmark. No creator template copied.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "microsoft-genai",
+      "creator": "Microsoft",
+      "url": "https://github.com/microsoft/generative-ai-for-beginners",
+      "review_date": "2026-10-31",
+      "topics": "Broad generative-AI teaching and external practical examples.",
+      "accessible_supporting_material": "Original curriculum repository reviewed.",
+      "limitations": "Referenced examples can require external accounts and evolving dependencies; not executed by the Academy.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "python-env",
+      "creator": "Python Software Foundation",
+      "url": "https://docs.python.org/3/tutorial/venv.html",
+      "review_date": "2026-10-31",
+      "topics": "Virtual environments and package isolation.",
+      "accessible_supporting_material": "Official tutorial read.",
+      "limitations": "Commands depend on OS and installed launcher; record actual Python/package versions.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "pandas",
+      "creator": "pandas project",
+      "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/02_read_write.html",
+      "review_date": "2026-10-31",
+      "topics": "Reading/writing data in a separate environment.",
+      "accessible_supporting_material": "Official introductory documentation read.",
+      "limitations": "Academy does not install pandas; external package behaviour depends on version.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "sklearn",
+      "creator": "scikit-learn project",
+      "url": "https://scikit-learn.org/stable/getting_started.html",
+      "review_date": "2026-10-31",
+      "topics": "Estimators, preprocessing, pipelines and evaluation.",
+      "accessible_supporting_material": "Official getting-started material read.",
+      "limitations": "Small classroom arrays demonstrate mechanics, not representative model performance.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "statquest",
+      "creator": "Josh Starmer / StatQuest",
+      "url": "https://statquest.org/video_index.html",
+      "review_date": "2026-10-31",
+      "topics": "Statistics and ML conceptual sequence.",
+      "accessible_supporting_material": "Official creator index reviewed.",
+      "limitations": "Index/linked topics used for research; individual full videos not all reviewed. No AI lesson video player.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "3blue1brown",
+      "creator": "Grant Sanderson / 3Blue1Brown",
+      "url": "https://www.3blue1brown.com/lessons/backpropagation/",
+      "review_date": "2026-10-31",
+      "topics": "Chain-rule intuition and neural-network gradients.",
+      "accessible_supporting_material": "Accessible original written lesson reviewed.",
+      "limitations": "Original MBANI numerical examples used; no transcript or illustration imported.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "fastai",
+      "creator": "Jeremy Howard / fast.ai",
+      "url": "https://course.fast.ai/",
+      "review_date": "2026-10-31",
+      "topics": "External deep-learning curriculum, practical order and further study.",
+      "accessible_supporting_material": "Official course structure reviewed.",
+      "limitations": "Framework/model practice is external and can need substantial compute; no course-completion equivalence claimed.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "torch-conv",
+      "creator": "PyTorch project",
+      "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html",
+      "review_date": "2026-10-31",
+      "topics": "Convolution/cross-correlation, shapes and parameters.",
+      "accessible_supporting_material": "Official reference linked; installation selector reviewed.",
+      "limitations": "Follow current version redirects and hardware requirements. Framework not installed by Academy.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "torch-install",
+      "creator": "PyTorch project",
+      "url": "https://pytorch.org/get-started/locally/",
+      "review_date": "2026-10-31",
+      "topics": "OS, interpreter and compute-platform installation selection.",
+      "accessible_supporting_material": "Official selector and prerequisites reviewed.",
+      "limitations": "Page versions can differ; use the current selector and verify package support. Large downloads stay external.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "transformer",
+      "creator": "Vaswani et al.",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "review_date": "2026-10-31",
+      "topics": "Original Transformer architecture and attention principles.",
+      "accessible_supporting_material": "Original paper abstract and source reference reviewed.",
+      "limitations": "Historical paper results are not present-day universal model rankings; MBANI examples are original small calculations.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "rag",
+      "creator": "Lewis et al.",
+      "url": "https://arxiv.org/abs/2005.11401",
+      "review_date": "2026-10-31",
+      "topics": "Original retrieval-augmented generation formulation.",
+      "accessible_supporting_material": "Original paper abstract and source reference reviewed.",
+      "limitations": "Historical experiments do not guarantee support or correctness in a new corpus.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "lora",
+      "creator": "Hu et al.",
+      "url": "https://arxiv.org/abs/2106.09685",
+      "review_date": "2026-10-31",
+      "topics": "Low-rank parameter adaptation.",
+      "accessible_supporting_material": "Original paper abstract and source reference reviewed.",
+      "limitations": "Parameter arithmetic is not a guarantee of whole-system memory savings, cost or task quality.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "diffusion",
+      "creator": "Ho, Jain and Abbeel",
+      "url": "https://arxiv.org/abs/2006.11239",
+      "review_date": "2026-10-31",
+      "topics": "Denoising diffusion generative principles.",
+      "accessible_supporting_material": "Original paper abstract and source reference reviewed.",
+      "limitations": "No model training, current product comparison or reproduced image benchmark claimed.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "bro-code",
+      "creator": "Bro Code",
+      "url": "https://www.youtube.com/watch?v=ix9cRaBkVe0",
+      "review_date": "2026-10-31",
+      "topics": "Shared Python foundations and external practice.",
+      "accessible_supporting_material": "Existing curated Academy metadata and written-lesson alignment reviewed.",
+      "limitations": "Full playback not newly reviewed. AI path uses written teaching and no player.",
+      "claim_policy": "Educational support, not a qualification or income claim."
+    }
+  ]
+}

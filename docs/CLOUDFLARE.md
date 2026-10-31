@@ -96,3 +96,27 @@ sync with the same learner snapshot. YouTube supplies the streaming media; the
 Worker does not download or store video files and needs no YouTube API key.
 The sync health response reports catalogue and saved-note counts for deployment
 verification. See `VIDEO_SUPPORT.md` for offline behavior and source maintenance.
+
+## Staged Analytics and AI upgrade (31 October 2026)
+
+Analytics has an independently validated source candidate at commit `85b92f1`
+(119 tests). The complete AI candidate has a separate isolated validation fixture;
+its normal path status remains planned until the Analytics cloud release is verified.
+The ignored `.academy-sync/upgrade-paused` marker prevents automatic and manual
+snapshot exchange, including explicit local/cloud choices, during this upgrade.
+Remove it only after comparing both versions and learner records.
+
+Cloud publishing is currently blocked by the deployment connection. An authenticated
+read still reaches the preceding cloud curriculum. No claim is made that the new
+paths have been deployed. Existing Access policies and creator verification stay in
+place. Restore the existing Cloudflare connection rather than creating a temporary
+account or changing access to bypass this release hold.
+
+The previously verified upload route uses Python modules through the authenticated
+Workers API. The legacy configuration's PythonModule rule was rejected by stock
+Wrangler 4.156.0 during a CLI check; that CLI was also unauthenticated. The npm deploy
+sequence above is therefore not a verified current deployment route. Current
+Cloudflare Python documentation describes pywrangler; migrating the existing working
+runtime/toolchain has not been attempted as part of this curriculum change. Preserve
+the existing module metadata and bindings when using the restored deployment route.
+Reference: https://developers.cloudflare.com/workers/languages/python/
