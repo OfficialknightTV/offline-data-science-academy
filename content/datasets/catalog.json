@@ -6,7 +6,7 @@
       "category": "sales",
       "path": "datasets/sales/starter_sales.csv",
       "readme_path": "datasets/sales/README.md",
-      "license": "Academy-generated educational data",
+      "license": "CC0 1.0 Universal dedication for the original synthetic CSV data only. Excludes MBANI artwork, certificate design, application code, lesson prose and third-party resources.",
       "source": "Synthetic local dataset",
       "description": "Six synthetic retail orders for beginner CSV and revenue analysis.",
       "schema": [
@@ -60,7 +60,7 @@
       "category": "education",
       "path": "datasets/education/starter_student_performance.csv",
       "readme_path": "datasets/education/README.md",
-      "license": "Academy-generated educational data",
+      "license": "CC0 1.0 Universal dedication for the original synthetic CSV data only. Excludes MBANI artwork, certificate design, application code, lesson prose and third-party resources.",
       "source": "Synthetic local dataset",
       "description": "Eight synthetic student records for beginner grouping and evidence-bound education analysis; it contains no real learners.",
       "schema": [
@@ -104,7 +104,7 @@
       "category": "media",
       "path": "datasets/media/starter_movie_catalog.csv",
       "readme_path": "datasets/media/README.md",
-      "license": "Academy-generated educational data",
+      "license": "CC0 1.0 Universal dedication for the original synthetic CSV data only. Excludes MBANI artwork, certificate design, application code, lesson prose and third-party resources.",
       "source": "Synthetic local dataset",
       "description": "Eight synthetic movie-catalog rows for beginner category summaries and careful interpretation.",
       "schema": [
@@ -148,7 +148,7 @@
       "category": "customer analytics",
       "path": "datasets/business/starter_customer_churn.csv",
       "readme_path": "datasets/business/README.md",
-      "license": "Academy-generated educational data",
+      "license": "CC0 1.0 Universal dedication for the original synthetic CSV data only. Excludes MBANI artwork, certificate design, application code, lesson prose and third-party resources.",
       "source": "Synthetic local dataset",
       "description": "Synthetic customer-account rows for local churn-risk exploration; not real customer data.",
       "schema": [
@@ -191,7 +191,7 @@
       "category": "customer analytics",
       "path": "datasets/business/starter_customer_segments.csv",
       "readme_path": "datasets/business/README.md",
-      "license": "Academy-generated educational data",
+      "license": "CC0 1.0 Universal dedication for the original synthetic CSV data only. Excludes MBANI artwork, certificate design, application code, lesson prose and third-party resources.",
       "source": "Synthetic local dataset",
       "description": "Synthetic customer behavior rows for careful local segmentation practice.",
       "schema": [
@@ -234,7 +234,7 @@
       "category": "risk",
       "path": "datasets/business/starter_fraud_review.csv",
       "readme_path": "datasets/business/README.md",
-      "license": "Academy-generated educational data",
+      "license": "CC0 1.0 Universal dedication for the original synthetic CSV data only. Excludes MBANI artwork, certificate design, application code, lesson prose and third-party resources.",
       "source": "Synthetic local dataset",
       "description": "Synthetic transaction-review rows for risk triage reasoning; not a production fraud model dataset.",
       "schema": [
@@ -277,7 +277,7 @@
       "category": "marketing",
       "path": "datasets/business/starter_marketing_campaigns.csv",
       "readme_path": "datasets/business/README.md",
-      "license": "Academy-generated educational data",
+      "license": "CC0 1.0 Universal dedication for the original synthetic CSV data only. Excludes MBANI artwork, certificate design, application code, lesson prose and third-party resources.",
       "source": "Synthetic local dataset",
       "description": "Synthetic campaign metrics for local channel comparison and uncertainty discussion.",
       "schema": [
@@ -320,7 +320,7 @@
       "category": "forecasting",
       "path": "datasets/business/starter_sales_forecast.csv",
       "readme_path": "datasets/business/README.md",
-      "license": "Academy-generated educational data",
+      "license": "CC0 1.0 Universal dedication for the original synthetic CSV data only. Excludes MBANI artwork, certificate design, application code, lesson prose and third-party resources.",
       "source": "Synthetic local dataset",
       "description": "Synthetic monthly sales history for transparent baseline forecasting practice.",
       "schema": [
@@ -358,7 +358,7 @@
       "category": "risk",
       "path": "datasets/business/starter_credit_risk.csv",
       "readme_path": "datasets/business/README.md",
-      "license": "Academy-generated educational data",
+      "license": "CC0 1.0 Universal dedication for the original synthetic CSV data only. Excludes MBANI artwork, certificate design, application code, lesson prose and third-party resources.",
       "source": "Synthetic local dataset",
       "description": "Synthetic application rows for responsible credit-risk analysis; never use as a real lending rule.",
       "schema": [

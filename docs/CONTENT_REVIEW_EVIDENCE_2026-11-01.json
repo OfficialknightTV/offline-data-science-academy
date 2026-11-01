@@ -1,0 +1,2627 @@
+{
+  "date": "2026-11-01",
+  "review_type": "read-only whole-corpus content and assessment review",
+  "source_commit": "df612e277a150df877039bcc6ed9a64b02a52b0b",
+  "content_release": "applied-cases-1.2.0",
+  "curriculum_hash": "b5f4b666d7da4bc8a7a96b6ee7b0ef283b7d97097500e49e9a977d91cded7a28",
+  "counts": {
+    "content_files": 318,
+    "unique_lessons": 93,
+    "lesson_words": 57202,
+    "course_modules": 51,
+    "practice": 203,
+    "practice_types": {
+      "multiple_choice": 111,
+      "python_code": 41,
+      "fill_blank": 40,
+      "sql": 10,
+      "true_false": 1
+    },
+    "assessments": 66,
+    "assessment_questions": 323,
+    "assessment_question_types": {
+      "python_code": 46,
+      "multiple_choice": 272,
+      "fill_blank": 1,
+      "true_false": 1,
+      "sql_query": 3
+    },
+    "projects": 16,
+    "capstones": 4,
+    "datasets": 25,
+    "learner_video_sources": 35,
+    "video_lesson_assignments": 69
+  },
+  "paths": [
+    {
+      "id": "data-science",
+      "modules": 19,
+      "unique_lessons": 59
+    },
+    {
+      "id": "data-analytics",
+      "modules": 8,
+      "unique_lessons": 36
+    },
+    {
+      "id": "ai-masterclass",
+      "modules": 24,
+      "unique_lessons": 56
+    }
+  ],
+  "final_assessment_reuse": [
+    {
+      "id": "analytics-final",
+      "questions": 16,
+      "exact_repeats_from_other_assessments": 16,
+      "multiple_choice": 16,
+      "correct_by_longest_option": 15
+    },
+    {
+      "id": "data-science-final",
+      "questions": 19,
+      "exact_repeats_from_other_assessments": 19,
+      "multiple_choice": 3,
+      "correct_by_longest_option": 1
+    },
+    {
+      "id": "ai-masterclass-final",
+      "questions": 51,
+      "exact_repeats_from_other_assessments": 48,
+      "multiple_choice": 48,
+      "correct_by_longest_option": 35
+    }
+  ],
+  "reference_exercise_execution": {
+    "executed": 51,
+    "passed": 51,
+    "failures": []
+  },
+  "python_assessment_literal_output_probe": {
+    "tested": 46,
+    "accepted": 46,
+    "rows": [
+      {
+        "assessment": "professional-practice-checkpoint",
+        "question": "pro-checkpoint-evidence",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "mlops-foundations-checkpoint",
+        "question": "mlops-checkpoint-release",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "data-engineering-foundations-checkpoint",
+        "question": "eng-checkpoint-manifest",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "ai-modern-ml-retrieval-checkpoint",
+        "question": "ai-checkpoint-coverage",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "deep-learning-foundations-checkpoint",
+        "question": "dl-checkpoint-mae",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "nlp-foundations-checkpoint",
+        "question": "nlp-checkpoint-route",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "ml-engineering-checkpoint",
+        "question": "mle-checkpoint-application",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "foundations-tool-checkpoint",
+        "question": "python-independent-total",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "advanced-statistical-reasoning-checkpoint",
+        "question": "interval-practical",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "advanced-statistical-reasoning-checkpoint",
+        "question": "rate-comparison-practical",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "ml-evaluation-practical-checkpoint",
+        "question": "ml-checkpoint-metrics",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "portfolio-career-evidence-checkpoint",
+        "question": "portfolio-checkpoint-evidence",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "time-series-baseline-checkpoint",
+        "question": "ts-checkpoint-mae",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "ds-python-checkpoint",
+        "question": "application",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "ds-mathematics-checkpoint",
+        "question": "application",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "ds-statistics-checkpoint",
+        "question": "application",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "ds-analysis-checkpoint",
+        "question": "application",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "ds-classical-machine-learning-checkpoint",
+        "question": "application",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "ds-machine-learning-evaluation-checkpoint",
+        "question": "application",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "ds-ml-engineering-checkpoint",
+        "question": "application",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "ds-time-series-checkpoint",
+        "question": "application",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "ds-nlp-checkpoint",
+        "question": "application",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "ds-deep-learning-checkpoint",
+        "question": "application",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "ds-ai-modern-ml-checkpoint",
+        "question": "application",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "ds-engineering-checkpoint",
+        "question": "application",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "ds-mlops-checkpoint",
+        "question": "application",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "ds-professional-checkpoint",
+        "question": "application",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "ds-portfolio-checkpoint",
+        "question": "application",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "data-science-final",
+        "question": "ds-final-2",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "data-science-final",
+        "question": "ds-final-3",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "data-science-final",
+        "question": "ds-final-4",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "data-science-final",
+        "question": "ds-final-5",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "data-science-final",
+        "question": "ds-final-9",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "data-science-final",
+        "question": "ds-final-10",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "data-science-final",
+        "question": "ds-final-11",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "data-science-final",
+        "question": "ds-final-12",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "data-science-final",
+        "question": "ds-final-13",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "data-science-final",
+        "question": "ds-final-14",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "data-science-final",
+        "question": "ds-final-15",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "data-science-final",
+        "question": "ds-final-16",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "data-science-final",
+        "question": "ds-final-17",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "data-science-final",
+        "question": "ds-final-18",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "data-science-final",
+        "question": "ds-final-19",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "ai-masterclass-final",
+        "question": "ai-dot-product",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "ai-masterclass-final",
+        "question": "ai-precision-recall",
+        "literal_output_accepted": true
+      },
+      {
+        "assessment": "ai-masterclass-final",
+        "question": "ai-token-cost",
+        "literal_output_accepted": true
+      }
+    ]
+  },
+  "learner_video_metadata": [
+    {
+      "id": "bro-python",
+      "status": "metadata-accessible",
+      "title": "Python Full Course for free 🐍",
+      "creator": "Bro Code",
+      "title_match": true,
+      "creator_match": true
+    },
+    {
+      "id": "bro-sql",
+      "status": "metadata-accessible",
+      "title": "SQL Full Course for free 🐬",
+      "creator": "Bro Code",
+      "title_match": true,
+      "creator_match": true
+    },
+    {
+      "id": "bro-numpy",
+      "status": "metadata-accessible",
+      "title": "Learn NumPy in 1 hour! 🔢",
+      "creator": "Bro Code",
+      "title_match": true,
+      "creator_match": true
+    },
+    {
+      "id": "bro-pandas",
+      "status": "metadata-accessible",
+      "title": "Learn Pandas in 1 hour! 🐼",
+      "creator": "Bro Code",
+      "title_match": true,
+      "creator_match": true
+    },
+    {
+      "id": "bro-matplotlib",
+      "status": "metadata-accessible",
+      "title": "Learn Matplotlib in 1 hour! 📊",
+      "creator": "Bro Code",
+      "title_match": true,
+      "creator_match": true
+    },
+    {
+      "id": "powershell-paths",
+      "status": "metadata-accessible",
+      "title": "Navigating Folders (Directories) with PowerShell",
+      "creator": "Carl Hill IT",
+      "title_match": true,
+      "creator_match": true
+    },
+    {
+      "id": "vscode-python",
+      "status": "metadata-accessible",
+      "title": "Getting Started with Python in VS Code (Official Video)",
+      "creator": "Visual Studio Code",
+      "title_match": true,
+      "creator_match": true
+    },
+    {
+      "id": "git-basics",
+      "status": "metadata-accessible",
+      "title": "Git and GitHub for Beginners - Crash Course",
+      "creator": "freeCodeCamp.org",
+      "title_match": true,
+      "creator_match": true
+    },
+    {
+      "id": "sql-cte",
+      "status": "metadata-accessible",
+      "title": "Advanced SQL Tutorial | CTE (Common Table Expression)",
+      "creator": "Alex The Analyst",
+      "title_match": true,
+      "creator_match": true
+    },
+    {
+      "id": "sqlite-window",
+      "status": "metadata-accessible",
+      "title": "SQL window functions in SQLite and Colab",
+      "creator": "Gleb Mikhaylov",
+      "title_match": true,
+      "creator_match": true
+    },
+    {
+      "id": "stats-mean",
+      "status": "metadata-accessible",
+      "title": "Calculating the Mean, Variance and Standard Deviation, Clearly Explained!!!",
+      "creator": "StatQuest with Josh Starmer",
+      "title_match": true,
+      "creator_match": true
+    },
+    {
+      "id": "stats-population",
+      "status": "metadata-accessible",
+      "title": "Population and Estimated Parameters, Clearly Explained!!!",
+      "creator": "StatQuest with Josh Starmer",
+      "title_match": true,
+      "creator_match": true
+    },
+    {
+      "id": "stats-distributions",
+      "status": "metadata-accessible",
+      "title": "The Main Ideas behind Probability Distributions",
+      "creator": "StatQuest with Josh Starmer",
+      "title_match": true,
+      "creator_match": true
+    },
+    {
+      "id": "stats-interval",
+      "status": "metadata-accessible",
+      "title": "Confidence Intervals, Clearly Explained!!!",
+      "creator": "StatQuest with Josh Starmer",
+      "title_match": true,
+      "creator_match": true
+    },
+    {
+      "id": "stats-pvalues",
+      "status": "metadata-accessible",
+      "title": "p-values: What they are and how to interpret them",
+      "creator": "StatQuest with Josh Starmer",
+      "title_match": true,
+      "creator_match": true
+    },
+    {
+      "id": "ml-intro",
+      "status": "metadata-accessible",
+      "title": "A Gentle Introduction to Machine Learning",
+      "creator": "StatQuest with Josh Starmer",
+      "title_match": true,
+      "creator_match": true
+    },
+    {
+      "id": "ml-validation",
+      "status": "metadata-accessible",
+      "title": "Machine Learning Fundamentals: Cross Validation",
+      "creator": "StatQuest with Josh Starmer",
+      "title_match": true,
+      "creator_match": true
+    },
+    {
+      "id": "ml-confusion",
+      "status": "metadata-accessible",
+      "title": "Machine Learning Fundamentals: The Confusion Matrix",
+      "creator": "StatQuest with Josh Starmer",
+      "title_match": true,
+      "creator_match": true
+    },
+    {
+      "id": "ml-bias",
+      "status": "metadata-accessible",
+      "title": "Machine Learning Fundamentals: Bias and Variance",
+      "creator": "StatQuest with Josh Starmer",
+      "title_match": true,
+      "creator_match": true
+    },
+    {
+      "id": "nlp-bayes",
+      "status": "metadata-accessible",
+      "title": "Naive Bayes, Clearly Explained!!!",
+      "creator": "StatQuest with Josh Starmer",
+      "title_match": true,
+      "creator_match": true
+    },
+    {
+      "id": "dl-neurons",
+      "status": "metadata-accessible",
+      "title": "The Essential Main Ideas of Neural Networks",
+      "creator": "StatQuest with Josh Starmer",
+      "title_match": true,
+      "creator_match": true
+    },
+    {
+      "id": "dl-relu",
+      "status": "metadata-accessible",
+      "title": "Neural Networks Pt. 3: ReLU In Action!!!",
+      "creator": "StatQuest with Josh Starmer",
+      "title_match": true,
+      "creator_match": true
+    },
+    {
+      "id": "word-embeddings",
+      "status": "metadata-accessible",
+      "title": "Word Embedding and Word2Vec, Clearly Explained!!!",
+      "creator": "StatQuest with Josh Starmer",
+      "title_match": true,
+      "creator_match": true
+    },
+    {
+      "id": "time-series",
+      "status": "metadata-accessible",
+      "title": "Time Series Forecasting with Machine Learning",
+      "creator": "CodeEmporium",
+      "title_match": true,
+      "creator_match": true
+    },
+    {
+      "id": "naive-forecast",
+      "status": "metadata-accessible",
+      "title": "Naïve forecasting method: Full Tutorial with solved problems",
+      "creator": "AlJazari",
+      "title_match": true,
+      "creator_match": true
+    },
+    {
+      "id": "rag-intro",
+      "status": "metadata-accessible",
+      "title": "What is Retrieval-Augmented Generation (RAG)?",
+      "creator": "IBM Technology",
+      "title_match": true,
+      "creator_match": true
+    },
+    {
+      "id": "data-integration",
+      "status": "metadata-accessible",
+      "title": "What is Data Integration? Unlocking AI with ETL, Streaming & Observability",
+      "creator": "IBM Technology",
+      "title_match": true,
+      "creator_match": true
+    },
+    {
+      "id": "etl-elt",
+      "status": "metadata-accessible",
+      "title": "ETL vs ELT: Powering Data Pipelines for AI & Analytics",
+      "creator": "IBM Technology",
+      "title_match": true,
+      "creator_match": true
+    },
+    {
+      "id": "mlops-intro",
+      "status": "metadata-accessible",
+      "title": "What is MLOps?",
+      "creator": "IBM Technology",
+      "title_match": true,
+      "creator_match": true
+    },
+    {
+      "id": "responsible-ai",
+      "status": "metadata-accessible",
+      "title": "Introduction to Responsible AI",
+      "creator": "Google Cloud",
+      "title_match": true,
+      "creator_match": true
+    },
+    {
+      "id": "data-questions",
+      "status": "metadata-accessible",
+      "title": "The Difference Between Data Science & Data Analytics | Google Data Analytics Certificate",
+      "creator": "Grow with Google",
+      "title_match": true,
+      "creator_match": true
+    },
+    {
+      "id": "portfolio-site",
+      "status": "metadata-accessible",
+      "title": "How to Create a Portfolio Website for FREE",
+      "creator": "Alex The Analyst",
+      "title_match": true,
+      "creator_match": true
+    },
+    {
+      "id": "portfolio-project",
+      "status": "metadata-accessible",
+      "title": "Data Analyst Portfolio Project | SQL Data Exploration | Project 1/4",
+      "creator": "Alex The Analyst",
+      "title_match": true,
+      "creator_match": true
+    },
+    {
+      "id": "analytics-excel",
+      "status": "metadata-accessible",
+      "title": "Full Project in Excel | Excel Tutorials for Beginners",
+      "creator": "Alex The Analyst",
+      "title_match": true,
+      "creator_match": true
+    },
+    {
+      "id": "analytics-powerbi",
+      "status": "metadata-accessible",
+      "title": "Power BI Tutorial for Beginners",
+      "creator": "Kevin Stratvert",
+      "title_match": true,
+      "creator_match": true
+    }
+  ],
+  "external_reference_reachability": [
+    {
+      "url": "https://arxiv.org/abs/1706.03762",
+      "status": 200,
+      "final_url": "https://arxiv.org/abs/1706.03762",
+      "title": "[1706.03762] Attention Is All You Need",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://arxiv.org/abs/2005.11401",
+      "status": 200,
+      "final_url": "https://arxiv.org/abs/2005.11401",
+      "title": "[2005.11401] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://arxiv.org/abs/2006.11239",
+      "status": 200,
+      "final_url": "https://arxiv.org/abs/2006.11239",
+      "title": "[2006.11239] Denoising Diffusion Probabilistic Models",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://arxiv.org/abs/2106.09685",
+      "status": 200,
+      "final_url": "https://arxiv.org/abs/2106.09685",
+      "title": "[2106.09685] LoRA: Low-Rank Adaptation of Large Language Models",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://code.claude.com/docs/en/memory",
+      "status": 200,
+      "final_url": "https://code.claude.com/docs/en/memory",
+      "title": "How Claude remembers your project - Claude Code Docs",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://code.claude.com/docs/en/permissions",
+      "status": 200,
+      "final_url": "https://code.claude.com/docs/en/permissions",
+      "title": "Configure permissions - Claude Code Docs",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://code.claude.com/docs/en/quickstart",
+      "status": 200,
+      "final_url": "https://code.claude.com/docs/en/quickstart",
+      "title": "Quickstart - Claude Code Docs",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://course.fast.ai/",
+      "status": 200,
+      "final_url": "https://course.fast.ai/",
+      "title": "Practical Deep Learning for Coders - Practical Deep Learning",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "status": 200,
+      "final_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "title": "Deed - CC0 1.0 Universal - Creative Commons",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/tools-connectors-mcp",
+      "status": 200,
+      "final_url": "https://developers.openai.com/api/docs/guides/tools-connectors-mcp",
+      "title": " MCP servers | OpenAI API ",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://docs.python.org/3/library/sqlite3.html",
+      "status": 200,
+      "final_url": "https://docs.python.org/3/library/sqlite3.html",
+      "title": "sqlite3 — DB-API 2.0 interface for SQLite databases &#8212; Python 3.15.2 documentation",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://docs.python.org/3/tutorial/venv.html",
+      "status": 200,
+      "final_url": "https://docs.python.org/3/tutorial/venv.html",
+      "title": "12. Virtual Environments and Packages &#8212; Python 3.15.2 documentation",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html",
+      "status": 200,
+      "final_url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html",
+      "title": "Redirecting&hellip;",
+      "redirect_stub": true
+    },
+    {
+      "url": "https://github.com/coleam00/context-engineering-intro",
+      "status": 200,
+      "final_url": "https://github.com/coleam00/context-engineering-intro",
+      "title": "GitHub - coleam00/context-engineering-intro: Context engineering is the new vibe coding - it&#39;s the way to actually make AI coding assistants work.",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://github.com/microsoft/generative-ai-for-beginners",
+      "status": 200,
+      "final_url": "https://github.com/microsoft/generative-ai-for-beginners",
+      "title": "GitHub - microsoft/generative-ai-for-beginners: 21 Lessons, Get Started Building with Generative AI · GitHub",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://help.libreoffice.org/latest/en-US/text/scalc/01/04060109.html",
+      "status": 200,
+      "final_url": "https://help.libreoffice.org/latest/en-US/text/scalc/01/04060109.html",
+      "title": "Spreadsheet Functions",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://help.libreoffice.org/latest/en-US/text/scalc/01/04060181.html",
+      "status": 200,
+      "final_url": "https://help.libreoffice.org/latest/en-US/text/scalc/01/04060181.html",
+      "title": "Statistical Functions Part One",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://help.libreoffice.org/latest/en-US/text/scalc/guide/csv_formula.html",
+      "status": 200,
+      "final_url": "https://help.libreoffice.org/latest/en-US/text/scalc/guide/csv_formula.html",
+      "title": "Importing and Exporting Text Files",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://help.libreoffice.org/latest/en-US/text/shared/00/00000208.html",
+      "status": 200,
+      "final_url": "https://help.libreoffice.org/latest/en-US/text/shared/00/00000208.html",
+      "title": "Text Import",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://help.libreoffice.org/latest/en-US/text/shared/optionen/01060900.html",
+      "status": 200,
+      "final_url": "https://help.libreoffice.org/latest/en-US/text/shared/optionen/01060900.html",
+      "title": "Formula",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://learn.chatgpt.com/docs/prompting",
+      "status": 200,
+      "final_url": "https://learn.chatgpt.com/docs/prompting",
+      "title": " Prompting | ChatGPT Learn ",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://learn.chatgpt.com/docs/quickstart",
+      "status": 200,
+      "final_url": "https://learn.chatgpt.com/docs/quickstart",
+      "title": " Quickstart | ChatGPT Learn ",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-getting-started",
+      "status": 200,
+      "final_url": "https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-getting-started",
+      "title": "Get started with Power BI Desktop - Power BI | Microsoft Learn",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro",
+      "status": 200,
+      "final_url": "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro",
+      "title": "What is the Model Context Protocol (MCP)? - Model Context Protocol",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://notebooklm.google/",
+      "status": 200,
+      "final_url": "https://notebook.google/",
+      "title": "Gemini Notebook | AI Research Tool & Thinking Partner",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/02_read_write.html",
+      "status": 200,
+      "final_url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/02_read_write.html",
+      "title": "How do I read and write tabular data? &#8212; pandas 3.1.0 documentation",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://pandas.pydata.org/docs/user_guide/groupby.html",
+      "status": 200,
+      "final_url": "https://pandas.pydata.org/docs/user_guide/groupby.html",
+      "title": "Group by: split-apply-combine &#8212; pandas 3.1.0 documentation",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://pandas.pydata.org/docs/user_guide/merging.html",
+      "status": 200,
+      "final_url": "https://pandas.pydata.org/docs/user_guide/merging.html",
+      "title": "Merge, join, concatenate and compare &#8212; pandas 3.1.0 documentation",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://pytorch.org/get-started/locally/",
+      "status": 200,
+      "final_url": "https://pytorch.org/get-started/locally/",
+      "title": "Get Started Locally - PyTorch",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://scikit-learn.org/stable/getting_started.html",
+      "status": 200,
+      "final_url": "https://scikit-learn.org/stable/getting_started.html",
+      "title": "Getting Started &#8212; scikit-learn 1.9.1 documentation",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://statquest.org/video_index.html",
+      "status": 200,
+      "final_url": "https://statquest.org/video_index.html",
+      "title": "Videos!!!",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://www.3blue1brown.com/lessons/backpropagation/",
+      "status": 200,
+      "final_url": "https://www.3blue1brown.com/lessons/backpropagation/",
+      "title": "What is backpropagation really doing? | 3Blue1Brown",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://www.danmartell.com/master-prompts-system-prompts-and-custom-gpts/",
+      "status": 200,
+      "final_url": "https://www.danmartell.com/master-prompts-system-prompts-and-custom-gpts/",
+      "title": "Master Prompts and System Prompts: The ChatGPT-5 Growth Blueprint",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://www.jeffsu.org/claude-cowork-build-your-own-jarvis/",
+      "status": 200,
+      "final_url": "https://www.jeffsu.org/claude-cowork-build-your-own-jarvis/",
+      "title": "Claude Cowork Tutorial: Build Your Own Jarvis | Jeff Su",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://www.microsoft.com/en-us/microsoft-copilot/for-individuals/",
+      "status": 200,
+      "final_url": "https://www.microsoft.com/en-us/copilot/solutions/individuals",
+      "title": "Microsoft Copilot Plans for Individuals | Microsoft 365",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://www.perplexity.ai/help-center/en/",
+      "status": "not-verified",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.python.org/downloads/",
+      "status": 200,
+      "final_url": "https://www.python.org/downloads/",
+      "title": "Download Python | Python.org",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://www.sqlite.org/lang_select.html",
+      "status": 200,
+      "final_url": "https://www.sqlite.org/lang_select.html",
+      "title": "SELECT",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://www.sqlite.org/lang_with.html",
+      "status": 200,
+      "final_url": "https://www.sqlite.org/lang_with.html",
+      "title": "The WITH Clause",
+      "redirect_stub": false
+    },
+    {
+      "url": "https://www.sqlite.org/windowfunctions.html",
+      "status": 200,
+      "final_url": "https://www.sqlite.org/windowfunctions.html",
+      "title": "Window Functions",
+      "redirect_stub": false
+    }
+  ],
+  "datasets": [
+    {
+      "id": "starter-sales",
+      "rows": 6,
+      "headers_match_schema": true
+    },
+    {
+      "id": "starter-student-performance",
+      "rows": 8,
+      "headers_match_schema": true
+    },
+    {
+      "id": "starter-movie-catalog",
+      "rows": 8,
+      "headers_match_schema": true
+    },
+    {
+      "id": "starter-customer-churn",
+      "rows": 8,
+      "headers_match_schema": true
+    },
+    {
+      "id": "starter-customer-segments",
+      "rows": 8,
+      "headers_match_schema": true
+    },
+    {
+      "id": "starter-fraud-review",
+      "rows": 8,
+      "headers_match_schema": true
+    },
+    {
+      "id": "starter-marketing-campaigns",
+      "rows": 6,
+      "headers_match_schema": true
+    },
+    {
+      "id": "starter-sales-forecast",
+      "rows": 8,
+      "headers_match_schema": true
+    },
+    {
+      "id": "starter-credit-risk",
+      "rows": 8,
+      "headers_match_schema": true
+    },
+    {
+      "id": "shop-worked-sales-v1",
+      "rows": 25,
+      "headers_match_schema": true
+    },
+    {
+      "id": "shop-worked-products-v1",
+      "rows": 11,
+      "headers_match_schema": true
+    },
+    {
+      "id": "shop-guided-sales-v1",
+      "rows": 218,
+      "headers_match_schema": true
+    },
+    {
+      "id": "shop-guided-products-v1",
+      "rows": 11,
+      "headers_match_schema": true
+    },
+    {
+      "id": "shop-independent-sales-v1",
+      "rows": 214,
+      "headers_match_schema": true
+    },
+    {
+      "id": "shop-independent-products-v1",
+      "rows": 11,
+      "headers_match_schema": true
+    },
+    {
+      "id": "shop-difficult-sales-v1",
+      "rows": 276,
+      "headers_match_schema": true
+    },
+    {
+      "id": "shop-difficult-products-v1",
+      "rows": 11,
+      "headers_match_schema": true
+    },
+    {
+      "id": "sql-worked-orders-v1",
+      "rows": 4,
+      "headers_match_schema": true
+    },
+    {
+      "id": "sql-worked-prices-v1",
+      "rows": 6,
+      "headers_match_schema": true
+    },
+    {
+      "id": "sql-guided-orders-v1",
+      "rows": 100,
+      "headers_match_schema": true
+    },
+    {
+      "id": "sql-guided-prices-v1",
+      "rows": 60,
+      "headers_match_schema": true
+    },
+    {
+      "id": "sql-independent-orders-v1",
+      "rows": 83,
+      "headers_match_schema": true
+    },
+    {
+      "id": "sql-independent-prices-v1",
+      "rows": 30,
+      "headers_match_schema": true
+    },
+    {
+      "id": "sql-difficult-orders-v1",
+      "rows": 62,
+      "headers_match_schema": true
+    },
+    {
+      "id": "sql-difficult-prices-v1",
+      "rows": 34,
+      "headers_match_schema": true
+    }
+  ],
+  "case_checks": {
+    "shop": {
+      "passed": true,
+      "raw_rows": 733,
+      "accepted_lines": 495,
+      "variants": 4
+    },
+    "sql": {
+      "passed": true,
+      "raw_order_lines": 249,
+      "raw_price_histories": 130,
+      "differences": 0
+    },
+    "ai": {
+      "passed": true,
+      "requested_skus": 25,
+      "service_scenarios": 4,
+      "product_scenarios": 4,
+      "differences": 0
+    }
+  },
+  "boundaries": [
+    "No content or production learner data edited by this review.",
+    "No real learner trial or independent human pedagogy review.",
+    "No new full video playback/chapter certification.",
+    "No new Power BI/Calc GUI, paid API, external model or large training run.",
+    "HTTP/oEmbed success does not establish source quality, embedding permissions or future availability.",
+    "Literal-output probes ran the stateless grader without creating learner attempts.",
+    "Word counts describe inventory and do not establish pedagogical quality."
+  ],
+  "content_file_manifest": [
+    {
+      "path": "content/ai/library.json",
+      "bytes": 37813,
+      "sha256": "bc441e8cf6c2a8a5d12f0e674a680296f5ccc299d64c3599f63a05de9dc2192f"
+    },
+    {
+      "path": "content/ai/research.json",
+      "bytes": 16468,
+      "sha256": "becb332ec83af2ab7a62e7e50c5e743abd26d2b6e37c201685f1b4736a810af2"
+    },
+    {
+      "path": "content/assessments/starter_assessments.json",
+      "bytes": 252781,
+      "sha256": "5753ff9237c2adbc6afbf4330549b1296e58baeffc5a44a47d595de564d03da3"
+    },
+    {
+      "path": "content/capstones/catalog.json",
+      "bytes": 15354,
+      "sha256": "f3d2305762227d434e0f1d48352588480b81f7049333a0f63ff0bc0f2d051b78"
+    },
+    {
+      "path": "content/career/catalog.json",
+      "bytes": 7083,
+      "sha256": "ecd49179c9ab378dd899e18eb319922ff68865b0a3d521ca42bfd1a65126f803"
+    },
+    {
+      "path": "content/career/portfolio-guide.md",
+      "bytes": 1091,
+      "sha256": "11ebf717e8c698258109ca63bbf2126833930e6e9cdb2e9753a684dfebabf011"
+    },
+    {
+      "path": "content/career/templates/CASE_STUDY_TEMPLATE.md",
+      "bytes": 719,
+      "sha256": "ce5bdb3773eb39aeb65e131cfd3ca163b3e9754962c4bdf8339d4b4e3b2e8d10"
+    },
+    {
+      "path": "content/career/templates/GITHUB_PROJECT_TEMPLATE.md",
+      "bytes": 908,
+      "sha256": "3fa53cda6966f26a436ffea622e945d70aadeb2142c345beb85664270a73e4d2"
+    },
+    {
+      "path": "content/career/templates/README_TEMPLATE.md",
+      "bytes": 748,
+      "sha256": "e94a8cc1d84aa2311993f1173b38de878c9b6d7135b5f62db00a22c8acb48cbc"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/.gitattributes",
+      "bytes": 14,
+      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/DATA_DICTIONARY.md",
+      "bytes": 2467,
+      "sha256": "074efc3a3d33f9a7ce76e3e604b096755f7b2b3cd917f96af567f3b576850dc2"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/failed/complete-claim.log",
+      "bytes": 410,
+      "sha256": "5a4de2331f11efb54e5a850fe3466507c9f6d8383c31c2db49b353618f0215e3"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/failed/stale-partial-catalogue.csv",
+      "bytes": 127,
+      "sha256": "f1a89a57088a860e51eaf7619be27f11fb8882e1ca48b1835a0d116d2c45afde"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/HINTS.md",
+      "bytes": 1334,
+      "sha256": "42f97840e7e19bfe634cb772b65eaf44005dfe4f142c08fb75562c288a36eb2b"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/MANIFEST.json",
+      "bytes": 11867,
+      "sha256": "29720e357e7c30a5478aa8acbb4ffce3d941bf8a96865be316d27f19301b483c"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/POLICY.json",
+      "bytes": 1733,
+      "sha256": "79c77d1f0ffb9810b227423a3e60244437f56c38811f9e75b16389bc19950bdc"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/PROVENANCE_LICENCE.md",
+      "bytes": 1154,
+      "sha256": "c038833144122f805aa45c863263f0a3783e3cbcbbb457a270259eada1f30848"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/raw/difficult/approved_prices.csv",
+      "bytes": 440,
+      "sha256": "0de5805daae4b1506b257fb8f5cb320c3ab5b462200e65377ffebd653c48970a"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/raw/difficult/brief.json",
+      "bytes": 1904,
+      "sha256": "27fe1fe8a265a44c0ccf60274de5606b920f70eb8b6e92ff13f15c3e1cda294b"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/raw/difficult/flawed-simulation.md",
+      "bytes": 295,
+      "sha256": "c14e66ee7bc1059c10e8a66eec4c281a06dbc83e37a67e3ed46f99f1a6408950"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/raw/difficult/product_facts.csv",
+      "bytes": 334,
+      "sha256": "bdcab1c77e70b164c4e018960a765f1c4a7ee59f674cac16bec72d6dc204f183"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/raw/difficult/superseded-flyer.md",
+      "bytes": 174,
+      "sha256": "a76f993e61486b48f0d689e1de0b4c6d4c614ad7e4aef3b6cb4f9850048fbc5e"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/raw/difficult/unapproved-promotion.md",
+      "bytes": 413,
+      "sha256": "a451457101e6991dbe69042907acf8b6c6dbbb396d1baf0ac541dde02293757b"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/raw/guided/approved_prices.csv",
+      "bytes": 316,
+      "sha256": "adb9e11f34c3c37238e2bcb54043699b4242eed8ffa10e592aac4ba269f24744"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/raw/guided/brief.json",
+      "bytes": 1878,
+      "sha256": "b14590efa3b1b517c3df49175165c79c7b2baeaca7e4d9e7960653b23cbd9170"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/raw/guided/flawed-simulation.md",
+      "bytes": 295,
+      "sha256": "c14e66ee7bc1059c10e8a66eec4c281a06dbc83e37a67e3ed46f99f1a6408950"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/raw/guided/product_facts.csv",
+      "bytes": 225,
+      "sha256": "63057fad59a8a4fd690db70b695fc5b6f0492af467237b5867e442f19acccd63"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/raw/guided/superseded-flyer.md",
+      "bytes": 174,
+      "sha256": "242a19bbdbdbc455fbdcb895f5eb0f3287b28d2dcf4ce0fff4790b4dd5447a11"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/raw/guided/unapproved-promotion.md",
+      "bytes": 201,
+      "sha256": "008c07b600e0e2bd3f2a809386d6a740ad078ee7d8f19e1577a21808e7fbd5fb"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/raw/independent/approved_prices.csv",
+      "bytes": 356,
+      "sha256": "b27224e369907d6af83e6ce3a004ac9645ba0b215c16be5f3d35e26ae0766004"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/raw/independent/brief.json",
+      "bytes": 1896,
+      "sha256": "28ffa0655e837fe7a4cd1c89cc420c93defb1c6058506e3a37d90610d73fcf0e"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/raw/independent/flawed-simulation.md",
+      "bytes": 295,
+      "sha256": "c14e66ee7bc1059c10e8a66eec4c281a06dbc83e37a67e3ed46f99f1a6408950"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/raw/independent/product_facts.csv",
+      "bytes": 258,
+      "sha256": "c209016e0a3bb1f23a3bc047633df1a57af677a98597eafecdcda805de6d2745"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/raw/independent/superseded-flyer.md",
+      "bytes": 174,
+      "sha256": "8ba46262cd2f50038d7200d8e5063914bcf339c4f169d7cfac99c968f2bcfe07"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/raw/independent/unapproved-promotion.md",
+      "bytes": 201,
+      "sha256": "008c07b600e0e2bd3f2a809386d6a740ad078ee7d8f19e1577a21808e7fbd5fb"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/raw/worked/approved_prices.csv",
+      "bytes": 188,
+      "sha256": "4ad7d0229a61c612bc289a8237fbfaee1cbc51c02db451fa370c8347f22ba509"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/raw/worked/brief.json",
+      "bytes": 1853,
+      "sha256": "cc321ec05d74bd9b0eeb4ce51c3f7c8590892d8de6144271e7df6eafb5deca85"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/raw/worked/flawed-simulation.md",
+      "bytes": 295,
+      "sha256": "c14e66ee7bc1059c10e8a66eec4c281a06dbc83e37a67e3ed46f99f1a6408950"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/raw/worked/product_facts.csv",
+      "bytes": 159,
+      "sha256": "28dcc1a98e904d7226ec17f407156835f1d047fec740a7e1f2666e1c8b25fb32"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/raw/worked/superseded-flyer.md",
+      "bytes": 174,
+      "sha256": "1f9e5624baff0fc078c5993a062faf7a0cfe4744b368b700f16d8a72a3863f01"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/raw/worked/unapproved-promotion.md",
+      "bytes": 201,
+      "sha256": "008c07b600e0e2bd3f2a809386d6a740ad078ee7d8f19e1577a21808e7fbd5fb"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/README.md",
+      "bytes": 1232,
+      "sha256": "1962d9b3367abe8fb668f7269e67c8f3714341fa86350a1fd6ac16c61cc1168c"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/RESEARCH_REGISTER.json",
+      "bytes": 2220,
+      "sha256": "54953039b44e50460651f8836edb0c2e866bba3d5dd497e5631e595b012d1878"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/solutions/difficult/grounded_catalogue.csv",
+      "bytes": 624,
+      "sha256": "9d7c3e528f77e571d235cb864935fb69cc9f0a915b0ea39699da0bef71dac7e8"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/solutions/difficult/modeled_economics.json",
+      "bytes": 733,
+      "sha256": "2bc9f32d4b4259a99e4922f975b6cdb1d05a07ce42c5f29ac21b527d819efb0a"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/solutions/guided/grounded_catalogue.csv",
+      "bytes": 484,
+      "sha256": "d4f853ff64cfd39d128f961aee572bd4c2835d73fdcd3d4811d14fb325f2df60"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/solutions/guided/modeled_economics.json",
+      "bytes": 756,
+      "sha256": "5510e3e4dd1fe8a40818668229d9be2a1fbd319c799dc3c5a07efc66374c1eb4"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/solutions/independent/grounded_catalogue.csv",
+      "bytes": 548,
+      "sha256": "7a53b034442f04210395a788f126406d2282d1609026d4a6ea285baa037aecbe"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/solutions/independent/modeled_economics.json",
+      "bytes": 757,
+      "sha256": "a3c88a266067d8f40c557cba6c31c8bea10fe60db9a7be80abfa8c5910805baf"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/solutions/reproduce.py",
+      "bytes": 6038,
+      "sha256": "af836092df78c7f5b66f01455ff97edd3c9342689c1eeb3b00de12cfcc6fc60e"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/solutions/review-anchors.md",
+      "bytes": 1181,
+      "sha256": "a3a7f68bcb74d972a95c3c4313e730f0690e2b4d8f943e6982ca02e24d6bddf2"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/solutions/worked/claim-ledger.csv",
+      "bytes": 866,
+      "sha256": "c9e5cffe854e2431ce4f9d125097832d7c3f0de2a76280487fae1c6aad96bf92"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/solutions/worked/decision-brief.md",
+      "bytes": 1566,
+      "sha256": "239b379b49545cf6819d7023e46f5d87e81e2689a0b999b37c8b1d6b00f64ed3"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/solutions/worked/grounded_catalogue.csv",
+      "bytes": 336,
+      "sha256": "43d68b3a876a1f3348cc9de47e4c4aefac6b1a72125b243b1b0679f1b23e6574"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/solutions/worked/modeled_economics.json",
+      "bytes": 753,
+      "sha256": "45193c9350d48bf79fe524d974d043e5dd5d9caa9cd95d8d9fdd5bc017583244"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/solutions/worked/product-example.csv",
+      "bytes": 305,
+      "sha256": "e4d6f34360aee81f75c7b291f378f18fc6697ba58a178e7396754a1fa5ad9d9a"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/solutions/worked/product-listing.md",
+      "bytes": 1653,
+      "sha256": "31d348644b7ffe85d196d00aa3ecabf89541fd01e2e7f1a92855232ff9392201"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/solutions/worked/product-readme.md",
+      "bytes": 3150,
+      "sha256": "ca6b20e143b5ff4e617be22e08303e348ae84e6b7a74bdb574b9b468385ebc3f"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/solutions/worked/product-template.csv",
+      "bytes": 87,
+      "sha256": "539282d73e70c27daa65c592e8f0b0e6d5e77e8814c47c096943febe43f52185"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/solutions/worked/reviewed-simulation.md",
+      "bytes": 638,
+      "sha256": "11104335ff5d175b262f3f698531080229a237d743ccfb24a002a054674d7966"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/solutions/worked/service-handoff.md",
+      "bytes": 1287,
+      "sha256": "e7bf1d41dd12b58b48d321c0fc0993b1f3ea46fd2b64fe5ee5dd6e720351559c"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/solutions/worked/service-proposal.md",
+      "bytes": 1741,
+      "sha256": "de9577b97654dcc65a9ef642f2f8c468b53e4f72640e959a4c654aa353c368a6"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/START_HERE.md",
+      "bytes": 3482,
+      "sha256": "9c7844e814a8b04750abfe6b61663003f344178dd4aeb4a08046f383357871cf"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/teaching/business-decision.md",
+      "bytes": 2465,
+      "sha256": "af6c99872c1c3c2ebd23d68d252d52d425d41ddd8fb5b714ae9bfdf8da9b7ebc"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/teaching/product-deliver.md",
+      "bytes": 2724,
+      "sha256": "7ae823937e17d7ebc330f98057cfdfdf8f17ccf15a4f34e2856107b9291fd0a6"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/teaching/product-validate.md",
+      "bytes": 2665,
+      "sha256": "f39eeb00dc2de9847f4ddd9e2a0b09c04bfee4bc761f590b7f883995b60b8469"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/teaching/prompt-context.md",
+      "bytes": 3100,
+      "sha256": "6d4ca8d59b96a0b50d119abc0652c7ba05e6567f8b972c4e25f3fbb734bf087f"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/teaching/service-delivery.md",
+      "bytes": 2404,
+      "sha256": "8465ce90c76d6375697be981807973afea743a09f92bbb05c97f1b05801c3417"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/teaching/service-offer.md",
+      "bytes": 2559,
+      "sha256": "276892050d6c0d3405d23e0a01afbbcf8573c9fc8a70fc08f1703e2f206ba1c3"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/teaching/source-claims.md",
+      "bytes": 3502,
+      "sha256": "7f616c593db9f35a018676e41497454ff30de157362ff1bee724e04646a5f554"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/templates/catalogue.csv",
+      "bytes": 74,
+      "sha256": "984d7d073a22e854988317aa2b003f457b38156a42e9ab4d1f59888d7860d9ed"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/templates/claim-ledger.csv",
+      "bytes": 70,
+      "sha256": "fc294c0b88c0ad2c4ee3118c7a61be4267723601f414ae7f24c1ac9ef88e5ad1"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/templates/context-profile.md",
+      "bytes": 519,
+      "sha256": "4a3a15bd78414cf5bbdc843aa26738b38c79ebc5c2708cf526283f229a3ea73a"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/templates/decision-brief.md",
+      "bytes": 498,
+      "sha256": "230122833235b3bbd77e4963fa88e3cf3c80ab22403b3e258f3d8b47817179cb"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/templates/product-example.csv",
+      "bytes": 305,
+      "sha256": "e4d6f34360aee81f75c7b291f378f18fc6697ba58a178e7396754a1fa5ad9d9a"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/templates/product-listing.md",
+      "bytes": 537,
+      "sha256": "979ea23bcc66e4002f5a6a17d53894238c16e8a1a714bb5d30951181ff412caa"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/templates/product-readme.md",
+      "bytes": 631,
+      "sha256": "c54b9ac222ebee448a75a2c16d4685176e11cb71b5f6fd36dfc92a0a4c6d109d"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/templates/product-template.csv",
+      "bytes": 87,
+      "sha256": "539282d73e70c27daa65c592e8f0b0e6d5e77e8814c47c096943febe43f52185"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/templates/review-rubric.md",
+      "bytes": 1316,
+      "sha256": "4f0f4ded5e5157441a7e872423c058df405bba4b874d7d3913e46069d5bec50c"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/templates/revision-log.csv",
+      "bytes": 103,
+      "sha256": "4a28cdd5d63ecb67659129c8185ec34dfdfe2e4335e4184d1410c58905abe9fe"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/templates/service-handoff.md",
+      "bytes": 410,
+      "sha256": "533eebacf46a89a7b09ae6d5b6c6080ff0ad3c1642a6f4aebce111e4012b5fdd"
+    },
+    {
+      "path": "content/case-packs/ai-evidence-v1/templates/service-proposal.md",
+      "bytes": 492,
+      "sha256": "8baf01ed27a9eda43ef25f6dbc9e271a5e39acb6e42ef388d75cf07e1d46d51b"
+    },
+    {
+      "path": "content/case-packs/catalog.json",
+      "bytes": 35294,
+      "sha256": "120118c67269d3b676c96604b831da6fe573a2273937e45511e3b928f1f2168e"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/.gitattributes",
+      "bytes": 91,
+      "sha256": "c093a36076fe8809f844b003c7fd05ea843ad79a1f553d25a0a60fa8525dd4d3"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/DATA_DICTIONARY.md",
+      "bytes": 3901,
+      "sha256": "1b7493fcd3075809d1189e478a9cce8228b85db885dc8c0f5da8f55882dbf208"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/flawed_attempts/broken-lookup.csv",
+      "bytes": 112,
+      "sha256": "7fb63fa93a5fe6639e4f00d17a57b0ede26805c4272862eafee5e212e9bf9fce"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/flawed_attempts/draft-dashboard.md",
+      "bytes": 689,
+      "sha256": "831b277ecb3e632100485b5a22dd634a8ba8fe5f97ae64a4411c94f0ed48c3ba"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/flawed_attempts/partial-run-log.txt",
+      "bytes": 500,
+      "sha256": "c7f2123e9dbbdbb725f423c0685fb5e01736cbc63785c8c5335eb4c525a35712"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/flawed_attempts/partial_rows.csv",
+      "bytes": 493,
+      "sha256": "5cab0bd87537120f5e6b702a7e03ab44afe75ac0f49d12f3f44b53fefe79d79a"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/HINTS.md",
+      "bytes": 2348,
+      "sha256": "bafea0af2f44e48eed1048bb4bcc269457301e177e441b42ae40ba3aa313794d"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/MANIFEST.json",
+      "bytes": 9713,
+      "sha256": "67d26b84302f377a33d601ddb509232544ebf294366392b66cb426d58c01374a"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/POLICY.json",
+      "bytes": 5981,
+      "sha256": "381d02a13234650350f83b48ef0cb1bcdbc17c5456d34c7f3a420da07fed8d24"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/PROVENANCE.md",
+      "bytes": 1770,
+      "sha256": "5c373df26e00d77761c3a91c6a1320e13201cd3292a6e42c1a391f0afead4ac3"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/raw/difficult/product_prices.csv",
+      "bytes": 548,
+      "sha256": "37d7902e21d7cc49fbf29a99a851844fd6f065b0bc50d409279f8adad9a5b5fb"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/raw/difficult/sales_export.csv",
+      "bytes": 18782,
+      "sha256": "518a2cd820beab008a69d3f2338e5ab1c9cd28045b6dcdddd2cf13434d5989c5"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/raw/guided/product_prices.csv",
+      "bytes": 547,
+      "sha256": "2c5422a1d28d09d148cc5b34ab0e4a6aa8523595145964becff6cbc834987f86"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/raw/guided/sales_export.csv",
+      "bytes": 14796,
+      "sha256": "e715c05447ed69e64f5c0c7243073636014019393acc8491cf62fab0dc1260b3"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/raw/independent/product_prices.csv",
+      "bytes": 545,
+      "sha256": "5b344874800d8dbea14477fe62bd6b5c7c942a642a8c62e761fed79d9e8ae87a"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/raw/independent/sales_export.csv",
+      "bytes": 14620,
+      "sha256": "fc467503f1a1daa50767a451bd17ce43568e2d3ed3e257408462d3ffab10f03c"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/raw/worked/product_prices.csv",
+      "bytes": 546,
+      "sha256": "39705ea5a1578479b67247b3d2fb2d9dc8664beaa9d3822038854c9aa28be745"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/raw/worked/sales_export.csv",
+      "bytes": 1834,
+      "sha256": "0cda68d316c4b439dad0034a90124f50884c5cb0ff9f41657285858cf617ce03"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/README.md",
+      "bytes": 2179,
+      "sha256": "9cfcbf91e782140dfdc5f835207a9758a63b1ab769aef51c6eee2a12e4090c9e"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/solutions/answer_key.md",
+      "bytes": 1455,
+      "sha256": "0702788a9a3f0d52633381d4ba192fa3ce5b38f61b446ef504468f27e2a7c50d"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/solutions/difficult/cleaned_sales.csv",
+      "bytes": 20717,
+      "sha256": "bd8a1d0870672af3f068adeff21a70bb2ebf6ff04cbc105f7e1cf857ede738e4"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/solutions/difficult/decision_log.csv",
+      "bytes": 29646,
+      "sha256": "c135a0a01648cdcbb638d744c711ef00829ea373a84f1a7d133740421389d857"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/solutions/difficult/expected_metrics.json",
+      "bytes": 1964,
+      "sha256": "0285e547d06229be41cda87c02ffb9d3f9e9e70bcf13f19d011ead9004362ef1"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/solutions/difficult/resolved_product_lookup.csv",
+      "bytes": 407,
+      "sha256": "71f53c0c848340e25888ec6b53ca80c2120d86735b8a3705fc73e9d084be2abe"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/solutions/difficult/worked_brief.md",
+      "bytes": 1857,
+      "sha256": "86487c71240fd5b2b1ea1b1d0b5e8ccc7defea9ac5206fd027e302a5db9a8a11"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/solutions/guided/cleaned_sales.csv",
+      "bytes": 16206,
+      "sha256": "7119bece2807cc4bbab5f096f356b3d2128aadd7f509de0e7cade571a506f81d"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/solutions/guided/decision_log.csv",
+      "bytes": 23413,
+      "sha256": "6d4ba565768cedb551529092a046c9e55f7aa869b585ce6107c67ace9486984c"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/solutions/guided/expected_metrics.json",
+      "bytes": 1724,
+      "sha256": "830796151ab1ee192c21e94c4cec4568e91db92e8e71d0154408f649b573ed69"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/solutions/guided/resolved_product_lookup.csv",
+      "bytes": 406,
+      "sha256": "a0d904e3422dd22a1dfa2dda82bfaeab80274005d681ac55c242ad972edf4805"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/solutions/guided/worked_brief.md",
+      "bytes": 1851,
+      "sha256": "c0a72c128555eef10eed74cb389311fd03bbd57735b446c4398492734d2c9250"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/solutions/independent/cleaned_sales.csv",
+      "bytes": 18286,
+      "sha256": "e86032a8fdb8d974955efe55a8d9647c41bf4758412762f57fdeb6c23eb0ff8e"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/solutions/independent/decision_log.csv",
+      "bytes": 22719,
+      "sha256": "b9e1658f4022057382c10b57498bd2db719ae5b58fcf5f0f5e92c679a2f4ef10"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/solutions/independent/expected_metrics.json",
+      "bytes": 1869,
+      "sha256": "6962fa5c10f9589cc45f6919c28d4ca24397e6788f4f4804641b025cc7ede6ee"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/solutions/independent/resolved_product_lookup.csv",
+      "bytes": 407,
+      "sha256": "b0a8ef8c4fcaac24e0b266d56f2019943bc6d9996b3603d09089b6942dbfb492"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/solutions/independent/worked_brief.md",
+      "bytes": 1860,
+      "sha256": "4840b1b3ec2f7cd873be82825db5e0646c110f5ef1c994796392905e64964920"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/solutions/reproduce.py",
+      "bytes": 24837,
+      "sha256": "081a6d5f8e882c342116f0824324e7a98dbd2f5ccd00f0f3995cc7f086bcbeb9"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/solutions/worked/cleaned_sales.csv",
+      "bytes": 2277,
+      "sha256": "d08a89e5a3b38f7089158dd1ce5f9e318e29e833849b6107b4566fe36fb855ac"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/solutions/worked/decision_log.csv",
+      "bytes": 2751,
+      "sha256": "fea5e94f91af8e50f4b132d6ce1132756fa53dc0d7403f72a81557f2a770a405"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/solutions/worked/expected_metrics.json",
+      "bytes": 1481,
+      "sha256": "f5f0bd10d37cc636aa69cced5270278ec2fc2339b5a07c33bb506d42ac84e4db"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/solutions/worked/resolved_product_lookup.csv",
+      "bytes": 406,
+      "sha256": "bb06630fba5ca0d0ce887ceebb51323e060d323cd5fcdb0d202b2b5da7581fcf"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/solutions/worked/worked_brief.md",
+      "bytes": 1843,
+      "sha256": "46824805743474fa1b2b911f803bbb70c494a5115fd64582f5493f300ed1ef46"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/solutions/worked_sales.xlsx.b64",
+      "bytes": 28028,
+      "sha256": "c3ceee819a246615eb98e4af2dce6739cc051e74d43a61da61f6b5a75d0fe272"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/START_HERE.md",
+      "bytes": 4312,
+      "sha256": "6d4ad6ec05d52a75cdf8029dcf8d9880077b9cd09ee52caad260140fcc639e6a"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/teaching/shop-cleaning-and-reconciliation.md",
+      "bytes": 11038,
+      "sha256": "a5d41be45326a07d87bdf4417bfb1eaa65e3f557b7b13f6f1cadb6c474ab5b37"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/teaching/shop-independent-investigation.md",
+      "bytes": 10665,
+      "sha256": "7b66908cd9cf87850059874092c95e90da3088ed8633c0ae48a24f7189d8a220"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/teaching/shop-lookups-and-kpis.md",
+      "bytes": 12109,
+      "sha256": "f1f9562bc91153e7784b0e3307705b3da0c7f629a90a4e11d9d422e5cee8b737"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/teaching/shop-question-and-source.md",
+      "bytes": 9363,
+      "sha256": "5627ce4e7547ca5d5b03aed0b5e7d935871f33dadb451d83d8ea238cf0c3d889"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/templates/analysis-plan.md",
+      "bytes": 451,
+      "sha256": "d26277d06936e37b90a4735e5681d39a5b3bad768df1df878ad970dc723a5c1e"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/templates/decision-brief.md",
+      "bytes": 824,
+      "sha256": "f2a35353511f56425bb33fe0efdc9e3e840a6d79d31605a42f1244bde0ed675d"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/templates/decision-log.csv",
+      "bytes": 231,
+      "sha256": "e614d2a4d94558c393db352379f1c3db1b6d2c2e4a587df4769a16a8c2b6ac27"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/templates/learner_template.xlsx.b64",
+      "bytes": 78036,
+      "sha256": "8ac9585ee0970997c02536a5f697e60be4235dfe4d31b4b3c533ca15075bf383"
+    },
+    {
+      "path": "content/case-packs/shop-revenue-v1/templates/review-rubric.md",
+      "bytes": 1606,
+      "sha256": "4c540302f33b1a11d5d454931257364af15aa16bd50b25dd315e182b956a129e"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/.gitattributes",
+      "bytes": 14,
+      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/DATA_DICTIONARY.md",
+      "bytes": 2488,
+      "sha256": "0a624eb342ff69e442339446ca33f78d7f4a1a7d48b81fa14743d6ba43cc619d"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/failed/complete-claim.log",
+      "bytes": 218,
+      "sha256": "cf5474e3620e2e30ec1e98ba6b9da4c919fb8e6d754c16f34192795147e22e74"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/failed/partial-output.csv",
+      "bytes": 288,
+      "sha256": "61227cae25713f69cc6f285c1f3c504ef23e271237b4c008e09daa4952931e23"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/HINTS.md",
+      "bytes": 1398,
+      "sha256": "99327f76bf681506ed2bcd195fa5e7ab1ce2991f3914c4888bbe2d5ad7e2f423"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/MANIFEST.json",
+      "bytes": 7165,
+      "sha256": "a32e76ef9476ef9c9c6625e56348ebd50bce1409d65046e2a8b793acbcdfe59a"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/POLICY.json",
+      "bytes": 1912,
+      "sha256": "1f69bee9b26562de5f63256c358abb915289d664b76447b4784e97ab69d3f785"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/PROVENANCE_LICENCE.md",
+      "bytes": 1062,
+      "sha256": "e1d313874cb5f83c096d5fb51300efdc8e67148085f0213a60db588b3aee44e3"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/queries/naive_join.sql",
+      "bytes": 332,
+      "sha256": "b2ceac3c5b9efea00cfcf09f9f3a30fe0395f71345fab66bdb3e9ebc5e1d2b69"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/queries/profile.sql",
+      "bytes": 126,
+      "sha256": "eec1be7750d7833f2aa64056b373de81f72621878369529f5eb5e4e67168860f"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/queries/your_investigation.sql",
+      "bytes": 250,
+      "sha256": "0cb0ee92a6880ed9eb616e145d0586191517a988870ba7ef4d786c6425ef338f"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/raw/difficult/orders.csv",
+      "bytes": 2295,
+      "sha256": "f492ffb6922b60b2298cd95e7db39a8286e1206d13366dbebfe004474f964b3c"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/raw/difficult/price_history.csv",
+      "bytes": 1425,
+      "sha256": "036a69b44c49e03efc7080ee5f57cce102cfc0fb9ebe78c9a948ff5e83f12ccb"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/raw/guided/orders.csv",
+      "bytes": 3663,
+      "sha256": "c6391d305b64591baa82f02c9f0dc5b2ae21811223ca5da1ab2d42ecabd26937"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/raw/guided/price_history.csv",
+      "bytes": 2638,
+      "sha256": "36f1e722c259862bc4806009e95239a7653e5ced2522b68824ad353a67aa805b"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/raw/independent/orders.csv",
+      "bytes": 3051,
+      "sha256": "0973ae3f0be9e6e26cac0722cb633ee3fbaf719ce80d88f47b138d2e633d672d"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/raw/independent/price_history.csv",
+      "bytes": 1274,
+      "sha256": "b78ddf3944c81068a043f79e396e2107eccd224b08008a00e7380c61401bdb64"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/raw/worked/orders.csv",
+      "bytes": 207,
+      "sha256": "c9e1398fa4e6f1513d9209531aa9a891b14fdc4a4e5a8858dbca10e013410a49"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/raw/worked/price_history.csv",
+      "bytes": 307,
+      "sha256": "463bc345aa75c3e3f09e0b06b62ff730329a23f26bb0506763722b2e30942eb3"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/README.md",
+      "bytes": 1424,
+      "sha256": "f61623faef22ea82238418415402ac8070a573ce67120358beafa8705402a844"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/RESEARCH_REGISTER.json",
+      "bytes": 2016,
+      "sha256": "f36651e04e1c426595fd0bd6ab3a8f3cf7f4639b64c943e49515f95eb3ffb2d2"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/solutions/difficult/decision_log.csv",
+      "bytes": 3862,
+      "sha256": "fada888f372f3b3928c4f387a031cdcb9821e3639caa2b63c82668a29e379c6c"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/solutions/difficult/expected_metrics.json",
+      "bytes": 900,
+      "sha256": "3dd13298fd1ad993f3ced22b5dc9860033501619a6cb510a60a4f4750860d600"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/solutions/difficult/running_values.csv",
+      "bytes": 947,
+      "sha256": "148a44078c577c4f05fad754f6730f46255a978a3ed2fba52933df724ef92ecb"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/solutions/guided/decision_log.csv",
+      "bytes": 6410,
+      "sha256": "2add0855b5f1189e98fb880886e544e5b4e20a1adc72a612b53a3bc49cc3500a"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/solutions/guided/expected_metrics.json",
+      "bytes": 631,
+      "sha256": "d25539bae609be76fe3c5f9e53eb1ac65be32162e60d5efa9d6df675d7a0a341"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/solutions/guided/running_values.csv",
+      "bytes": 3436,
+      "sha256": "3ffb4235430c5c106d45512412efe2b4712bd9978413231e4de6cca520b35fe7"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/solutions/independent/decision_log.csv",
+      "bytes": 5264,
+      "sha256": "32b49d95b3c36be44c34d38364e6e27576c630ab2b701da597e67095e0e561e5"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/solutions/independent/expected_metrics.json",
+      "bytes": 732,
+      "sha256": "64ab74613d4d01c2a5b932eec083a642fd74548d2a160cc87b632812d63c9712"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/solutions/independent/running_values.csv",
+      "bytes": 2069,
+      "sha256": "cc6aa882bb75a3c5c9d24325d889b4ffe581dc48d2b13f2f3ea966d1a1dc46c1"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/solutions/reconcile.sql",
+      "bytes": 2321,
+      "sha256": "171285493401cb73a383cd2dd487a46b78912f167f23732ac2cc2daafa67f86f"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/solutions/reproduce.py",
+      "bytes": 3146,
+      "sha256": "11aaf46b49fbcbc550c79375cd95440a18fdd8b2d7806556ca1591a9b14e102c"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/solutions/running_values.sql",
+      "bytes": 2692,
+      "sha256": "2fd8f2c41b9569f448d4a4dfb2bf2d53793ff32482d76b2474d438962146f424"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/solutions/worked/decision_log.csv",
+      "bytes": 394,
+      "sha256": "416e958b35003bc6bd325f7431980a45b3b75abbdf7a903d2c7ba0d1ae44ab50"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/solutions/worked/expected_metrics.json",
+      "bytes": 610,
+      "sha256": "534f8fe13498e0dd68c9c8fa6b0d3aba1e09a7d2eff28cf3e70a5befec011fce"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/solutions/worked/running_values.csv",
+      "bytes": 206,
+      "sha256": "fb4e9d68845e2c21099b356b5cb30c2d016578fe84144c926ba3120061e7bcfd"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/START_HERE.md",
+      "bytes": 3312,
+      "sha256": "828bc2397544376edb147bb61bc64eeacef07c745d26912624daa49f2db7c836"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/teaching/join-investigation.md",
+      "bytes": 5341,
+      "sha256": "773897cf7a843be34196177f5347233153e0037aedddf06f6385a7ad56c4e459"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/teaching/query-pipeline.md",
+      "bytes": 5331,
+      "sha256": "4e56c5d9e83fae90b6ce7d053c618afbbd146a6c44d8886951db816964ddb005"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/teaching/window-reconciliation.md",
+      "bytes": 2896,
+      "sha256": "28154204ef1e0376c80ea8bcb1fef3fb2abb323bede01c293ef9d3d0855a9979"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/templates/analysis-plan.md",
+      "bytes": 332,
+      "sha256": "d7f8428150eb1291a83b82244d1ca517dd36ebe31fa14b57129cfa01efc90385"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/templates/decision-brief.md",
+      "bytes": 459,
+      "sha256": "a4cad3591126b2000b6e46bde47fae6f0d763ab5fbd9a2dc0d9496d832ad4563"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/templates/decision-log.csv",
+      "bytes": 93,
+      "sha256": "7b2c51de3c3a4cad4045e735711d802d4522101e1c9da01e81deb79796017ed9"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/templates/review-rubric.md",
+      "bytes": 1181,
+      "sha256": "38a1603bac2064b7aa35f9428e63dfbc8b471553adc3c8797760cdef2b8d9905"
+    },
+    {
+      "path": "content/case-packs/sql-join-v1/tools/run_sql.py",
+      "bytes": 4906,
+      "sha256": "e5e843db311902f35835041c653062716f2a15560a149f8e3a973d89fba8a727"
+    },
+    {
+      "path": "content/certificates/policy.json",
+      "bytes": 1616,
+      "sha256": "24ffac1176f2f4647ba671ce6b8ee85712d8ff61621e25efbb2c3d68500a1b34"
+    },
+    {
+      "path": "content/curriculum/catalog.json",
+      "bytes": 29457,
+      "sha256": "d2ffb4865fec08d71a6a6af098860ad1794aaaafe65e59077ba182d4a84ecadc"
+    },
+    {
+      "path": "content/curriculum/curriculum.json",
+      "bytes": 65797,
+      "sha256": "f9aac05d75e009e53ad5aa8519006db3a4e33a22a547934e43cc76245fcc0fc6"
+    },
+    {
+      "path": "content/datasets/business/README.md",
+      "bytes": 772,
+      "sha256": "e35101ea66a4a27aed63c59bb5650fee57ce24c9750c0f21158856af4fb8c445"
+    },
+    {
+      "path": "content/datasets/business/starter_credit_risk.csv",
+      "bytes": 209,
+      "sha256": "5b5ce8ef14a0286ad1b6b728657dd5c0627c238771e28b5cb3a2cb96a171e4aa"
+    },
+    {
+      "path": "content/datasets/business/starter_customer_churn.csv",
+      "bytes": 169,
+      "sha256": "076390118134869f787e4e37dd666dc559549a86554ac7a16d108517ecda24f5"
+    },
+    {
+      "path": "content/datasets/business/starter_customer_segments.csv",
+      "bytes": 227,
+      "sha256": "fe1cc297b414db22f98838971c18d701a2142009c6c7cfb56ba8fecf4f94fb75"
+    },
+    {
+      "path": "content/datasets/business/starter_fraud_review.csv",
+      "bytes": 165,
+      "sha256": "295102cbce764caaac15abddaccd69311e4e413260cb61cbc2c6da9aa254420c"
+    },
+    {
+      "path": "content/datasets/business/starter_marketing_campaigns.csv",
+      "bytes": 174,
+      "sha256": "d0143969f110088cdd47faaa08f42290bb08473bcb83fa0aec3cf802fa89487b"
+    },
+    {
+      "path": "content/datasets/business/starter_sales_forecast.csv",
+      "bytes": 231,
+      "sha256": "f4c4c2a05a0693b64628dd808e3324e199b4e1eaf028bcace9757f4ab0c9e8a3"
+    },
+    {
+      "path": "content/datasets/catalog.json",
+      "bytes": 44929,
+      "sha256": "c336b33f47a420ccfb44dd9c6cf5774d391842c9ad05363fdec02d4b58c18f48"
+    },
+    {
+      "path": "content/datasets/education/README.md",
+      "bytes": 667,
+      "sha256": "3edb6d04e00065c9cfabf601a7b9eb4f65c16050679fe03a8db3b94189d7fa37"
+    },
+    {
+      "path": "content/datasets/education/starter_student_performance.csv",
+      "bytes": 261,
+      "sha256": "35d4b570aba54c1427807594679e368cf547f66979c608c07c725edd562f47ea"
+    },
+    {
+      "path": "content/datasets/media/README.md",
+      "bytes": 676,
+      "sha256": "c74e96b8776a9aee4998d49130dd8f7d60cef424ad902a5bada164ea10a1e337"
+    },
+    {
+      "path": "content/datasets/media/starter_movie_catalog.csv",
+      "bytes": 321,
+      "sha256": "f98c0829a282b804a6a44b112155b63e896e093214c6ca54cf6f12af4ac7f834"
+    },
+    {
+      "path": "content/datasets/sales/README.md",
+      "bytes": 541,
+      "sha256": "779f12e6e7565ca943f7091ef466f4250d34c77f6ad1b40efb38cd4fe0cb0efe"
+    },
+    {
+      "path": "content/datasets/sales/starter_sales.csv",
+      "bytes": 349,
+      "sha256": "7d57a53d35c3d170b0f71b6b4f9c57f6d51458f6dc71137f660a6ba1b2bc2bf7"
+    },
+    {
+      "path": "content/exercises/advanced_statistics_exercises.json",
+      "bytes": 7105,
+      "sha256": "696f4e10f907a153437d33d650c595309983d65a2a66da700c1aa9c4a05c6953"
+    },
+    {
+      "path": "content/exercises/ai_case.json",
+      "bytes": 18479,
+      "sha256": "37d9a1f178e5bd8b1bb0c14563725f0e08fc5db489497061ceb67e80952bcf01"
+    },
+    {
+      "path": "content/exercises/ai_masterclass.json",
+      "bytes": 44510,
+      "sha256": "213b8eccbd04d7f35f701d1ea9a119786f433dfbe3e84d6b68b2d9940010cc9a"
+    },
+    {
+      "path": "content/exercises/analysis_workflow_exercises.json",
+      "bytes": 1364,
+      "sha256": "3559d48093112977d65ee8aacbfbbf9ace09ecd8717baab5e959c23a04f0450d"
+    },
+    {
+      "path": "content/exercises/analyst_path_exercises.json",
+      "bytes": 17543,
+      "sha256": "bb5e6ba600b33756ca1763c73e6fe776f046c33418c1409ad66f8b405609bce8"
+    },
+    {
+      "path": "content/exercises/analytics_path.json",
+      "bytes": 19854,
+      "sha256": "d129120eee1bf3bdf0d780a32c41f542426922594a74b7aed64344b62f2d8fa3"
+    },
+    {
+      "path": "content/exercises/deep_learning_exercises.json",
+      "bytes": 6976,
+      "sha256": "053c9ba6d053e81ccbb7154cb0b9b505d2043b4e6b88b56e1ef9e4d8af8971b0"
+    },
+    {
+      "path": "content/exercises/engineering_exercises.json",
+      "bytes": 7293,
+      "sha256": "ea70370fed0829e11d2c283c4faa707548e6e1aba542836c69b988adc506ff58"
+    },
+    {
+      "path": "content/exercises/foundation_practice.json",
+      "bytes": 7321,
+      "sha256": "6787c07a89e0c5d6ac922296f108cba83ffc69a2cd4637ef987f49024f7a231a"
+    },
+    {
+      "path": "content/exercises/ml_engineering_exercises.json",
+      "bytes": 6907,
+      "sha256": "d1f580af21726a649b623308adf8f88b8e9b63d3d58aeb4c4697d62d578ae564"
+    },
+    {
+      "path": "content/exercises/ml_foundations_exercises.json",
+      "bytes": 13690,
+      "sha256": "9f23d30508692492ff3804fbdc39ea80b99fb378234e14d8543ec6ab23721a89"
+    },
+    {
+      "path": "content/exercises/mlops_exercises.json",
+      "bytes": 5061,
+      "sha256": "7964af40c43e9c5a9ff100a042abdd8192a5f85c8d9679ca80bee3093eca6c24"
+    },
+    {
+      "path": "content/exercises/modern_ai_exercises.json",
+      "bytes": 7526,
+      "sha256": "493434eb2aa47f9bf6ab094cd52e74605c6890ff5bb9696da62b711abfce057b"
+    },
+    {
+      "path": "content/exercises/nlp_exercises.json",
+      "bytes": 7835,
+      "sha256": "e09735d603456e4024921dd4a7b662434f0ec66a40c97683f23ae4843bf06488"
+    },
+    {
+      "path": "content/exercises/portfolio_exercises.json",
+      "bytes": 7206,
+      "sha256": "ee26d7cffd80d2a25bd3527b09646ea73957a844bcced52019e438f37f5b08ac"
+    },
+    {
+      "path": "content/exercises/professional_exercises.json",
+      "bytes": 7249,
+      "sha256": "6bc640a19e9786cd96f2632230651970b24f06a82b1f86931c8871aadbc8cdc6"
+    },
+    {
+      "path": "content/exercises/shop_pilot.json",
+      "bytes": 21719,
+      "sha256": "d94aae1ca0c077ff31bd338fda24a96a7af405fd981a4efa6bd37118ca036085"
+    },
+    {
+      "path": "content/exercises/sql_case.json",
+      "bytes": 15095,
+      "sha256": "866e72f2f9b0878cc188e63a9dbd8e8376b224225d842eac8dd8768eb0e1acd0"
+    },
+    {
+      "path": "content/exercises/sql_intermediate_exercises.json",
+      "bytes": 8627,
+      "sha256": "4b12cf091d898ed330b4f20da33f6b9823763066050d29d6a21695e4575a082e"
+    },
+    {
+      "path": "content/exercises/starter_exercises.json",
+      "bytes": 9562,
+      "sha256": "9886a15b46cf4accc9975d57337802f712ec069944c663d79f1191f25f3e67b2"
+    },
+    {
+      "path": "content/exercises/time_series_exercises.json",
+      "bytes": 3332,
+      "sha256": "30ae90fae172c8cf6ae80ef763964b7e52fb3d39b4a611800a19078c0d82b283"
+    },
+    {
+      "path": "content/lessons/ai-masterclass/ai-agent-workflows.md",
+      "bytes": 5859,
+      "sha256": "2fe2c9e0dc058c3b31cc265b54964f88453646b4465b67c3e01669c149479613"
+    },
+    {
+      "path": "content/lessons/ai-masterclass/ai-api-mcp.md",
+      "bytes": 5752,
+      "sha256": "58e784bc90d1bd7d524b2f7d0c89d37892d08a2f78ac6e0b000f5f5aba2344ac"
+    },
+    {
+      "path": "content/lessons/ai-masterclass/ai-business-reasoning.md",
+      "bytes": 7817,
+      "sha256": "5abc6a7de46e1c4f7ac008b7aae7a7a5be82d26c883b6ffc8d412e8b2c991ace"
+    },
+    {
+      "path": "content/lessons/ai-masterclass/ai-capabilities.md",
+      "bytes": 4995,
+      "sha256": "7c4a00b0b034c9a7ef6494e5b399318a2ec37a02359aac9b84fc649dede63421"
+    },
+    {
+      "path": "content/lessons/ai-masterclass/ai-claude-jarvis.md",
+      "bytes": 6045,
+      "sha256": "d547005f243b4dd48484ecd0dc08f6ff4599299b0b1336adba1b60ea308141af"
+    },
+    {
+      "path": "content/lessons/ai-masterclass/ai-client-delivery.md",
+      "bytes": 8060,
+      "sha256": "e4aa9186e7313edc9b9b9f99c6a136ad3160b8cd7cbe4b19a5d97a87b585f5d8"
+    },
+    {
+      "path": "content/lessons/ai-masterclass/ai-codex-workflows.md",
+      "bytes": 5945,
+      "sha256": "4559e3e7614b7ff4f91781890b2227933cec01374cb0eaab54ac12d48c2a8175"
+    },
+    {
+      "path": "content/lessons/ai-masterclass/ai-context-memory.md",
+      "bytes": 5529,
+      "sha256": "6bb1089e293df544c6f4ae30883ea9c169ee5b8339e656b330cb81c0159c6718"
+    },
+    {
+      "path": "content/lessons/ai-masterclass/ai-creative-workflows.md",
+      "bytes": 5164,
+      "sha256": "6963bff3b0bb4f95deef9d2e0775e81fcee6aa3e3f9e2ab4b5974a3411ec6a9c"
+    },
+    {
+      "path": "content/lessons/ai-masterclass/ai-daily-life.md",
+      "bytes": 5026,
+      "sha256": "e69372a0d631c67b59674c4a8f69f3aade63aa834d380e92247203b45da76fdb"
+    },
+    {
+      "path": "content/lessons/ai-masterclass/ai-evaluation-operations.md",
+      "bytes": 6637,
+      "sha256": "f15a144110ee0ebc7ec39dae84c96a7f33081856ff7b61a1d0c72cfcc444b039"
+    },
+    {
+      "path": "content/lessons/ai-masterclass/ai-master-prompts.md",
+      "bytes": 8703,
+      "sha256": "6ed54f5306ed344734eb535ecaa24c2a4dbeb9aa0d9f523306d6d7c127eb6b0e"
+    },
+    {
+      "path": "content/lessons/ai-masterclass/ai-math-optimisation.md",
+      "bytes": 5547,
+      "sha256": "1d5d393b54550d9d0d458db07fdc111fb553da63549d34165d43ec292edab419"
+    },
+    {
+      "path": "content/lessons/ai-masterclass/ai-ml-workflows.md",
+      "bytes": 6458,
+      "sha256": "e8dae455d0e00d7e0feeff5211d42dae400c28bce1f7b8905994e87c597e8ff9"
+    },
+    {
+      "path": "content/lessons/ai-masterclass/ai-neural-cnn.md",
+      "bytes": 5999,
+      "sha256": "14a8259c84dc6fd4d16af11d626726e3687df20aaa98b744cd15a4ce0a5562bc"
+    },
+    {
+      "path": "content/lessons/ai-masterclass/ai-probability-evaluation.md",
+      "bytes": 5629,
+      "sha256": "9ceb8ab1e6cdcf795ed45f589b2891528706370a074d33cb587fbda9dfcfc4b8"
+    },
+    {
+      "path": "content/lessons/ai-masterclass/ai-product-distribution.md",
+      "bytes": 8371,
+      "sha256": "e2f0727803fc49f758e60836c6e4fab523cec42ce5bfa38d15607481ce2707b7"
+    },
+    {
+      "path": "content/lessons/ai-masterclass/ai-product-validation.md",
+      "bytes": 8605,
+      "sha256": "1666f080622054080aec6c53219c832236d44537d13bc2af40e300f48d90c676"
+    },
+    {
+      "path": "content/lessons/ai-masterclass/ai-python-environment.md",
+      "bytes": 5901,
+      "sha256": "96ecc02bf521edc2c1a3610a0f1bffb7e50dd2cb2b0c1009a08bcb16d666e97f"
+    },
+    {
+      "path": "content/lessons/ai-masterclass/ai-rag-finetuning.md",
+      "bytes": 5976,
+      "sha256": "03bf6c3160254665f6defdf1973d2f07fc2c74b642d3482dc4561c5a211af0fe"
+    },
+    {
+      "path": "content/lessons/ai-masterclass/ai-research-verification.md",
+      "bytes": 8652,
+      "sha256": "a7f2dc5cde50ab2520396dd3bf1b5718acd0b4471456d72a948e90ec078ec6a8"
+    },
+    {
+      "path": "content/lessons/ai-masterclass/ai-services.md",
+      "bytes": 7944,
+      "sha256": "1fe7f5113066ba6fa8654db6765702917ee4e7b571081817586159d34e5d9a38"
+    },
+    {
+      "path": "content/lessons/ai-masterclass/ai-tool-choice.md",
+      "bytes": 5469,
+      "sha256": "e4bab366fcc276b3d7710aaff343db68e3be8c1b9c4bbdb0ed347ad301981053"
+    },
+    {
+      "path": "content/lessons/ai-masterclass/ai-transformers-generative.md",
+      "bytes": 6054,
+      "sha256": "34d61529fe8d3e30d862887836efae9033d670fa622affb5ef6e33b5eeabba79"
+    },
+    {
+      "path": "content/lessons/analysis/cleaning-and-kpis.md",
+      "bytes": 1337,
+      "sha256": "b109f48fa47a1ab5cda9a983d69c8e585579a9ee646136778231377fae4de715"
+    },
+    {
+      "path": "content/lessons/analysis/cleaning-log-and-missingness.md",
+      "bytes": 1860,
+      "sha256": "ac46cc6a2c9d4c882e891f0586799e73823c7e66582807ae378f3ac1ca2baf6c"
+    },
+    {
+      "path": "content/lessons/analysis/grouped-metrics-and-evidence-brief.md",
+      "bytes": 1770,
+      "sha256": "fa2864818fd4d815c5dca5f97b67dceebed80f65d345bd566441b1037b9cfccb"
+    },
+    {
+      "path": "content/lessons/analysis/load-and-profile-local-csv.md",
+      "bytes": 2167,
+      "sha256": "f6b55a090532048a335b3d89aa59bebc75a6ca313d830f56736a12f50ae49283"
+    },
+    {
+      "path": "content/lessons/analytics/analytics-dashboard-design.md",
+      "bytes": 2543,
+      "sha256": "c9bf872f4ba91c59e368e80cbc94f3239b87a405596fef8ac25b869fd95aacb4"
+    },
+    {
+      "path": "content/lessons/analytics/analytics-decision-brief.md",
+      "bytes": 13827,
+      "sha256": "dbeba476c75f70445309e3b1e8b436b463caa33d43d00b446e1c17a165351e09"
+    },
+    {
+      "path": "content/lessons/analytics/analytics-decision-contract.md",
+      "bytes": 12358,
+      "sha256": "8707c2e91112763f88e3f6f6696c59ffcd69da28e72d6bbcd03ec9af4831ba38"
+    },
+    {
+      "path": "content/lessons/analytics/analytics-pandas-joins.md",
+      "bytes": 2867,
+      "sha256": "c354ea70108cfc188599e7997864e3828f897e02d2ae49dd4148b7cdf9e603a3"
+    },
+    {
+      "path": "content/lessons/analytics/analytics-pandas-setup.md",
+      "bytes": 3198,
+      "sha256": "e291ac3a2bce5727c333cdda02d695432572ba35548e328f3e9c8287c1b9cf91"
+    },
+    {
+      "path": "content/lessons/analytics/analytics-pandas-workflow.md",
+      "bytes": 2977,
+      "sha256": "3055dc84881a0cdbef2ccff8392f98654e393bd90f380b4bbda573b4f918faad"
+    },
+    {
+      "path": "content/lessons/analytics/analytics-powerbi-walkthrough.md",
+      "bytes": 2924,
+      "sha256": "524857bff56b1fcb6b15a4614e7b30d7aa5b8bb0d3a4cc0149cca56bffde2937"
+    },
+    {
+      "path": "content/lessons/analytics/analytics-spreadsheet-cleaning.md",
+      "bytes": 14027,
+      "sha256": "b1e425974b07f4af97c76f4d8455265c2c8722afe06437043fc2f3ce8506727d"
+    },
+    {
+      "path": "content/lessons/analytics/analytics-spreadsheet-formulas.md",
+      "bytes": 14812,
+      "sha256": "e32f9dc177ff65695e913ef22315bb824e1e8fbdabf7939b3bf02d82cfdcdae5"
+    },
+    {
+      "path": "content/lessons/analytics/analytics-spreadsheet-pivots.md",
+      "bytes": 2644,
+      "sha256": "1d4dfa803e2a1ca6b912bc2c0ec1bfa0c0707ab3a122599350d1fb3f16499d9b"
+    },
+    {
+      "path": "content/lessons/deep-learning/activations-and-output-boundaries.md",
+      "bytes": 2686,
+      "sha256": "281263aad70f795df9e1056ed431f2184967c75c4172a2e62d94868341f134e8"
+    },
+    {
+      "path": "content/lessons/deep-learning/loss-validation-and-overfitting.md",
+      "bytes": 3198,
+      "sha256": "256fcd56b21ec6b41700228ef98e0c0547acb275b4e9a37598dfe66c731e0235"
+    },
+    {
+      "path": "content/lessons/deep-learning/neural-units-and-baselines.md",
+      "bytes": 3562,
+      "sha256": "6767e0320750ab75e4326a859759d7028968e022f2c077d2edf6ad84d7500267"
+    },
+    {
+      "path": "content/lessons/engineering/data-contracts-and-row-validation.md",
+      "bytes": 3119,
+      "sha256": "bcf7e7e948585b704202fd7feb72a292bbd64604152e0c958224d055801e9e73"
+    },
+    {
+      "path": "content/lessons/engineering/pipeline-stage-reconciliation.md",
+      "bytes": 2957,
+      "sha256": "be6dc997c3537a24895ec8fc04dbbe014c0a4e3d0f1ce70ea75b3cd0f95de21a"
+    },
+    {
+      "path": "content/lessons/engineering/provenance-manifests-and-reruns.md",
+      "bytes": 3216,
+      "sha256": "c7012311e586cd6723eb2df408e4844c1478cadd4644dfac04fd00bcfb6249cc"
+    },
+    {
+      "path": "content/lessons/foundations/data-formats.md",
+      "bytes": 2375,
+      "sha256": "5654d6dd41eba7e775444df77b9a66796189f3b26539b78cd1140587f723ad46"
+    },
+    {
+      "path": "content/lessons/foundations/files-and-directories.md",
+      "bytes": 2901,
+      "sha256": "d650f11ff8c0298dedaafe9b9168eb42006b77d1d11066f3885c70465cebff24"
+    },
+    {
+      "path": "content/lessons/foundations/git-first-repository.md",
+      "bytes": 2382,
+      "sha256": "631e9a2e285a840048a864a6d8d169ff3d63bee529374f4821e0a0b2e6f6623c"
+    },
+    {
+      "path": "content/lessons/foundations/terminal.md",
+      "bytes": 2422,
+      "sha256": "4c478dd55f9e7ee270bfda1e2233488079e3c09319dda43cc87359c6f1b9c4d5"
+    },
+    {
+      "path": "content/lessons/foundations/vscode-first-project.md",
+      "bytes": 2432,
+      "sha256": "f5a30b67f154985772c8e91bc2fac62fbccb57b513ce3d5bcbad390f30f34a74"
+    },
+    {
+      "path": "content/lessons/mathematics/rates-and-averages.md",
+      "bytes": 1422,
+      "sha256": "783e37cc16360077b3058c4859bf12dc2ca305a65a982f70b9b0c7b2177fa605"
+    },
+    {
+      "path": "content/lessons/ml/classical-model-choice.md",
+      "bytes": 1057,
+      "sha256": "bb12d19f13c1c0096efd5cd49d3e280368d7a48cf887f7ffd20d1e305c3a2c33"
+    },
+    {
+      "path": "content/lessons/ml/confusion-matrix-and-thresholds.md",
+      "bytes": 2025,
+      "sha256": "e3d8cd8dfab00675f361e8d89a66734b1488c5df4ca9fc554295a6f6c8299fbc"
+    },
+    {
+      "path": "content/lessons/ml/evaluate-with-errors.md",
+      "bytes": 1734,
+      "sha256": "f492e8cb6ad5ec54deccb89828099e5c11dbc5a4e4f3d5d485ec44b8dc4482a0"
+    },
+    {
+      "path": "content/lessons/ml/frame-a-learning-problem.md",
+      "bytes": 1854,
+      "sha256": "275e057d932d5d7c85b99792d3bb45a62f10f02118a3cc3c3e7a56b9fcdf3d56"
+    },
+    {
+      "path": "content/lessons/ml/reproducible-evaluation.md",
+      "bytes": 4879,
+      "sha256": "c11862cfc618c4746669ff3c1482372f7242eaf08671a244b9b835b0cebe4a01"
+    },
+    {
+      "path": "content/lessons/ml/splits-and-leakage.md",
+      "bytes": 1770,
+      "sha256": "7b901871d542234b732d199bbfa809446a05ee5a6316d9a8a50f3d1d91eaae55"
+    },
+    {
+      "path": "content/lessons/ml-engineering/feature-contracts.md",
+      "bytes": 3252,
+      "sha256": "deb7a98fa830a9681f12f2282a7c067c5f54da342c4e79aafdf96b2fed125ab4"
+    },
+    {
+      "path": "content/lessons/ml-engineering/model-comparison-records.md",
+      "bytes": 3767,
+      "sha256": "a2677b41a41d38e3c23c6db3477750a35835b62ffbc6c036ea2974fd6acdc296"
+    },
+    {
+      "path": "content/lessons/ml-engineering/repeatable-pipelines.md",
+      "bytes": 3588,
+      "sha256": "8c9de5839996b9eb3378ee76814690cfa80518d49698cf91c2216ccfe41ea7cb"
+    },
+    {
+      "path": "content/lessons/mlops/release-contracts-and-monitoring-signals.md",
+      "bytes": 3336,
+      "sha256": "2a53938dbb0b934c9a2cc3d8f1d32f26f64fc00155794e3f09cdfe6dfbc32193"
+    },
+    {
+      "path": "content/lessons/mlops/rollback-and-incident-records.md",
+      "bytes": 3020,
+      "sha256": "36f8577e320c4f2f25f7d6e73195712c67d3979c6a7388ceaaf044c576a8ebdc"
+    },
+    {
+      "path": "content/lessons/modern-ai/embeddings-and-retrieval-boundaries.md",
+      "bytes": 2956,
+      "sha256": "d4b505482c9ec0b3465d0b697745394e862d141e6a245c35e767525fb6beb251"
+    },
+    {
+      "path": "content/lessons/modern-ai/retrieval-evaluation-and-safety.md",
+      "bytes": 3203,
+      "sha256": "a1b31fe296c12e0ab6c12a0dfc8e510d0cb353249400915305fb4857784019ae"
+    },
+    {
+      "path": "content/lessons/modern-ai/retrieval-pipeline-and-citations.md",
+      "bytes": 3103,
+      "sha256": "d563bca3d7d95c1bda588d395ff1600444205c9806b0f88ac8b6cf5bccaad57b"
+    },
+    {
+      "path": "content/lessons/nlp/error-analysis-and-review.md",
+      "bytes": 3213,
+      "sha256": "869358f853d4453ba4ca698efe5e8dc615e8461d0f8e31af0f7a94a5160cb060"
+    },
+    {
+      "path": "content/lessons/nlp/text-representation-and-boundaries.md",
+      "bytes": 3242,
+      "sha256": "301afe425571dd9fce15cd2ff766a2f82368fad7fb8cbe570fba9c5ee10cc170"
+    },
+    {
+      "path": "content/lessons/nlp/token-signals-and-review.md",
+      "bytes": 2794,
+      "sha256": "c82191d5beeb6b3680b6e9e572adb2f142829b2620acf172db632ab56ce696b7"
+    },
+    {
+      "path": "content/lessons/portfolio/case-study-and-readme.md",
+      "bytes": 2553,
+      "sha256": "2bdb898aa453768ef429a6186b6fdc286c2ff8113ef2ca9a90ca89f9d005e26e"
+    },
+    {
+      "path": "content/lessons/portfolio/evidence-inventory.md",
+      "bytes": 2941,
+      "sha256": "aa1173df0b9bd168b2e04ca571462dce66a10269793a69056cb56843bb9dc192"
+    },
+    {
+      "path": "content/lessons/portfolio/review-and-interview-evidence.md",
+      "bytes": 2412,
+      "sha256": "a168cfe569f121800e7219073a9226c7ed15bbf1e741606fa6da670fd6f50539"
+    },
+    {
+      "path": "content/lessons/professional/decision-ready-problem-framing.md",
+      "bytes": 2520,
+      "sha256": "01a085a61eb2921e641dc8979edc47e4f0922fb23c9d18ddd85d213df73041e1"
+    },
+    {
+      "path": "content/lessons/professional/ethical-review-and-communication.md",
+      "bytes": 3104,
+      "sha256": "1a37af7b10d5d19508877692886e5fe0a73251a898bd6724bb479c984fe13fb8"
+    },
+    {
+      "path": "content/lessons/professional/evidence-readiness-and-decision-briefs.md",
+      "bytes": 3147,
+      "sha256": "30c70c965540d567abc8df0e4930cfcbfa74eca3ec8808824a8dd1e0c11248ca"
+    },
+    {
+      "path": "content/lessons/python/conditionals.md",
+      "bytes": 1512,
+      "sha256": "2a06751219ec682a2b7b8b65eca01d02411ba0763299810e12dd32cf8457d7cc"
+    },
+    {
+      "path": "content/lessons/python/debugging.md",
+      "bytes": 1851,
+      "sha256": "e51fd73b469237ce593215836c9534fb0677e047982c473f8864ed1e53c1df21"
+    },
+    {
+      "path": "content/lessons/python/functions.md",
+      "bytes": 1802,
+      "sha256": "5dc7006c782e9e0f0b7afcc96da55f9618cee21a32c06b803b0db0c9f405e828"
+    },
+    {
+      "path": "content/lessons/python/install-and-run.md",
+      "bytes": 2034,
+      "sha256": "29627b9794dfe478e94feedb39694fcf55e3bffc1c7df781c2a07d0edcc41209"
+    },
+    {
+      "path": "content/lessons/python/loops.md",
+      "bytes": 1491,
+      "sha256": "99486d4e1d16e8f1070e62e95b548e6e6b76a95a85aaadd3006e39c6c661a6fb"
+    },
+    {
+      "path": "content/lessons/python/variables.md",
+      "bytes": 1166,
+      "sha256": "d13ea4a591493850d09a9b43c7dd05499b56f4be1b82abdbd5c120edc72f626e"
+    },
+    {
+      "path": "content/lessons/sql/ctes-and-query-stages.md",
+      "bytes": 7200,
+      "sha256": "96ec23af5cb6f1096314983eba08a49f2def52b7f9af243430ca886975b25b32"
+    },
+    {
+      "path": "content/lessons/sql/group-and-summarize.md",
+      "bytes": 1189,
+      "sha256": "0c336f9ae567a57cea6289e1a729e6c84bde9fe3c1acb6033332162caf06a854"
+    },
+    {
+      "path": "content/lessons/sql/having-and-validate.md",
+      "bytes": 1229,
+      "sha256": "e6ac4f810e295eb3991b2488c0b5e002c3bf8cd7be3fd2fbb771688f2bb1e85d"
+    },
+    {
+      "path": "content/lessons/sql/join-relational-tables.md",
+      "bytes": 6696,
+      "sha256": "495f66990ad5b93f8d68c3b6a3cbfc51eed0789abe623502edd180bf07c07896"
+    },
+    {
+      "path": "content/lessons/sql/null-and-missing.md",
+      "bytes": 1764,
+      "sha256": "c0df6caa5bbdc68ee7c40c27d44a91b9c606d75ef877c129e45ac8889718a9ea"
+    },
+    {
+      "path": "content/lessons/sql/select-and-filter.md",
+      "bytes": 1540,
+      "sha256": "3571545e2dbe58efdb0c061eff8c4199c9e12e81eb7c629ecba103f49fc07175"
+    },
+    {
+      "path": "content/lessons/sql/window-functions.md",
+      "bytes": 4902,
+      "sha256": "13717876b9d0ffccd2a0a48f7b10527db4d23f35cbc917c33af2f44e3e7448df"
+    },
+    {
+      "path": "content/lessons/statistics/confidence-intervals.md",
+      "bytes": 2399,
+      "sha256": "2546c17bbd1f94e8853c9d87e08b6207156073a7e7b76b3b93331ab148ad115e"
+    },
+    {
+      "path": "content/lessons/statistics/distributions-and-uncertainty.md",
+      "bytes": 2234,
+      "sha256": "06d27ccef0259cc015511cddb3d386fe9aa9a531629b6caf03a2ae0987b66de3"
+    },
+    {
+      "path": "content/lessons/statistics/hypothesis-tests-and-experiments.md",
+      "bytes": 2720,
+      "sha256": "81f243eb734b9e9ef65985263cee55dc6416e52d0d0d50dd248ad2bf0b0d06e1"
+    },
+    {
+      "path": "content/lessons/statistics/variation-and-samples.md",
+      "bytes": 1222,
+      "sha256": "3f66e1b80e0995ae68eec79653fa8ad9fcf091bd79a60400ef701ca488cbe8f0"
+    },
+    {
+      "path": "content/lessons/time-series/baseline-forecast.md",
+      "bytes": 1502,
+      "sha256": "6b89972d72124ba3e4a959ed9aa589c782755d465c926b98c92f8286127b0933"
+    },
+    {
+      "path": "content/lessons/time-series/ordered-observations.md",
+      "bytes": 1389,
+      "sha256": "8398ecf54b032247f2b330628a9c79b4ee07f004ff12a08477d3180f89ba79c6"
+    },
+    {
+      "path": "content/lessons/visualization/honest-chart-choice.md",
+      "bytes": 1423,
+      "sha256": "236c3bde4c847a92b7d80f07ce76775edda12008bfe726e78b3540e54af3ff99"
+    },
+    {
+      "path": "content/notebooks/starter_sales_analysis.ipynb",
+      "bytes": 1669,
+      "sha256": "b819c969e42e578ff2accb6466fc022f02555e6c0f8a516716b3976b5289e240"
+    },
+    {
+      "path": "content/paths/catalog.json",
+      "bytes": 25028,
+      "sha256": "d0d07e2560e027592375b6c922ea8f1e9ff15155f212391e25e549e6b7f5c618"
+    },
+    {
+      "path": "content/preview/catalog.json",
+      "bytes": 1364,
+      "sha256": "7f6d48346ac60942326c1101bddbc264d8bd69d33e11d28e1cec30f4f0dbd6fe"
+    },
+    {
+      "path": "content/projects/catalog.json",
+      "bytes": 52810,
+      "sha256": "c1cfd4703a194f599de7ee6f33ccd465bc380d192a41a25176d35fa563ae8883"
+    },
+    {
+      "path": "content/sql/retail_lab.sql",
+      "bytes": 1122,
+      "sha256": "61f5fadeb7de33b98bd4cef1f1cac9c5da1b136955cd0b280213af571e662889"
+    },
+    {
+      "path": "content/tools/tool_profiles.json",
+      "bytes": 1040,
+      "sha256": "70c563f629fed72f0847ca214b1d932a12f4af4793ff4a480c1aeff0f23068c8"
+    },
+    {
+      "path": "content/videos/catalog.json",
+      "bytes": 60596,
+      "sha256": "33b78882b68966209f4b7bdc592515eeda9c44d24e924316a4a37b633f9a2a4a"
+    }
+  ]
+}

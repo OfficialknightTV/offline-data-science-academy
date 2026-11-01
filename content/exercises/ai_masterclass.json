@@ -25,14 +25,19 @@
             "text": "The most convenient time for visitors."
           }
         ],
-        "correct_option": "b"
+        "correct_option": "b",
+        "answer_feedback": {
+          "a": "Reconsider this option. Generation can produce plausible but unsupported details. Separate an unknown fact from a proposed draft, then verify any claimed action in the actual artifact.",
+          "b": "Correct. Generation can produce plausible but unsupported details. Separate an unknown fact from a proposed draft, then verify any claimed action in the actual artifact.",
+          "c": "Reconsider this option. Generation can produce plausible but unsupported details. Separate an unknown fact from a proposed draft, then verify any claimed action in the actual artifact."
+        }
       },
       "hints": [
         "Check the supplied facts and the action boundary.",
         "Compare each answer with the worked example."
       ],
       "solution": "b",
-      "explanation": "The Saturday time is unknown."
+      "explanation": "Generation can produce plausible but unsupported details. Separate an unknown fact from a proposed draft, then verify any claimed action in the actual artifact."
     },
     {
       "id": "ai-capabilities-recall",
@@ -82,14 +87,19 @@
             "text": "Search official pages and check decisive claims."
           }
         ],
-        "correct_option": "c"
+        "correct_option": "c",
+        "answer_feedback": {
+          "a": "Reconsider this option. Choose for the task, connectivity, privacy and full workflow cost. Compare the same inputs and acceptance checks, including repair time.",
+          "b": "Reconsider this option. Choose for the task, connectivity, privacy and full workflow cost. Compare the same inputs and acceptance checks, including repair time.",
+          "c": "Correct. Choose for the task, connectivity, privacy and full workflow cost. Compare the same inputs and acceptance checks, including repair time."
+        }
       },
       "hints": [
         "Check the supplied facts and the action boundary.",
         "Compare each answer with the worked example."
       ],
       "solution": "c",
-      "explanation": "Search official pages and check decisive claims."
+      "explanation": "Choose for the task, connectivity, privacy and full workflow cost. Compare the same inputs and acceptance checks, including repair time."
     },
     {
       "id": "ai-tool-choice-recall",
@@ -140,14 +150,19 @@
             "text": "Invented achievements to improve confidence."
           }
         ],
-        "correct_option": "a"
+        "correct_option": "a",
+        "answer_feedback": {
+          "a": "Correct. A master prompt is an editable context aid. It supplies relevant facts and acceptance checks; it does not create expertise or guarantee correctness.",
+          "b": "Reconsider this option. A master prompt is an editable context aid. It supplies relevant facts and acceptance checks; it does not create expertise or guarantee correctness.",
+          "c": "Reconsider this option. A master prompt is an editable context aid. It supplies relevant facts and acceptance checks; it does not create expertise or guarantee correctness."
+        }
       },
       "hints": [
         "Check the supplied facts and the action boundary.",
         "Compare each answer with the worked example."
       ],
       "solution": "a",
-      "explanation": "Relevant stable context, preferences and checks."
+      "explanation": "A master prompt is an editable context aid. It supplies relevant facts and acceptance checks; it does not create expertise or guarantee correctness."
     },
     {
       "id": "ai-master-prompts-recall",
@@ -163,7 +178,10 @@
         "accepted_answers": [
           "fresh",
           "fresh conversation",
-          "new conversation"
+          "new conversation",
+          "new conversation",
+          "new chat",
+          "fresh chat"
         ]
       },
       "hints": [
@@ -198,14 +216,19 @@
             "text": "Memory is a complete backup."
           }
         ],
-        "correct_option": "b"
+        "correct_option": "b",
+        "answer_feedback": {
+          "a": "Reconsider this option. Instructions, sources and retained memory have different authority. Resolve conflicting facts and test dated memory against inspectable records.",
+          "b": "Correct. Instructions, sources and retained memory have different authority. Resolve conflicting facts and test dated memory against inspectable records.",
+          "c": "Reconsider this option. Instructions, sources and retained memory have different authority. Resolve conflicting facts and test dated memory against inspectable records."
+        }
       },
       "hints": [
         "Check the supplied facts and the action boundary.",
         "Compare each answer with the worked example."
       ],
       "solution": "b",
-      "explanation": "Instructions, sources and memory have different roles."
+      "explanation": "Instructions, sources and retained memory have different authority. Resolve conflicting facts and test dated memory against inspectable records."
     },
     {
       "id": "ai-context-memory-recall",
@@ -221,7 +244,10 @@
         "accepted_answers": [
           "fresh session",
           "new session",
-          "fresh conversation"
+          "fresh conversation",
+          "new conversation",
+          "new chat",
+          "fresh chat"
         ]
       },
       "hints": [
@@ -256,14 +282,19 @@
             "text": "Unsupported by that source."
           }
         ],
-        "correct_option": "c"
+        "correct_option": "c",
+        "answer_feedback": {
+          "a": "Reconsider this option. Trace each decisive claim to evidence that actually supports it. Record scope, date and inaccessible material; repeated reporting may share one source.",
+          "b": "Reconsider this option. Trace each decisive claim to evidence that actually supports it. Record scope, date and inaccessible material; repeated reporting may share one source.",
+          "c": "Correct. Trace each decisive claim to evidence that actually supports it. Record scope, date and inaccessible material; repeated reporting may share one source."
+        }
       },
       "hints": [
         "Check the supplied facts and the action boundary.",
         "Compare each answer with the worked example."
       ],
       "solution": "c",
-      "explanation": "Unsupported by that source."
+      "explanation": "Trace each decisive claim to evidence that actually supports it. Record scope, date and inaccessible material; repeated reporting may share one source."
     },
     {
       "id": "ai-research-verification-recall",
@@ -313,14 +344,19 @@
             "text": "90 minutes."
           }
         ],
-        "correct_option": "a"
+        "correct_option": "a",
+        "answer_feedback": {
+          "a": "Correct. Learning and everyday assistance need independent checking. Include setup and repair effort in time measures and distinguish drafts from scheduled actions.",
+          "b": "Reconsider this option. Learning and everyday assistance need independent checking. Include setup and repair effort in time measures and distinguish drafts from scheduled actions.",
+          "c": "Reconsider this option. Learning and everyday assistance need independent checking. Include setup and repair effort in time measures and distinguish drafts from scheduled actions."
+        }
       },
       "hints": [
         "Check the supplied facts and the action boundary.",
         "Compare each answer with the worked example."
       ],
       "solution": "a",
-      "explanation": "180 minutes."
+      "explanation": "Learning and everyday assistance need independent checking. Include setup and repair effort in time measures and distinguish drafts from scheduled actions."
     },
     {
       "id": "ai-daily-life-recall",
@@ -369,14 +405,19 @@
             "text": "Guaranteed profit."
           }
         ],
-        "correct_option": "b"
+        "correct_option": "b",
+        "answer_feedback": {
+          "a": "Reconsider this option. Business ideas are hypotheses. Compare alternatives, learn from customers and define a small measurable test before claiming demand or income.",
+          "b": "Correct. Business ideas are hypotheses. Compare alternatives, learn from customers and define a small measurable test before claiming demand or income.",
+          "c": "Reconsider this option. Business ideas are hypotheses. Compare alternatives, learn from customers and define a small measurable test before claiming demand or income."
+        }
       },
       "hints": [
         "Check the supplied facts and the action boundary.",
         "Compare each answer with the worked example."
       ],
       "solution": "b",
-      "explanation": "A hypothesis to test."
+      "explanation": "Business ideas are hypotheses. Compare alternatives, learn from customers and define a small measurable test before claiming demand or income."
     },
     {
       "id": "ai-business-reasoning-recall",
@@ -425,14 +466,19 @@
             "text": "Mark the missing detail for confirmation."
           }
         ],
-        "correct_option": "c"
+        "correct_option": "c",
+        "answer_feedback": {
+          "a": "Reconsider this option. Creative work must preserve approved facts and locked artwork. Inspect the exported result; attractive styling or large files cannot prove quality.",
+          "b": "Reconsider this option. Creative work must preserve approved facts and locked artwork. Inspect the exported result; attractive styling or large files cannot prove quality.",
+          "c": "Correct. Creative work must preserve approved facts and locked artwork. Inspect the exported result; attractive styling or large files cannot prove quality."
+        }
       },
       "hints": [
         "Check the supplied facts and the action boundary.",
         "Compare each answer with the worked example."
       ],
       "solution": "c",
-      "explanation": "Mark the missing detail for confirmation."
+      "explanation": "Creative work must preserve approved facts and locked artwork. Inspect the exported result; attractive styling or large files cannot prove quality."
     },
     {
       "id": "ai-creative-workflows-recall",
@@ -481,14 +527,19 @@
             "text": "A guaranteed growth multiplier."
           }
         ],
-        "correct_option": "a"
+        "correct_option": "a",
+        "answer_feedback": {
+          "a": "Correct. Price a defined service with deliverables, exclusions and checking time. Revenue minus direct costs is not automatically take-home profit.",
+          "b": "Reconsider this option. Price a defined service with deliverables, exclusions and checking time. Revenue minus direct costs is not automatically take-home profit.",
+          "c": "Reconsider this option. Price a defined service with deliverables, exclusions and checking time. Revenue minus direct costs is not automatically take-home profit."
+        }
       },
       "hints": [
         "Check the supplied facts and the action boundary.",
         "Compare each answer with the worked example."
       ],
       "solution": "a",
-      "explanation": "A useful checked result."
+      "explanation": "Price a defined service with deliverables, exclusions and checking time. Revenue minus direct costs is not automatically take-home profit."
     },
     {
       "id": "ai-services-recall",
@@ -537,14 +588,19 @@
             "text": "Guarantee 10x sales."
           }
         ],
-        "correct_option": "b"
+        "correct_option": "b",
+        "answer_feedback": {
+          "a": "Reconsider this option. Agree scope changes and inspect the handoff. Record delivered work, unpaid balances and actual payments separately; never invent customers or testimonials.",
+          "b": "Correct. Agree scope changes and inspect the handoff. Record delivered work, unpaid balances and actual payments separately; never invent customers or testimonials.",
+          "c": "Reconsider this option. Agree scope changes and inspect the handoff. Record delivered work, unpaid balances and actual payments separately; never invent customers or testimonials."
+        }
       },
       "hints": [
         "Check the supplied facts and the action boundary.",
         "Compare each answer with the worked example."
       ],
       "solution": "b",
-      "explanation": "Describe that sample and propose a bounded conversation."
+      "explanation": "Agree scope changes and inspect the handoff. Record delivered work, unpaid balances and actual payments separately; never invent customers or testimonials."
     },
     {
       "id": "ai-client-delivery-recall",
@@ -594,14 +650,19 @@
             "text": "Evidence of a specific problem and a usable tested solution."
           }
         ],
-        "correct_option": "c"
+        "correct_option": "c",
+        "answer_feedback": {
+          "a": "Reconsider this option. A digital product needs a specific user problem and a usable package. Count per-sale contribution separately from setup costs, time and real customer evidence.",
+          "b": "Reconsider this option. A digital product needs a specific user problem and a usable package. Count per-sale contribution separately from setup costs, time and real customer evidence.",
+          "c": "Correct. A digital product needs a specific user problem and a usable package. Count per-sale contribution separately from setup costs, time and real customer evidence."
+        }
       },
       "hints": [
         "Check the supplied facts and the action boundary.",
         "Compare each answer with the worked example."
       ],
       "solution": "c",
-      "explanation": "Evidence of a specific problem and a usable tested solution."
+      "explanation": "A digital product needs a specific user problem and a usable package. Count per-sale contribution separately from setup costs, time and real customer evidence."
     },
     {
       "id": "ai-product-validation-recall",
@@ -651,14 +712,19 @@
             "text": "Guaranteed universal time savings."
           }
         ],
-        "correct_option": "a"
+        "correct_option": "a",
+        "answer_feedback": {
+          "a": "Correct. Distribution tests need a relevant audience and a measurable decision. Reconcile gross sales, fees, refunds and other costs; inspect actual downloads and support issues.",
+          "b": "Reconsider this option. Distribution tests need a relevant audience and a measurable decision. Reconcile gross sales, fees, refunds and other costs; inspect actual downloads and support issues.",
+          "c": "Reconsider this option. Distribution tests need a relevant audience and a measurable decision. Reconcile gross sales, fees, refunds and other costs; inspect actual downloads and support issues."
+        }
       },
       "hints": [
         "Check the supplied facts and the action boundary.",
         "Compare each answer with the worked example."
       ],
       "solution": "a",
-      "explanation": "Inspected features and accurately labelled examples."
+      "explanation": "Distribution tests need a relevant audience and a measurable decision. Reconcile gross sales, fees, refunds and other costs; inspect actual downloads and support issues."
     },
     {
       "id": "ai-product-distribution-recall",
@@ -707,14 +773,19 @@
             "text": "Permission to rewrite unrelated systems."
           }
         ],
-        "correct_option": "b"
+        "correct_option": "b",
+        "answer_feedback": {
+          "a": "Reconsider this option. Coding needs a reproducible problem, constrained changes and tests across distinct cases. A commit, pushed branch and verified deployment establish different facts.",
+          "b": "Correct. Coding needs a reproducible problem, constrained changes and tests across distinct cases. A commit, pushed branch and verified deployment establish different facts.",
+          "c": "Reconsider this option. Coding needs a reproducible problem, constrained changes and tests across distinct cases. A commit, pushed branch and verified deployment establish different facts."
+        }
       },
       "hints": [
         "Check the supplied facts and the action boundary.",
         "Compare each answer with the worked example."
       ],
       "solution": "b",
-      "explanation": "Reproduction, relevant files, constraints and checks."
+      "explanation": "Coding needs a reproducible problem, constrained changes and tests across distinct cases. A commit, pushed branch and verified deployment establish different facts."
     },
     {
       "id": "ai-codex-workflows-recall",
@@ -763,14 +834,19 @@
             "text": "A component arrangement, not one universal product standard."
           }
         ],
-        "correct_option": "c"
+        "correct_option": "c",
+        "answer_feedback": {
+          "a": "Reconsider this option. A Jarvis-style workflow combines components. Test typed read-only inputs first, then validate any live connector, voice stage, memory and schedule separately.",
+          "b": "Reconsider this option. A Jarvis-style workflow combines components. Test typed read-only inputs first, then validate any live connector, voice stage, memory and schedule separately.",
+          "c": "Correct. A Jarvis-style workflow combines components. Test typed read-only inputs first, then validate any live connector, voice stage, memory and schedule separately."
+        }
       },
       "hints": [
         "Check the supplied facts and the action boundary.",
         "Compare each answer with the worked example."
       ],
       "solution": "c",
-      "explanation": "A component arrangement, not one universal product standard."
+      "explanation": "A Jarvis-style workflow combines components. Test typed read-only inputs first, then validate any live connector, voice stage, memory and schedule separately."
     },
     {
       "id": "ai-claude-jarvis-recall",
@@ -820,14 +896,19 @@
             "text": "A model-training algorithm."
           }
         ],
-        "correct_option": "a"
+        "correct_option": "a",
+        "answer_feedback": {
+          "a": "Correct. APIs and MCP expose structured capabilities, not automatic trust. Enforce permissions outside prompts and investigate uncertain writes before a bounded retry.",
+          "b": "Reconsider this option. APIs and MCP expose structured capabilities, not automatic trust. Enforce permissions outside prompts and investigate uncertain writes before a bounded retry.",
+          "c": "Reconsider this option. APIs and MCP expose structured capabilities, not automatic trust. Enforce permissions outside prompts and investigate uncertain writes before a bounded retry."
+        }
       },
       "hints": [
         "Check the supplied facts and the action boundary.",
         "Compare each answer with the worked example."
       ],
       "solution": "a",
-      "explanation": "A protocol connecting AI applications with exposed tools/context."
+      "explanation": "APIs and MCP expose structured capabilities, not automatic trust. Enforce permissions outside prompts and investigate uncertain writes before a bounded retry."
     },
     {
       "id": "ai-api-mcp-recall",
@@ -878,14 +959,19 @@
             "text": "Only when evidence is unavailable."
           }
         ],
-        "correct_option": "b"
+        "correct_option": "b",
+        "answer_feedback": {
+          "a": "Reconsider this option. Use known deterministic steps where possible. Bound actions and retries, keep held-out cases, and treat unauthorised actions as critical failures.",
+          "b": "Correct. Use known deterministic steps where possible. Bound actions and retries, keep held-out cases, and treat unauthorised actions as critical failures.",
+          "c": "Reconsider this option. Use known deterministic steps where possible. Bound actions and retries, keep held-out cases, and treat unauthorised actions as critical failures."
+        }
       },
       "hints": [
         "Check the supplied facts and the action boundary.",
         "Compare each answer with the worked example."
       ],
       "solution": "b",
-      "explanation": "When the steps and branches are already known."
+      "explanation": "Use known deterministic steps where possible. Bound actions and retries, keep held-out cases, and treat unauthorised actions as critical failures."
     },
     {
       "id": "ai-agent-workflows-recall",
@@ -937,14 +1023,19 @@
             "text": "A project-specific interpreter/package environment."
           }
         ],
-        "correct_option": "c"
+        "correct_option": "c",
+        "answer_feedback": {
+          "a": "Reconsider this option. Run substantial experiments externally in a recorded environment. Check interpreter/package alignment, input versions and observable outputs.",
+          "b": "Reconsider this option. Run substantial experiments externally in a recorded environment. Check interpreter/package alignment, input versions and observable outputs.",
+          "c": "Correct. Run substantial experiments externally in a recorded environment. Check interpreter/package alignment, input versions and observable outputs."
+        }
       },
       "hints": [
         "Check the supplied facts and the action boundary.",
         "Compare each answer with the worked example."
       ],
       "solution": "c",
-      "explanation": "A project-specific interpreter/package environment."
+      "explanation": "Run substantial experiments externally in a recorded environment. Check interpreter/package alignment, input versions and observable outputs."
     },
     {
       "id": "ai-python-environment-recall",
@@ -994,14 +1085,19 @@
             "text": "-5."
           }
         ],
-        "correct_option": "a"
+        "correct_option": "a",
+        "answer_feedback": {
+          "a": "Correct. Track units, dimensions and signs in a calculation. Descent subtracts rate times gradient; fit learned preprocessing on training data only.",
+          "b": "Reconsider this option. Track units, dimensions and signs in a calculation. Descent subtracts rate times gradient; fit learned preprocessing on training data only.",
+          "c": "Reconsider this option. Track units, dimensions and signs in a calculation. Descent subtracts rate times gradient; fit learned preprocessing on training data only."
+        }
       },
       "hints": [
         "Check the supplied facts and the action boundary.",
         "Compare each answer with the worked example."
       ],
       "solution": "a",
-      "explanation": "5."
+      "explanation": "Track units, dimensions and signs in a calculation. Descent subtracts rate times gradient; fit learned preprocessing on training data only."
     },
     {
       "id": "ai-math-optimisation-recall",
@@ -1050,14 +1146,19 @@
             "text": "92%."
           }
         ],
-        "correct_option": "b"
+        "correct_option": "b",
+        "answer_feedback": {
+          "a": "Reconsider this option. Use the correct metric denominator and inspect calibration, design and uncertainty. Descriptive improvements alone do not establish a causal effect.",
+          "b": "Correct. Use the correct metric denominator and inspect calibration, design and uncertainty. Descriptive improvements alone do not establish a causal effect.",
+          "c": "Reconsider this option. Use the correct metric denominator and inspect calibration, design and uncertainty. Descriptive improvements alone do not establish a causal effect."
+        }
       },
       "hints": [
         "Check the supplied facts and the action boundary.",
         "Compare each answer with the worked example."
       ],
       "solution": "b",
-      "explanation": "75%."
+      "explanation": "Use the correct metric denominator and inspect calibration, design and uncertainty. Descriptive improvements alone do not establish a causal effect."
     },
     {
       "id": "ai-probability-evaluation-recall",
@@ -1107,14 +1208,19 @@
             "text": "A future refund outcome."
           }
         ],
-        "correct_option": "c"
+        "correct_option": "c",
+        "answer_feedback": {
+          "a": "Reconsider this option. Keep future information out of training features and choose splits for intended generalisation. Clusters reflect a representation and objective, not permanent categories.",
+          "b": "Reconsider this option. Keep future information out of training features and choose splits for intended generalisation. Clusters reflect a representation and objective, not permanent categories.",
+          "c": "Correct. Keep future information out of training features and choose splits for intended generalisation. Clusters reflect a representation and objective, not permanent categories."
+        }
       },
       "hints": [
         "Check the supplied facts and the action boundary.",
         "Compare each answer with the worked example."
       ],
       "solution": "c",
-      "explanation": "A future refund outcome."
+      "explanation": "Keep future information out of training features and choose splits for intended generalisation. Clusters reflect a representation and objective, not permanent categories."
     },
     {
       "id": "ai-ml-workflows-recall",
@@ -1163,14 +1269,19 @@
             "text": "0."
           }
         ],
-        "correct_option": "a"
+        "correct_option": "a",
+        "answer_feedback": {
+          "a": "Correct. Backpropagation applies local derivatives through the computation. Check forward values, gradient signs, filter dimensions and framework gradient accumulation.",
+          "b": "Reconsider this option. Backpropagation applies local derivatives through the computation. Check forward values, gradient signs, filter dimensions and framework gradient accumulation.",
+          "c": "Reconsider this option. Backpropagation applies local derivatives through the computation. Check forward values, gradient signs, filter dimensions and framework gradient accumulation."
+        }
       },
       "hints": [
         "Check the supplied facts and the action boundary.",
         "Compare each answer with the worked example."
       ],
       "solution": "a",
-      "explanation": "1."
+      "explanation": "Backpropagation applies local derivatives through the computation. Check forward values, gradient signs, filter dimensions and framework gradient accumulation."
     },
     {
       "id": "ai-neural-cnn-recall",
@@ -1220,14 +1331,19 @@
             "text": "Every possible generation error."
           }
         ],
-        "correct_option": "b"
+        "correct_option": "b",
+        "answer_feedback": {
+          "a": "Reconsider this option. Tokens and attention are computational representations. Inference context is different from training weights; weighted sums require the actual stated weights.",
+          "b": "Correct. Tokens and attention are computational representations. Inference context is different from training weights; weighted sums require the actual stated weights.",
+          "c": "Reconsider this option. Tokens and attention are computational representations. Inference context is different from training weights; weighted sums require the actual stated weights."
+        }
       },
       "hints": [
         "Check the supplied facts and the action boundary.",
         "Compare each answer with the worked example."
       ],
       "solution": "b",
-      "explanation": "A position attending to future tokens in next-token training."
+      "explanation": "Tokens and attention are computational representations. Inference context is different from training weights; weighted sums require the actual stated weights."
     },
     {
       "id": "ai-transformers-generative-recall",
@@ -1277,14 +1393,19 @@
             "text": "Check actual support, scope and version."
           }
         ],
-        "correct_option": "c"
+        "correct_option": "c",
+        "answer_feedback": {
+          "a": "Reconsider this option. Evaluate retrieval coverage and actual claim support separately. Enforce document access before context assembly; fresh knowledge and changed behaviour need different interventions.",
+          "b": "Reconsider this option. Evaluate retrieval coverage and actual claim support separately. Enforce document access before context assembly; fresh knowledge and changed behaviour need different interventions.",
+          "c": "Correct. Evaluate retrieval coverage and actual claim support separately. Enforce document access before context assembly; fresh knowledge and changed behaviour need different interventions."
+        }
       },
       "hints": [
         "Check the supplied facts and the action boundary.",
         "Compare each answer with the worked example."
       ],
       "solution": "c",
-      "explanation": "Check actual support, scope and version."
+      "explanation": "Evaluate retrieval coverage and actual claim support separately. Enforce document access before context assembly; fresh knowledge and changed behaviour need different interventions."
     },
     {
       "id": "ai-rag-finetuning-recall",
@@ -1334,14 +1455,19 @@
             "text": "Only a local notebook result."
           }
         ],
-        "correct_option": "a"
+        "correct_option": "a",
+        "answer_feedback": {
+          "a": "Correct. Verify the real deployed user flow and budget all operating costs. Monitor failures and drift, retain a concrete rollback and state certificate evidence limits.",
+          "b": "Reconsider this option. Verify the real deployed user flow and budget all operating costs. Monitor failures and drift, retain a concrete rollback and state certificate evidence limits.",
+          "c": "Reconsider this option. Verify the real deployed user flow and budget all operating costs. Monitor failures and drift, retain a concrete rollback and state certificate evidence limits."
+        }
       },
       "hints": [
         "Check the supplied facts and the action boundary.",
         "Compare each answer with the worked example."
       ],
       "solution": "a",
-      "explanation": "Verify the actual deployed version and intended interaction."
+      "explanation": "Verify the real deployed user flow and budget all operating costs. Monitor failures and drift, retain a concrete rollback and state certificate evidence limits."
     },
     {
       "id": "ai-evaluation-operations-recall",

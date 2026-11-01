@@ -22,7 +22,7 @@ let blocks = 0;
 for (const lesson of curriculum.lessons) {
   const body = fs.readFileSync(path.join(root, lesson.body_path), 'utf8').replace(/\r\n?/g, '\n');
   const html = render(body);
-  for (const match of body.matchAll(/^\s*```[^`\n]*\n([\s\S]*?)\n\s*```\s*$/gm)) {
+  for (const match of body.matchAll(/^[ \t]*```[^`\n]*\n([\s\S]*?)\n[ \t]*```[ \t]*$/gm)) {
     assert.ok(html.includes(`<pre><code>${context.esc(match[1])}</code></pre>`), `${lesson.id}: code changed during rendering`);
     blocks++;
   }

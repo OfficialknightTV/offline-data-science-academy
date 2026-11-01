@@ -1,50 +1,325 @@
 {
   "exercises": [
     {
-      "id": "nlp-error-counts", "lesson_id": "nlp-error-analysis", "title": "Count routing errors", "type": "python_code", "guidance_level": "independent", "difficulty": "intermediate", "skill_id": "text-error-analysis", "tool_id": "python",
-      "prompt": "Actual review labels are [1, 1, 0, 0, 1] and route predictions are [1, 0, 1, 0, 0]. Print the false-positive count, then false-negative count. Rows are already aligned. This calculation does not decide the appropriate action.",
-      "metadata": {"starter_code": "actual = [1, 1, 0, 0, 1]\npredicted = [1, 0, 1, 0, 0]\n# Count false positives then false negatives.", "expected_output": "1\n2"},
-      "hints": ["A false positive predicts 1 when actual is 0.", "A false negative predicts 0 when actual is 1.", "Loop through matching indexes."],
-      "solution": "actual = [1, 1, 0, 0, 1]\npredicted = [1, 0, 1, 0, 0]\nfalse_positive = 0\nfalse_negative = 0\nfor index in range(len(actual)):\n    if predicted[index] == 1 and actual[index] == 0:\n        false_positive = false_positive + 1\n    if predicted[index] == 0 and actual[index] == 1:\n        false_negative = false_negative + 1\nprint(false_positive)\nprint(false_negative)",
-      "explanation": "There is one false positive and two false negatives. Inspecting these counts is the start of error analysis, not evidence for automatically changing a real customer process."
+      "id": "nlp-error-counts",
+      "lesson_id": "nlp-error-analysis",
+      "title": "Count routing errors",
+      "type": "python_code",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "text-error-analysis",
+      "tool_id": "python",
+      "prompt": "Implement `solve(actual, predicted)`. Return [false positives, false negatives] for aligned lists of binary 0/1 labels, including empty lists.\n\nExample: `solve([1, 1, 0, 0, 1], [1, 0, 1, 0, 0])` returns `[1, 2]`. Return the value; do not print it. Several changed inputs, including boundaries, are checked.",
+      "metadata": {
+        "starter_code": "def solve(actual, predicted):\n    # calculate using the parameters, then return the result\n    return 0",
+        "expected_output": "[1, 2]",
+        "function_contract": {
+          "id": "nlp-error-counts",
+          "version": 2,
+          "function_name": "solve",
+          "parameters": [
+            "actual",
+            "predicted"
+          ],
+          "return_description": "Return [false positives, false negatives] for aligned lists of binary 0/1 labels, including empty lists.",
+          "cases": [
+            {
+              "args": [
+                [
+                  1,
+                  1,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              "expected": [
+                1,
+                2
+              ]
+            },
+            {
+              "args": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "expected": [
+                2,
+                0
+              ]
+            },
+            {
+              "args": [
+                [],
+                []
+              ],
+              "expected": [
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Use the supplied parameters rather than copying example numbers.",
+        "Trace a different input and any empty-list or equality boundary in the prompt."
+      ],
+      "solution": "def solve(actual,predicted):\n    fp = 0\n    fn = 0\n    for i in range(len(actual)):\n        if actual[i] == 0 and predicted[i] == 1:\n            fp = fp + 1\n        if actual[i] == 1 and predicted[i] == 0:\n            fn = fn + 1\n    return [fp,fn]",
+      "explanation": "Return [false positives, false negatives] for aligned lists of binary 0/1 labels, including empty lists. The supplied example follows this rule; a constant sample answer fails changed-input checks. Review parameter use, output order and the stated equality boundary."
     },
     {
-      "id": "nlp-error-slice", "lesson_id": "nlp-error-analysis", "title": "Choose an error-analysis record", "type": "multiple_choice", "guidance_level": "independent", "difficulty": "intermediate", "skill_id": "text-error-review",
+      "id": "nlp-error-slice",
+      "lesson_id": "nlp-error-analysis",
+      "title": "Choose an error-analysis record",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "text-error-review",
       "prompt": "Before changing a text routing rule after missed cases, what evidence should be reviewed?",
-      "metadata": {"options": [{"id":"a","text":"Only the single missed message that was most memorable."},{"id":"b","text":"Class-specific outcomes, row counts, permitted representative examples, label guidance, and the current rule version."},{"id":"c","text":"The highest score from a different text population."}],"correct_option":"b"},
-      "hints": ["A rule change needs context beyond one example.", "Error patterns require their population and label process.", "Keep the exact workflow version visible."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Only the single missed message that was most memorable."
+          },
+          {
+            "id": "b",
+            "text": "Class-specific outcomes, row counts, permitted representative examples, label guidance, and the current rule version."
+          },
+          {
+            "id": "c",
+            "text": "The highest score from a different text population."
+          }
+        ],
+        "correct_option": "b"
+      },
+      "hints": [
+        "A rule change needs context beyond one example.",
+        "Error patterns require their population and label process.",
+        "Keep the exact workflow version visible."
+      ],
       "solution": "Class-specific outcomes, row counts, permitted representative examples, label guidance, and the current rule version.",
       "explanation": "This record helps a reviewer assess whether a pattern is real, ambiguous, or outside the intended use. It still requires appropriate human judgment."
     },
     {
-      "id": "nlp-transparent-intent-rule", "lesson_id": "nlp-token-signals", "title": "Route a supplied token list", "type": "python_code", "guidance_level": "partially_guided", "difficulty": "intermediate", "skill_id": "transparent-text-rules", "tool_id": "python",
-      "prompt": "For supplied tokens ['delivery', 'late'], print delivery-review when late occurs and refund-review when refund occurs; refund takes priority if both occur. Otherwise print general-review. Then print the refund and late signal values. Do not treat this classroom route as an automated decision.",
-      "metadata": {"starter_code": "tokens = ['delivery', 'late']\nrefund_signal = 0\ndelivery_signal = 0\n# Set signals and print the route, refund signal, delivery signal.", "expected_output": "delivery-review\n0\n1"},
-      "hints": ["Set a signal to 1 when its exact supplied token occurs.", "Check refund before late because the supplied policy gives it priority.", "Print both signals after the route."],
-      "solution": "tokens = ['delivery', 'late']\nrefund_signal = 0\ndelivery_signal = 0\nfor token in tokens:\n    if token == 'refund':\n        refund_signal = 1\n    if token == 'late':\n        delivery_signal = 1\nif refund_signal == 1:\n    print('refund-review')\nelif delivery_signal == 1:\n    print('delivery-review')\nelse:\n    print('general-review')\nprint(refund_signal)\nprint(delivery_signal)",
-      "explanation": "The supplied list has a late signal only, so it routes to delivery review. The fixed vocabulary does not understand meaning or replace human review."
+      "id": "nlp-transparent-intent-rule",
+      "lesson_id": "nlp-token-signals",
+      "title": "Route a supplied token list",
+      "type": "python_code",
+      "guidance_level": "partially_guided",
+      "difficulty": "intermediate",
+      "skill_id": "transparent-text-rules",
+      "tool_id": "python",
+      "prompt": "Implement `solve(tokens)`. Count exact lowercase 'refund' and 'late' tokens. Return [route, refund count, late count]. Refund takes priority, then late routes to 'delivery-review'; otherwise 'general-review'.\n\nExample: `solve(['delivery', 'late'])` returns `['delivery-review', 0, 1]`. Return the value; do not print it. Several changed inputs, including boundaries, are checked.",
+      "metadata": {
+        "starter_code": "def solve(tokens):\n    # calculate using the parameters, then return the result\n    return 0",
+        "expected_output": "['delivery-review', 0, 1]",
+        "function_contract": {
+          "id": "nlp-transparent-intent-rule",
+          "version": 2,
+          "function_name": "solve",
+          "parameters": [
+            "tokens"
+          ],
+          "return_description": "Count exact lowercase 'refund' and 'late' tokens. Return [route, refund count, late count]. Refund takes priority, then late routes to 'delivery-review'; otherwise 'general-review'.",
+          "cases": [
+            {
+              "args": [
+                [
+                  "delivery",
+                  "late"
+                ]
+              ],
+              "expected": [
+                "delivery-review",
+                0,
+                1
+              ]
+            },
+            {
+              "args": [
+                [
+                  "late",
+                  "refund",
+                  "refund"
+                ]
+              ],
+              "expected": [
+                "refund-review",
+                2,
+                1
+              ]
+            },
+            {
+              "args": [
+                []
+              ],
+              "expected": [
+                "general-review",
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Use the supplied parameters rather than copying example numbers.",
+        "Trace a different input and any empty-list or equality boundary in the prompt."
+      ],
+      "solution": "def solve(tokens):\n    refund = 0\n    late = 0\n    for token in tokens:\n        if token == 'refund':\n            refund = refund + 1\n        if token == 'late':\n            late = late + 1\n    route = 'refund-review' if refund > 0 else ('delivery-review' if late > 0 else 'general-review')\n    return [route,refund,late]",
+      "explanation": "Count exact lowercase 'refund' and 'late' tokens. Return [route, refund count, late count]. Refund takes priority, then late routes to 'delivery-review'; otherwise 'general-review'. The supplied example follows this rule; a constant sample answer fails changed-input checks. Review parameter use, output order and the stated equality boundary."
     },
     {
-      "id": "nlp-empty-text-case", "lesson_id": "nlp-token-signals", "title": "Route empty or unfamiliar text responsibly", "type": "multiple_choice", "guidance_level": "independent", "difficulty": "intermediate", "skill_id": "text-review-boundaries",
+      "id": "nlp-empty-text-case",
+      "lesson_id": "nlp-token-signals",
+      "title": "Route empty or unfamiliar text responsibly",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "text-review-boundaries",
       "prompt": "A permitted message produces an empty token list after documented preprocessing. What should happen next?",
-      "metadata": {"options": [{"id":"a","text":"Assign the most common class and hide the empty result."},{"id":"b","text":"Record the empty-input reason and route it through the documented review or general process."},{"id":"c","text":"Use a person's other private messages to invent missing text."}],"correct_option":"b"},
-      "hints": ["An empty representation is not evidence for a hidden meaning.", "The workflow should make missing or unfamiliar input visible.", "Use only permitted text for the defined purpose."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Assign the most common class and hide the empty result."
+          },
+          {
+            "id": "b",
+            "text": "Record the empty-input reason and route it through the documented review or general process."
+          },
+          {
+            "id": "c",
+            "text": "Use a person's other private messages to invent missing text."
+          }
+        ],
+        "correct_option": "b"
+      },
+      "hints": [
+        "An empty representation is not evidence for a hidden meaning.",
+        "The workflow should make missing or unfamiliar input visible.",
+        "Use only permitted text for the defined purpose."
+      ],
       "solution": "Record the empty-input reason and route it through the documented review or general process.",
       "explanation": "A transparent workflow records the boundary and preserves review. It does not silently force an empty input into a class."
     },
     {
-      "id": "nlp-controlled-token-count", "lesson_id": "nlp-text-representation", "title": "Count supplied classroom tokens", "type": "python_code", "guidance_level": "partially_guided", "difficulty": "intermediate", "skill_id": "text-representation", "tool_id": "python",
-      "prompt": "Tokens are already supplied as ['late', 'late', 'thanks', 'refund', 'late']. Count late, thanks, and refund in that order. Print one count per line. Do not claim these supplied labels tokenize arbitrary text.",
-      "metadata": {"starter_code": "tokens = ['late', 'late', 'thanks', 'refund', 'late']\ncounts = {'late': 0, 'thanks': 0, 'refund': 0}\n# Count each supplied token and print late, thanks, refund.", "expected_output": "3\n1\n1"},
-      "hints": ["Loop over tokens.", "Increase the matching dictionary count.", "Print values in the requested order."],
-      "solution": "tokens = ['late', 'late', 'thanks', 'refund', 'late']\ncounts = {'late': 0, 'thanks': 0, 'refund': 0}\nfor token in tokens:\n    counts[token] = counts[token] + 1\nprint(counts['late'])\nprint(counts['thanks'])\nprint(counts['refund'])",
-      "explanation": "The supplied labels occur 3, 1, and 1 times. This is a controlled representation exercise, not a general tokenizer or a basis for automated decisions about people."
+      "id": "nlp-controlled-token-count",
+      "lesson_id": "nlp-text-representation",
+      "title": "Count supplied classroom tokens",
+      "type": "python_code",
+      "guidance_level": "partially_guided",
+      "difficulty": "intermediate",
+      "skill_id": "text-representation",
+      "tool_id": "python",
+      "prompt": "Implement `solve(tokens)`. Return counts in the fixed order [late, thanks, refund]. Match exact lowercase tokens; ignore every other token.\n\nExample: `solve(['late', 'late', 'thanks', 'refund', 'late'])` returns `[3, 1, 1]`. Return the value; do not print it. Several changed inputs, including boundaries, are checked.",
+      "metadata": {
+        "starter_code": "def solve(tokens):\n    # calculate using the parameters, then return the result\n    return 0",
+        "expected_output": "[3, 1, 1]",
+        "function_contract": {
+          "id": "nlp-controlled-token-count",
+          "version": 2,
+          "function_name": "solve",
+          "parameters": [
+            "tokens"
+          ],
+          "return_description": "Return counts in the fixed order [late, thanks, refund]. Match exact lowercase tokens; ignore every other token.",
+          "cases": [
+            {
+              "args": [
+                [
+                  "late",
+                  "late",
+                  "thanks",
+                  "refund",
+                  "late"
+                ]
+              ],
+              "expected": [
+                3,
+                1,
+                1
+              ]
+            },
+            {
+              "args": [
+                [
+                  "unknown",
+                  "thanks"
+                ]
+              ],
+              "expected": [
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "args": [
+                []
+              ],
+              "expected": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Use the supplied parameters rather than copying example numbers.",
+        "Trace a different input and any empty-list or equality boundary in the prompt."
+      ],
+      "solution": "def solve(tokens):\n    counts = [0,0,0]\n    for token in tokens:\n        if token == 'late':\n            counts[0] = counts[0]+1\n        if token == 'thanks':\n            counts[1] = counts[1]+1\n        if token == 'refund':\n            counts[2] = counts[2]+1\n    return counts",
+      "explanation": "Return counts in the fixed order [late, thanks, refund]. Match exact lowercase tokens; ignore every other token. The supplied example follows this rule; a constant sample answer fails changed-input checks. Review parameter use, output order and the stated equality boundary."
     },
     {
-      "id": "nlp-text-boundary", "lesson_id": "nlp-text-representation", "title": "Choose a responsible text-data boundary", "type": "multiple_choice", "guidance_level": "independent", "difficulty": "intermediate", "skill_id": "text-data-governance",
+      "id": "nlp-text-boundary",
+      "lesson_id": "nlp-text-representation",
+      "title": "Choose a responsible text-data boundary",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "text-data-governance",
       "prompt": "Before evaluating a support-message classifier, which record is most necessary?",
-      "metadata": {"options": [{"id":"a","text":"Only the highest validation score."},{"id":"b","text":"Source and date range, allowed text, labels, transformations, split rule, and human-review boundary."},{"id":"c","text":"A claim that common words reveal customer intent."}],"correct_option":"b"},
-      "hints": ["Text meaning depends on collection and transformation context.", "An evaluation needs a defined population and split.", "Scores alone cannot define responsible use."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Only the highest validation score."
+          },
+          {
+            "id": "b",
+            "text": "Source and date range, allowed text, labels, transformations, split rule, and human-review boundary."
+          },
+          {
+            "id": "c",
+            "text": "A claim that common words reveal customer intent."
+          }
+        ],
+        "correct_option": "b"
+      },
+      "hints": [
+        "Text meaning depends on collection and transformation context.",
+        "An evaluation needs a defined population and split.",
+        "Scores alone cannot define responsible use."
+      ],
       "solution": "Source and date range, allowed text, labels, transformations, split rule, and human-review boundary.",
       "explanation": "This record makes the text population, transformation, evaluation, and oversight inspectable. It does not eliminate privacy, bias, or interpretation risks."
     }

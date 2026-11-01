@@ -9,26 +9,40 @@
       "difficulty": "beginner",
       "skill_id": "analytics-questions",
       "tool_id": null,
-      "prompt": "What can the six-row file support?",
+      "prompt": "A manager asks which region needs support next week. What should be agreed first?",
       "metadata": {
         "options": [
           {
             "id": "a",
-            "text": "A descriptive regional revenue comparison with an explicit sample limitation."
+            "text": "Decision, period and success measure"
           },
           {
             "id": "b",
-            "text": "Proof of which region will be most profitable."
+            "text": "A chart and its colour palette"
+          },
+          {
+            "id": "c",
+            "text": "The software and export format"
+          },
+          {
+            "id": "d",
+            "text": "A forecast before checking inputs"
           }
         ],
-        "correct_option": "a"
+        "correct_option": "a",
+        "answer_feedback": {
+          "a": "Correct. A decision contract defines the action and metric before choosing its presentation.",
+          "b": "Recheck this choice. A decision contract defines the action and metric before choosing its presentation.",
+          "c": "Recheck this choice. A decision contract defines the action and metric before choosing its presentation.",
+          "d": "Recheck this choice. A decision contract defines the action and metric before choosing its presentation."
+        }
       },
       "hints": [
-        "Use the lesson definitions and distinguish observed evidence from assumptions.",
-        "Check the row grain, denominator and intended scope before deciding."
+        "Identify the grain, units and stated requirement before choosing.",
+        "Compare each option with the worked lesson example."
       ],
-      "solution": "a",
-      "explanation": "A descriptive regional revenue comparison with an explicit sample limitation."
+      "solution": "Decision, period and success measure",
+      "explanation": "A decision contract defines the action and metric before choosing its presentation."
     },
     {
       "id": "analytics-decision-contract-calculation",
@@ -61,26 +75,40 @@
       "difficulty": "beginner",
       "skill_id": "analytics-spreadsheets",
       "tool_id": null,
-      "prompt": "What should happen before removing repeated rows?",
+      "prompt": "A cleaning operation removes three rows. What makes the result auditable?",
       "metadata": {
         "options": [
           {
             "id": "a",
-            "text": "Define the row grain and business key, then inspect whether repetition is actually an error."
+            "text": "Replacing the original with output"
           },
           {
             "id": "b",
-            "text": "Delete every repeated product-and-revenue combination."
+            "text": "Original plus logged row decisions"
+          },
+          {
+            "id": "c",
+            "text": "Keeping only the final chart"
+          },
+          {
+            "id": "d",
+            "text": "Saving with a newer filename"
           }
         ],
-        "correct_option": "a"
+        "correct_option": "b",
+        "answer_feedback": {
+          "a": "Recheck this choice. The source and row-level reasons allow another person to reconstruct the change.",
+          "b": "Correct. The source and row-level reasons allow another person to reconstruct the change.",
+          "c": "Recheck this choice. The source and row-level reasons allow another person to reconstruct the change.",
+          "d": "Recheck this choice. The source and row-level reasons allow another person to reconstruct the change."
+        }
       },
       "hints": [
-        "Use the lesson definitions and distinguish observed evidence from assumptions.",
-        "Check the row grain, denominator and intended scope before deciding."
+        "Identify the grain, units and stated requirement before choosing.",
+        "Compare each option with the worked lesson example."
       ],
-      "solution": "a",
-      "explanation": "Define the row grain and business key, then inspect whether repetition is actually an error."
+      "solution": "Original plus logged row decisions",
+      "explanation": "The source and row-level reasons allow another person to reconstruct the change."
     },
     {
       "id": "analytics-spreadsheet-cleaning-calculation",
@@ -113,26 +141,40 @@
       "difficulty": "beginner",
       "skill_id": "analytics-spreadsheets",
       "tool_id": null,
-      "prompt": "Why use $H$1 in a copied formula?",
+      "prompt": "A discount rate in H1 must stay fixed when a formula is filled down. Which reference fits?",
       "metadata": {
         "options": [
           {
             "id": "a",
-            "text": "To keep the scenario-rate reference fixed while row references change."
+            "text": "H1"
           },
           {
             "id": "b",
-            "text": "To prove the rate is correct for every business."
+            "text": "H$2"
+          },
+          {
+            "id": "c",
+            "text": "$H$1"
+          },
+          {
+            "id": "d",
+            "text": "$H2"
           }
         ],
-        "correct_option": "a"
+        "correct_option": "c",
+        "answer_feedback": {
+          "a": "Recheck this choice. Both the column and row of H1 must be anchored. Relative parts move when filled.",
+          "b": "Recheck this choice. Both the column and row of H1 must be anchored. Relative parts move when filled.",
+          "c": "Correct. Both the column and row of H1 must be anchored. Relative parts move when filled.",
+          "d": "Recheck this choice. Both the column and row of H1 must be anchored. Relative parts move when filled."
+        }
       },
       "hints": [
-        "Use the lesson definitions and distinguish observed evidence from assumptions.",
-        "Check the row grain, denominator and intended scope before deciding."
+        "Identify the grain, units and stated requirement before choosing.",
+        "Compare each option with the worked lesson example."
       ],
-      "solution": "a",
-      "explanation": "To keep the scenario-rate reference fixed while row references change."
+      "solution": "$H$1",
+      "explanation": "Both the column and row of H1 must be anchored. Relative parts move when filled."
     },
     {
       "id": "analytics-spreadsheet-formulas-calculation",
@@ -165,26 +207,40 @@
       "difficulty": "beginner",
       "skill_id": "analytics-spreadsheets",
       "tool_id": null,
-      "prompt": "A lookup produces extra rows and a larger total. What should you check first?",
+      "prompt": "A pivot counts revenue instead of summing it. What is the first useful check?",
       "metadata": {
         "options": [
           {
             "id": "a",
-            "text": "Whether the lookup key is duplicated and the join has changed the row grain."
+            "text": "Whether a new chart fixes totals"
           },
           {
             "id": "b",
-            "text": "Whether the chart colours are attractive."
+            "text": "Whether rows are sorted by date"
+          },
+          {
+            "id": "c",
+            "text": "Whether every blank can become zero"
+          },
+          {
+            "id": "d",
+            "text": "Whether revenue contains text values"
           }
         ],
-        "correct_option": "a"
+        "correct_option": "d",
+        "answer_feedback": {
+          "a": "Recheck this choice. Text or mixed types can cause COUNT instead of SUM. Inspect and reconcile the numeric conversion.",
+          "b": "Recheck this choice. Text or mixed types can cause COUNT instead of SUM. Inspect and reconcile the numeric conversion.",
+          "c": "Recheck this choice. Text or mixed types can cause COUNT instead of SUM. Inspect and reconcile the numeric conversion.",
+          "d": "Correct. Text or mixed types can cause COUNT instead of SUM. Inspect and reconcile the numeric conversion."
+        }
       },
       "hints": [
-        "Use the lesson definitions and distinguish observed evidence from assumptions.",
-        "Check the row grain, denominator and intended scope before deciding."
+        "Identify the grain, units and stated requirement before choosing.",
+        "Compare each option with the worked lesson example."
       ],
-      "solution": "a",
-      "explanation": "Whether the lookup key is duplicated and the join has changed the row grain."
+      "solution": "Whether revenue contains text values",
+      "explanation": "Text or mixed types can cause COUNT instead of SUM. Inspect and reconcile the numeric conversion."
     },
     {
       "id": "analytics-spreadsheet-pivots-calculation",
@@ -217,26 +273,40 @@
       "difficulty": "beginner",
       "skill_id": "analytics-python",
       "tool_id": null,
-      "prompt": "Where should pandas be installed for this pathway?",
+      "prompt": "Where should a substantial pandas workflow run?",
       "metadata": {
         "options": [
           {
             "id": "a",
-            "text": "In a separate analysis environment that the learner explicitly sets up."
+            "text": "A separate learner-chosen environment"
           },
           {
             "id": "b",
-            "text": "Automatically inside the Academy server when the lesson opens."
+            "text": "Inside a lesson's Markdown renderer"
+          },
+          {
+            "id": "c",
+            "text": "In the bounded arithmetic runner"
+          },
+          {
+            "id": "d",
+            "text": "As an automatic Academy installation"
           }
         ],
-        "correct_option": "a"
+        "correct_option": "a",
+        "answer_feedback": {
+          "a": "Correct. Pandas needs an external environment. The small in-app runner intentionally lacks imports.",
+          "b": "Recheck this choice. Pandas needs an external environment. The small in-app runner intentionally lacks imports.",
+          "c": "Recheck this choice. Pandas needs an external environment. The small in-app runner intentionally lacks imports.",
+          "d": "Recheck this choice. Pandas needs an external environment. The small in-app runner intentionally lacks imports."
+        }
       },
       "hints": [
-        "Use the lesson definitions and distinguish observed evidence from assumptions.",
-        "Check the row grain, denominator and intended scope before deciding."
+        "Identify the grain, units and stated requirement before choosing.",
+        "Compare each option with the worked lesson example."
       ],
-      "solution": "a",
-      "explanation": "In a separate analysis environment that the learner explicitly sets up."
+      "solution": "A separate learner-chosen environment",
+      "explanation": "Pandas needs an external environment. The small in-app runner intentionally lacks imports."
     },
     {
       "id": "analytics-pandas-setup-calculation",
@@ -269,26 +339,40 @@
       "difficulty": "beginner",
       "skill_id": "analytics-python",
       "tool_id": null,
-      "prompt": "What does errors=\"coerce\" do during conversion?",
+      "prompt": "Revenues 90 and 210 cover 3 and 7 units. What is overall revenue per unit?",
       "metadata": {
         "options": [
           {
             "id": "a",
-            "text": "Marks unparseable values as missing, which must then be inspected."
+            "text": "45"
           },
           {
             "id": "b",
-            "text": "Recovers the true value for every invalid entry."
+            "text": "30"
+          },
+          {
+            "id": "c",
+            "text": "150"
+          },
+          {
+            "id": "d",
+            "text": "300"
           }
         ],
-        "correct_option": "a"
+        "correct_option": "b",
+        "answer_feedback": {
+          "a": "Recheck this choice. Use (90+210)/(3+7)=30. Averaging totals or dividing by the number of groups changes the metric.",
+          "b": "Correct. Use (90+210)/(3+7)=30. Averaging totals or dividing by the number of groups changes the metric.",
+          "c": "Recheck this choice. Use (90+210)/(3+7)=30. Averaging totals or dividing by the number of groups changes the metric.",
+          "d": "Recheck this choice. Use (90+210)/(3+7)=30. Averaging totals or dividing by the number of groups changes the metric."
+        }
       },
       "hints": [
-        "Use the lesson definitions and distinguish observed evidence from assumptions.",
-        "Check the row grain, denominator and intended scope before deciding."
+        "Identify the grain, units and stated requirement before choosing.",
+        "Compare each option with the worked lesson example."
       ],
-      "solution": "a",
-      "explanation": "Marks unparseable values as missing, which must then be inspected."
+      "solution": "30",
+      "explanation": "Use (90+210)/(3+7)=30. Averaging totals or dividing by the number of groups changes the metric."
     },
     {
       "id": "analytics-pandas-workflow-calculation",
@@ -321,26 +405,40 @@
       "difficulty": "beginner",
       "skill_id": "analytics-python",
       "tool_id": null,
-      "prompt": "What is the best response to a many-to-one validation failure?",
+      "prompt": "A pandas merge uses validate='many_to_one'. What should be unique?",
       "metadata": {
         "options": [
           {
             "id": "a",
-            "text": "Inspect duplicate keys and the relationship before changing the merge."
+            "text": "Every key on the left-hand table"
           },
           {
             "id": "b",
-            "text": "Remove validation and publish the larger total."
+            "text": "Every row on both sides"
+          },
+          {
+            "id": "c",
+            "text": "Keys on the right-hand lookup"
+          },
+          {
+            "id": "d",
+            "text": "Only the output index"
           }
         ],
-        "correct_option": "a"
+        "correct_option": "c",
+        "answer_feedback": {
+          "a": "Recheck this choice. Many left rows may share a key, but each key must match at most one right row.",
+          "b": "Recheck this choice. Many left rows may share a key, but each key must match at most one right row.",
+          "c": "Correct. Many left rows may share a key, but each key must match at most one right row.",
+          "d": "Recheck this choice. Many left rows may share a key, but each key must match at most one right row."
+        }
       },
       "hints": [
-        "Use the lesson definitions and distinguish observed evidence from assumptions.",
-        "Check the row grain, denominator and intended scope before deciding."
+        "Identify the grain, units and stated requirement before choosing.",
+        "Compare each option with the worked lesson example."
       ],
-      "solution": "a",
-      "explanation": "Inspect duplicate keys and the relationship before changing the merge."
+      "solution": "Keys on the right-hand lookup",
+      "explanation": "Many left rows may share a key, but each key must match at most one right row."
     },
     {
       "id": "analytics-pandas-joins-calculation",
@@ -373,26 +471,40 @@
       "difficulty": "beginner",
       "skill_id": "analytics-dashboards",
       "tool_id": null,
-      "prompt": "What makes a filtered dashboard interpretable?",
+      "prompt": "A region filter changes a report. What should make its state clear?",
       "metadata": {
         "options": [
           {
             "id": "a",
-            "text": "Visible filter state, consistent measure scope and a tested reset behaviour."
+            "text": "Only an altered chart colour"
           },
           {
             "id": "b",
-            "text": "Hiding filters to make the page look simpler."
+            "text": "A hidden bookmark name"
+          },
+          {
+            "id": "c",
+            "text": "An unchanged title without context"
+          },
+          {
+            "id": "d",
+            "text": "Visible selection and reset control"
           }
         ],
-        "correct_option": "a"
+        "correct_option": "d",
+        "answer_feedback": {
+          "a": "Recheck this choice. Users need to see which population the numbers describe and how to return to the original view.",
+          "b": "Recheck this choice. Users need to see which population the numbers describe and how to return to the original view.",
+          "c": "Recheck this choice. Users need to see which population the numbers describe and how to return to the original view.",
+          "d": "Correct. Users need to see which population the numbers describe and how to return to the original view."
+        }
       },
       "hints": [
-        "Use the lesson definitions and distinguish observed evidence from assumptions.",
-        "Check the row grain, denominator and intended scope before deciding."
+        "Identify the grain, units and stated requirement before choosing.",
+        "Compare each option with the worked lesson example."
       ],
-      "solution": "a",
-      "explanation": "Visible filter state, consistent measure scope and a tested reset behaviour."
+      "solution": "Visible selection and reset control",
+      "explanation": "Users need to see which population the numbers describe and how to return to the original view."
     },
     {
       "id": "analytics-dashboard-design-calculation",
@@ -425,26 +537,40 @@
       "difficulty": "beginner",
       "skill_id": "analytics-dashboards",
       "tool_id": null,
-      "prompt": "What should happen before sharing a report publicly?",
+      "prompt": "No rows match a filter. Which display is least misleading?",
       "metadata": {
         "options": [
           {
             "id": "a",
-            "text": "Review source sensitivity, permissions and the actual sharing behaviour."
+            "text": "No data; ratio left blank"
           },
           {
             "id": "b",
-            "text": "Assume a tutorial upload is safe for every customer dataset."
+            "text": "Zero profit proven"
+          },
+          {
+            "id": "c",
+            "text": "A repeated prior-period value"
+          },
+          {
+            "id": "d",
+            "text": "The unfiltered total as current"
           }
         ],
-        "correct_option": "a"
+        "correct_option": "a",
+        "answer_feedback": {
+          "a": "Correct. An empty selection differs from observed zero. A ratio with no units is undefined.",
+          "b": "Recheck this choice. An empty selection differs from observed zero. A ratio with no units is undefined.",
+          "c": "Recheck this choice. An empty selection differs from observed zero. A ratio with no units is undefined.",
+          "d": "Recheck this choice. An empty selection differs from observed zero. A ratio with no units is undefined."
+        }
       },
       "hints": [
-        "Use the lesson definitions and distinguish observed evidence from assumptions.",
-        "Check the row grain, denominator and intended scope before deciding."
+        "Identify the grain, units and stated requirement before choosing.",
+        "Compare each option with the worked lesson example."
       ],
-      "solution": "a",
-      "explanation": "Review source sensitivity, permissions and the actual sharing behaviour."
+      "solution": "No data; ratio left blank",
+      "explanation": "An empty selection differs from observed zero. A ratio with no units is undefined."
     },
     {
       "id": "analytics-powerbi-walkthrough-calculation",
@@ -477,26 +603,40 @@
       "difficulty": "beginner",
       "skill_id": "analytics-brief",
       "tool_id": null,
-      "prompt": "Which sentence is supported by the supplied sales sample?",
+      "prompt": "A recommendation rests on a small selected sample. What belongs beside it?",
       "metadata": {
         "options": [
           {
             "id": "a",
-            "text": "East has the largest recorded revenue in these six synthetic order lines."
+            "text": "An unsupported certainty label"
           },
           {
             "id": "b",
-            "text": "Doubling East's budget will double company profit."
+            "text": "Evidence limit and next test"
+          },
+          {
+            "id": "c",
+            "text": "A promised return on investment"
+          },
+          {
+            "id": "d",
+            "text": "Only the strongest supporting row"
           }
         ],
-        "correct_option": "a"
+        "correct_option": "b",
+        "answer_feedback": {
+          "a": "Recheck this choice. A decision brief ties an action to evidence, limitations and an inspectable next measurement.",
+          "b": "Correct. A decision brief ties an action to evidence, limitations and an inspectable next measurement.",
+          "c": "Recheck this choice. A decision brief ties an action to evidence, limitations and an inspectable next measurement.",
+          "d": "Recheck this choice. A decision brief ties an action to evidence, limitations and an inspectable next measurement."
+        }
       },
       "hints": [
-        "Use the lesson definitions and distinguish observed evidence from assumptions.",
-        "Check the row grain, denominator and intended scope before deciding."
+        "Identify the grain, units and stated requirement before choosing.",
+        "Compare each option with the worked lesson example."
       ],
-      "solution": "a",
-      "explanation": "East has the largest recorded revenue in these six synthetic order lines."
+      "solution": "Evidence limit and next test",
+      "explanation": "A decision brief ties an action to evidence, limitations and an inspectable next measurement."
     },
     {
       "id": "analytics-decision-brief-calculation",

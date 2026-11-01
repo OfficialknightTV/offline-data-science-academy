@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+from backend.grading import current_assessment_scores
 
 PATH_IDS = {"data-science", "data-analytics", "ai-masterclass"}
 
@@ -86,7 +87,7 @@ def status(connection, content, path_id):
     ids = lesson_ids(path)
     completed = {r[0] for r in connection.execute("SELECT lesson_id FROM lesson_progress WHERE completed_at IS NOT NULL")}
     correct = {r[0] for r in connection.execute("SELECT DISTINCT exercise_id FROM exercise_attempts WHERE correct=1")}
-    scores = dict(connection.execute("SELECT assessment_id,MAX(score) FROM assessment_attempts WHERE passed=1 AND status='submitted' GROUP BY assessment_id"))
+    scores = current_assessment_scores(connection)
     titles = dict(connection.execute("SELECT id,title FROM lessons"))
     prerequisites = {r[0]: json.loads(r[1]) for r in connection.execute("SELECT id,prerequisites_json FROM lessons")}
     id_set = set(ids)

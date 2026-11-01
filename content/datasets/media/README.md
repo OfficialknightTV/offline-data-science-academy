@@ -11,4 +11,4 @@ This small catalogue contains made-up titles and measurements. It supports local
 
 ## License and source
 
-Generated locally for the Offline Data Science Academy. CC0-style educational use within the Academy; do not present it as a real media-performance dataset.
+Generated locally for the Offline Data Science Academy. CC0 1.0 Universal for the original synthetic CSV data only (https://creativecommons.org/publicdomain/zero/1.0/). MBANI artwork, certificates, code, teaching prose and third-party materials are excluded; do not present it as a real media-performance dataset.

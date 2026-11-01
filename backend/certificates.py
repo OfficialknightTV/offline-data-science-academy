@@ -8,6 +8,7 @@ import uuid
 from backend.cloud_snapshot import canonical, curriculum_digest
 from backend.services import _manifest_digest
 from backend import learning_paths
+from backend.grading import current_assessment_scores
 
 
 def _manifest_ready(value):
@@ -27,7 +28,7 @@ def policy(connection, content):
     levels = {row[0] for row in connection.execute("SELECT id FROM curriculum_levels")}
     assessments = {row[0] for row in connection.execute("SELECT id FROM assessments")}
     mapping = result.get("course_assessments", {})
-    if (result.get("version") not in {1, 2} or result.get("issuer") != "MBANI Data Academy"
+    if (result.get("version") not in {1, 2, 3} or result.get("issuer") != "MBANI Data Academy"
             or set(mapping) != levels or any(not isinstance(items, list) or not set(items) <= assessments for items in mapping.values())
             or result.get("academy_projects") != "all" or result.get("academy_capstones") != "all_with_recorded_rubric_review"):
         raise ValueError("The certificate completion policy does not match the authored curriculum.")
@@ -39,7 +40,7 @@ def eligibility(connection, content):
     lessons = [dict(row) for row in connection.execute("SELECT id,level_id,title FROM lessons ORDER BY sequence")]
     completed = {row[0] for row in connection.execute("SELECT lesson_id FROM lesson_progress WHERE completed_at IS NOT NULL")}
     correct = {row[0] for row in connection.execute("SELECT DISTINCT exercise_id FROM exercise_attempts WHERE correct=1")}
-    passed = {row[0] for row in connection.execute("SELECT DISTINCT assessment_id FROM assessment_attempts WHERE passed=1 AND status='submitted'")}
+    passed = {key for key, score in current_assessment_scores(connection).items() if score >= 80}
     exercises = [dict(row) for row in connection.execute("SELECT id,lesson_id,title,metadata_json FROM exercises WHERE active=1")]
     assessment_titles = dict(connection.execute("SELECT id,title FROM assessments"))
     courses = []
@@ -132,8 +133,14 @@ def issue(connection, content, scope, learner_name):
             assessments.update(item for path in status["paths"] for item in learning_paths.assessment_ids(path))
         assessment_evidence = []
         for assessment_id in sorted(assessments):
-            row = connection.execute("SELECT id,assessment_id,score,submitted_at FROM assessment_attempts WHERE assessment_id=? AND passed=1 AND status='submitted' ORDER BY id DESC LIMIT 1", (assessment_id,)).fetchone()
-            assessment_evidence.append(dict(row))
+            required_bank = json.loads(connection.execute("SELECT metadata_json FROM assessments WHERE id=?", (assessment_id,)).fetchone()[0]).get("bank_version", 1)
+            for row in connection.execute("SELECT id,assessment_id,score,submitted_at,assessment_snapshot_json FROM assessment_attempts WHERE assessment_id=? AND passed=1 AND score>=80 AND status='submitted' ORDER BY id DESC", (assessment_id,)):
+                snapshot = json.loads(row["assessment_snapshot_json"] or "{}")
+                if snapshot.get("bank_version", 1) >= required_bank:
+                    assessment_evidence.append({key:row[key] for key in ("id","assessment_id","score","submitted_at")} | {"bank_version":snapshot.get("bank_version",1),"required_bank_version":required_bank,"snapshot_sha256":hashlib.sha256(canonical(snapshot)).hexdigest()})
+                    break
+            else:
+                raise ValueError("Current assessment evidence changed; complete the current bank before issuing.")
         evidence = {"lessons": lesson_evidence, "exercises": exercise_evidence, "assessments": assessment_evidence}
         if is_path or scope == "academy":
             path_items = [selected] if is_path else status["paths"]

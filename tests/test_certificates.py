@@ -35,7 +35,7 @@ class CertificateTests(unittest.TestCase):
                 self.correct(row[0])
         if assessments:
             for item in certificates.policy(self.connection, CONTENT_DIR)["course_assessments"][scope]:
-                self.connection.execute("INSERT INTO assessment_attempts(assessment_id,answers_json,score,passed,started_at,submitted_at,status,assessment_snapshot_json) VALUES (?,'{}',100,1,?,?,'submitted','{}')", (item,"2026-10-30T12:00:00+00:00","2026-10-30T12:05:00+00:00"))
+                self.connection.execute("INSERT INTO assessment_attempts(assessment_id,answers_json,score,passed,started_at,submitted_at,status,assessment_snapshot_json) VALUES (?,'{}',100,1,?,?,'submitted','{\"bank_version\":2}')", (item,"2026-10-30T12:00:00+00:00","2026-10-30T12:05:00+00:00"))
         self.connection.commit()
 
     def correct(self, exercise_id):
@@ -112,7 +112,7 @@ class CertificateTests(unittest.TestCase):
             return
         for p in paths:
             for assessment_id in learning_paths.assessment_ids(p):
-                self.connection.execute("INSERT INTO assessment_attempts(assessment_id,answers_json,score,passed,started_at,submitted_at,status,assessment_snapshot_json) VALUES (?, '{}',100,1,'fixture','fixture','submitted','{}')",(assessment_id,))
+                self.connection.execute("INSERT INTO assessment_attempts(assessment_id,answers_json,score,passed,started_at,submitted_at,status,assessment_snapshot_json) VALUES (?, '{}',100,1,'fixture','fixture','submitted','{\"bank_version\":2}')",(assessment_id,))
         self.connection.commit()
         self.assertTrue(certificates.eligibility(self.connection, CONTENT_DIR)["academy"]["eligible"])
         issued = certificates.issue(self.connection, CONTENT_DIR, "academy", "Test Learner")

@@ -1,5 +1,14 @@
 # Analysis: load and profile a local CSV
 
+## Start without Python
+In the Analytics sequence, Python setup comes in Module 6. Complete the following profiling and cleaning reasoning in a spreadsheet, a calculator or written Notes first; the Python snippets below are a later external implementation route. No code installation or execution is required to complete this lesson's factual practice.
+
+Use the six-row starter-sales table. Each row records a supplied order/product entry. There are six data rows and seven fields. Units [3,2,1,1,5,2] sum to 14; recorded revenue [105,97,120,260,175,240] sums to 997. The supplied fixture has no blank amount cells and six distinct order IDs. Those facts describe this fixture, not every export.
+
+A profile records row count, key uniqueness, field types, missingness, period and units. A cleaning log states what changed, why and which rows were affected. Preserve raw input. If one amount is empty, keep it unknown until the policy explains how to handle it; do not silently make it zero. For grouped metrics, reconcile regional totals 225+272+500=997 and units 4+7+3=14. A written observation names the metric and period, then states that revenue is not profit.
+
+When returning after Module 6, reproduce the same counts with the external Python workflow and compare its outputs with the hand-worked figures. If they differ, investigate the input file, type conversion and grouping before trusting the code.
+
 Before calculating a KPI, establish what one row means and what the file can support. The Academy's `starter-sales` dataset is local synthetic learning data. It is useful for practice, not evidence about a real business.
 
 ## What a profile answers

@@ -16,6 +16,7 @@
             "fnd-files-and-directories",
             "fnd-data-formats",
             "fnd-terminal",
+            "py-install-and-run",
             "vscode-first-project",
             "git-first-repository"
           ],
@@ -26,7 +27,6 @@
           "title": "Python Programming",
           "summary": "Write, test, debug, and organize dependable Python programs.",
           "lesson_ids": [
-            "py-install-and-run",
             "py-variables",
             "py-conditionals",
             "py-loops",
@@ -104,7 +104,7 @@
         {
           "id": "ds-classical-machine-learning",
           "title": "Classical Machine Learning",
-          "summary": "Build regression, classification, and clustering models.",
+          "summary": "Build and inspect tiny regression, classification and clustering baselines externally, then test their limitations.",
           "lesson_ids": [
             "ml-classical-model-choice"
           ],
@@ -668,7 +668,7 @@
       "capstone_ids": [
         "ai-masterclass-portfolio"
       ],
-      "readiness": "All 24 modules are prepared and validated; the path awaits its staged release.",
+      "readiness": "All 24 modules are released. Written learning, bounded checks and externally completed practical evidence have separate roles.",
       "project_ids": [
         "ai-portfolio-workshop"
       ],

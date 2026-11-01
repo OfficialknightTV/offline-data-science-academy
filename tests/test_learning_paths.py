@@ -59,7 +59,7 @@ class LearningPathTests(unittest.TestCase):
     def test_passed_flag_below_eighty_is_insufficient(self):
         p = learning_paths.get_definition(CONTENT_DIR,'data-analytics')
         checkpoint = p['modules'][0]['assessment_id']
-        self.connection.execute("INSERT INTO assessment_attempts(assessment_id,answers_json,score,passed,started_at,submitted_at,status,assessment_snapshot_json) VALUES (?,'{}',79,1,'fixture','fixture','submitted','{}')",(checkpoint,))
+        self.connection.execute("INSERT INTO assessment_attempts(assessment_id,answers_json,score,passed,started_at,submitted_at,status,assessment_snapshot_json) VALUES (?,'{}',79,1,'fixture','fixture','submitted','{\"bank_version\":2}')",(checkpoint,))
         self.connection.commit()
         self.assertIn(checkpoint,learning_paths.status(self.connection,CONTENT_DIR,'data-analytics')['missing_assessments'])
 
@@ -88,7 +88,7 @@ class LearningPathTests(unittest.TestCase):
         for r in self.connection.execute('SELECT id,lesson_id FROM exercises').fetchall():
             if r[1] in ids: fixture.correct(r[0])
         for assessment_id in learning_paths.assessment_ids(p):
-            self.connection.execute("INSERT INTO assessment_attempts(assessment_id,answers_json,score,passed,started_at,submitted_at,status,assessment_snapshot_json) VALUES (?,'{}',80,1,'fixture','fixture','submitted','{}')",(assessment_id,))
+            self.connection.execute("INSERT INTO assessment_attempts(assessment_id,answers_json,score,passed,started_at,submitted_at,status,assessment_snapshot_json) VALUES (?,'{}',80,1,'fixture','fixture','submitted','{\"bank_version\":2}')",(assessment_id,))
         manifest = json.dumps([{'path':'qa-report.md','bytes':100,'sha256':'a'*64}])
         self.connection.execute("INSERT INTO project_submissions(project_id,artifact_manifest_json,reflection,rubric_json,score,status,submitted_at) VALUES ('analytics-guided-sales',?,'fixture','[]',100,'submitted','fixture')",(manifest,))
         cursor = self.connection.execute("INSERT INTO capstone_submissions(capstone_id,artifact_manifest_json,reflection,status,submitted_at) VALUES ('analytics-independent-brief',?,'fixture','submitted','fixture')",(manifest,))

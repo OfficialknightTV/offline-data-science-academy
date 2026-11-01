@@ -173,7 +173,7 @@
         "Run it using the selected interpreter"
       ],
       "prerequisites": [
-        "py-debugging"
+        "py-install-and-run"
       ],
       "body_path": "lessons/foundations/vscode-first-project.md",
       "sequence": 10

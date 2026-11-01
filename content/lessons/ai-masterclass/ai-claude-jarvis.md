@@ -47,3 +47,12 @@ Jeff Su, Zubair Trabzada, Nate Herk and current Claude Code documentation are re
 - Anthropic: https://code.claude.com/docs/en/quickstart
 
 Reviewed 31 October 2026. See the AI research register for accessible supporting material and review limits. Use Prompt workshop, scenarios and external setup guides from the Academy navigation. These pages contain written teaching and do not start video playback or external AI calls.
+
+## Transfer the starter to a read-only brief
+The coding module's complete assistant_starter.py includes daily_brief(tasks,today). With its two tasks and the 3 January cutoff, it returns only Prepare brief. Change the cutoff to 4 January: both titles return alphabetically, Future task before Prepare brief.
+
+Test an empty list, malformed date and missing field. Expected: [] gives []; malformed dates and missing fields raise errors rather than inventing dates. This deterministic typed-input core has no microphone, live account access, memory database, recurring schedule or sending permission.
+
+Draw integration boundaries: speech-to-text produces a transcript; a parser proposes structured tasks; validation rejects unsupported dates; the core prepares a brief; a person reviews it. If 14 becomes 40, inspect transcription first. If tasks are stale, inspect source version/retrieval before changing the summariser. Add components individually and retain failure fixtures.
+
+Use Claude Code, Codex, another permitted tool or manual editing on the same fixture. No product is needed for the written case. Actual installation, account limits and permissions follow linked current vendor documentation and do not start from this page.

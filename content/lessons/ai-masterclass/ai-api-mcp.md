@@ -60,3 +60,13 @@ Official MCP introduction and OpenAI Responses/MCP documentation support the int
 - Anthropic: https://code.claude.com/docs/en/permissions
 
 Reviewed 31 October 2026. See the AI research register for accessible supporting material and review limits. Use Prompt workshop, scenarios and external setup guides from the Academy navigation. These pages contain written teaching and do not start video playback or external AI calls.
+
+## Trace requests without a live service
+Use simulate_create from the coding-module starter. Its request contains idempotency_key and title. First call: status 201 and one stored record. Exact repeat: 200 with replayed=True and still one record. Reusing the key with a different title: 409. The caller-owned dictionary is a teaching simulation, not durable production storage.
+
+Write each request/response as JSON. Explain schema fields, input validation and the separate permission boundary. A network API also needs authentication, transport, durable storage, concurrency control, rate limits and service-specific retries. MCP exposes tools/context to a compatible client; this simulation is not an MCP server.
+
+## Handle an uncertain write
+Imagine the first response is lost after storage. Inspect supported service lookup/operation status and reuse the same idempotency key where supported. A fresh key might duplicate the action. Do not assume every timeout means nothing happened.
+
+Independent case: fresh dictionary; key practice-2/title Check stock, repeat, then same key/title Send invoice. Expected: 201,200,409 with one record. Add an unexpected field: 400. Do not connect this fixture to invoices, email or payments. Record that no live API was exercised.

@@ -2,6 +2,7 @@ import json
 import sqlite3
 import csv
 import math
+from backend.grading import validate_contract
 from pathlib import Path
 
 
@@ -205,6 +206,11 @@ def validate_exercises(content_dir: Path) -> list[dict]:
                 raise ContentValidationError(f"Exercise {exercise['id']} is missing accepted answers.")
         if exercise["type"] == "python_code" and not isinstance(exercise["metadata"].get("expected_output"), str):
             raise ContentValidationError(f"Python exercise {exercise['id']} is missing expected output.")
+        if exercise["type"] == "python_code" and "function_contract" in exercise["metadata"]:
+            try:
+                validate_contract(exercise["metadata"]["function_contract"])
+            except ValueError as error:
+                raise ContentValidationError(f"Exercise {exercise['id']}: {error}") from error
         if exercise["type"] == "sql":
             columns = exercise["metadata"].get("expected_columns"); rows = exercise["metadata"].get("expected_rows")
             if not isinstance(columns, list) or not all(isinstance(column, str) and column.strip() for column in columns) or len(columns) != len(set(columns)) or not isinstance(rows, list) or not all(isinstance(row, list) and len(row) == len(columns) for row in rows):
@@ -215,7 +221,7 @@ def validate_exercises(content_dir: Path) -> list[dict]:
 def seed_assessments(connection: sqlite3.Connection, content_dir: Path) -> None:
     assessments = validate_assessments(content_dir)
     for assessment in assessments:
-        metadata = {"prerequisite_lesson_ids": assessment["prerequisite_lesson_ids"], "required_question_ids": assessment["required_question_ids"], "duration_minutes": assessment["duration_minutes"]}
+        metadata = {"prerequisite_lesson_ids": assessment["prerequisite_lesson_ids"], "required_question_ids": assessment["required_question_ids"], "duration_minutes": assessment["duration_minutes"], "bank_version": assessment.get("bank_version", 1)}
         connection.execute("""INSERT INTO assessments(id, title, scope, passing_score, questions_json, instructions, metadata_json)
             VALUES (?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(id) DO UPDATE SET title=excluded.title, scope=excluded.scope,
@@ -237,6 +243,8 @@ def validate_assessments(content_dir: Path) -> list[dict]:
         required = ("title", "scope", "passing_score", "duration_minutes", "instructions", "questions", "prerequisite_lesson_ids", "required_question_ids")
         if any(field not in assessment for field in required) or not isinstance(assessment["questions"], list) or not assessment["questions"]:
             raise ContentValidationError(f"Assessment {assessment['id']} has invalid metadata or no questions.")
+        if type(assessment.get("bank_version", 1)) is not int or assessment.get("bank_version", 1) < 1:
+            raise ContentValidationError("Invalid assessment bank version.")
         if not isinstance(assessment["passing_score"], int) or not 0 <= assessment["passing_score"] <= 100:
             raise ContentValidationError(f"Assessment {assessment['id']} has an invalid passing score.")
         if not isinstance(assessment["duration_minutes"], int) or not 1 <= assessment["duration_minutes"] <= 180:
@@ -271,6 +279,11 @@ def validate_assessments(content_dir: Path) -> list[dict]:
                     raise ContentValidationError(f"Assessment {assessment['id']} has invalid multiple-choice answers.")
             if question["type"] == "python_code" and (not isinstance(question.get("metadata"), dict) or not isinstance(question["metadata"].get("expected_output"), str)):
                 raise ContentValidationError(f"Assessment {assessment['id']} has invalid Python assessment metadata.")
+            if question["type"] == "python_code" and "function_contract" in question.get("metadata", {}):
+                try:
+                    validate_contract(question["metadata"]["function_contract"])
+                except ValueError as error:
+                    raise ContentValidationError(f"Question {question['id']}: {error}") from error
             if question["type"] == "sql_query" and (not isinstance(question.get("metadata"), dict) or not isinstance(question["metadata"].get("expected_columns"), list) or not isinstance(question["metadata"].get("expected_rows"), list)):
                 raise ContentValidationError(f"Assessment {assessment['id']} has invalid SQL assessment metadata.")
     return assessments

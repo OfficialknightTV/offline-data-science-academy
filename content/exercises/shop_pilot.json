@@ -494,7 +494,7 @@
         "Reconcile raw rows and gross-minus-refunds, then compute the requested quantity using its exact population."
       ],
       "solution": "-9.15",
-      "explanation": "Use (4525.02 / 4980.73 - 1) \u00d7 100 = -9.15% to two decimals. March net activity is the comparison denominator. This bounded check does not assess the quality of your workbook or brief."
+      "explanation": "Use (4525.02 / 4980.73 - 1) × 100 = -9.15% to two decimals. March net activity is the comparison denominator. This bounded check does not assess the quality of your workbook or brief."
     }
   ]
 }

@@ -11,4 +11,4 @@ Every file in this folder is synthetic and intentionally small. They support loc
 
 ## License and source
 
-Generated locally for the Offline Data Science Academy. CC0-style educational use within the Academy.
+Generated locally for the Offline Data Science Academy. CC0 1.0 Universal for the original synthetic CSV data only (https://creativecommons.org/publicdomain/zero/1.0/). MBANI artwork, certificates, code, teaching prose and third-party materials are excluded.

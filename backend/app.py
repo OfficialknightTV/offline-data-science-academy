@@ -250,6 +250,11 @@ class AcademyHandler(BaseHTTPRequestHandler):
             if path.startswith("/api/datasets/"):
                 dataset = services.get_dataset(CONTENT_DIR, path.rsplit("/", 1)[1])
                 return self.send_json(dataset or {"error":"Dataset not found"}, HTTPStatus.OK if dataset else HTTPStatus.NOT_FOUND)
+            if path.startswith("/api/assessments/") and path.endswith("/history"):
+                parts = path.strip("/").split("/")
+                if len(parts) != 4:
+                    return self.send_json({"error":"History not found."}, HTTPStatus.NOT_FOUND)
+                return self.send_json(services.assessment_history(connection, parts[2]))
             if path.startswith("/api/assessments/"):
                 assessment = services.get_assessment(connection, path.rsplit("/", 1)[1])
                 return self.send_json(assessment or {"error":"Assessment not found"}, HTTPStatus.OK if assessment else HTTPStatus.NOT_FOUND)

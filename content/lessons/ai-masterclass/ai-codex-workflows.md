@@ -67,3 +67,62 @@ Official OpenAI quickstart/prompting documentation and Cole Medin's public repos
 - Cole Medin: https://github.com/coleam00/context-engineering-intro
 
 Reviewed 31 October 2026. See the AI research register for accessible supporting material and review limits. Use Prompt workshop, scenarios and external setup guides from the Academy navigation. These pages contain written teaching and do not start video playback or external AI calls.
+
+## Complete disposable starter
+Copy this original fixture into assistant_starter.py in a new folder. It includes the deliberate receipt bug and two bounded examples for subsequent modules. Run externally with `python assistant_starter.py` or your verified interpreter. It uses only the standard library and makes no AI calls. The written route can inspect it and propose a fix without installing any tool.
+
+```python
+"""Disposable typed assistant simulation. No live API, mail, voice or credentials."""
+from datetime import date
+def receipt_total(amounts):
+    total=0
+    for amount in amounts:
+        total=amount  # Deliberate learner bug: accumulation is missing.
+    return total
+def daily_brief(tasks,today):
+    cutoff=date.fromisoformat(today)
+    due=[]
+    for task in tasks:
+        if set(task)!={"title","due"} or not isinstance(task["title"],str):
+            raise ValueError("Expected title and due fields.")
+        when=date.fromisoformat(task["due"])
+        if when<=cutoff:
+            due.append(task["title"])
+    return sorted(due)
+def simulate_create(request,records):
+    if set(request)!={"idempotency_key","title"}:
+        return {"status":400,"error":"Unexpected fields"}
+    key=request["idempotency_key"]
+    if not isinstance(key,str) or not key or not isinstance(request["title"],str):
+        return {"status":400,"error":"Invalid input"}
+    if key in records:
+        if records[key]["title"]!=request["title"]:
+            return {"status":409,"error":"Key reused for a different request"}
+        return {"status":200,"record":records[key],"replayed":True}
+    records[key]={"id":len(records)+1,"title":request["title"]}
+    return {"status":201,"record":records[key],"replayed":False}
+def run():
+    print("receipt_bug",receipt_total([2,3,4]),"expected",9)
+    tasks=[{"title":"Prepare brief","due":"2026-01-02"},{"title":"Future task","due":"2026-01-04"}]
+    print("daily_brief",daily_brief(tasks,"2026-01-03"))
+    records={}
+    request={"idempotency_key":"practice-1","title":"Draft only"}
+    first=simulate_create(request,records)
+    replay=simulate_create(request,records)
+    conflict=simulate_create({**request,"title":"Different"},records)
+    print("request_statuses",first["status"],replay["status"],conflict["status"],"records",len(records))
+if __name__=="__main__":
+    run()
+
+```
+Expected output:
+```text
+receipt_bug 4 expected 9
+daily_brief ['Prepare brief']
+request_statuses 201 200 409 records 1
+```
+
+## Repair and independently check
+Ask a permitted coding tool to inspect the starter, fix only receipt_total, preserve its input/return contract and check [2,3,4]→9, []→0, [5]→5 and [−2,5]→3. You can also edit manually. The corrected loop accumulates total=total+amount; return sum(amounts) is another valid implementation. After repair the first line should show 9 expected 9; all other lines should be unchanged.
+
+Inspect the diff and run both the new checks and starter. Explain why a one-item test misses the original bug. Record whether you executed code, reviewed a proposal only, or used an assistant. A written patch review is not a tested deployment.

@@ -150,10 +150,8 @@
       "prerequisite_project_ids": [
         "beginner-sales-analysis"
       ],
-      "business_problem": "A manager needs a reproducible local SQL summary of product categories before choosing which stock area to investigate.",
-      "dataset_ids": [
-        "starter-sales"
-      ],
+      "business_problem": "A manager needs a reproducible local SQL summary of product categories before choosing which stock area to investigate. Source: the built-in SQLite retail lab (products, customers and orders; one orders row is a product line), initialised from sql/retail_lab.sql. The six-row starter-sales CSV is a separate dataset and is not used for these queries.",
+      "dataset_ids": [],
       "requirements": [
         "Write a local SQL query that groups products by category",
         "State what one result row represents",
@@ -214,6 +212,9 @@
         "Draft the brief",
         "Name a limitation",
         "Review the rubric"
+      ],
+      "resource_paths": [
+        "sql/retail_lab.sql"
       ]
     },
     {
@@ -868,16 +869,20 @@
       "prerequisite_project_ids": [
         "intermediate-sql-sales-brief"
       ],
-      "business_problem": "Prepare a concise local analysis that lets a stakeholder decide which sales question deserves a larger data collection effort.",
+      "business_problem": "Use the Shop Revenue case's independent variant and frozen policy/dictionary for a reproducible fictional revenue investigation. Explicitly treat unresolved records and returns.",
       "dataset_ids": [
-        "starter-sales"
+        "shop-independent-sales-v1",
+        "shop-independent-products-v1"
       ],
       "requirements": [
         "Frame a decision question and scope",
         "Perform explicit data-quality checks",
         "Calculate at least two named metrics",
         "Include one honest chart or table",
-        "Separate evidence, recommendation, and limitation"
+        "Separate evidence, recommendation, and limitation",
+        "Use the independent Shop Revenue variant instead of the six-row starter; preserve raw input and apply its declared policy.",
+        "Reconcile all raw records through accepted, rejected or quarantined disposition; report returns and unresolved amounts separately.",
+        "Test an alternative defensible assumption and explain whether the recommendation changes."
       ],
       "deliverables": [
         "A reproducible notebook, Python script, or Markdown analysis",
@@ -936,6 +941,10 @@
         "Write recommendation",
         "State limitations",
         "Review the rubric"
+      ],
+      "resource_paths": [
+        "case-packs/shop-revenue-v1/DATA_DICTIONARY.md",
+        "case-packs/shop-revenue-v1/POLICY.json"
       ]
     },
     {

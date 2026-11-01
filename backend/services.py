@@ -8,6 +8,7 @@ from backend.safe_runner import run as run_python
 from backend.sql_runner import run as run_sql
 from backend.config import LEARNER_WORKSPACE
 from backend.content_loader import validate_career_content
+from backend import grading
 
 
 def _now() -> str:
@@ -163,6 +164,7 @@ def get_exercise(connection: sqlite3.Connection, exercise_id: str, include_solut
     result["metadata"] = json.loads(result.pop("metadata_json")); result["hints"] = json.loads(result.pop("hints_json"))
     if not include_solution:
         result.pop("solution")
+        result["metadata"] = grading.public_metadata(result["metadata"])
     return result
 
 
@@ -255,8 +257,11 @@ def list_assessments(connection: sqlite3.Connection) -> list[dict]:
         MAX(aa.score) AS best_score FROM assessments a LEFT JOIN assessment_attempts aa ON aa.assessment_id=a.id
         GROUP BY a.id ORDER BY a.id""").fetchall()
     result = []
+    current_scores = grading.current_assessment_scores(connection, passed_only=False)
     for row in rows:
         item = dict(row); access = assessment_access(connection, item)
+        item["best_score"] = current_scores.get(item["id"])
+        item["bank_version"] = json.loads(item["metadata_json"] or "{}").get("bank_version", 1)
         result.append({key: value for key, value in item.items() if key != "metadata_json"} | access)
     return result
 
@@ -278,8 +283,8 @@ def get_assessment(connection: sqlite3.Connection, assessment_id: str) -> dict |
     metadata = json.loads(result.pop("metadata_json") or "{}")
     result["duration_minutes"] = metadata["duration_minutes"]
     result.pop("questions_json", None); questions = json.loads(row["questions_json"])
-    for question in questions: question.pop("correct_answers", None)
-    result["questions"] = questions
+    result["bank_version"] = metadata.get("bank_version", 1)
+    result["questions"] = [_public_question(question) for question in questions]
     return result
 
 
@@ -292,17 +297,24 @@ def _assessment_expiry(started_at: str, duration_minutes: int) -> tuple[bool, st
     return datetime.now(UTC) >= expires_at, expires_at.isoformat()
 
 
+def _public_question(question):
+    public = {k: v for k, v in question.items() if k not in {"correct_answers", "answer_feedback", "explanation"}}
+    if "metadata" in public:
+        public["metadata"] = grading.public_metadata(public["metadata"])
+    return public
+
+
 def _public_assessment_snapshot(snapshot: dict) -> dict:
     """Strip answer keys from an immutable local attempt snapshot."""
     public = {key: value for key, value in snapshot.items() if key != "questions"}
-    public["questions"] = [{key: value for key, value in question.items() if key != "correct_answers"}
-                           for question in snapshot["questions"]]
+    public["questions"] = [_public_question(question) for question in snapshot["questions"]]
     return public
 
 
 def _assessment_snapshot(row: sqlite3.Row) -> dict:
     metadata = json.loads(row["metadata_json"] or "{}")
     return {"id": row["id"], "title": row["title"], "scope": row["scope"],
+            "bank_version": metadata.get("bank_version", 1),
             "passing_score": row["passing_score"], "instructions": row["instructions"],
             "duration_minutes": metadata["duration_minutes"],
             "required_question_ids": metadata.get("required_question_ids", []),
@@ -355,15 +367,14 @@ def start_assessment_attempt(connection: sqlite3.Connection, assessment_id: str)
 def _grade_assessment_question(question: dict, answer: str) -> tuple[bool, str | None, str]:
     """Return a grading record without exposing a solution before review exists."""
     if question["type"] == "python_code":
-        ran, output = run_python(answer)
-        correct = ran and output.strip() == question["metadata"]["expected_output"].strip()
-        return correct, output, "Practical answer accepted." if correct else "Practical answer did not meet this checkpoint."
+        return grading.grade_python(answer, question["metadata"], run_python)
     if question["type"] == "sql_query":
         ran, result = run_sql(answer)
         correct = ran and result["columns"] == question["metadata"]["expected_columns"] and result["rows"] == question["metadata"]["expected_rows"]
         return correct, json.dumps(result), "Practical answer accepted." if correct else "Practical query did not meet this checkpoint."
-    correct = answer.strip().casefold() in {item.casefold() for item in question["correct_answers"]}
-    return correct, None, "Answer accepted." if correct else "Answer did not meet this checkpoint."
+    correct = grading.matches_short_answer(answer, {**question.get("metadata", {}), "accepted_answers": question["correct_answers"]}) if question["type"] in {"fill_blank", "true_false"} else answer.strip().casefold() in {item.casefold() for item in question["correct_answers"]}
+    feedback = question.get("answer_feedback", {}).get(answer.strip())
+    return correct, None, feedback or ("Answer accepted." if correct else "Answer did not meet this checkpoint.")
 
 
 def submit_assessment(connection: sqlite3.Connection, assessment_id: str, answers: dict[str, str], attempt_id: int | None = None) -> dict | None:
@@ -426,7 +437,17 @@ def submit_assessment(connection: sqlite3.Connection, assessment_id: str, answer
     connection.commit()
     return {"attempt_id": attempt_id, "status": "submitted", "started_at": attempt["started_at"], "submitted_at": now,
             "score": score, "passed": passed, "passing_score": snapshot["passing_score"],
+            "question_results": [{"question_id":q["id"],"prompt":q["prompt"],"correct":correct,"feedback":feedback,"runtime_output":output} for q,answer,correct,output,feedback in graded],
             "message": "Passed. You met the score and required practical checks." if passed else "Not passed yet. Meet the score and complete every required practical check correctly."}
+
+
+
+def assessment_history(connection: sqlite3.Connection, assessment_id: str) -> list[dict]:
+    history = []
+    for row in connection.execute("SELECT id,score,passed,status,started_at,submitted_at,assessment_snapshot_json FROM assessment_attempts WHERE assessment_id=? AND status='submitted' ORDER BY id DESC LIMIT 20", (assessment_id,)):
+        snapshot = json.loads(row["assessment_snapshot_json"] or "{}")
+        history.append({key:row[key] for key in ("id","score","passed","status","started_at","submitted_at")} | {"bank_version":snapshot.get("bank_version",1),"title":snapshot.get("title",assessment_id)})
+    return history
 
 
 def _capstone_gate(connection: sqlite3.Connection, metadata: dict) -> dict:
@@ -854,14 +875,10 @@ def submit_exercise(connection: sqlite3.Connection, exercise_id: str, answer: st
         correct = answer.strip() == exercise["metadata"]["correct_option"]
         feedback = "Correct — explain the choice in your own words." if correct else "Not yet. Review the question and try a hint before trying again."
     elif exercise["type"] in {"true_false", "fill_blank"}:
-        accepted_answers = {item.strip().casefold() for item in exercise["metadata"]["accepted_answers"]}
-        correct = answer.strip().casefold() in accepted_answers
+        correct = grading.matches_short_answer(answer, exercise["metadata"])
         feedback = "Correct — explain the idea in your own words." if correct else "Not yet. Check the wording carefully and use a hint before trying again."
     elif exercise["type"] == "python_code":
-        ran, output = run_python(answer)
-        expected = exercise["metadata"]["expected_output"].strip()
-        correct = ran and output.strip() == expected
-        feedback = "Your code produced the expected result." if correct else ("Your code ran, but check the output." if ran else output)
+        correct, output, feedback = grading.grade_python(answer, exercise["metadata"], run_python)
     elif exercise["type"] == "sql":
         ran, result = run_sql(answer)
         output = json.dumps(result)

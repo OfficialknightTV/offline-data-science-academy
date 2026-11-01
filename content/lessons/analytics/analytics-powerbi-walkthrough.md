@@ -21,3 +21,31 @@ Create a test plan with four states: no filter, North selected, a reset, and an 
 
 ## Sources
 Microsoft Desktop getting started: https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-getting-started
+
+## Complete all three measures
+Name the imported six-row starter-sales table Sales. Create each measure separately:
+```text
+Total Revenue = SUM(Sales[revenue])
+Total Units = SUM(Sales[units])
+Revenue per Unit = DIVIDE([Total Revenue], [Total Units])
+```
+DIVIDE leaves a zero-denominator ratio blank by default. Check that revenue and units are numeric and region is text. These measures respond to the selected report filter context.
+
+Use a horizontal regional revenue bar chart, a table with all three measures, and a region selector. Unfiltered revenue=997, units=14, ratio≈71.2143. North=225/4=56.25; South=272/7≈38.8571; East=500/3≈166.6667. Averaging the regional ratios does not give the overall unit-weighted ratio.
+
+## Free spreadsheet route
+No BI account is needed. In a compatible spreadsheet, import headers to row 1 and six records to rows 2–7. Units is F, revenue G, region C. Preserve the original on a Source sheet.
+
+On a summary sheet put North, South, East in A2:A4. In B2 use =SUMIF(Source.$C$2:$C$7;A2;Source.$G$2:$G$7); C2 uses the same pattern with Source.$F$2:$F$7 as sum range. Some tools use commas or Source!$C$2:$C$7 notation. Fill down and use =IF(C2=0;"";B2/C2) for ratio. Verify B=[225,272,500] and C=[4,7,3] against the source.
+
+Make a bar chart from the summary; label recorded revenue and include a value table. A written dashboard specification with these calculations is an equally valid core-course route. No purchase or public publishing is required.
+
+## Inspect the decision view
+Title the view “Recorded revenue, 3–7 January 2026, synthetic fixture.” It reports revenue, not profit: costs are absent. Test all regions, North, reset, and a selection with no observations. The last should say “No recorded rows for this selection”, with an undefined ratio. Keep a readable table so colour is not the only encoding.
+
+A supported brief says East has the largest recorded revenue in this fixture. It cannot conclude that East is most profitable or needs all stock. Costs, demand, coverage and longer history remain unknown. Save the specification/export, metric definitions and four-state check record with external tool/version details.
+
+## Technical references
+Microsoft measures: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-measures
+Microsoft DAX basics: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-quickstart-learn-dax-basics
+Reviewed 1 November 2026. Fixture arithmetic and teaching are original MBANI material; interface locations can change.

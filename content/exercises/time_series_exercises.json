@@ -8,10 +8,32 @@
       "guidance_level": "guided",
       "difficulty": "intermediate",
       "skill_id": "time-grain",
-      "dataset_ids": ["starter-sales-forecast"],
+      "dataset_ids": [
+        "starter-sales-forecast"
+      ],
       "prompt": "The supplied forecast data has one row for a region and month. What is the row grain?",
-      "metadata": {"options":[{"id":"a","text":"One row per region-month combination"},{"id":"b","text":"One row per customer transaction"},{"id":"c","text":"One row per year across all regions"}],"correct_option":"a"},
-      "hints": ["Look at the month and region columns.","A grain names what one row represents.","Choose the most specific combination present."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "One row per region-month combination"
+          },
+          {
+            "id": "b",
+            "text": "One row per customer transaction"
+          },
+          {
+            "id": "c",
+            "text": "One row per year across all regions"
+          }
+        ],
+        "correct_option": "a"
+      },
+      "hints": [
+        "Look at the month and region columns.",
+        "A grain names what one row represents.",
+        "Choose the most specific combination present."
+      ],
       "solution": "One row per region-month combination",
       "explanation": "Each row combines one region and one month; its units and revenue belong to that region-month observation."
     },
@@ -24,11 +46,68 @@
       "difficulty": "intermediate",
       "skill_id": "forecast-baselines",
       "tool_id": "python",
-      "prompt": "For actual values [120, 130, 125] and forecasts [115, 128, 132], print mean absolute error rounded to two decimals.",
-      "metadata": {"starter_code":"actual = [120, 130, 125]\nforecast = [115, 128, 132]\n# calculate mean absolute error","expected_output":"4.67"},
-      "hints": ["Pair each actual with its forecast.","Use absolute error for each pair.","Average the three errors and round to two decimals."],
-      "solution": "actual = [120, 130, 125]\nforecast = [115, 128, 132]\ntotal_error = 0\nindex = 0\nfor value in actual:\n    difference = value - forecast[index]\n    if difference < 0:\n        difference = 0 - difference\n    total_error = total_error + difference\n    index = index + 1\nprint(round(total_error / len(actual), 2))",
-      "explanation": "The absolute errors are 5, 2, and 7; their mean is 14/3 = 4.67 target units."
+      "prompt": "Implement `solve(actual, predicted)`. Return mean absolute error rounded to two decimals. Lists are aligned, equal length and nonempty. Compute absolute difference using max(difference, -difference).\n\nExample: `solve([3, 7, 11], [2, 9, 10])` returns `1.33`. Return the value; do not print it. Several changed inputs, including boundaries, are checked.",
+      "metadata": {
+        "starter_code": "def solve(actual, predicted):\n    # calculate using the parameters, then return the result\n    return 0",
+        "expected_output": "1.33",
+        "function_contract": {
+          "id": "ts-baseline-mae",
+          "version": 2,
+          "function_name": "solve",
+          "parameters": [
+            "actual",
+            "predicted"
+          ],
+          "return_description": "Return mean absolute error rounded to two decimals. Lists are aligned, equal length and nonempty. Compute absolute difference using max(difference, -difference).",
+          "cases": [
+            {
+              "args": [
+                [
+                  3,
+                  7,
+                  11
+                ],
+                [
+                  2,
+                  9,
+                  10
+                ]
+              ],
+              "expected": 1.33
+            },
+            {
+              "args": [
+                [
+                  10,
+                  20
+                ],
+                [
+                  10,
+                  16
+                ]
+              ],
+              "expected": 2
+            },
+            {
+              "args": [
+                [
+                  4
+                ],
+                [
+                  4
+                ]
+              ],
+              "expected": 0
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Use the supplied parameters rather than copying example numbers.",
+        "Trace a different input and any empty-list or equality boundary in the prompt."
+      ],
+      "solution": "def solve(actual,predicted):\n    total = 0\n    for i in range(len(actual)):\n        d = actual[i] - predicted[i]\n        total = total + max(d,-d)\n    return round(total/len(actual),2)",
+      "explanation": "Return mean absolute error rounded to two decimals. Lists are aligned, equal length and nonempty. Compute absolute difference using max(difference, -difference). The supplied example follows this rule; a constant sample answer fails changed-input checks. Review parameter use, output order and the stated equality boundary."
     },
     {
       "id": "ts-order-aware-split",
@@ -39,8 +118,28 @@
       "difficulty": "intermediate",
       "skill_id": "time-aware-evaluation",
       "prompt": "Which split best estimates performance for forecasting the next month?",
-      "metadata": {"options":[{"id":"a","text":"Randomly shuffle all months into training and test sets"},{"id":"b","text":"Train on earlier months and evaluate on later months held out by the forecast horizon"},{"id":"c","text":"Use the future actuals to select the best threshold before reporting"}],"correct_option":"b"},
-      "hints": ["The future is unavailable when a forecast is made.","Keep evaluation order aligned with the decision.","Choose the split that protects the forecast boundary."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Randomly shuffle all months into training and test sets"
+          },
+          {
+            "id": "b",
+            "text": "Train on earlier months and evaluate on later months held out by the forecast horizon"
+          },
+          {
+            "id": "c",
+            "text": "Use the future actuals to select the best threshold before reporting"
+          }
+        ],
+        "correct_option": "b"
+      },
+      "hints": [
+        "The future is unavailable when a forecast is made.",
+        "Keep evaluation order aligned with the decision.",
+        "Choose the split that protects the forecast boundary."
+      ],
       "solution": "Train on earlier months and evaluate on later months held out by the forecast horizon",
       "explanation": "A time-aware split preserves the information boundary and estimates the future task without allowing later observations to tune the method."
     }

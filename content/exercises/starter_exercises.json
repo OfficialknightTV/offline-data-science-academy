@@ -1,14 +1,554 @@
-{"exercises":[
-{"id":"terminal-path-choice","lesson_id":"fnd-terminal","title":"Choose a safe navigation command","type":"multiple_choice","guidance_level":"guided","difficulty":"beginner","skill_id":"navigate-files","tool_id":"powershell","prompt":"You are in Documents and want to enter a folder named data-practice. Which PowerShell command changes into that folder?","metadata":{"options":[{"id":"a","text":"cd data-practice"},{"id":"b","text":"dir data-practice"},{"id":"c","text":"python data-practice"}],"correct_option":"a"},"hints":["The command must change your current directory.","Think of the command used in the terminal walkthrough.","Use `cd` followed by the folder name."],"solution":"cd data-practice","explanation":"`cd` means change directory. `dir` lists items but does not enter the folder."},
-{"id":"python-boolean-check","lesson_id":"py-variables","title":"True or false: a variable is a stored value","type":"true_false","guidance_level":"guided","difficulty":"beginner","skill_id":"variables","tool_id":"python","prompt":"True or false: a Python variable can give a meaningful name to a value used later in a program?","metadata":{"starter_code":"true or false","accepted_answers":["true","t"]},"hints":["Think about the `monthly_sales` example.","A variable labels a value for later use.","The statement is true."],"solution":"true","explanation":"Variables give values meaningful names, allowing a program to use and update them clearly."},
-{"id":"python-print-fill-blank","lesson_id":"py-variables","title":"Fill in the output function","type":"fill_blank","guidance_level":"guided","difficulty":"beginner","skill_id":"run-script","tool_id":"python","prompt":"Fill in the Python function that displays a value: `____(net_sales)`.","metadata":{"starter_code":"print","accepted_answers":["print","print()"]},"hints":["It is a built-in function.","You used it to display values in the lesson.","The function is `print`."],"solution":"print(net_sales)","explanation":"`print()` sends a representation of a value to the program output."},
-{"id":"python-net-sales","lesson_id":"py-variables","title":"Calculate net sales","type":"python_code","guidance_level":"partially_guided","difficulty":"beginner","skill_id":"run-script","tool_id":"python","prompt":"Write Python code that stores `monthly_sales = 12500` and `refunds = 430`, calculates net sales, and prints the resulting number. The expected output is 12070.","metadata":{"starter_code":"monthly_sales = 12500\nrefunds = 430\n# calculate and print net sales","expected_output":"12070"},"hints":["The answer is monthly sales minus refunds.","Store the subtraction in a clearly named variable.","Use `print(monthly_sales - refunds)` or print a `net_sales` variable."],"solution":"monthly_sales = 12500\nrefunds = 430\nnet_sales = monthly_sales - refunds\nprint(net_sales)","explanation":"The calculation uses the values already stored in variables. A meaningful `net_sales` name makes the analysis easier to review."},
-{"id":"python-independent-total","lesson_id":"py-variables","title":"No-Tutorial Challenge: daily total","type":"python_code","guidance_level":"independent","difficulty":"beginner","skill_id":"run-script","tool_id":"python","prompt":"A shop sold 18, 24, and 31 items across three shifts. Write code that prints the total sold. Decide on useful variable names yourself.","metadata":{"starter_code":"# Write your solution here","expected_output":"73"},"hints":["Represent each shift as a number.","Add the three values.","Use `print()` to show the final total."],"solution":"morning_sales = 18\nafternoon_sales = 24\nevening_sales = 31\nprint(morning_sales + afternoon_sales + evening_sales)","explanation":"The names are a design choice; the important evidence is that you can translate an unfamiliar short problem into correct, readable code."}
-,{"id":"sql-stationery-products","lesson_id":null,"standalone":true,"title":"Find stationery products","type":"sql","guidance_level":"guided","difficulty":"beginner","skill_id":"select-query","tool_id":"sqlite","prompt":"The practice database has a `products` table. Write a query that returns the name and price for products in the Stationery category, ordered by price from low to high.","metadata":{"starter_code":"SELECT name, price\nFROM products\n-- filter and order the results","expected_columns":["name","price"],"expected_rows":[["Notebook",35.0],["Pen set",48.5]]},"hints":["Use SELECT to choose name and price.","Use WHERE category = 'Stationery'.","Use ORDER BY price ASC after the filter."],"solution":"SELECT name, price\nFROM products\nWHERE category = 'Stationery'\nORDER BY price ASC;","explanation":"The WHERE clause narrows the table to Stationery products, while ORDER BY places the lowest price first."}
-,{"id":"python-revenue-label","lesson_id":"py-conditionals","title":"Classify a revenue value","type":"python_code","guidance_level":"partially_guided","difficulty":"beginner","skill_id":"conditionals","tool_id":"python","prompt":"Set `revenue = 800`. Print `standard revenue` when revenue is below 1000; otherwise print `high revenue`.","metadata":{"starter_code":"revenue = 800\n# write a conditional and print the label","expected_output":"standard revenue"},"hints":["Use an if/else pair.","The comparison is revenue >= 1000.","Store or print the matching label."],"solution":"revenue = 800\nif revenue >= 1000:\n    print('high revenue')\nelse:\n    print('standard revenue')","explanation":"The condition is false for 800, so the else branch supplies the label."}
-,{"id":"python-loop-order-target","lesson_id":"py-loops","title":"Count days meeting an order target","type":"python_code","guidance_level":"independent","difficulty":"beginner","skill_id":"loops","tool_id":"python","prompt":"Given `orders = [8, 12, 10, 5, 14]`, write code that prints how many days met a target of 10 orders. Do not use a solution template.","metadata":{"starter_code":"orders = [8, 12, 10, 5, 14]\n# write your independent solution","expected_output":"3"},"hints":["Start a counter at zero.","Loop through each order count.","Increase the counter when an item is at least 10."],"solution":"orders = [8, 12, 10, 5, 14]\nmet_target = 0\nfor count in orders:\n    if count >= 10:\n        met_target = met_target + 1\nprint(met_target)","explanation":"Three values—12, 10, and 14—meet or exceed the target."}
-,{"id":"python-function-net-sales","lesson_id":"py-functions","title":"Return net sales from a function","type":"python_code","guidance_level":"partially_guided","difficulty":"beginner","skill_id":"functions","tool_id":"python","prompt":"Define a function named `net_sales` that returns sales minus refunds. Call it with 200 and 25, then print the returned value.","metadata":{"starter_code":"def net_sales(sales, refunds):\n    # return the calculation\n\nprint(net_sales(200, 25))","expected_output":"175"},"hints":["Use `return sales - refunds`.","Keep the calculation indented under the function.","Call the function after its definition."],"solution":"def net_sales(sales, refunds):\n    return sales - refunds\n\nprint(net_sales(200, 25))","explanation":"Returning a value allows other code to use the calculation; the call with 200 and 25 produces 175."}
-,{"id":"python-debug-total","lesson_id":"py-debugging","title":"Debug an accumulator","type":"python_code","guidance_level":"guided","difficulty":"beginner","skill_id":"debugging","tool_id":"python","prompt":"This intended total is wrong because `total = 0` is inside the loop. Move it to the correct location and print the total for `[10, 20, 30]`.","metadata":{"starter_code":"for sale in [10, 20, 30]:\n    total = 0\n    total = total + sale\nprint(total)","expected_output":"60"},"hints":["An accumulator should start before repeated work begins.","Keep only the addition inside the loop.","Predict 10 + 20 + 30 before running it."],"solution":"total = 0\nfor sale in [10, 20, 30]:\n    total = total + sale\nprint(total)","explanation":"Initialising once before the loop preserves the running total across all three values."}
-,{"id":"python-conditional-basic","lesson_id":"py-conditionals","title":"Read a conditional outcome","type":"multiple_choice","guidance_level":"guided","difficulty":"beginner","skill_id":"conditionals","tool_id":"python","prompt":"What does this print when `orders = 12`? `if orders >= 10: print('target met') else: print('below target')`","metadata":{"options":[{"id":"a","text":"target met"},{"id":"b","text":"below target"},{"id":"c","text":"12"}],"correct_option":"a"},"hints":["Compare 12 to 10.","The >= symbol includes equality.","The condition is true."],"solution":"target met","explanation":"Because 12 is at least 10, the first branch runs."}
-,{"id":"python-function-independent","lesson_id":"py-functions","title":"No-Tutorial Challenge: calculate an average","type":"python_code","guidance_level":"independent","difficulty":"beginner","skill_id":"functions","tool_id":"python","prompt":"Write a function named `average` that receives two values, returns their average, and print the result of calling it with 14 and 22. Decide the implementation yourself.","metadata":{"starter_code":"# Write your independent function and call here","expected_output":"18.0"},"hints":["A function starts with def.","The average of two values is their sum divided by 2.","Use return, then print the call."],"solution":"def average(first, second):\n    return (first + second) / 2\n\nprint(average(14, 22))","explanation":"The function returns a reusable average calculation; `(14 + 22) / 2` is 18.0."}
-]}
+{
+  "exercises": [
+    {
+      "id": "terminal-path-choice",
+      "lesson_id": "fnd-terminal",
+      "title": "Choose a safe navigation command",
+      "type": "multiple_choice",
+      "guidance_level": "guided",
+      "difficulty": "beginner",
+      "skill_id": "navigate-files",
+      "tool_id": "powershell",
+      "prompt": "You are in Documents and want to enter a folder named data-practice. Which PowerShell command changes into that folder?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "cd data-practice"
+          },
+          {
+            "id": "b",
+            "text": "dir data-practice"
+          },
+          {
+            "id": "c",
+            "text": "python data-practice"
+          }
+        ],
+        "correct_option": "a"
+      },
+      "hints": [
+        "The command must change your current directory.",
+        "Think of the command used in the terminal walkthrough.",
+        "Use `cd` followed by the folder name."
+      ],
+      "solution": "cd data-practice",
+      "explanation": "`cd` means change directory. `dir` lists items but does not enter the folder."
+    },
+    {
+      "id": "python-boolean-check",
+      "lesson_id": "py-variables",
+      "title": "True or false: a variable is a stored value",
+      "type": "true_false",
+      "guidance_level": "guided",
+      "difficulty": "beginner",
+      "skill_id": "variables",
+      "tool_id": "python",
+      "prompt": "True or false: a Python variable can give a meaningful name to a value used later in a program?",
+      "metadata": {
+        "starter_code": "true or false",
+        "accepted_answers": [
+          "true",
+          "t"
+        ]
+      },
+      "hints": [
+        "Think about the `monthly_sales` example.",
+        "A variable labels a value for later use.",
+        "The statement is true."
+      ],
+      "solution": "true",
+      "explanation": "Variables give values meaningful names, allowing a program to use and update them clearly."
+    },
+    {
+      "id": "python-print-fill-blank",
+      "lesson_id": "py-variables",
+      "title": "Fill in the output function",
+      "type": "fill_blank",
+      "guidance_level": "guided",
+      "difficulty": "beginner",
+      "skill_id": "run-script",
+      "tool_id": "python",
+      "prompt": "Fill in the Python function that displays a value: `____(net_sales)`.",
+      "metadata": {
+        "starter_code": "print",
+        "accepted_answers": [
+          "print",
+          "print()"
+        ]
+      },
+      "hints": [
+        "It is a built-in function.",
+        "You used it to display values in the lesson.",
+        "The function is `print`."
+      ],
+      "solution": "print(net_sales)",
+      "explanation": "`print()` sends a representation of a value to the program output."
+    },
+    {
+      "id": "python-net-sales",
+      "lesson_id": "py-variables",
+      "title": "Calculate net sales",
+      "type": "python_code",
+      "guidance_level": "partially_guided",
+      "difficulty": "beginner",
+      "skill_id": "run-script",
+      "tool_id": "python",
+      "prompt": "Implement `solve(sales, refunds)`. Return sales minus refunds. Inputs are nonnegative; a negative result is allowed.\n\nExample: `solve(12500, 430)` returns `12070`. Return the value; do not print it. Several changed inputs, including boundaries, are checked.",
+      "metadata": {
+        "starter_code": "def solve(sales, refunds):\n    # calculate using the parameters, then return the result\n    return 0",
+        "expected_output": "12070",
+        "function_contract": {
+          "id": "python-net-sales",
+          "version": 2,
+          "function_name": "solve",
+          "parameters": [
+            "sales",
+            "refunds"
+          ],
+          "return_description": "Return sales minus refunds. Inputs are nonnegative; a negative result is allowed.",
+          "cases": [
+            {
+              "args": [
+                12500,
+                430
+              ],
+              "expected": 12070
+            },
+            {
+              "args": [
+                200,
+                25
+              ],
+              "expected": 175
+            },
+            {
+              "args": [
+                0,
+                30
+              ],
+              "expected": -30
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Use the supplied parameters rather than copying example numbers.",
+        "Trace a different input and any empty-list or equality boundary in the prompt."
+      ],
+      "solution": "def solve(sales,refunds):\n    return sales-refunds",
+      "explanation": "Return sales minus refunds. Inputs are nonnegative; a negative result is allowed. The supplied example follows this rule; a constant sample answer fails changed-input checks. Review parameter use, output order and the stated equality boundary."
+    },
+    {
+      "id": "python-independent-total",
+      "lesson_id": "py-variables",
+      "title": "No-Tutorial Challenge: daily total",
+      "type": "python_code",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "run-script",
+      "tool_id": "python",
+      "prompt": "Implement `solve(values)`. Return the sum of a numeric list, including zero for an empty list.\n\nExample: `solve([18, 24, 31])` returns `73`. Return the value; do not print it. Several changed inputs, including boundaries, are checked.",
+      "metadata": {
+        "starter_code": "def solve(values):\n    # calculate using the parameters, then return the result\n    return 0",
+        "expected_output": "73",
+        "function_contract": {
+          "id": "python-independent-total",
+          "version": 2,
+          "function_name": "solve",
+          "parameters": [
+            "values"
+          ],
+          "return_description": "Return the sum of a numeric list, including zero for an empty list.",
+          "cases": [
+            {
+              "args": [
+                [
+                  18,
+                  24,
+                  31
+                ]
+              ],
+              "expected": 73
+            },
+            {
+              "args": [
+                [
+                  7,
+                  11,
+                  4
+                ]
+              ],
+              "expected": 22
+            },
+            {
+              "args": [
+                []
+              ],
+              "expected": 0
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Use the supplied parameters rather than copying example numbers.",
+        "Trace a different input and any empty-list or equality boundary in the prompt."
+      ],
+      "solution": "def solve(values):\n    return sum(values)",
+      "explanation": "Return the sum of a numeric list, including zero for an empty list. The supplied example follows this rule; a constant sample answer fails changed-input checks. Review parameter use, output order and the stated equality boundary."
+    },
+    {
+      "id": "sql-stationery-products",
+      "lesson_id": null,
+      "standalone": true,
+      "title": "Find stationery products",
+      "type": "sql",
+      "guidance_level": "guided",
+      "difficulty": "beginner",
+      "skill_id": "select-query",
+      "tool_id": "sqlite",
+      "prompt": "The practice database has a `products` table. Write a query that returns the name and price for products in the Stationery category, ordered by price from low to high.",
+      "metadata": {
+        "starter_code": "SELECT name, price\nFROM products\n-- filter and order the results",
+        "expected_columns": [
+          "name",
+          "price"
+        ],
+        "expected_rows": [
+          [
+            "Notebook",
+            35.0
+          ],
+          [
+            "Pen set",
+            48.5
+          ]
+        ]
+      },
+      "hints": [
+        "Use SELECT to choose name and price.",
+        "Use WHERE category = 'Stationery'.",
+        "Use ORDER BY price ASC after the filter."
+      ],
+      "solution": "SELECT name, price\nFROM products\nWHERE category = 'Stationery'\nORDER BY price ASC;",
+      "explanation": "The WHERE clause narrows the table to Stationery products, while ORDER BY places the lowest price first."
+    },
+    {
+      "id": "python-revenue-label",
+      "lesson_id": "py-conditionals",
+      "title": "Classify a revenue value",
+      "type": "python_code",
+      "guidance_level": "partially_guided",
+      "difficulty": "beginner",
+      "skill_id": "conditionals",
+      "tool_id": "python",
+      "prompt": "Implement `solve(revenue, threshold)`. Return 'high revenue' when revenue >= threshold, otherwise 'standard revenue'. Equality is high revenue.\n\nExample: `solve(800, 1000)` returns `'standard revenue'`. Return the value; do not print it. Several changed inputs, including boundaries, are checked.",
+      "metadata": {
+        "starter_code": "def solve(revenue, threshold):\n    # calculate using the parameters, then return the result\n    return 0",
+        "expected_output": "standard revenue",
+        "function_contract": {
+          "id": "python-revenue-label",
+          "version": 2,
+          "function_name": "solve",
+          "parameters": [
+            "revenue",
+            "threshold"
+          ],
+          "return_description": "Return 'high revenue' when revenue >= threshold, otherwise 'standard revenue'. Equality is high revenue.",
+          "cases": [
+            {
+              "args": [
+                800,
+                1000
+              ],
+              "expected": "standard revenue"
+            },
+            {
+              "args": [
+                1000,
+                1000
+              ],
+              "expected": "high revenue"
+            },
+            {
+              "args": [
+                1500,
+                1000
+              ],
+              "expected": "high revenue"
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Use the supplied parameters rather than copying example numbers.",
+        "Trace a different input and any empty-list or equality boundary in the prompt."
+      ],
+      "solution": "def solve(revenue,threshold):\n    return 'high revenue' if revenue >= threshold else 'standard revenue'",
+      "explanation": "Return 'high revenue' when revenue >= threshold, otherwise 'standard revenue'. Equality is high revenue. The supplied example follows this rule; a constant sample answer fails changed-input checks. Review parameter use, output order and the stated equality boundary."
+    },
+    {
+      "id": "python-loop-order-target",
+      "lesson_id": "py-loops",
+      "title": "Count days meeting an order target",
+      "type": "python_code",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "loops",
+      "tool_id": "python",
+      "prompt": "Implement `solve(orders, target)`. Return the number of supplied order amounts >= target.\n\nExample: `solve([8, 12, 10, 5, 14], 10)` returns `3`. Return the value; do not print it. Several changed inputs, including boundaries, are checked.",
+      "metadata": {
+        "starter_code": "def solve(orders, target):\n    # calculate using the parameters, then return the result\n    return 0",
+        "expected_output": "3",
+        "function_contract": {
+          "id": "python-loop-order-target",
+          "version": 2,
+          "function_name": "solve",
+          "parameters": [
+            "orders",
+            "target"
+          ],
+          "return_description": "Return the number of supplied order amounts >= target.",
+          "cases": [
+            {
+              "args": [
+                [
+                  8,
+                  12,
+                  10,
+                  5,
+                  14
+                ],
+                10
+              ],
+              "expected": 3
+            },
+            {
+              "args": [
+                [
+                  10
+                ],
+                10
+              ],
+              "expected": 1
+            },
+            {
+              "args": [
+                [],
+                10
+              ],
+              "expected": 0
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Use the supplied parameters rather than copying example numbers.",
+        "Trace a different input and any empty-list or equality boundary in the prompt."
+      ],
+      "solution": "def solve(orders,target):\n    count = 0\n    for amount in orders:\n        if amount >= target:\n            count = count + 1\n    return count",
+      "explanation": "Return the number of supplied order amounts >= target. The supplied example follows this rule; a constant sample answer fails changed-input checks. Review parameter use, output order and the stated equality boundary."
+    },
+    {
+      "id": "python-function-net-sales",
+      "lesson_id": "py-functions",
+      "title": "Return net sales from a function",
+      "type": "python_code",
+      "guidance_level": "partially_guided",
+      "difficulty": "beginner",
+      "skill_id": "functions",
+      "tool_id": "python",
+      "prompt": "Implement `solve(sales, refunds)`. Return sales minus refunds. Inputs are nonnegative; a negative result is allowed.\n\nExample: `solve(12500, 430)` returns `12070`. Return the value; do not print it. Several changed inputs, including boundaries, are checked.",
+      "metadata": {
+        "starter_code": "def solve(sales, refunds):\n    # calculate using the parameters, then return the result\n    return 0",
+        "expected_output": "12070",
+        "function_contract": {
+          "id": "python-function-net-sales",
+          "version": 2,
+          "function_name": "solve",
+          "parameters": [
+            "sales",
+            "refunds"
+          ],
+          "return_description": "Return sales minus refunds. Inputs are nonnegative; a negative result is allowed.",
+          "cases": [
+            {
+              "args": [
+                12500,
+                430
+              ],
+              "expected": 12070
+            },
+            {
+              "args": [
+                200,
+                25
+              ],
+              "expected": 175
+            },
+            {
+              "args": [
+                0,
+                30
+              ],
+              "expected": -30
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Use the supplied parameters rather than copying example numbers.",
+        "Trace a different input and any empty-list or equality boundary in the prompt."
+      ],
+      "solution": "def solve(sales,refunds):\n    return sales-refunds",
+      "explanation": "Return sales minus refunds. Inputs are nonnegative; a negative result is allowed. The supplied example follows this rule; a constant sample answer fails changed-input checks. Review parameter use, output order and the stated equality boundary."
+    },
+    {
+      "id": "python-debug-total",
+      "lesson_id": "py-debugging",
+      "title": "Debug an accumulator",
+      "type": "python_code",
+      "guidance_level": "guided",
+      "difficulty": "beginner",
+      "skill_id": "debugging",
+      "tool_id": "python",
+      "prompt": "Implement `solve(values)`. Return the sum of a numeric list, including zero for an empty list.\n\nExample: `solve([18, 24, 31])` returns `73`. Return the value; do not print it. Several changed inputs, including boundaries, are checked.",
+      "metadata": {
+        "starter_code": "def solve(values):\n    # calculate using the parameters, then return the result\n    return 0",
+        "expected_output": "73",
+        "function_contract": {
+          "id": "python-debug-total",
+          "version": 2,
+          "function_name": "solve",
+          "parameters": [
+            "values"
+          ],
+          "return_description": "Return the sum of a numeric list, including zero for an empty list.",
+          "cases": [
+            {
+              "args": [
+                [
+                  18,
+                  24,
+                  31
+                ]
+              ],
+              "expected": 73
+            },
+            {
+              "args": [
+                [
+                  7,
+                  11,
+                  4
+                ]
+              ],
+              "expected": 22
+            },
+            {
+              "args": [
+                []
+              ],
+              "expected": 0
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Use the supplied parameters rather than copying example numbers.",
+        "Trace a different input and any empty-list or equality boundary in the prompt."
+      ],
+      "solution": "def solve(values):\n    return sum(values)",
+      "explanation": "Return the sum of a numeric list, including zero for an empty list. The supplied example follows this rule; a constant sample answer fails changed-input checks. Review parameter use, output order and the stated equality boundary."
+    },
+    {
+      "id": "python-conditional-basic",
+      "lesson_id": "py-conditionals",
+      "title": "Read a conditional outcome",
+      "type": "multiple_choice",
+      "guidance_level": "guided",
+      "difficulty": "beginner",
+      "skill_id": "conditionals",
+      "tool_id": "python",
+      "prompt": "What does this valid Python program print?\n\n```python\norders = 12\nif orders >= 10:\n    print('target met')\nelse:\n    print('below target')\n```",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "target met"
+          },
+          {
+            "id": "b",
+            "text": "below target"
+          },
+          {
+            "id": "c",
+            "text": "12"
+          }
+        ],
+        "correct_option": "a"
+      },
+      "hints": [
+        "Compare 12 to 10.",
+        "The >= symbol includes equality.",
+        "The condition is true."
+      ],
+      "solution": "target met",
+      "explanation": "Because 12 is at least 10, the first branch runs."
+    },
+    {
+      "id": "python-function-independent",
+      "lesson_id": "py-functions",
+      "title": "No-Tutorial Challenge: calculate an average",
+      "type": "python_code",
+      "guidance_level": "independent",
+      "difficulty": "beginner",
+      "skill_id": "functions",
+      "tool_id": "python",
+      "prompt": "Implement `solve(a, b)`. Return the arithmetic mean of the two numbers.\n\nExample: `solve(14, 22)` returns `18`. Return the value; do not print it. Several changed inputs, including boundaries, are checked.",
+      "metadata": {
+        "starter_code": "def solve(a, b):\n    # calculate using the parameters, then return the result\n    return 0",
+        "expected_output": "18",
+        "function_contract": {
+          "id": "python-function-independent",
+          "version": 2,
+          "function_name": "solve",
+          "parameters": [
+            "a",
+            "b"
+          ],
+          "return_description": "Return the arithmetic mean of the two numbers.",
+          "cases": [
+            {
+              "args": [
+                14,
+                22
+              ],
+              "expected": 18
+            },
+            {
+              "args": [
+                0,
+                10
+              ],
+              "expected": 5
+            },
+            {
+              "args": [
+                -4,
+                4
+              ],
+              "expected": 0
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Use the supplied parameters rather than copying example numbers.",
+        "Trace a different input and any empty-list or equality boundary in the prompt."
+      ],
+      "solution": "def solve(a,b):\n    return (a+b)/2",
+      "explanation": "Return the arithmetic mean of the two numbers. The supplied example follows this rule; a constant sample answer fails changed-input checks. Review parameter use, output order and the stated equality boundary."
+    }
+  ]
+}

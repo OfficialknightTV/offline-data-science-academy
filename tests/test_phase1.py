@@ -126,7 +126,7 @@ class DatabaseAndProgressTests(unittest.TestCase):
         assessment = next(item for item in validate_assessments(CONTENT_DIR) if item["id"] == "ml-evaluation-practical-checkpoint")
         self.assertEqual(assessment["required_question_ids"], ["ml-checkpoint-metrics"])
         practical = next(item for item in assessment["questions"] if item["id"] == "ml-checkpoint-metrics")
-        self.assertEqual(practical["metadata"]["expected_output"], "0.82\n0.86")
+        self.assertEqual(practical["metadata"]["function_contract"]["cases"][1]["expected"], [0.82, 0.86])
 
     def test_time_series_cluster_has_order_aware_executable_baseline(self):
         curriculum, _ = validate_content(CONTENT_DIR)
@@ -134,10 +134,10 @@ class DatabaseAndProgressTests(unittest.TestCase):
         self.assertEqual(lessons["ts-ordered-observations"]["prerequisites"], ["ml-reproducible-evaluation"])
         self.assertEqual(lessons["ts-baseline-forecast"]["prerequisites"], ["ts-ordered-observations"])
         exercise = next(item for item in validate_exercises(CONTENT_DIR) if item["id"] == "ts-baseline-mae")
-        self.assertEqual(run(exercise["solution"]), (True, "4.67"))
+        self.assertTrue(services.grading.grade_python(exercise["solution"], exercise["metadata"], run)[0])
         checkpoint = next(item for item in validate_assessments(CONTENT_DIR) if item["id"] == "time-series-baseline-checkpoint")
         self.assertEqual(checkpoint["required_question_ids"], ["ts-checkpoint-mae"])
-        self.assertEqual(next(q for q in checkpoint["questions"] if q["id"] == "ts-checkpoint-mae")["metadata"]["expected_output"], "6.33")
+        self.assertEqual(next(q for q in checkpoint["questions"] if q["id"] == "ts-checkpoint-mae")["metadata"]["function_contract"]["version"], 2)
 
     def test_content_qa_checks_links_released_prerequisites_and_exercise_datasets(self):
         issues, coverage = content_qa_check(CONTENT_DIR)
@@ -181,10 +181,10 @@ class DatabaseAndProgressTests(unittest.TestCase):
         shutil.copytree(CONTENT_DIR, copied)
         exercise_path = copied / "exercises" / "analyst_path_exercises.json"
         exercises = json.loads(exercise_path.read_text(encoding="utf-8"))
-        exercises["exercises"][0]["metadata"].pop("expected_output")
+        exercises["exercises"][0]["metadata"].pop("accepted_answers")
         exercise_path.write_text(json.dumps(exercises), encoding="utf-8")
         with self.assertRaises(ContentValidationError): validate_exercises(copied)
-        exercises["exercises"][0]["metadata"]["expected_output"] = "24.0"
+        exercises["exercises"][0]["metadata"]["accepted_answers"] = ["24"]
         exercises["exercises"][0]["lesson_id"] = "missing-lesson"
         exercise_path.write_text(json.dumps(exercises), encoding="utf-8")
         with self.assertRaises(ContentValidationError): validate_exercises(copied)
@@ -251,7 +251,7 @@ class DatabaseAndProgressTests(unittest.TestCase):
         failed = services.submit_assessment(self.connection, checkpoint, answers, started["attempt_id"])
         self.assertFalse(failed["passed"])
         started = services.start_assessment_attempt(self.connection, checkpoint)
-        answers["mle-checkpoint-application"] = "center = sum([5, 10, 15]) / 3\nprint(center)\nfor value in [12, 13, 19]:\n    if value - center >= 3:\n        print(1)\n    else:\n        print(0)"
+        answers["mle-checkpoint-application"] = 'def solve(training,evaluation,threshold):\n    centre = sum(training)/len(training)\n    result = [centre]\n    for value in evaluation:\n        result = result + [1 if value-centre >= threshold else 0]\n    return result'
         passed = services.submit_assessment(self.connection, checkpoint, answers, started["attempt_id"])
         self.assertEqual((passed["score"], passed["passed"]), (100, True))
         self.assertEqual(self.connection.execute("SELECT COUNT(*) FROM assessment_attempts WHERE assessment_id=?", (checkpoint,)).fetchone()[0], 2)
@@ -265,7 +265,7 @@ class DatabaseAndProgressTests(unittest.TestCase):
         started = services.start_assessment_attempt(self.connection, checkpoint)
         answers = {
             "nlp-checkpoint-label-timing": "b", "nlp-checkpoint-error-review": "a",
-            "nlp-checkpoint-route": "tokens = ['where', 'is', 'my', 'refund']\nrefund = 0\nlate = 0\nfor token in tokens:\n    if token == 'refund':\n        refund = refund + 1\n    if token == 'late':\n        late = late + 1\nprint(refund)\nprint(late)\nif refund > 0:\n    print('refund-review')\nelse:\n    print('general-review')",
+            "nlp-checkpoint-route": "def solve(tokens):\n    refund = 0\n    late = 0\n    for token in tokens:\n        if token == 'refund':\n            refund = refund + 1\n        if token == 'late':\n            late = late + 1\n    return [refund,late,'refund-review' if refund > 0 else 'general-review']",
         }
         result = services.submit_assessment(self.connection, checkpoint, answers, started["attempt_id"])
         self.assertEqual((result["score"], result["passed"]), (100, True))
@@ -279,7 +279,7 @@ class DatabaseAndProgressTests(unittest.TestCase):
         started = services.start_assessment_attempt(self.connection, checkpoint)
         answers = {
             "dl-checkpoint-output": "b", "dl-checkpoint-final-test": "b",
-            "dl-checkpoint-mae": "actual = [5, 9, 14]\nprediction = [7, 8, 13]\ntotal = 0\nfor index in range(len(actual)):\n    error = actual[index] - prediction[index]\n    if error < 0:\n        error = -error\n    total = total + error\nprint(round(total / len(actual), 2))",
+            "dl-checkpoint-mae": 'def solve(actual,predicted):\n    total = 0\n    for i in range(len(actual)):\n        d = actual[i] - predicted[i]\n        total = total + max(d,-d)\n    return round(total/len(actual),2)',
         }
         result = services.submit_assessment(self.connection, checkpoint, answers, started["attempt_id"])
         self.assertEqual((result["score"], result["passed"]), (100, True))
@@ -293,7 +293,7 @@ class DatabaseAndProgressTests(unittest.TestCase):
         started = services.start_assessment_attempt(self.connection, checkpoint)
         answers = {
             "ai-checkpoint-source-boundary": "b", "ai-checkpoint-truth-boundary": "a",
-            "ai-checkpoint-coverage": "relevant = ['a', 'c']\nretrieved = ['b', 'c']\ncovered = 0\nfor item in retrieved:\n    for target in relevant:\n        if item == target:\n            covered = covered + 1\nprint(covered)\nprint(len(relevant))\nif covered < len(relevant):\n    print('review-required')\nelse:\n    print('evidence-present')",
+            "ai-checkpoint-coverage": "def solve(relevant,retrieved):\n    found = 0\n    for wanted in relevant:\n        for item in retrieved:\n            if wanted == item:\n                found = found + 1\n    return [found,len(relevant),'evidence-present' if found == len(relevant) else 'review-required']",
         }
         result = services.submit_assessment(self.connection, checkpoint, answers, started["attempt_id"])
         self.assertEqual((result["score"], result["passed"]), (100, True))
@@ -307,7 +307,7 @@ class DatabaseAndProgressTests(unittest.TestCase):
         started = services.start_assessment_attempt(self.connection, checkpoint)
         answers = {
             "eng-checkpoint-contract": "b", "eng-checkpoint-rerun": "a",
-            "eng-checkpoint-manifest": "input_count = 9\naccepted_count = 6\nrejected_count = 3\npublished_count = 6\nif input_count == accepted_count + rejected_count and accepted_count == published_count:\n    print('manifest-ready')\nelse:\n    print('manifest-incomplete')",
+            "eng-checkpoint-manifest": "def solve(total,accepted,rejected,published):\n    return 'manifest-ready' if total == accepted+rejected and accepted == published else 'manifest-incomplete'",
         }
         result = services.submit_assessment(self.connection, checkpoint, answers, started["attempt_id"])
         self.assertEqual((result["score"], result["passed"]), (100, True))
@@ -321,7 +321,7 @@ class DatabaseAndProgressTests(unittest.TestCase):
         started = services.start_assessment_attempt(self.connection, checkpoint)
         answers = {
             "mlops-checkpoint-signal": "a", "mlops-checkpoint-incident": "b",
-            "mlops-checkpoint-release": "model_version = 1\nfeature_contract = 1\nevaluation = 1\napproval = 0\nif model_version == 1 and feature_contract == 1 and evaluation == 1 and approval == 1:\n    print('release-record-complete')\nelse:\n    print('release-hold')",
+            "mlops-checkpoint-release": "def solve(flags):\n    ready = 1\n    for flag in flags:\n        if flag != 1:\n            ready = 0\n    return 'release-record-complete' if ready == 1 else 'release-hold'",
         }
         result = services.submit_assessment(self.connection, checkpoint, answers, started["attempt_id"])
         self.assertEqual((result["score"], result["passed"]), (100, True))
@@ -335,7 +335,7 @@ class DatabaseAndProgressTests(unittest.TestCase):
         started = services.start_assessment_attempt(self.connection, checkpoint)
         answers = {
             "pro-checkpoint-interpretation": "b", "pro-checkpoint-review": "a",
-            "pro-checkpoint-evidence": "total = 16\ncompleted = 11\nmissing = 3\nduplicates = 2\nif total == completed + missing + duplicates:\n    print('evidence-ready')\nelse:\n    print('investigate-data')",
+            "pro-checkpoint-evidence": "def solve(total,completed,missing,duplicates):\n    return 'evidence-ready' if total == completed+missing+duplicates else 'investigate-data'",
         }
         result = services.submit_assessment(self.connection, checkpoint, answers, started["attempt_id"])
         self.assertEqual((result["score"], result["passed"]), (100, True))
@@ -349,7 +349,7 @@ class DatabaseAndProgressTests(unittest.TestCase):
         started = services.start_assessment_attempt(self.connection, checkpoint)
         answers = {
             "portfolio-checkpoint-claim": "b", "portfolio-checkpoint-sharing": "a",
-            "portfolio-checkpoint-evidence": "required_fields = 6\ndocumented_fields = 6\nif documented_fields == required_fields:\n    print('evidence-complete')\nelse:\n    print('evidence-gap')",
+            "portfolio-checkpoint-evidence": "def solve(required,documented):\n    return 'evidence-complete' if required == documented else 'evidence-gap'",
         }
         result = services.submit_assessment(self.connection, checkpoint, answers, started["attempt_id"])
         self.assertEqual((result["score"], result["passed"]), (100, True))
@@ -364,7 +364,7 @@ class DatabaseAndProgressTests(unittest.TestCase):
         self.connection.commit()
         assessment = services.get_assessment(self.connection, "foundations-tool-checkpoint")
         self.assertNotIn("correct_answers", assessment["questions"][0])
-        result = services.submit_assessment(self.connection, "foundations-tool-checkpoint", {"terminal-command":"a", "python-script":"python", "git-offline":"true", "python-independent-total":"values = [7, 11, 4]\nprint(sum(values))", "sql-independent-filter":"SELECT name FROM products WHERE category = 'Stationery' ORDER BY name"})
+        result = services.submit_assessment(self.connection, "foundations-tool-checkpoint", {"terminal-command":"a", "python-script":"python", "git-offline":"true", "python-independent-total":"def solve(values):\n    return sum(values)", "sql-independent-filter":"SELECT name FROM products WHERE category = 'Stationery' ORDER BY name"})
         self.assertEqual((result["score"], result["passed"]), (100, True))
         self.assertEqual(self.connection.execute("SELECT COUNT(*) FROM assessment_attempts").fetchone()[0], 1)
         self.assertEqual(self.connection.execute("SELECT COUNT(*) FROM mastery_evidence WHERE source_type='assessment_question'").fetchone()[0], 0)
@@ -419,7 +419,7 @@ class DatabaseAndProgressTests(unittest.TestCase):
         self.connection.execute("UPDATE assessments SET title='Changed after start', passing_score=100, questions_json=? WHERE id='foundations-tool-checkpoint'", (json.dumps(changed_questions),))
         self.connection.commit()
         result = services.submit_assessment(self.connection, "foundations-tool-checkpoint", {"terminal-command": "a"}, started["attempt_id"])
-        self.assertEqual((result["score"], result["passed"], result["passing_score"]), (20, False, 70))
+        self.assertEqual((result["score"], result["passed"], result["passing_score"]), (20, False, 80))
 
     def test_assessment_is_locked_until_declared_prerequisites_are_complete(self):
         locked = services.get_assessment(self.connection, "foundations-tool-checkpoint")
@@ -737,7 +737,7 @@ class DatabaseAndProgressTests(unittest.TestCase):
         self.assertTrue(services.can_reveal_solution(self.connection, "python-net-sales"))
 
     def test_real_python_attempt_creates_limited_mastery_evidence(self):
-        result = services.submit_exercise(self.connection, "python-net-sales", "monthly_sales = 12500\nrefunds = 430\nprint(monthly_sales - refunds)")
+        result = services.submit_exercise(self.connection, "python-net-sales", 'def solve(sales,refunds):\n    return sales-refunds')
         self.assertTrue(result["correct"])
         mastery = self.connection.execute("SELECT score, evidence_count FROM skill_mastery WHERE skill_id='run-script'").fetchone()
         self.assertEqual((mastery["score"], mastery["evidence_count"]), (100, 1))
@@ -747,11 +747,11 @@ class DatabaseAndProgressTests(unittest.TestCase):
         self.assertFalse(summary["qualified"])
 
     def test_new_python_conditionals_and_loops_are_graded(self):
-        conditional = services.submit_exercise(self.connection, "python-revenue-label", "revenue = 800\nif revenue >= 1000:\n    print('high revenue')\nelse:\n    print('standard revenue')")
-        loop = services.submit_exercise(self.connection, "python-loop-order-target", "orders = [8, 12, 10, 5, 14]\ncount = 0\nfor order in orders:\n    if order >= 10:\n        count = count + 1\nprint(count)")
-        function = services.submit_exercise(self.connection, "python-function-net-sales", "def net_sales(sales, refunds):\n    return sales - refunds\n\nprint(net_sales(200, 25))")
-        debugged = services.submit_exercise(self.connection, "python-debug-total", "total = 0\nfor sale in [10, 20, 30]:\n    total = total + sale\nprint(total)")
-        independent_function = services.submit_exercise(self.connection, "python-function-independent", "def average(first, second):\n    return (first + second) / 2\n\nprint(average(14, 22))")
+        conditional = services.submit_exercise(self.connection, "python-revenue-label", "def solve(revenue,threshold):\n    return 'high revenue' if revenue >= threshold else 'standard revenue'")
+        loop = services.submit_exercise(self.connection, "python-loop-order-target", 'def solve(orders,target):\n    count = 0\n    for amount in orders:\n        if amount >= target:\n            count = count + 1\n    return count')
+        function = services.submit_exercise(self.connection, "python-function-net-sales", 'def solve(sales,refunds):\n    return sales-refunds')
+        debugged = services.submit_exercise(self.connection, "python-debug-total", 'def solve(values):\n    return sum(values)')
+        independent_function = services.submit_exercise(self.connection, "python-function-independent", 'def solve(a,b):\n    return (a+b)/2')
         self.assertTrue(conditional["correct"])
         self.assertTrue(loop["correct"])
         self.assertTrue(function["correct"])
@@ -766,7 +766,7 @@ class DatabaseAndProgressTests(unittest.TestCase):
         self.assertTrue({"mathematics", "statistics", "analysis", "visualization", "sql"} <= available)
         self.assertEqual({lesson["id"] for lesson in lessons["lessons"] if 13 <= lesson["sequence"] <= 19},
                          {"math-rates-and-averages", "stats-variation-and-samples", "analysis-cleaning-and-kpis", "viz-honest-chart-choice", "sql-group-and-summarize", "sql-having-and-validate", "sql-join-relational-tables"})
-        self.assertTrue(services.submit_exercise(self.connection, "math-mean-shifts", "sales = [18, 24, 30]\nprint(sum(sales) / len(sales))")["correct"])
+        self.assertTrue(services.submit_exercise(self.connection, "math-mean-shifts", '24')["correct"])
         self.assertTrue(services.submit_exercise(self.connection, "stats-sample-claim", "a")["correct"])
         self.assertTrue(services.submit_exercise(self.connection, "analysis-kpi-definition", "sum")["correct"])
         self.assertTrue(services.submit_exercise(self.connection, "viz-category-chart-choice", "a")["correct"])
@@ -793,12 +793,12 @@ class DatabaseAndProgressTests(unittest.TestCase):
         self.assertTrue(services.submit_exercise(self.connection, "credit-risk-responsible-boundary", "a")["correct"])
         self.assertTrue(services.complete_lesson(self.connection, "ml-frame-a-learning-problem"))
         self.assertFalse(services.get_exercise(self.connection, "ml-task-type-baseline").get("locked", False))
-        self.assertTrue(services.submit_exercise(self.connection, "ml-build-majority-baseline", "counts = {'yes': 3, 'no': 2}\nmajority = 'yes' if counts['yes'] > counts['no'] else 'no'\nprint(majority)")["correct"])
+        self.assertTrue(services.submit_exercise(self.connection, "ml-build-majority-baseline", "def solve(yes_count,no_count):\n    return 'yes' if yes_count > no_count else 'no'")["correct"])
         self.assertTrue(services.get_exercise(self.connection, "ml-calculate-accuracy")["locked"])
         self.connection.execute("INSERT INTO lesson_progress(lesson_id, completed_at, last_opened_at) VALUES ('ml-classical-model-choice', 'test', 'test')")
         self.connection.commit()
-        self.assertTrue(services.submit_exercise(self.connection, "ml-calculate-accuracy", "true_positive = 8\ntrue_negative = 9\nfalse_positive = 2\nfalse_negative = 1\nprint((true_positive + true_negative) / (true_positive + true_negative + false_positive + false_negative))")["correct"])
-        self.assertTrue(services.submit_exercise(self.connection, "ml-evaluate-frozen-rule", "held_out = [(3, 'no'), (9, 'yes'), (6, 'yes'), (1, 'no')]\nthreshold = 5\ncorrect = 0\nfor value, actual in held_out:\n    prediction = 'yes' if value >= threshold else 'no'\n    if prediction == actual:\n        correct = correct + 1\nprint(correct / len(held_out))")["correct"])
+        self.assertTrue(services.submit_exercise(self.connection, "ml-calculate-accuracy", 'def solve(tp,tn,fp,fn):\n    return (tp+tn)/(tp+tn+fp+fn)')["correct"])
+        self.assertTrue(services.submit_exercise(self.connection, "ml-evaluate-frozen-rule", "def solve(values,labels,threshold):\n    correct = 0\n    for i in range(len(values)):\n        prediction = 'yes' if values[i] >= threshold else 'no'\n        if prediction == labels[i]:\n            correct = correct + 1\n    return correct/len(values)")["correct"])
 
     def test_assessment_requires_declared_practical_questions_to_pass(self):
         for lesson_id in ("git-first-repository", "sql-select-and-filter"):

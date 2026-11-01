@@ -10,7 +10,7 @@ A baseline gives a forecast method something simple to beat. A last-value baseli
 4. Aggregate errors across the evaluation window and retain the individual rows.
 5. Compare any more complex method with the same horizon and rows.
 
-Mean absolute error is the average absolute difference between actual and forecast. It is in the target's units, which helps communication, but it does not make large errors more costly than small ones. State the choice and its limits.
+Mean absolute error is the average absolute difference between actual and forecast. It is in the target's units, which helps communication, but it penalises errors in direct proportion to their absolute size. State the choice and its limits.
 
 ## Troubleshooting and boundaries
 
@@ -23,3 +23,8 @@ Explain why a random train/test split is a poor default for a future forecast. N
 ## Your turn
 
 Complete the baseline exercise, report the error in target units, and write one limitation before recommending a next model.
+
+
+## Compare linear and squared error penalties
+
+An absolute error of 10 contributes 10 to the MAE numerator; an error of 1 contributes 1. The larger error therefore costs ten times as much. Squared errors contribute 100 and 1 respectively, so squared error gives the larger error one hundred times the penalty. MAE is linear in absolute error; it does not ignore large mistakes. Choose the metric before seeing which model wins, and connect that choice to the decision's error costs.

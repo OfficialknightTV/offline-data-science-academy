@@ -76,12 +76,12 @@ class AIMasterclassTests(unittest.TestCase):
         doc=json.loads((CONTENT_DIR/'assessments/starter_assessments.json').read_text(encoding='utf-8'))
         a=next(a for a in doc['assessments'] if a['id']=='ai-masterclass-final')
         answers={q['id']:q['correct_answers'][0] for q in a['questions'] if q['type']=='multiple_choice'}
-        answers.update({'ai-dot-product':'print(0)','ai-precision-recall':'print(18/24)\nprint(18/20)','ai-token-cost':'print(round(5000/1000000*2+1000/1000000*8,3))'})
+        answers.update({'ai-dot-product':'print(0)','ai-precision-recall':'def solve(tp,fp,fn):\n    return [tp/(tp+fp),tp/(tp+fn)]','ai-token-cost':'def solve(input_tokens,output_tokens,input_rate,output_rate):\n    return round((input_tokens*input_rate+output_tokens*output_rate)/1000000,3)'})
         started=services.start_assessment_attempt(self.connection,a['id'])
         result=services.submit_assessment(self.connection,a['id'],answers,started['attempt_id'])
         self.assertGreaterEqual(result['score'],80)
         self.assertFalse(result['passed'])
-        answers['ai-dot-product']='x=[2,3]\nw=[4,-1]\ntotal=0\nfor i in range(2):\n    total=total+x[i]*w[i]\nprint(total)'
+        answers['ai-dot-product']='def solve(x,w):\n    total=0\n    for i in range(len(x)):\n        total=total+x[i]*w[i]\n    return total'
         started=services.start_assessment_attempt(self.connection,a['id'])
         self.assertTrue(services.submit_assessment(self.connection,a['id'],answers,started['attempt_id'])['passed'])
 
@@ -115,7 +115,7 @@ class AIMasterclassTests(unittest.TestCase):
         for row in self.connection.execute('SELECT id,lesson_id FROM exercises').fetchall():
             if row[1] in ids:fixture.correct(row[0])
         for id in learning_paths.assessment_ids(p):
-            self.connection.execute("INSERT INTO assessment_attempts(assessment_id,answers_json,score,passed,started_at,submitted_at,status,assessment_snapshot_json) VALUES (?,'{}',80,1,'fixture','fixture','submitted','{}')",(id,))
+            self.connection.execute("INSERT INTO assessment_attempts(assessment_id,answers_json,score,passed,started_at,submitted_at,status,assessment_snapshot_json) VALUES (?,'{}',80,1,'fixture','fixture','submitted','{\"bank_version\":2}')",(id,))
         manifest=json.dumps([{'path':name+'.md','bytes':300,'sha256':'a'*64} for name in ['service_proposal','product_package','prompt_profile','technical_record','assistant_design','decision_record']])
         self.connection.execute("INSERT INTO project_submissions(project_id,artifact_manifest_json,reflection,rubric_json,score,status,submitted_at) VALUES ('ai-portfolio-workshop',?,'fixture','[]',100,'submitted','fixture')",(manifest,))
         cursor=self.connection.execute("INSERT INTO capstone_submissions(capstone_id,artifact_manifest_json,reflection,status,submitted_at) VALUES ('ai-masterclass-portfolio',?,'fixture','submitted','fixture')",(manifest,))

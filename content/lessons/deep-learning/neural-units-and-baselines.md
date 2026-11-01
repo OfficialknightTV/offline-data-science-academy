@@ -46,3 +46,21 @@ If a network score changes each run, investigate data order, random initializati
 Use inputs [4, 1], weights [0.5, -1], and bias 0. Calculate the score and threshold output before running code: 1.0 and 1. Then use inputs [1, 4] with the same weights and bias. Explain why the changed score does not mean the second input is inherently worse; the feature positions have different documented meanings.
 
 Write a note naming one baseline you would compare with a neural unit and one resource limit you would record. State why this classroom calculation cannot demonstrate model training, fairness, or deployment readiness.
+
+## Follow a gradient through positive ReLU
+Let z=wx+b, a=max(0,z), L=0.5(a−y)^2. For x=2,w=1,b=0,y=3, z=2,a=2,L=0.5. Local derivatives are dL/da=−1 and da/dz=1 because z>0. Thus dL/dw=−1×1×2=−2 and dL/db=−1. Backpropagation applies the chain rule across a computation graph.
+
+Updating both parameters at rate 0.1 gives w=1.2,b=0.1, output=2.5 and loss=0.125. Updating only w gives output=2.4 and loss=0.18. State which parameters changed; otherwise different calculations look inconsistent.
+
+When z<0, the ReLU derivative is zero, so this example gives zero gradient through the unit. At zero the derivative is undefined; implementations choose a convention, commonly zero. A stopped gradient differs from a perfect prediction.
+
+## A two-layer chain
+Let h=2w1 with w1=1, output a=w2*h with w2=3 and target 5. Output=6 and half squared loss=0.5. Derivatives are dL/dw2=(6−5)*h=2 and dL/dw1=(6−5)*w2*2=6. Updating only the second layer ignores a path through which the loss depends on the first parameter. Backpropagation reuses intermediate values rather than guessing independent weight changes.
+
+## Plan an external training loop
+Record dataset version and split; fit preprocessing on training only; define model and loss; clear accumulated gradients; compute a forward pass; backpropagate; update parameters; and inspect validation. Keep test data out of tuning. A small calculation can check one gradient but cannot establish that a large network trained or deployed successfully.
+
+Independent case: x=3,w=1,b=0,y=6, half squared loss. Gradients are −9 for w and −3 for b. Update both at rate 0.05: w=1.45,b=0.15, output=4.5, loss=1.125. Explain why a larger learning rate may overshoot. Save working and corrections in Notes.
+
+## Reference
+The AI Masterclass neural/CNN module extends this to convolution and frameworks. Further chain-rule teaching: https://www.deeplearningbook.org/contents/mlp.html . No framework is installed by this lesson.

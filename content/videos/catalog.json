@@ -31,7 +31,9 @@
       "creator": "Bro Code",
       "metadata_source": "https://www.youtube.com/watch?v=VXtjG_GzO7Q",
       "metadata_checked_on": "2026-10-30",
-      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+      "review_basis": "Title/creator confirmed through oEmbed; chapter boundaries read from the creator-published watch-page description on 2026-11-01. Topic alignment uses those chapter labels. Full playback and instruction accuracy have not been independently reviewed.",
+      "chapter_review_date": "2026-11-01",
+      "chapter_review_source": "https://www.youtube.com/watch?v=VXtjG_GzO7Q"
     },
     "bro-matplotlib": {
       "video_id": "c9vhHUGdav0",
@@ -39,7 +41,9 @@
       "creator": "Bro Code",
       "metadata_source": "https://www.youtube.com/watch?v=c9vhHUGdav0",
       "metadata_checked_on": "2026-10-30",
-      "review_basis": "Creator identity and title confirmed through YouTube oEmbed; topic/segment chosen from creator metadata or the official creator index. Full playback review is documented separately."
+      "review_basis": "Title/creator confirmed through oEmbed; chapter boundaries read from the creator-published watch-page description on 2026-11-01. Topic alignment uses those chapter labels. Full playback and instruction accuracy have not been independently reviewed.",
+      "chapter_review_date": "2026-11-01",
+      "chapter_review_source": "https://www.youtube.com/watch?v=c9vhHUGdav0"
     },
     "powershell-paths": {
       "video_id": "gd1GT5gfIPk",
@@ -279,7 +283,9 @@
       "creator": "Kevin Stratvert",
       "metadata_source": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=VaOhNqNtGGE&format=json",
       "metadata_checked_on": "2026-10-30",
-      "review_basis": "Title and creator confirmed using YouTube oEmbed on 2026-10-31. Full playback and chapters have not been independently reviewed."
+      "review_basis": "Title/creator confirmed through oEmbed; chapter boundaries read from the creator-published watch-page description on 2026-11-01. Topic alignment uses those chapter labels. Full playback and instruction accuracy have not been independently reviewed.",
+      "chapter_review_date": "2026-11-01",
+      "chapter_review_source": "https://www.youtube.com/watch?v=VaOhNqNtGGE"
     }
   },
   "lessons": {
@@ -940,7 +946,7 @@
         "end_seconds": null,
         "focus": "Translate a business request into a question, row grain, metric and checkable decision.",
         "practice_prompt": "Complete the written example, then explain the independent practice result and one limitation.",
-        "compatibility_note": "This is supporting conceptual context or an external-tool walkthrough. Its dataset and interface can differ; use the Academy written definitions and supplied classroom data."
+        "compatibility_note": "This is supporting conceptual context or an external-tool walkthrough. Its dataset and interface can differ; use the Academy written definitions and supplied classroom data. This short overview is context for the role, not a demonstrated method for the lesson's decision contract or brief."
       }
     ],
     "analytics-spreadsheet-cleaning": [
@@ -951,7 +957,8 @@
         "end_seconds": null,
         "focus": "Import a CSV deliberately, preserve identifiers and document cleaning changes.",
         "practice_prompt": "Complete the written example, then explain the independent practice result and one limitation.",
-        "compatibility_note": "This is supporting conceptual context or an external-tool walkthrough. Its dataset and interface can differ; use the Academy written definitions and supplied classroom data."
+        "compatibility_note": "This is supporting conceptual context or an external-tool walkthrough. Its dataset and interface can differ; use the Academy written definitions and supplied classroom data. Full project video: use its navigation to find the named topic. The written lesson is complete without watching; no verified chapter time is available.",
+        "segment_review": "Full project reference. Creator identity/title and description checked 2026-11-01; no usable chapter timestamps were published in the accessible description. No focused segment or full playback review is claimed."
       }
     ],
     "analytics-spreadsheet-formulas": [
@@ -962,7 +969,8 @@
         "end_seconds": null,
         "focus": "Use SUM, IF, COUNTIF and anchored references while checking denominators.",
         "practice_prompt": "Complete the written example, then explain the independent practice result and one limitation.",
-        "compatibility_note": "This is supporting conceptual context or an external-tool walkthrough. Its dataset and interface can differ; use the Academy written definitions and supplied classroom data."
+        "compatibility_note": "This is supporting conceptual context or an external-tool walkthrough. Its dataset and interface can differ; use the Academy written definitions and supplied classroom data. Full project video: use its navigation to find the named topic. The written lesson is complete without watching; no verified chapter time is available.",
+        "segment_review": "Full project reference. Creator identity/title and description checked 2026-11-01; no usable chapter timestamps were published in the accessible description. No focused segment or full playback review is claimed."
       }
     ],
     "analytics-spreadsheet-pivots": [
@@ -973,7 +981,8 @@
         "end_seconds": null,
         "focus": "Build an auditable pivot summary and detect missing or duplicate lookup keys.",
         "practice_prompt": "Complete the written example, then explain the independent practice result and one limitation.",
-        "compatibility_note": "This is supporting conceptual context or an external-tool walkthrough. Its dataset and interface can differ; use the Academy written definitions and supplied classroom data."
+        "compatibility_note": "This is supporting conceptual context or an external-tool walkthrough. Its dataset and interface can differ; use the Academy written definitions and supplied classroom data. Full project video: use its navigation to find the named topic. The written lesson is complete without watching; no verified chapter time is available.",
+        "segment_review": "Full project reference. Creator identity/title and description checked 2026-11-01; no usable chapter timestamps were published in the accessible description. No focused segment or full playback review is claimed."
       }
     ],
     "analytics-pandas-setup": [
@@ -981,54 +990,58 @@
         "id": "analytics-pandas-setup-video-1",
         "resource": "bro-pandas",
         "start_seconds": 0,
-        "end_seconds": null,
-        "focus": "Create a separate analysis environment and verify a small CSV without changing the Academy runtime.",
+        "end_seconds": 138,
+        "focus": "Pandas introduction and external prerequisites.",
         "practice_prompt": "Complete the written example, then explain the independent practice result and one limitation.",
-        "compatibility_note": "Bro Code is the primary source for the Python analytics workflow. Run pandas examples only in a separately chosen external environment."
+        "compatibility_note": "Bro Code is the primary source for the Python analytics workflow. Run pandas examples only in a separately chosen external environment.",
+        "segment_review": "Creator-published chapter boundaries retrieved from the YouTube watch-page description on 2026-11-01; no full playback review."
       }
     ],
     "analytics-pandas-workflow": [
       {
         "id": "analytics-pandas-workflow-video-1",
         "resource": "bro-pandas",
-        "start_seconds": 0,
-        "end_seconds": null,
-        "focus": "Use explicit conversion checks and grouped totals, keeping evidence separate from interpretation.",
+        "start_seconds": 2586,
+        "end_seconds": 3057,
+        "focus": "Aggregation: connect grouped calculations to a stated metric.",
         "practice_prompt": "Complete the written example, then explain the independent practice result and one limitation.",
-        "compatibility_note": "Bro Code is the primary source for the Python analytics workflow. Run pandas examples only in a separately chosen external environment."
+        "compatibility_note": "Bro Code is the primary source for the Python analytics workflow. Run pandas examples only in a separately chosen external environment.",
+        "segment_review": "Creator-published chapter boundaries retrieved from the YouTube watch-page description on 2026-11-01; no full playback review."
       }
     ],
     "analytics-pandas-joins": [
       {
         "id": "analytics-pandas-joins-video-1",
-        "resource": "bro-pandas",
-        "start_seconds": 0,
-        "end_seconds": null,
-        "focus": "Validate join cardinality, preserve unmatched records and reconcile before reporting.",
+        "resource": "bro-sql",
+        "start_seconds": 4792,
+        "end_seconds": 5095,
+        "focus": "Join concepts and keys in Bro Code's MySQL example; transfer the cardinality reasoning to the written pandas exercise.",
         "practice_prompt": "Complete the written example, then explain the independent practice result and one limitation.",
-        "compatibility_note": "Bro Code is the primary source for the Python analytics workflow. Run pandas examples only in a separately chosen external environment."
+        "compatibility_note": "This segment demonstrates SQL joins, not pandas merge syntax. The Academy's written pandas example is the primary implementation guide. Use validate='many_to_one' and reconcile unmatched records externally."
       }
     ],
     "analytics-dashboard-design": [
       {
         "id": "analytics-dashboard-design-video-1",
         "resource": "bro-matplotlib",
-        "start_seconds": 0,
-        "end_seconds": null,
-        "focus": "Specify measures, comparisons, interactions and limitations before choosing a BI tool.",
+        "start_seconds": 1434,
+        "end_seconds": 1683,
+        "focus": "Bar charts: compare categories with labelled quantities.",
         "practice_prompt": "Complete the written example, then explain the independent practice result and one limitation.",
-        "compatibility_note": "Bro Code demonstrates Python plotting; the written lesson adds dashboard filter and decision-design requirements."
+        "compatibility_note": "Bro Code demonstrates Python plotting; the written lesson adds dashboard filter and decision-design requirements.",
+        "segment_review": "Creator-published chapter boundaries retrieved from the YouTube watch-page description on 2026-11-01; no full playback review."
       }
     ],
     "analytics-powerbi-walkthrough": [
       {
         "id": "analytics-powerbi-walkthrough-video-1",
         "resource": "analytics-powerbi",
-        "start_seconds": 0,
-        "end_seconds": null,
-        "focus": "Follow an external Power BI workflow while retaining a spreadsheet/specification alternative.",
+        "start_seconds": 245,
+        "end_seconds": 651,
+        "focus": "Clean data, inspect model relationships, then build and inspect report visuals.",
         "practice_prompt": "Complete the written example, then explain the independent practice result and one limitation.",
-        "compatibility_note": "This is supporting conceptual context or an external-tool walkthrough. Its dataset and interface can differ; use the Academy written definitions and supplied classroom data."
+        "compatibility_note": "This is supporting conceptual context or an external-tool walkthrough. Its dataset and interface can differ; use the Academy written definitions and supplied classroom data.",
+        "segment_review": "Creator-published chapter boundaries retrieved from the YouTube watch-page description on 2026-11-01; no full playback review."
       }
     ],
     "analytics-decision-brief": [
@@ -1039,7 +1052,7 @@
         "end_seconds": null,
         "focus": "Package reproducible analysis and communicate what the evidence can and cannot support.",
         "practice_prompt": "Complete the written example, then explain the independent practice result and one limitation.",
-        "compatibility_note": "This is supporting conceptual context or an external-tool walkthrough. Its dataset and interface can differ; use the Academy written definitions and supplied classroom data."
+        "compatibility_note": "This is supporting conceptual context or an external-tool walkthrough. Its dataset and interface can differ; use the Academy written definitions and supplied classroom data. This short overview is context for the role, not a demonstrated method for the lesson's decision contract or brief."
       }
     ]
   }

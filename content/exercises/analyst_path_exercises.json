@@ -4,16 +4,22 @@
       "id": "math-mean-shifts",
       "lesson_id": "math-rates-and-averages",
       "title": "Calculate an average with its denominator",
-      "type": "python_code",
+      "type": "fill_blank",
       "guidance_level": "partially_guided",
       "difficulty": "beginner",
       "skill_id": "rates-and-averages",
       "tool_id": "python",
-      "prompt": "Three shifts sold 18, 24, and 30 items. Write Python that stores the values and prints the mean items sold per shift.",
-      "metadata": {"starter_code": "sales = [18, 24, 30]\n# calculate and print the mean", "expected_output": "24.0"},
-      "hints": ["The mean is a total divided by a count.", "Use sum(sales) for the total.", "Use len(sales) for the number of shifts."],
-      "solution": "sales = [18, 24, 30]\nprint(sum(sales) / len(sales))",
-      "explanation": "The total is 72 and the denominator is three shifts, so the mean is 24.0."
+      "prompt": "Calculate (18 + 24 + 30) / 3. Enter only the mean items per shift.",
+      "metadata": {
+        "accepted_answers": [
+          "24"
+        ]
+      },
+      "hints": [
+        "Use the definitions and arithmetic in the prompt. No software installation is needed."
+      ],
+      "solution": "24",
+      "explanation": "The total is 72 across three shifts, so 72/3=24. A sum of 72 has a different unit."
     },
     {
       "id": "stats-sample-claim",
@@ -25,8 +31,28 @@
       "skill_id": "statistical-reasoning",
       "tool_id": "python",
       "prompt": "A six-order synthetic sample has higher recorded revenue in East. Which statement is justified?",
-      "metadata": {"options": [{"id": "a", "text": "East has the highest recorded revenue in this sample."}, {"id": "b", "text": "East will always have the highest future revenue."}, {"id": "c", "text": "The sample proves a promotion caused the result."}], "correct_option": "a"},
-      "hints": ["Read the scope of the data.", "A sample supports an observation, not a guaranteed future result.", "Choose the statement that names the sample."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "East has the highest recorded revenue in this sample."
+          },
+          {
+            "id": "b",
+            "text": "East will always have the highest future revenue."
+          },
+          {
+            "id": "c",
+            "text": "The sample proves a promotion caused the result."
+          }
+        ],
+        "correct_option": "a"
+      },
+      "hints": [
+        "Read the scope of the data.",
+        "A sample supports an observation, not a guaranteed future result.",
+        "Choose the statement that names the sample."
+      ],
       "solution": "East has the highest recorded revenue in this sample.",
       "explanation": "The dataset can describe its observed rows but cannot prove causation or guarantee future outcomes."
     },
@@ -40,8 +66,18 @@
       "skill_id": "kpi-definition",
       "tool_id": "python",
       "prompt": "Complete the definition: Revenue by region is the ____ of revenue values for orders in that region.",
-      "metadata": {"starter_code": "sum", "accepted_answers": ["sum", "total"]},
-      "hints": ["Revenue values should be combined, not counted.", "Think of the aggregation used for money.", "The usual word is sum."],
+      "metadata": {
+        "starter_code": "sum",
+        "accepted_answers": [
+          "sum",
+          "total"
+        ]
+      },
+      "hints": [
+        "Revenue values should be combined, not counted.",
+        "Think of the aggregation used for money.",
+        "The usual word is sum."
+      ],
       "solution": "sum",
       "explanation": "A revenue KPI adds the revenue values belonging to the defined region and period."
     },
@@ -55,8 +91,28 @@
       "skill_id": "chart-choice",
       "tool_id": "python",
       "prompt": "You need to compare recorded revenue across three regions for one month. Which chart is the clearest default?",
-      "metadata": {"options": [{"id": "a", "text": "A bar chart with labelled axes and a zero baseline."}, {"id": "b", "text": "A line chart that implies the regions are a time sequence."}, {"id": "c", "text": "A pie chart with no values or title."}], "correct_option": "a"},
-      "hints": ["The groups are categories, not dates.", "Choose a chart that supports direct comparisons.", "Check baseline and labels."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "A bar chart with labelled axes and a zero baseline."
+          },
+          {
+            "id": "b",
+            "text": "A line chart that implies the regions are a time sequence."
+          },
+          {
+            "id": "c",
+            "text": "A pie chart with no values or title."
+          }
+        ],
+        "correct_option": "a"
+      },
+      "hints": [
+        "The groups are categories, not dates.",
+        "Choose a chart that supports direct comparisons.",
+        "Check baseline and labels."
+      ],
       "solution": "A bar chart with labelled axes and a zero baseline.",
       "explanation": "Bars make categorical comparisons legible, and a zero baseline avoids exaggerating differences."
     },
@@ -70,8 +126,32 @@
       "skill_id": "sql-aggregation",
       "tool_id": "sqlite",
       "prompt": "Use the local products table to return one row per category and the number of products in it. Order the categories alphabetically.",
-      "metadata": {"starter_code": "SELECT category, COUNT(*) AS product_count\nFROM products\n-- group and order the result", "expected_columns": ["category", "product_count"], "expected_rows": [["Home", 1], ["Lifestyle", 1], ["Stationery", 2]]},
-      "hints": ["COUNT(*) counts rows.", "GROUP BY category creates one row per category.", "ORDER BY category sorts alphabetically."],
+      "metadata": {
+        "starter_code": "SELECT category, COUNT(*) AS product_count\nFROM products\n-- group and order the result",
+        "expected_columns": [
+          "category",
+          "product_count"
+        ],
+        "expected_rows": [
+          [
+            "Home",
+            1
+          ],
+          [
+            "Lifestyle",
+            1
+          ],
+          [
+            "Stationery",
+            2
+          ]
+        ]
+      },
+      "hints": [
+        "COUNT(*) counts rows.",
+        "GROUP BY category creates one row per category.",
+        "ORDER BY category sorts alphabetically."
+      ],
       "solution": "SELECT category, COUNT(*) AS product_count\nFROM products\nGROUP BY category\nORDER BY category;",
       "explanation": "Each output row represents a category, and product_count is the number of product rows in that category."
     },
@@ -85,8 +165,24 @@
       "skill_id": "sql-aggregation",
       "tool_id": "sqlite",
       "prompt": "Return one row per category for categories containing at least two products. Include category and product_count, ordered alphabetically.",
-      "metadata": {"starter_code": "SELECT category, COUNT(*) AS product_count\nFROM products\n-- group, filter groups, and order", "expected_columns": ["category", "product_count"], "expected_rows": [["Stationery", 2]]},
-      "hints": ["GROUP BY creates the category rows.", "The aggregate filter belongs after GROUP BY.", "Use HAVING COUNT(*) >= 2, then ORDER BY category."],
+      "metadata": {
+        "starter_code": "SELECT category, COUNT(*) AS product_count\nFROM products\n-- group, filter groups, and order",
+        "expected_columns": [
+          "category",
+          "product_count"
+        ],
+        "expected_rows": [
+          [
+            "Stationery",
+            2
+          ]
+        ]
+      },
+      "hints": [
+        "GROUP BY creates the category rows.",
+        "The aggregate filter belongs after GROUP BY.",
+        "Use HAVING COUNT(*) >= 2, then ORDER BY category."
+      ],
       "solution": "SELECT category, COUNT(*) AS product_count\nFROM products\nGROUP BY category\nHAVING COUNT(*) >= 2\nORDER BY category;",
       "explanation": "HAVING filters the grouped result, leaving only Stationery because it has at least two products in the local lab."
     },
@@ -100,8 +196,36 @@
       "skill_id": "sql-joins",
       "tool_id": "sqlite",
       "prompt": "Return customer_name and product for every order, joining customers, orders, and products through their key columns. Order by customer_name and product.",
-      "metadata": {"starter_code": "SELECT c.customer_name, p.name AS product\nFROM orders AS o\n-- join the related tables and order the result", "expected_columns": ["customer_name", "product"], "expected_rows": [["Amina", "Notebook"], ["Amina", "Pen set"], ["Bongani", "Water bottle"], ["Chipo", "Desk lamp"]]},
-      "hints": ["Join orders to customers on customer_id.", "Join orders to products on product_id.", "Use ORDER BY c.customer_name, p.name."],
+      "metadata": {
+        "starter_code": "SELECT c.customer_name, p.name AS product\nFROM orders AS o\n-- join the related tables and order the result",
+        "expected_columns": [
+          "customer_name",
+          "product"
+        ],
+        "expected_rows": [
+          [
+            "Amina",
+            "Notebook"
+          ],
+          [
+            "Amina",
+            "Pen set"
+          ],
+          [
+            "Bongani",
+            "Water bottle"
+          ],
+          [
+            "Chipo",
+            "Desk lamp"
+          ]
+        ]
+      },
+      "hints": [
+        "Join orders to customers on customer_id.",
+        "Join orders to products on product_id.",
+        "Use ORDER BY c.customer_name, p.name."
+      ],
       "solution": "SELECT c.customer_name, p.name AS product\nFROM orders AS o\nJOIN customers AS c ON c.customer_id = o.customer_id\nJOIN products AS p ON p.product_id = o.product_id\nORDER BY c.customer_name, p.name;",
       "explanation": "The orders table supplies the relationships, while customers and products supply readable labels. Each result row represents one order line."
     },
@@ -114,10 +238,32 @@
       "difficulty": "beginner",
       "skill_id": "data-inspection",
       "tool_id": "python",
-      "dataset_ids": ["starter-sales"],
+      "dataset_ids": [
+        "starter-sales"
+      ],
       "prompt": "The supplied starter sales CSV contains one row for each order. Which statement describes its row grain?",
-      "metadata": {"options": [{"id":"a","text":"One row per order"},{"id":"b","text":"One row per region total"},{"id":"c","text":"One row per product category total"}],"correct_option":"a"},
-      "hints": ["Look for the order identifier column.", "A row-level order can later be grouped into regions or categories.", "Choose the statement that describes the source rows before aggregation."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "One row per order"
+          },
+          {
+            "id": "b",
+            "text": "One row per region total"
+          },
+          {
+            "id": "c",
+            "text": "One row per product category total"
+          }
+        ],
+        "correct_option": "a"
+      },
+      "hints": [
+        "Look for the order identifier column.",
+        "A row-level order can later be grouped into regions or categories.",
+        "Choose the statement that describes the source rows before aggregation."
+      ],
       "solution": "One row per order",
       "explanation": "The source grain is one order per row. Region and category summaries are derived after grouping those order rows."
     },
@@ -130,10 +276,32 @@
       "difficulty": "intermediate",
       "skill_id": "evidence-based-finding",
       "tool_id": "python",
-      "dataset_ids": ["starter-customer-churn"],
+      "dataset_ids": [
+        "starter-customer-churn"
+      ],
       "prompt": "What is a responsible claim from the synthetic customer-churn dataset?",
-      "metadata": {"options": [{"id":"a","text":"Describe churn patterns in this sample and propose a follow-up question."},{"id":"b","text":"Automatically cancel accounts matching a pattern."},{"id":"c","text":"Guarantee which customers will churn next month."}],"correct_option":"a"},
-      "hints": ["The data is synthetic and small.", "Description is not deployment.", "Separate an observation from an operational decision."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Describe churn patterns in this sample and propose a follow-up question."
+          },
+          {
+            "id": "b",
+            "text": "Automatically cancel accounts matching a pattern."
+          },
+          {
+            "id": "c",
+            "text": "Guarantee which customers will churn next month."
+          }
+        ],
+        "correct_option": "a"
+      },
+      "hints": [
+        "The data is synthetic and small.",
+        "Description is not deployment.",
+        "Separate an observation from an operational decision."
+      ],
       "solution": "Describe churn patterns in this sample and propose a follow-up question.",
       "explanation": "A bounded descriptive finding and next question respect the synthetic sample and avoid unsupported prediction or action."
     },
@@ -146,10 +314,32 @@
       "difficulty": "intermediate",
       "skill_id": "statistical-reasoning",
       "tool_id": "python",
-      "dataset_ids": ["starter-customer-segments"],
+      "dataset_ids": [
+        "starter-customer-segments"
+      ],
       "prompt": "When comparing the synthetic customer segments, what should the analyst state alongside a difference?",
-      "metadata": {"options": [{"id":"a","text":"The metric, sample scope, and a limitation."},{"id":"b","text":"That the segment label caused the behavior."},{"id":"c","text":"That the largest segment is automatically the most valuable."}],"correct_option":"a"},
-      "hints": ["Name what was measured.", "A comparison is not causal proof.", "Size and value are different questions."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "The metric, sample scope, and a limitation."
+          },
+          {
+            "id": "b",
+            "text": "That the segment label caused the behavior."
+          },
+          {
+            "id": "c",
+            "text": "That the largest segment is automatically the most valuable."
+          }
+        ],
+        "correct_option": "a"
+      },
+      "hints": [
+        "Name what was measured.",
+        "A comparison is not causal proof.",
+        "Size and value are different questions."
+      ],
       "solution": "The metric, sample scope, and a limitation.",
       "explanation": "Clear scope and limitations prevent a descriptive segment comparison from being overstated as causation or business value."
     },
@@ -162,10 +352,32 @@
       "difficulty": "intermediate",
       "skill_id": "ml-error-costs",
       "tool_id": "python",
-      "dataset_ids": ["starter-fraud-review"],
+      "dataset_ids": [
+        "starter-fraud-review"
+      ],
       "prompt": "What is the safe use of the synthetic transaction-review labels?",
-      "metadata": {"options": [{"id":"a","text":"Discuss review priorities, error costs, and what a human should inspect."},{"id":"b","text":"Automatically reject every flagged transaction."},{"id":"c","text":"Treat the teaching label as a production fraud verdict."}],"correct_option":"a"},
-      "hints": ["A review flag is not a final decision.", "Consider false positives and false negatives.", "Keep a human review boundary."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Discuss review priorities, error costs, and what a human should inspect."
+          },
+          {
+            "id": "b",
+            "text": "Automatically reject every flagged transaction."
+          },
+          {
+            "id": "c",
+            "text": "Treat the teaching label as a production fraud verdict."
+          }
+        ],
+        "correct_option": "a"
+      },
+      "hints": [
+        "A review flag is not a final decision.",
+        "Consider false positives and false negatives.",
+        "Keep a human review boundary."
+      ],
       "solution": "Discuss review priorities, error costs, and what a human should inspect.",
       "explanation": "The synthetic labels support reasoning about review and error costs, not automated real-world fraud decisions."
     },
@@ -178,10 +390,32 @@
       "difficulty": "intermediate",
       "skill_id": "kpi-definition",
       "tool_id": "python",
-      "dataset_ids": ["starter-marketing-campaigns"],
+      "dataset_ids": [
+        "starter-marketing-campaigns"
+      ],
       "prompt": "For campaign conversion rate defined as conversions divided by clicks, what must the brief report?",
-      "metadata": {"options": [{"id":"a","text":"The formula, period, and limitations of the sample."},{"id":"b","text":"Only the highest percentage with no denominator."},{"id":"c","text":"A claim that the campaign caused every conversion."}],"correct_option":"a"},
-      "hints": ["Rates need a denominator.", "State the period and scope.", "Association is not automatic causation."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "The formula, period, and limitations of the sample."
+          },
+          {
+            "id": "b",
+            "text": "Only the highest percentage with no denominator."
+          },
+          {
+            "id": "c",
+            "text": "A claim that the campaign caused every conversion."
+          }
+        ],
+        "correct_option": "a"
+      },
+      "hints": [
+        "Rates need a denominator.",
+        "State the period and scope.",
+        "Association is not automatic causation."
+      ],
       "solution": "The formula, period, and limitations of the sample.",
       "explanation": "A rate is interpretable only with its definition, denominator, time scope, and evidence limits."
     },
@@ -194,10 +428,32 @@
       "difficulty": "intermediate",
       "skill_id": "statistical-reasoning",
       "tool_id": "python",
-      "dataset_ids": ["starter-sales-forecast"],
+      "dataset_ids": [
+        "starter-sales-forecast"
+      ],
       "prompt": "Which check is essential before judging a simple sales forecast baseline?",
-      "metadata": {"options": [{"id":"a","text":"Compare predictions with later observations without training on the future."},{"id":"b","text":"Randomly mix future and past rows before evaluation."},{"id":"c","text":"Call a short synthetic trend a guaranteed forecast."}],"correct_option":"a"},
-      "hints": ["Forecasts must respect chronology.", "Future information is leakage.", "A baseline has uncertainty."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Compare predictions with later observations without training on the future."
+          },
+          {
+            "id": "b",
+            "text": "Randomly mix future and past rows before evaluation."
+          },
+          {
+            "id": "c",
+            "text": "Call a short synthetic trend a guaranteed forecast."
+          }
+        ],
+        "correct_option": "a"
+      },
+      "hints": [
+        "Forecasts must respect chronology.",
+        "Future information is leakage.",
+        "A baseline has uncertainty."
+      ],
       "solution": "Compare predictions with later observations without training on the future.",
       "explanation": "Time-aware evaluation protects the baseline from future leakage and keeps the forecast claim bounded."
     },
@@ -210,10 +466,32 @@
       "difficulty": "intermediate",
       "skill_id": "ml-error-costs",
       "tool_id": "python",
-      "dataset_ids": ["starter-credit-risk"],
+      "dataset_ids": [
+        "starter-credit-risk"
+      ],
       "prompt": "What is an appropriate Academy use of the synthetic credit-risk review data?",
-      "metadata": {"options": [{"id":"a","text":"Describe patterns, discuss error and fairness questions, and require human policy review."},{"id":"b","text":"Use it as an automatic lending rule."},{"id":"c","text":"Deny an individual application from a pattern in the sample."}],"correct_option":"a"},
-      "hints": ["The data is synthetic and teaching-only.", "High-impact decisions need safeguards and human review.", "Descriptive analysis is not a lending rule."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Describe patterns, discuss error and fairness questions, and require human policy review."
+          },
+          {
+            "id": "b",
+            "text": "Use it as an automatic lending rule."
+          },
+          {
+            "id": "c",
+            "text": "Deny an individual application from a pattern in the sample."
+          }
+        ],
+        "correct_option": "a"
+      },
+      "hints": [
+        "The data is synthetic and teaching-only.",
+        "High-impact decisions need safeguards and human review.",
+        "Descriptive analysis is not a lending rule."
+      ],
       "solution": "Describe patterns, discuss error and fairness questions, and require human policy review.",
       "explanation": "Responsible analysis makes the decision boundary and limitations explicit instead of automating a high-impact outcome."
     },
@@ -226,10 +504,32 @@
       "difficulty": "beginner",
       "skill_id": "evidence-based-finding",
       "tool_id": "python",
-      "dataset_ids": ["starter-student-performance"],
+      "dataset_ids": [
+        "starter-student-performance"
+      ],
       "prompt": "What is a defensible first statement when comparing assessment scores across the synthetic support groups?",
-      "metadata": {"options": [{"id":"a","text":"The sample shows a difference; more context is needed before claiming why."},{"id":"b","text":"The support group caused the score difference."},{"id":"c","text":"The result applies to every learner."}],"correct_option":"a"},
-      "hints": ["Start with what the rows actually show.", "A grouping is not proof of causation.", "The dataset contains a small synthetic sample."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "The sample shows a difference; more context is needed before claiming why."
+          },
+          {
+            "id": "b",
+            "text": "The support group caused the score difference."
+          },
+          {
+            "id": "c",
+            "text": "The result applies to every learner."
+          }
+        ],
+        "correct_option": "a"
+      },
+      "hints": [
+        "Start with what the rows actually show.",
+        "A grouping is not proof of causation.",
+        "The dataset contains a small synthetic sample."
+      ],
       "solution": "The sample shows a difference; more context is needed before claiming why.",
       "explanation": "The exercise supports a scoped observation, not a causal claim or a general statement about real learners."
     },
@@ -242,10 +542,32 @@
       "difficulty": "beginner",
       "skill_id": "chart-choice",
       "tool_id": "python",
-      "dataset_ids": ["starter-movie-catalog"],
+      "dataset_ids": [
+        "starter-movie-catalog"
+      ],
       "prompt": "To compare average viewer ratings across genres in the synthetic movie catalog, which display is the clearest starting point?",
-      "metadata": {"options": [{"id":"a","text":"A labelled bar chart with the number of titles per genre stated."},{"id":"b","text":"A line chart implying genres form a time sequence."},{"id":"c","text":"An unlabeled 3D chart with no sample sizes."}],"correct_option":"a"},
-      "hints": ["Genres are categories, not dates.", "Labels and sample sizes support interpretation.", "Choose a display that makes category comparison direct."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "A labelled bar chart with the number of titles per genre stated."
+          },
+          {
+            "id": "b",
+            "text": "A line chart implying genres form a time sequence."
+          },
+          {
+            "id": "c",
+            "text": "An unlabeled 3D chart with no sample sizes."
+          }
+        ],
+        "correct_option": "a"
+      },
+      "hints": [
+        "Genres are categories, not dates.",
+        "Labels and sample sizes support interpretation.",
+        "Choose a display that makes category comparison direct."
+      ],
       "solution": "A labelled bar chart with the number of titles per genre stated.",
       "explanation": "A labelled categorical comparison with sample sizes is easier to interpret and avoids implying an unsupported time trend."
     }
