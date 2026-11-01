@@ -1,0 +1,101 @@
+{
+  "release": "windows-desktop-2.2.0",
+  "core_content_release": "course-core-2.1.0",
+  "verified_at_utc": "2026-11-01T16:11:55.644696+00:00",
+  "status": "dependency-aware installer built; wizard and lifecycle passed",
+  "installer": {
+    "name": "MBANI-Academy-2.2.0-Windows-x64-Setup.exe",
+    "bytes": 11785557,
+    "sha256": "88058eccf9bc42b12fac64654eeee62f6aa67ad40e1e479fd003b783248d844c",
+    "signed": false
+  },
+  "portable": {
+    "name": "MBANI-Academy-2.2.0-Windows-x64-Portable.zip",
+    "bytes": 13641874,
+    "sha256": "a3de13928bfcd07dfa20c1ebf9a9cc21a306d66b6a39e338c4744359ae2edffa",
+    "all_manifest_hashes_match": true
+  },
+  "bundled_python": {
+    "version": "3.14.10",
+    "url": "https://www.python.org/ftp/python/3.14.10/python-3.14.10-embed-amd64.zip",
+    "sha256": "90905e64a840557d8c1bc4f5b74db3d7ee85e3ffb217611cac1c7813acea4159"
+  },
+  "nsis": {
+    "version": "3.13",
+    "url": "https://downloads.sourceforge.net/project/nsis/NSIS%203/3.13/nsis-3.13.zip",
+    "sha256": "ba63dffc4410ee89193e1cb5a41989991bd77c61068da17e3156d136b7b0b3d8"
+  },
+  "packaged_files": 471,
+  "upfront_tools": 15,
+  "default": "full-practical setup blocks continuation while required learning tools remain missing; explicit core-only choice is available",
+  "silent": "/S rejects missing advanced tools; /S /COREONLY permits and records pending tools",
+  "selected_environment": "one saved external Python; exact interpreter and private matching Jupyter kernels; embedded runtime excluded",
+  "academy_regression_gate": {
+    "passed": true,
+    "tests": 313,
+    "log_sha256": "51e49a4c968d471919e03e4874d5651653b88a642a85e8be983496b0ae60845d"
+  },
+  "wizard_check_count": 12,
+  "wizard_checks": [
+    "Readiness decision self-tests passed",
+    "Private embedded runtime cannot satisfy external Python readiness",
+    "Removed saved custom environment stays unverified instead of silently switching",
+    "Saved valid interpreter is rechecked and retained on reopening",
+    "Silent full setup stops before installation when advanced tools are missing",
+    "Interactive dependency review appears before app files are installed",
+    "Interactive full setup blocks continuation until external tools are ready",
+    "Continuation explicitly states pending learning tools",
+    "Check again performs a fresh scan without opening downloads",
+    "Finish page and saved readiness report preserve actual pending-tool state",
+    "Readiness report covers all 15 bundled/core/external/optional tool entries",
+    "Interactive test-mode installation uninstalls without touching real registration"
+  ],
+  "checker_decision_tests": [
+    "Full supported environment accepted",
+    "32-bit external environment rejected",
+    "Missing pip is not full environment",
+    "Older external Python is not marked ready",
+    "Malformed probe remains unverified",
+    "Private embedded runtime excluded from learning environment",
+    "Store alias excluded",
+    "PowerShell literal quoting preserves apostrophes",
+    "Repair commands reuse an existing learning environment",
+    "Missing Python has official guidance",
+    "Unique dependency IDs",
+    "Official download actions use HTTPS",
+    "PyTorch tied to actual external example",
+    "Unneeded services not forced into setup"
+  ],
+  "lifecycle_check_count": 15,
+  "lifecycle_checks": [
+    "Actual silent per-user installation without external Python on PATH",
+    "Silent installation records checked prerequisites and explicit advanced-tool readiness",
+    "Installed payload hashes match; no learner database, workspace or device credentials",
+    "Unavailable learner folder produces a handled launcher error",
+    "Compiled Windows launcher starts and stops bundled Python with Unicode/spaced data path",
+    "Installed app serves all three courses locally without login or cloud pairing",
+    "Written lesson, guided sections, private Notes and saved reading position",
+    "Offline practice kit and applied-case downloads have valid complete ZIPs",
+    "Bundled safe Python subprocess works; prohibited import rejected; SQLite/FTS5 available",
+    "Reinstallation/update retains learner database, Notes and saved reading position",
+    "Portable progress backup restores into installed app, retaining a safety copy",
+    "Launcher and Notebook status use the exact interpreter saved by setup",
+    "Real native launcher window opens; installer refuses update while app is running",
+    "Closing the native launcher stops its own server cleanly",
+    "Actual uninstall removes app, retains learner data and preserves unknown files"
+  ],
+  "protected_hashes": {
+    "checked": 31,
+    "mismatches": []
+  },
+  "external_dependency_installations_performed": false,
+  "owner_data_used_for_tests": false,
+  "limits": [
+    "Unsigned binaries; no clean-machine VM test",
+    "Real shell shortcuts and Installed-app registration skipped in isolated test mode",
+    "Official buttons not clicked by the automated UI test; catalogue URLs checked against official documentation",
+    "No real Notebook server or scientific-package installation in this test run; selected-kernel contracts covered by focused tests",
+    "Human beginner/pedagogy, personal editor/cloud-authentication checks remain pending; manual accessibility remains deferred",
+    "Linux, iOS and Android not built in this milestone"
+  ]
+}

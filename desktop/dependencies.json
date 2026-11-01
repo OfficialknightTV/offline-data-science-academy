@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "tools": [
+    {"id":"windows","title":"64-bit Windows 10 or newer","purpose":"Supported Windows application platform","url":"https://www.microsoft.com/windows","kind":"windows","advanced":false},
+    {"id":"core","title":"Academy Python / SQLite","purpose":"Built-in lessons, Python and SQL practice","url":"https://www.python.org/","kind":"bundled","advanced":false},
+    {"id":"framework","title":".NET Framework 4.8+","purpose":"Windows desktop launcher and setup checker","url":"https://dotnet.microsoft.com/en-us/download/dotnet-framework","kind":"framework","advanced":false},
+    {"id":"browser","title":"Edge or default browser","purpose":"Display the Academy learning interface","url":"https://www.microsoft.com/en-us/edge/download","kind":"browser","advanced":false},
+    {"id":"python","title":"Full Python 3.11+ (64-bit)","purpose":"External practicals; pip and virtual environments","url":"https://www.python.org/downloads/windows/","kind":"python","advanced":true},
+    {"id":"notebook","title":"Jupyter Notebook + kernel","purpose":"Run and save notebook practicals","url":"https://jupyter.org/install","kind":"module","module":"notebook","advanced":true},
+    {"id":"pandas","title":"pandas","purpose":"DataFrame, CSV cleaning and joins","url":"https://pandas.pydata.org/docs/getting_started/install.html","kind":"module","module":"pandas","advanced":true},
+    {"id":"numpy","title":"NumPy","purpose":"Numerical arrays used by scientific packages","url":"https://numpy.org/install/","kind":"module","module":"numpy","advanced":true},
+    {"id":"matplotlib","title":"Matplotlib","purpose":"Notebook charts and visualisation tasks","url":"https://matplotlib.org/stable/install/index.html","kind":"module","module":"matplotlib","advanced":true},
+    {"id":"sklearn","title":"scikit-learn","purpose":"External machine-learning workflows","url":"https://scikit-learn.org/stable/install.html","kind":"module","module":"sklearn","advanced":true},
+    {"id":"torch","title":"PyTorch (CPU is sufficient)","purpose":"External neural-network / CNN example","url":"https://pytorch.org/get-started/locally/","kind":"module","module":"torch","advanced":true},
+    {"id":"spreadsheet","title":"LibreOffice Calc or Excel","purpose":"Spreadsheet practicals; either tool is sufficient","url":"https://www.libreoffice.org/download/","kind":"spreadsheet","advanced":true},
+    {"id":"vscode","title":"Visual Studio Code","purpose":"The editor-specific setup practical","url":"https://code.visualstudio.com/download","kind":"vscode","advanced":true},
+    {"id":"git","title":"Git","purpose":"The local version-control practical","url":"https://git-scm.com/install/windows","kind":"git","advanced":true},
+    {"id":"powerbi","title":"Power BI Desktop (optional)","purpose":"Alternative report-authoring route; a spreadsheet route is supplied","url":"https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-get-the-desktop","kind":"powerbi","advanced":false}
+  ]
+}

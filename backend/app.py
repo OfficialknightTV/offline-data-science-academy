@@ -564,8 +564,8 @@ def create_server(port: int = PORT, database_path: Path = DATABASE_PATH) -> Thre
     connection.close()
     handler = type("ConfiguredAcademyHandler", (AcademyHandler,), {"database_path": database_path})
     server = ThreadingHTTPServer((HOST, port), handler)
-    from backend.config import PROJECT_ROOT, LEARNER_WORKSPACE
-    sync_directory = PROJECT_ROOT / ".academy-sync"
+    from backend.config import DATA_ROOT, LEARNER_WORKSPACE
+    sync_directory = DATA_ROOT / ".academy-sync"
     if database_path == DATABASE_PATH and (sync_directory / "device.json").is_file():
         from backend.cloud_sync import SyncManager
         manager = SyncManager(database_path, LEARNER_WORKSPACE, CONTENT_DIR, sync_directory)

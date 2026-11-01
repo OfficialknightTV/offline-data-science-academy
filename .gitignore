@@ -32,3 +32,7 @@ output/pdf/*
 
 # Local authoring previews; downloadable workbook bytes are versioned in case packs.
 outputs/
+
+# Reproducible desktop packaging caches and private installation tests.
+.desktop-build/
+dist/
