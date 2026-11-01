@@ -1,6 +1,6 @@
 # Core teaching milestone — 1 November 2026
 
-Release: **course-core-2.1.0**. Status: **tested candidate; paired publication pending**.
+Release: **course-core-2.1.0**. Status: **published locally/GitHub/Cloudflare; sync verified; required human checks pending**.
 
 This milestone continues the released Academy. It preserves three courses, stable IDs, learner records, current certificate requirements, immutable issued evidence/QRs, locked artwork, full local access and owner-only private cloud access. It is not a claim that the Academy is 100% verified or externally accredited.
 
@@ -39,3 +39,14 @@ The pending human checks do not stop the independent engineering work or a quali
 START_FRESH_REVIEW.cmd opens a separately stored learner with a visible isolated-review banner. It has no cloud credential and leaves the real learner untouched. Reopening the same review retains its progress. LOCAL_BEGINNER_WALKTHROUGH.md provides a concise actual-person sequence and minimal personal owner-authentication steps.
 
 Before publication, back up both real learner copies and pause sync. Publish matching local/GitHub/Cloudflare source, retain the Durable Object/access policies, compare all learner rows and workspace files, then resume sync. Keep historical certificate, artwork and export hashes unchanged. The isolated automated learner and its artifacts must never be synced into the owner profile.
+
+
+## Verified publication
+
+Application source 766bc1d9e570ed882743ac45892db32162409470 is on GitHub and Cloudflare Worker dbed672e-ecc4-474e-be34-b999efd33577, deployment 7d01e729-9adf-4f04-8bb6-8611c91bfe3c at 100%. All 29 source modules read back equal to bundle SHA-256 6b14c61ee2653cb7fd323f965beaa3f3d9e96dfbdea6fa095a13231073591d09. Local/cloud curriculum hash is 38afa7d4e4a048514226fd9c6118297df485b262a3fd5731800e803a41cf30a7.
+
+The full gate passed 288 tests; focused external workflows passed 12 and the certificate guidance retest passed 7. Isolated browser checks passed 41; current live checks passed 29 HTTP assertions and 14 guest-browser assertions. The route verified 36 lessons, 58 required practices and nine assessments using authored keys. Actual cold-folder, assistant repair/changed-input, backup restore and server-reopen checks passed. None of this is a real human trial.
+
+Paired backups preceded publication with sync paused. Every row in all 17 learner tables and every workspace file matched the backup, including six completed lessons and frozen issued evidence. Learner digest remains 519b2024fd63c31a786cd2730d9cb7984b222660d3f7aa4900bcc044cf375587 at cloud revision 20. Sync resumed at 2026-11-01T12:19:31.944997+00:00 and reported synced. The existing Durable Object, bindings and Access policies remain; staging was deleted and absence verified. All 31 protected asset hashes remain unchanged.
+
+Local five-sample comparison measured readiness -1.94% and decoded bytes +0.25% against the previous release using identical isolated learner state. app.js adds 480 compressed bytes; two new SVG diagrams total 1,332 compressed bytes; CSS is unchanged. These measurements do not establish cloud performance or accessibility conformance. Real owner login/private download/logout remains unperformed; public denial checks, source readback and synthetic/local route tests are distinct evidence.
