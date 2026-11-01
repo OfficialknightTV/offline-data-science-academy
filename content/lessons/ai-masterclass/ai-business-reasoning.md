@@ -60,3 +60,9 @@ A bounded test could compare the manual checklist with a reviewed assistant draf
 Keep a decision record: customer/problem, current workaround, alternatives, assumptions, evidence required, smallest test, success/stopping criteria and next review. For example, a promising result requires a complete requested-SKU ledger and no unsupported price/stock promises; the exact threshold is a classroom criterion, not a universal product standard. A failed source check stops publication and sends the issue back to its owner.
 
 The independent task compares a scoped service with a generic product. Both require a customer and a useful outcome. A service can earn modeled cash while consuming unsustainable time; a product can show sales revenue while losing money after refunds, fees, creation and support. Use the two supplied economics scenarios and write what would change under fewer sales, extra revisions or a refund. Actual income and external selling are not required. Save your conclusion with its limits rather than claiming that choosing AI proves a business will work.
+
+
+## A conversation to inspect, repair and retest
+Open More → Resources → Offline practice kit and read case 7 in examples/ai-conversation-cases.md. It supplies concrete inputs, a flawed response, a reviewer diagnosis, a better next message and a changed independent task. These are original written classroom dialogues, not measured outputs of a named AI product.
+
+Before reading the repair, identify the unsupported claim or missing decision. Draft your own correction, then use Prompt workshop fields for goal, context, inputs, constraints, output and checks. Save the conversation, actual/simulated status, rubric and revision in Notes. Test a changed input or fresh conversation rather than judging the prompt by how confident it sounds. The service and product cases each require a usable artifact and cold-folder handoff; sales or earnings are not completion requirements.

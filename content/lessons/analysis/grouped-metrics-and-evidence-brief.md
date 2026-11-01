@@ -40,3 +40,10 @@ Keep observations separate from interpretation. “North has the larger supplied
 ## Your turn
 
 Use the starter-sales local data to produce one grouped total and an overall reconciliation. Write one observation, one limitation, and one next question. Label the work as a local synthetic learning analysis.
+
+## Finish the file-to-brief chain
+The kit's worked grouped output has East 150.00 ZAR/3 units, North 150.00/3 and South 0.00/0 after a signed sale and return cancel. Total accepted activity is 300.00 over six net units. South's per-net-unit ratio is undefined because its denominator is zero; this is not evidence of zero prices or no customers.
+
+Read outputs beside the source policy and issue log. State the included metric, source/period, exclusion decisions, supported observation, decision-relevant limitation and next evidence-gathering action. No costs establish profit. Independent: deliver changed-case cleaned data, calculations, chart and brief in a new folder that another reader can reproduce from its README.
+
+The kit's examples/briefs-and-review.md compares a defensible brief, a correct total with weak interpretation and a confident false report. Judge actual claims against artifacts. Save a recorded review and concrete revisions; automatic structure checks do not provide that judgment.

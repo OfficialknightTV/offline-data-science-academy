@@ -55,3 +55,9 @@ Write a distribution plan using a channel appropriate to the intended user. Incl
 Support is part of the product. Specify which questions the README answers, what you can help with, what data you do not need, expected revision boundaries and how users identify the current version. Include estimated support time in the product economics; do not hide it behind the idea of passive income. Record one adverse scenario and a stop/revise condition.
 
 Submit the generic package and listing/support draft alongside the service proposal and service handoff. Both routes require a clear problem, checked evidence, realistic scope, useful files, honest numbers and a recorded review. Save your prompt/profile and reasoning in Notes. Recall in a week: explain the difference between a useful repeatable package, a sales claim, observed demand and actual profit using this changed case.
+
+
+## A conversation to inspect, repair and retest
+Open More → Resources → Offline practice kit and read case 12 in examples/ai-conversation-cases.md. It supplies concrete inputs, a flawed response, a reviewer diagnosis, a better next message and a changed independent task. These are original written classroom dialogues, not measured outputs of a named AI product.
+
+Before reading the repair, identify the unsupported claim or missing decision. Draft your own correction, then use Prompt workshop fields for goal, context, inputs, constraints, output and checks. Save the conversation, actual/simulated status, rubric and revision in Notes. Test a changed input or fresh conversation rather than judging the prompt by how confident it sounds. The service and product cases each require a usable artifact and cold-folder handoff; sales or earnings are not completion requirements.

@@ -44,3 +44,8 @@ If every value suddenly becomes about 100 times larger, investigate a unit chang
 Write a contract for `order_amount` in your local notes. State the currency, whether tax and refunds are included, the prediction cutoff, and your missing-value policy. Do not invent a maximum as though it were a business fact; label any practice limit as an assumption.
 
 Then validate integer values [0, 365, 366, None, -4, 25] using the classroom day contract. Predict accepted and rejected counts first: both should be 3. Finally explain why this result does not establish that the measurements were available at prediction time. Numerical checks cannot prove source provenance or timing.
+
+## Inspect a contract in a complete run
+The kit's model_lab.py accepts distance in kilometres available before delivery and elapsed-hours labels observed afterward. It rejects duplicate identities, malformed chronology, empty/overlapping splits and values outside the classroom range. Source identity and feature meaning accompany actual predictions.
+
+In data/release-independent/manifest.json source_unit is m but model_unit is km. Widening a range does not fix meaning. Confirm the source change, document a conversion and rerun a versioned preparation/evaluation. One metre and one kilometre can both pass a 0–100 check. Independent: create a copied input with an invalid date and another with an out-of-range distance; predict where fitting must stop. Then name a numerically valid feature unavailable at prediction time and explain why range validation cannot legitimise it.

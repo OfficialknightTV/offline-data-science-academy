@@ -59,3 +59,9 @@ Rehearse a scope change: the customer asks for twenty extra items, two languages
 The difficult starter has a stale partial file and a log saying complete. Compare the file's SKU IDs, source version and row count with the difficult brief. Preserve the failed artifact. Rebuild from the correct inputs, retain every unresolved row and open the final export again. A zero exit code or an existing file is evidence of that process/file, not a complete or approved catalogue. If offline, use the supplied documents and record any optional model step as unavailable/planned; never fabricate a successful run to fill a status.
 
 Your handoff supplies editable files, source/claim ledger, unresolved issues, version/date, reproduction/check steps, revision notes and a clear owner question. Your after-action record separates estimated time from any actual measured work and names one process improvement. Later retention should address an observed recurring problem under a defined scope, not an unlimited promise. No real acceptance, client praise or income may be invented for the portfolio.
+
+
+## A conversation to inspect, repair and retest
+Open More → Resources → Offline practice kit and read case 10 in examples/ai-conversation-cases.md. It supplies concrete inputs, a flawed response, a reviewer diagnosis, a better next message and a changed independent task. These are original written classroom dialogues, not measured outputs of a named AI product.
+
+Before reading the repair, identify the unsupported claim or missing decision. Draft your own correction, then use Prompt workshop fields for goal, context, inputs, constraints, output and checks. Save the conversation, actual/simulated status, rubric and revision in Notes. Test a changed input or fresh conversation rather than judging the prompt by how confident it sounds. The service and product cases each require a usable artifact and cold-folder handoff; sales or earnings are not completion requirements.

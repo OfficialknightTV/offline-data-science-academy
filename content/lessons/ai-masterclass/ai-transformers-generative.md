@@ -52,3 +52,8 @@ The original Transformer paper, Microsoft Generative AI for Beginners, fast.ai a
 - Microsoft: https://github.com/microsoft/generative-ai-for-beginners
 
 Reviewed 31 October 2026. See the AI research register for accessible supporting material and review limits. Use Prompt workshop, scenarios and external setup guides from the Academy navigation. These pages contain written teaching and do not start video playback or external AI calls.
+
+## Inspect attention with an executable mask
+The kit supplies scalar q=k=v values [1,2,3], not learned token embeddings. Row two scores [2,4], subtracts the maximum for stable exponentials, normalises to [.1192,.8808] and outputs about 1.8808. Its future-position weight is zero because the causal mask excludes position three.
+
+Independent: compute the first row exactly, then change only the third value in a copy. Earlier causal outputs must stay unchanged. Explain the difference between a mask, attention weights, learned representations and a final generated token. A plausible continuation does not establish factual support. The numerical kit runs no language model or API.

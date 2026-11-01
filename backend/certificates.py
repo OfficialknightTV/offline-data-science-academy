@@ -118,7 +118,7 @@ def issue(connection, content, scope, learner_name):
         status = eligibility(connection, content)
         selected = status["academy"] if scope == "academy" else next((item for item in status["courses"] + status["paths"] if item["scope_key"] == scope), None)
         if not selected or not selected["eligible"]:
-            raise ValueError("Complete the listed lessons, required practice and checkpoints before issuing this certificate.")
+            raise ValueError("Complete the listed lessons, required practice, current assessments and practical evidence/review requirements before issuing this certificate.")
         is_path = scope.startswith("path:")
         level_ids = {scope} if scope != "academy" else {row[0] for row in connection.execute("SELECT id FROM curriculum_levels WHERE status='available'")}
         lesson_ids = set(learning_paths.lesson_ids(selected)) if is_path else {row[0] for row in connection.execute("SELECT id,level_id FROM lessons") if row[1] in level_ids}

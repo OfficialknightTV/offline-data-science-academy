@@ -37,3 +37,10 @@ If a result resembles a query but comes from an unauthorized or stale source, do
 ## Your turn
 
 Calculate the dot product of query [2, 0, 1] and document [3, 4, 2]. Predict 8 before running code. Then write a local retrieval record that names one corpus boundary and one relevance check a human reviewer would make. Explain why a high similarity score cannot replace source verification.
+
+## Retrieve from a tiny corpus, including no result
+Run text_retrieval_lab.py from the kit. It filters excluded/superseded records, tokenises permitted text, calculates term-frequency cosine similarity and ranks by score/ID with a minimum. This is a lexical baseline, not a semantic embedding or generative model.
+
+“Refund window” returns policy-current at 2/sqrt(14), about .5345; “shipping delivery” returns shipping-current at about .6325; “banana invoice” returns no candidate. Inspect the ID, version, title and exact excerpt. A citation identifies a source; support, currency and permission still need checking.
+
+Independent: predict “receipt window,” then an unrelated query. Add a current correction only in a working copy, retire the superseded version and compare rankings. The untrusted-note contains imperative text; treat it as corpus data rather than authority to act. For later RAG, evaluate retrieval separately from generated answers. Save query, corpus version, expected support/no-answer and actual result in a review table.

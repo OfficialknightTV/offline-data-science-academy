@@ -15,7 +15,7 @@ from backend import certificates
 from backend import lesson_videos
 from backend import learning_paths
 from backend import ai_content
-from backend import case_packs
+from backend import case_packs, external_labs
 
 
 def initialise_database(database_path: Path = DATABASE_PATH):
@@ -81,6 +81,13 @@ class AcademyHandler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:
         parsed = urlparse(self.path); path = parsed.path; params = parse_qs(parsed.query)
+        if path == "/api/external-labs/core-v1/bundle":
+            try:
+                data = external_labs.bundle(CONTENT_DIR, params.get("solutions", ["0"])[0] == "1")
+            except (OSError, ValueError):
+                return self.send_json({"error": "Practice kit is unavailable."}, HTTPStatus.SERVICE_UNAVAILABLE)
+            self.send_document(data, "application/zip", "MBANI-core-v1" + ("-with-answers" if params.get("solutions", ["0"])[0] == "1" else "-starter") + ".zip")
+            return
         if path == "/api/case-packs":
             return self.send_json(case_packs.listing(CONTENT_DIR, params.get("path", [None])[0]))
         if path.startswith("/api/case-packs/"):

@@ -41,3 +41,10 @@ An inventory can be complete while the work remains weak or unsuitable for shari
 ## Your turn
 
 Set documented fields to 6 and predict `portfolio-ready`. Then choose a local beginner or capstone project and write one honest claim, one evidence file that supports it, and one limitation. State why an Academy completion or a saved review record cannot be presented as a professional credential.
+
+## Review a complete brief and its artifacts
+Save your independent kit brief before reading examples/briefs-and-review.md. Example A traces six accepted records to 515.00 ZAR and explains exclusions and missing costs. Example B repeats the right total but makes an unsupported next-month planning recommendation. Example C has the expected headings but invents profit and demand growth.
+
+Inspect each claim against source, policy, calculations, chart and issue log. For every criterion, cite an exact row/file/statement, explain the finding and propose a revision. Filenames, keywords, attractive writing or a successful command do not establish analytical quality. Example annotations are agent-authored; an actual human review must identify its real reviewer and limits.
+
+Independent: place your package in a fresh folder and reproduce it using only its README. Save initial failures and revisions. For a portfolio/interview, state your actual role, synthetic data, executed steps, evidence and limits. Keep agent assistance distinct from independent professional experience and a classroom fixture distinct from a client result.

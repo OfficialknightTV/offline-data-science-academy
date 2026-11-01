@@ -1,0 +1,50 @@
+{
+  "reviewed": "2026-11-01",
+  "boundary": "Primary references for concepts/API semantics. Original MBANI implementations and fictional cases; no transcript/template import. Local execution evidence is separate from source documentation.",
+  "sources": [
+    {
+      "creator": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/csv.html",
+      "topics": [
+        "CSV field strings",
+        "DictReader",
+        "newline handling"
+      ],
+      "support": "official written documentation",
+      "limits": "Python 3.14.5 and 3.12.14 are the tested local runtimes; documentation can track a newer release"
+    },
+    {
+      "creator": "pandas maintainers",
+      "url": "https://pandas.pydata.org/docs/user_guide/groupby.html",
+      "topics": [
+        "grouping",
+        "aggregation",
+        "missing groups"
+      ],
+      "support": "official written documentation",
+      "limits": "kit reference tested with pandas 3.0.1, not every future version"
+    },
+    {
+      "creator": "scikit-learn maintainers",
+      "url": "https://scikit-learn.org/stable/common_pitfalls.html",
+      "topics": [
+        "leakage",
+        "training-only fitted transforms",
+        "pipelines"
+      ],
+      "support": "official written documentation",
+      "limits": "standard-library model workflow demonstrates principles, not every estimator"
+    },
+    {
+      "creator": "PyTorch contributors",
+      "url": "https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html",
+      "topics": [
+        "derivatives",
+        "computation graph",
+        "automatic differentiation"
+      ],
+      "support": "official written tutorial",
+      "limits": "kit uses manual derivatives and finite differences, not an executed PyTorch installation"
+    }
+  ]
+}

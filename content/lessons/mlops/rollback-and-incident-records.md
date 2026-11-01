@@ -38,3 +38,10 @@ Never represent a saved record or a classroom code output as a performed rollbac
 ## Your turn
 
 Set all three classroom rollback flags to 1 and predict `rollback-record-ready`. Then write a two-sentence incident record that distinguishes an observed signal from an unverified cause. Name one limitation of rolling back to a prior release.
+
+## Inspect actual stage and release artifacts
+Inspect the kit's release-worked raw, accepted, rejected and manifest files before running release_lab.py. Compare identity sets and disjointness as well as totals, units and source hash. Four raw IDs reconcile to three accepted and one rejected.
+
+Six simulated monitor rows contain five observed outcomes and one missing outcome. Observed MAE is .4; nearest-rank P95 latency is 140 ms. Neither tiny-sample result establishes sustained reliability. A passed mechanical check yields evidence-ready-for-review, not human approval or deployment.
+
+Independent: diagnose the source-m/model-km conflict. In the difficult case, counts balance while accepted L2 repeats and L3 disappears. Cite exact IDs and source-backed repairs. Write an incident record with trigger, affected scope, evidence, containment, previous version, decision owner and rollback verification. Every action here is simulated; the Academy changes no external service.

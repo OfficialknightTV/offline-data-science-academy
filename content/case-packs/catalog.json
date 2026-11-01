@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "release": "course-quality-2.0.0",
+  "release": "course-core-2.1.0",
   "packs": [
     {
       "id": "shop-revenue-v1",

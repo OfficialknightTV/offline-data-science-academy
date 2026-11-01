@@ -81,3 +81,6 @@ The third complete unit is `ai-evidence-v1`, extending seven AI lessons with sou
 
 
 The fourth increment is `course-quality-2.0.0`, implementing the 1 November whole-corpus review: revised versioned assessments and function checks, beginner sequencing, corrected factual teaching, focused technical/dashboard examples and reviewed optional video segments. COURSE_QUALITY_RELEASE.md and COURSE_QUALITY_VALIDATION.json record the implemented scope, release checks and limits. The wider lesson-by-lesson expansion and real beginner trial remain open; earlier case units, artwork, accounts and progress are preserved.
+
+
+The next independent milestone is course-core-2.1.0: complete downloadable workflows, explicit artifact/quality boundaries and an agent-labelled fresh Analytics sequence with cold-folder and backup/reopen checks. CORE_COMPLETION_STATUS.md and CORE_COMPLETION_VALIDATION.json record scope and evidence. Real human beginner/pedagogy review and real owner authentication remain pending. Manual accessibility review is deferred by the user and is outside this milestone gate; existing accessibility features and normal regression checks remain required. This is not a 100-percent verification claim.

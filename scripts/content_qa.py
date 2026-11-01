@@ -16,7 +16,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from backend.config import CONTENT_DIR
+from backend.config import CONTENT_DIR, FRONTEND_DIR
 from backend.content_loader import (ContentValidationError, validate_content,
                                     validate_datasets, validate_exercises,
                                     validate_projects)
@@ -35,6 +35,10 @@ def _local_link_target(body_path: Path, content_dir: Path, target: str) -> Path 
     """Return a safe local Markdown target, or None for anchors and external URLs."""
     target = target.strip().strip("<>")
     parsed = urlparse(target)
+    if re.fullmatch(r'/assets/learning/[a-z0-9-]+\.svg', target):
+        # The lesson renderer supports this narrow static-diagram namespace.
+        # Resolve it against the served frontend, not a lesson's content folder.
+        return FRONTEND_DIR / target.lstrip('/')
     if not target or target.startswith("#") or parsed.scheme or parsed.netloc:
         return None
     path_text = unquote(parsed.path)

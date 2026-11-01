@@ -64,3 +64,12 @@ Independent case: x=3,w=1,b=0,y=6, half squared loss. Gradients are −9 for w a
 
 ## Reference
 The AI Masterclass neural/CNN module extends this to convolution and frameworks. Further chain-rule teaching: https://www.deeplearningbook.org/contents/mlp.html . No framework is installed by this lesson.
+
+## Trace and check a complete small gradient workflow
+The kit's neural_attention_lab.py defines a two-hidden-unit tanh network with seven parameters. Follow input → activation → weighted output → error → derivative, then compare analytic derivatives with central finite differences before optimisation. The supplied maximum discrepancy is about 1.23e-11. At learning rate .1 over 200 updates, mean half-squared training loss falls from about .23284 to .0009338; separately reported held-out loss is about .0004598.
+
+These executed numbers illustrate tiny synthetic mechanics, not a useful general model. Independent: change one training target, predict which derivatives depend on its error and repeat the numerical check. Try a larger learning rate and retain failed runs; executing successfully or reducing training loss alone does not establish generalisation.
+
+The shared 2×2 kernel [[1,0],[0,-1]] over [[1,2,0],[0,1,3],[2,1,0]] produces [[0,-1],[-1,1]]. This is unflipped cross-correlation, commonly used in CNN layers. ReLU keeps only the final 1. Change the bottom-right input from 0 to 4 and calculate the affected patch before running. This is not a trained image classifier.
+
+For later framework study: https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html

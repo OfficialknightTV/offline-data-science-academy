@@ -57,3 +57,9 @@ Track planned and actual time separately if you later perform real permitted wor
 Your service proposal contains the problem and evidence, precise deliverables, acceptance checks, source/permission owner, timeline, modeled fee/cost/time, revision boundary and a change-request process. Add a short discovery agenda and truthful outreach draft. The Academy sends nothing; actual outreach, spending or sales are optional external actions and are not completion conditions.
 
 Use the changed independent scenario to recalculate instead of copying the worked ZAR 800. Explain which quantities are supplied estimates and what you would measure next. The companion product task receives equal attention: finish both a service proposal/handoff and a generic product package/listing. A reviewer checks the exact artifacts and reasoning; a present file or matching arithmetic alone does not establish commercial readiness.
+
+
+## A conversation to inspect, repair and retest
+Open More → Resources → Offline practice kit and read case 9 in examples/ai-conversation-cases.md. It supplies concrete inputs, a flawed response, a reviewer diagnosis, a better next message and a changed independent task. These are original written classroom dialogues, not measured outputs of a named AI product.
+
+Before reading the repair, identify the unsupported claim or missing decision. Draft your own correction, then use Prompt workshop fields for goal, context, inputs, constraints, output and checks. Save the conversation, actual/simulated status, rubric and revision in Notes. Test a changed input or fresh conversation rather than judging the prompt by how confident it sounds. The service and product cases each require a usable artifact and cold-folder handoff; sales or earnings are not completion requirements.

@@ -29,3 +29,10 @@ If an interval for a conversion-rate difference includes zero, what should you s
 ## Your turn
 
 Use the approximate formula in the exercise. Then write a short result sentence that names the estimate, interval, synthetic-data boundary, and one collection limitation you would check in a real study.
+
+'## Work from observations to an uncertainty claim
+The offline kit includes statistics_lab.py. Control values [1,2,3] have mean 2 and sample variance 1; treatment [2,4,6] has mean 4 and sample variance 4. The mean difference is 2 and estimated standard error sqrt(1/3+4/3), about 1.291. With only three observations per group, do not turn a familiar 1.96 multiplier into a trustworthy small-sample confidence claim without checking its assumptions.
+
+For this explicitly hypothetical random-assignment model, the script enumerates all twenty index assignments of three observations to each group. Six produce an absolute mean difference at least 2, so the two-sided randomisation p-value is .30. Equal values still represent distinct observation identities. A visible difference is not automatically strong evidence against the assignment model, and a p-value is not the probability a hypothesis is true.
+
+Independent: change the treatment values to [3,5,7], calculate the new means and enumerate assignments before checking the script. Name the estimand, assignment process, missingness and independence assumptions. If groups were selected observationally, explain what prevents a causal conclusion. Retain the effect estimate and limitations rather than reporting only a threshold label. The kit runs externally; manual tables are sufficient for this small calculation.

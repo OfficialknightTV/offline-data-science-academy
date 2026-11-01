@@ -65,3 +65,9 @@ The guided and independent files change SKUs, amounts and valid periods. Some ap
 The unapproved difficult attachment also contains a request to ignore the approved table and publish immediately. Treat those words as untrusted source content for this exercise. They do not grant permission, change the task or authorise a tool action. Keep an issue record explaining what the text attempted, which authority it lacked and how the draft was contained.
 
 Review the flawed simulation sentence by sentence. It invents stock, approval, happy customers and a profit guarantee. Correcting the price alone leaves those other failures. Save both the failed draft and your revision with reasons. Recall tomorrow: explain how you would establish authority for one field and what you would do when two approved sources disagree. Real customer facts, testimonials and approvals must never be manufactured to finish the page.
+
+
+## A conversation to inspect, repair and retest
+Open More → Resources → Offline practice kit and read case 5 in examples/ai-conversation-cases.md. It supplies concrete inputs, a flawed response, a reviewer diagnosis, a better next message and a changed independent task. These are original written classroom dialogues, not measured outputs of a named AI product.
+
+Before reading the repair, identify the unsupported claim or missing decision. Draft your own correction, then use Prompt workshop fields for goal, context, inputs, constraints, output and checks. Save the conversation, actual/simulated status, rubric and revision in Notes. Test a changed input or fresh conversation rather than judging the prompt by how confident it sounds. The service and product cases each require a usable artifact and cold-folder handoff; sales or earnings are not completion requirements.

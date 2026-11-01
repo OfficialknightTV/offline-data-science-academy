@@ -69,3 +69,9 @@ Creation takes eight hours and support two hours. At the supplied ZAR 120/hour l
 Recalculate both service and product scenarios in the changed independent variant. Show gross revenue, refunds, fees, direct/fixed cash costs, time and labor allowance separately. Explain how a fee based on net rather than gross, fewer sales, more support or a refund would change the model. The difficult product scenario has zero sales but creation/fixed cost: include that possibility instead of assuming demand.
 
 Your product specification includes its audience/problem, useful minimum contents, original-source/licence boundaries, task-based validation plan, both base and adverse assumptions, support effort and a decision to continue/revise/stop. Finish the separate service work as well. Neither actual sales nor income are required; a reviewer needs your reasoning and inspectable package rather than an earnings claim.
+
+
+## A conversation to inspect, repair and retest
+Open More → Resources → Offline practice kit and read case 11 in examples/ai-conversation-cases.md. It supplies concrete inputs, a flawed response, a reviewer diagnosis, a better next message and a changed independent task. These are original written classroom dialogues, not measured outputs of a named AI product.
+
+Before reading the repair, identify the unsupported claim or missing decision. Draft your own correction, then use Prompt workshop fields for goal, context, inputs, constraints, output and checks. Save the conversation, actual/simulated status, rubric and revision in Notes. Test a changed input or fresh conversation rather than judging the prompt by how confident it sounds. The service and product cases each require a usable artifact and cold-folder handoff; sales or earnings are not completion requirements.

@@ -49,3 +49,14 @@ This prints `3` then `300`: three supplied sale records and their supplied reven
 ## Your turn
 
 Open `starter-sales`, write its row grain and column names in a note, and name one field whose type or missingness you would check before using it in a metric. Then explain why the supplied row count alone does not prove dataset quality.
+
+## From a downloaded file to a reproducible profile
+Download the offline practice kit from More → Resources and extract it. START_HERE.md gives manual and external Python routes. The April file analytics-worked.csv differs from the older six-row starter_sales.csv; keep their expected results separate.
+
+A CSV reader initially supplies text: 100.00 needs deliberate money conversion, and 04/05/2026 needs a source convention before becoming a date. The worked procedure records the source hash and checks fields and identities before grouping. Predict eight raw rows before running analytics_lab.py --case worked --run first. Inspect the saved profile and cleaned file, rather than trusting the last printed number.
+
+If the script cannot be found, confirm that the ZIP is extracted and PowerShell is in MBANI-core-v1. A full quoted script path also works because the script locates its own data. Use a new --run name after reopening so a second attempt cannot replace your first evidence. File access belongs in the external terminal, not the Academy code box.
+
+Independent: profile the changed file before reading answers. Record source, period, grain, types, raw count and uncertain fields. Compare your profile with the policy and then with the executable workflow. A correct count does not establish completeness or useful labels.
+
+Primary reference: https://docs.python.org/3/library/csv.html

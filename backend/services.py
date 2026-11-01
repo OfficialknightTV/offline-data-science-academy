@@ -639,16 +639,16 @@ def submit_project(connection: sqlite3.Connection, project_id: str, artifact_pat
     ).casefold()
     structure_markers = ("finding" in artifact_text, "recommend" in artifact_text, "limitation" in artifact_text)
     checks = {"artifact": bool(manifest), "reflection": len(reflection) >= 80 and "limitation" in reflection.casefold(),
-              "analysis-quality": all(structure_markers)}
+              "brief-structure": all(structure_markers)}
     rubric = [{**criterion, "result": 100 if checks.get(criterion["id"], False) else None} for criterion in project["rubric"]]
     score = round(sum(item["weight"] * (item["result"] or 0) / 100 for item in rubric))
     status = "submitted" if all(checks.get(item["id"], False) for item in rubric if item["evidence_required"]) else "needs_work"
     connection.execute("""INSERT INTO project_submissions(project_id, artifact_manifest_json, reflection, rubric_json, score, status, submitted_at)
         VALUES (?, ?, ?, ?, ?, ?, ?)""", (project_id, json.dumps(manifest), reflection, json.dumps(rubric), score, status, _now()))
     connection.commit()
-    message = ("Evidence submitted. Structural rubric checks passed; substantive analytical and human review are still required." if checks["analysis-quality"] else
-               "Evidence submitted at a partial score. Add explicit finding, recommendation, and limitation sections; human analytical review remains required.") if status == "submitted" else "Submission needs a valid artifact and a reflection of at least 80 characters that names a limitation."
-    return {"status": status, "score": score, "artifacts": manifest, "rubric": rubric, "message": message}
+    message = ("Evidence submitted. File and reflection checks passed. Brief sections were found; analytical quality is not graded automatically and still requires recorded review." if checks["brief-structure"] else
+               "Evidence submitted. Add finding, recommendation and limitation sections to help a reviewer. Analytical quality is not graded automatically.") if status == "submitted" else "Submission needs a valid artifact and a reflection of at least 80 characters that names a limitation."
+    return {"status": status, "score": score, "artifacts": manifest, "rubric": rubric, "message": message, "score_basis": "file-and-reflection-checks-only", "structure_checks": {"brief_sections_found": all(structure_markers)}, "analysis_quality": "requires_recorded_review"}
 
 
 _HUMAN_REVIEW_DECISIONS = {"meets_rubric", "needs_revision", "unable_to_review"}

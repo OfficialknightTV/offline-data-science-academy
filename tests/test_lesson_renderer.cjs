@@ -13,6 +13,11 @@ assert.equal(render('```sql\nSELECT 1 < 2;\n\n# literal comment\n```'), '<pre><c
 assert.equal(render('1. First\n2. Second'), '<ol>\n<li>First</li>\n<li>Second</li>\n</ol>');
 assert.equal(render('## Title\n\n**Bold** and `a < b`'), '<h2>Title</h2>\n<p><strong>Bold</strong> and <code>a &lt; b</code></p>');
 assert.equal(render('<script>alert(1)</script>'), '<p>&lt;script&gt;alert(1)&lt;/script&gt;</p>');
+assert.ok(render('![Chart](/assets/learning/accepted-april-activity.svg)').includes('src="/assets/learning/accepted-april-activity.svg"'));
+assert.ok(!render('![Tracker](https://example.com/pixel.svg)').includes('<img'));
+assert.ok(!render('[bad](javascript:alert(1))').includes('href="javascript:'));
+assert.ok(render('[Kit](/api/external-labs/core-v1/bundle)').includes('href="/api/external-labs/core-v1/bundle"'));
+assert.ok(!render('![x" onerror="bad](/assets/learning/model-evidence-flow.svg)').includes('alt="x" onerror='));
 assert.equal(render('```powershell\n  Get-ChildItem\n```'), '<pre><code>  Get-ChildItem</code></pre>');
 // Exercise every shipped lesson: code must survive rendering byte-for-byte
 // after newline normalization and HTML escaping, including blank lines.

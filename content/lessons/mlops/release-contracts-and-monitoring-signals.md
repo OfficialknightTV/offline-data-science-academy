@@ -38,3 +38,10 @@ Rolling back can reduce exposure to a recent failure, but it may restore an olde
 ## Your turn
 
 Set all three release-record flags to 1 and predict `release-record-complete`. Then set feature-contract-recorded to 0 and predict `release-record-incomplete`. Write a monitoring record for missing-feature rate that includes the metric, reference period, alert boundary, owner, and one human response. Explain why a rising missing-feature signal cannot prove the source of the problem on its own.
+
+## Inspect actual stage and release artifacts
+Inspect the kit's release-worked raw, accepted, rejected and manifest files before running release_lab.py. Compare identity sets and disjointness as well as totals, units and source hash. Four raw IDs reconcile to three accepted and one rejected.
+
+Six simulated monitor rows contain five observed outcomes and one missing outcome. Observed MAE is .4; nearest-rank P95 latency is 140 ms. Neither tiny-sample result establishes sustained reliability. A passed mechanical check yields evidence-ready-for-review, not human approval or deployment.
+
+Independent: diagnose the source-m/model-km conflict. In the difficult case, counts balance while accepted L2 repeats and L3 disappears. Cite exact IDs and source-backed repairs. Write an incident record with trigger, affected scope, evidence, containment, previous version, decision owner and rollback verification. Every action here is simulated; the Academy changes no external service.

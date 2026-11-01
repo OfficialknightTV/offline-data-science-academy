@@ -31,3 +31,10 @@ If a stakeholder asks "Which customers should we target?", clarify whether the d
 ## Your turn
 
 For 9 completed records out of 60, calculate the descriptive rate before running code: 0.15. Then write a three-part note: one evidence sentence, one limitation sentence, and one question you need answered before recommending an action. Explain why the same rate can imply different decisions for different stakeholders or constraints.
+
+## Review a complete brief and its artifacts
+Save your independent kit brief before reading examples/briefs-and-review.md. Example A traces six accepted records to 515.00 ZAR and explains exclusions and missing costs. Example B repeats the right total but makes an unsupported next-month planning recommendation. Example C has the expected headings but invents profit and demand growth.
+
+Inspect each claim against source, policy, calculations, chart and issue log. For every criterion, cite an exact row/file/statement, explain the finding and propose a revision. Filenames, keywords, attractive writing or a successful command do not establish analytical quality. Example annotations are agent-authored; an actual human review must identify its real reviewer and limits.
+
+Independent: place your package in a fresh folder and reproduce it using only its README. Save initial failures and revisions. For a portfolio/interview, state your actual role, synthetic data, executed steps, evidence and limits. Keep agent assistance distinct from independent professional experience and a classroom fixture distinct from a client result.

@@ -82,3 +82,9 @@ Test the profile in a fresh conversation if you choose an available external too
 If you do not run a model, use the supplied authored simulations for the review and label the fresh-context experiment **planned**, never executed. Save the editable profile, prompt, claim ledger and revision record in Notes and your external package. The case can be assessed through evidence reasoning without inventing tool use.
 
 Practical inspiration: Dan Martell discusses reusable role context and fresh-conversation testing; Jeff Su describes separate rule/context files; Cole Medin's repository organises examples, documentation and validation. These are workflow ideas to evaluate, not proof of consistent outputs, perfect memory or income. The prompt, files and case here are original MBANI material; their templates were not imported. See the case research register for links, review dates and commercial/technical limits.
+
+
+## A conversation to inspect, repair and retest
+Open More → Resources → Offline practice kit and read case 3 in examples/ai-conversation-cases.md. It supplies concrete inputs, a flawed response, a reviewer diagnosis, a better next message and a changed independent task. These are original written classroom dialogues, not measured outputs of a named AI product.
+
+Before reading the repair, identify the unsupported claim or missing decision. Draft your own correction, then use Prompt workshop fields for goal, context, inputs, constraints, output and checks. Save the conversation, actual/simulated status, rubric and revision in Notes. Test a changed input or fresh conversation rather than judging the prompt by how confident it sounds. The service and product cases each require a usable artifact and cold-folder handoff; sales or earnings are not completion requirements.

@@ -40,3 +40,10 @@ If a false-negative sample contains messages in a language the rule was not desi
 For actual [1, 1, 0, 0, 1] and predicted [1, 0, 1, 0, 0], calculate false positives and false negatives before running code. Expect 1 and 2. Then write one question you would ask a reviewer about the false negatives. State why adding a word from one message without checking a representative sample may make the rule worse.
 
 Finally, list the evidence you would preserve when changing a text rule: version, population, label guide, error outcomes, reviewed examples, change rationale, and remaining limitations.
+
+## Build a representation from raw permitted text
+The kit's text_retrieval_lab.py starts with fictional strings in messages.json, builds a training-only vocabulary and tests a transparent trigger rule on four held-out messages. Inspect raw text, tokens, unknowns, prediction and authored label together.
+
+“It is not broken thanks” produces a false positive; “delivery never arrived” is missed. With one TP, FP, FN and TN, accuracy is 50%. Counts lose meaning, and an unknown word may carry decisive information. These are classroom labels, not established truth about real people.
+
+Independent: write six synthetic messages and reasoned labels before testing. Include negation, ambiguity and an unfamiliar language. Compare the same frozen test set before/after one repair, reporting exact errors and an ambiguity. Fixing one string can break another. Use permitted synthetic text and retain accountable human review before any real support action.

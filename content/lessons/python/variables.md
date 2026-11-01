@@ -50,3 +50,8 @@ def solve(amount, fee):
 1. Name each input, intermediate calculation, and output.
 2. Run the short example and compare the printed value with the expected result.
 3. Check yourself: rename `x` to a meaningful variable without changing the calculation.
+
+## Read the lists and records used later
+A list keeps values in order and its first index is 0. For amounts = [20, 35], amounts[0] is 20 and len(amounts) is 2. A dictionary names fields: row = {'units': 2, 'amount': 100}; row['units'] is 2. These numbers have different roles: a count of units is not the length of a dataset.
+
+Predict: for rows = [{'amount': 10}, {'amount': 25}], rows[1]['amount'] is 25. A missing key is not automatically zero. Later CSV workflows explicitly convert text and handle missing values. In practice, use the supplied function's inputs and return its calculation rather than replacing them with sample numbers. Independent: describe the grain of this list of records, a field and rows[0]. The loop/function lessons develop this model.

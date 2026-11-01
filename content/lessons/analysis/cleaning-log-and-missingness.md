@@ -42,3 +42,10 @@ The result is `1`. It is a quality observation, not an instruction to drop or fi
 ## Your turn
 
 For the starter-sales data, write one transform-log entry with a field, check, affected-row count, treatment, reason, and limitation. Explain why the original CSV should remain unchanged.
+
+## Trace each record through an issue log
+In the kit's worked data, A3 has an unknown amount and A6 has an ambiguous date. Quarantine both with reasons and preserve their original rows. A2 repeats exactly; log one duplicate removal. A5 is a signed return and remains included. Reconcile 8 raw = 5 accepted + 1 duplicate + 2 quarantined.
+
+“Removed invalid data” is insufficient. Name the record, field, failed rule, treatment, affected output and confirmation needed. If A3 later has a confirmed amount of 40.00, create a new working version: accepted rows rise to six and activity from 300.00 to 340.00. An invented amount is not such confirmation.
+
+Independent: prepare the changed case's issue log before running code. Distinguish exact duplicates, conflicting identities and missing evidence. The difficult file must stop on conflicting B2. Reveal HINTS.md one stage at a time and preserve your attempt before downloading answers. Review identity sets as well as totals: balanced counts can still hide a missing and duplicated record.

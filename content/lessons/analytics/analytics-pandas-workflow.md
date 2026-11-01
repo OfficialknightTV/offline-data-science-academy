@@ -34,3 +34,8 @@ Modify the workflow on your own external copy to filter the Office category. Bef
 
 ## Sources
 pandas groupby: https://pandas.pydata.org/docs/user_guide/groupby.html
+
+## Reproduce a file before changing the input
+The offline kit supplies the exact six-row starter_sales.csv and pandas_worked.py. It locates the CSV beside its script. Executed reference environment: Python 3.12.14, pandas 3.0.1. Regional revenues/units are East 500/3, North 225/4 and South 272/7; Office has three rows, ten units and revenue 377. These version checks do not imply every package version was tested. The Academy installs no pandas.
+
+Independent: implement the different April activity policy in your external copy, comparing with analytics_lab.py and your hand ledger. Import amounts as text and convert valid money to integer cents; preserve returns, unknowns, duplicate conflicts and exclusion reasons. Match exact accepted IDs, group totals and denominators, not merely a printed count. Keep code, source identity, issue log and interpretation together. A successful merge can still double rows; inspect before/after identities and sums.

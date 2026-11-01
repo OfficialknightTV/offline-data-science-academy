@@ -44,3 +44,10 @@ A low route count can mean a rare issue, missing vocabulary, a collection proble
 ## Your turn
 
 Run the rule with tokens ['delivery', 'late'] and predict `delivery-review`, 0, 1. Then use an empty list and decide what a real workflow should record before sending it to general review. State one reason why a system should preserve a human correction path when vocabulary is unfamiliar or language changes.
+
+## Build a representation from raw permitted text
+The kit's text_retrieval_lab.py starts with fictional strings in messages.json, builds a training-only vocabulary and tests a transparent trigger rule on four held-out messages. Inspect raw text, tokens, unknowns, prediction and authored label together.
+
+“It is not broken thanks” produces a false positive; “delivery never arrived” is missed. With one TP, FP, FN and TN, accuracy is 50%. Counts lose meaning, and an unknown word may carry decisive information. These are classroom labels, not established truth about real people.
+
+Independent: write six synthetic messages and reasoned labels before testing. Include negation, ambiguity and an unfamiliar language. Compare the same frozen test set before/after one repair, reporting exact errors and an ambiguity. Fixing one string can break another. Use permitted synthetic text and retain accountable human review before any real support action.
