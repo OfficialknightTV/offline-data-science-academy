@@ -1,0 +1,3 @@
+example_label,sku,field,proposed_value,source_reference,date_scope,support_status,question_for_owner
+synthetic classroom row,W001,price cents,14900,W-P01,2026-10-01 inclusive to 2026-12-01 exclusive,supported,
+synthetic classroom row,W004,price cents,,,2026-11-01,unresolved,Which approved price applies?

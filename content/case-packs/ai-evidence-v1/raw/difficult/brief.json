@@ -1,0 +1,54 @@
+{
+  "variant": "difficult",
+  "as_of": "2026-11-01",
+  "requested_skus": [
+    "D001",
+    "D002",
+    "D003",
+    "D004",
+    "D005",
+    "D006",
+    "D007",
+    "D008"
+  ],
+  "customer": "Fictional classroom stationery shop; no real client",
+  "decision": "Should the shop repair its approved-source workflow before publishing another catalogue, and can a bounded service or reusable generic kit solve a real problem?",
+  "authority": {
+    "titles": "product_facts.csv only",
+    "prices": "approved_prices.csv with valid date scope only",
+    "inventory": "not supplied",
+    "promotions": "no approved promotion supplied",
+    "consent": "no authority to publish, contact people or use client-specific material in a product is supplied"
+  },
+  "deliverables": [
+    "One catalogue row per requested SKU with separate title/price statuses, plus a field-claim ledger",
+    "A bounded service proposal plus discovery/outreach and delivery/handoff documents",
+    "A separate generic digital-product package plus distribution/support/listing documents",
+    "Both modeled economics calculations, an assumption/test record and a recorded self-review"
+  ],
+  "business_constraints": {
+    "budget_status": "A classroom planning constraint, not an accepted paid contract",
+    "service_revision_rounds": 1,
+    "product_validation": "No demand, real customers, testimonials or sales evidence is supplied"
+  },
+  "economics": {
+    "service": {
+      "modeled_fee_cents": 180000,
+      "refund_cents": 0,
+      "direct_cost_cents": 25000,
+      "work_hours": "13",
+      "hour_value_cents": 12000
+    },
+    "product": {
+      "unit_price_cents": 11900,
+      "sales_units": 0,
+      "refund_units": 0,
+      "fee_basis_points": 950,
+      "processing_per_sale_cents": 300,
+      "fixed_cost_cents": 5000,
+      "creation_hours": "4",
+      "support_hours": "0",
+      "hour_value_cents": 10000
+    }
+  }
+}

@@ -25,26 +25,31 @@
   document.addEventListener('DOMContentLoaded', async () => {
     const selector = document.querySelector('#theme-choice');
     const status = document.querySelector('#theme-status');
+    const privateAccess=()=>document.documentElement.dataset.runtime!=='cloud'||window.AcademyAccount?.isGuest?.()===false;
     selector.value = choice;
     selector.addEventListener('change', () => {
       const value = selector.value;
       ++changed;
       apply(value);
+      if(!privateAccess()){status.textContent='Saved in this browser';return;}
       status.textContent = 'Saving…';
       // Serialize rapid choices so the final selected value is the one stored.
       saving = saving.then(async () => {
+        if(!privateAccess()){status.textContent='Saved in this browser';return;}
         try {
-          const response = await fetch('/api/settings', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({theme: value})});
+          const response = await fetch('/api/settings', {method: 'POST', headers: {'Content-Type': 'application/json','X-Requested-With':'XMLHttpRequest'}, body: JSON.stringify({theme: value})});
           if (!response.ok) throw Error();
           status.textContent = 'Saved';
         } catch { status.textContent = 'Cached here; select again to sync'; }
       });
     });
     const refresh = async () => {
+      if(!privateAccess())return;
       await saving;
+      if(!privateAccess())return;
       const version = changed;
       try {
-        const response = await fetch('/api/settings', {cache: 'no-store'});
+        const response = await fetch('/api/settings', {cache: 'no-store',redirect:'manual',headers:{'X-Requested-With':'XMLHttpRequest'}});
         const result = await response.json();
         if (response.ok && version === changed) {
           if (valid(result.theme)) apply(result.theme);
@@ -52,6 +57,7 @@
         }
       } catch { /* The cached appearance remains available offline. */ }
     };
+    window.addEventListener('academy:account',event=>{if(event.detail.role==='owner')refresh();});
     await refresh();
     setInterval(refresh, 15000);
   });

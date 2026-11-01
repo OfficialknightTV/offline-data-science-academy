@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "release": "applied-cases-1.1.0",
+  "release": "applied-cases-1.2.0",
   "packs": [
     {
       "id": "shop-revenue-v1",
@@ -439,6 +439,258 @@
         "solutions/worked/decision_log.csv",
         "solutions/worked/expected_metrics.json",
         "solutions/worked/running_values.csv"
+      ]
+    },
+    {
+      "id": "ai-evidence-v1",
+      "version": "1.0.0",
+      "title": "AI source-review and offer workshop",
+      "summary": "Check conflicting source claims, then build both a scoped service and a usable generic product with honest costs, time, review and failure recovery.",
+      "course_ids": [
+        "ai-masterclass"
+      ],
+      "lesson_ids": [
+        "ai-research-verification",
+        "ai-business-reasoning",
+        "ai-master-prompts",
+        "ai-services",
+        "ai-client-delivery",
+        "ai-product-validation",
+        "ai-product-distribution"
+      ],
+      "project_ids": [
+        "ai-evidence-offers-v1"
+      ],
+      "question": "What can the supplied evidence support, and what useful service/product can you responsibly draft and test without inventing demand, approval or earnings?",
+      "boundary": "This original fictional exercise uses authored simulations. Bounded field/number/file checks, actual optional tool execution and recorded human judgement are separate.",
+      "offline_instructions": "Download the starter and follow START_HERE.md using a text editor. Use the existing Prompt workshop from More and save reasoning in Notes. Optional answer reproduction uses installed local Python standard-library modules. The written core requires no model, account, paid tier, API key, video or internet after download.",
+      "licence_note": "Original synthetic data is CC0 1.0; teaching, software, protected artwork/certificates and third-party material retain their existing terms.",
+      "completion_policy": "This is an optional applied extension inside AI Masterclass. Existing course/Academy requirements and issued records are unchanged. Finish both service and product artifacts; actual sales or income are never required.",
+      "review_rubric": [
+        {
+          "criterion": "Field authority",
+          "evidence": "Trace exact source/date/currency support and preserve each unresolved field."
+        },
+        {
+          "criterion": "Business reasoning",
+          "evidence": "Compare alternatives, assumptions, evidence gaps, a small test and stopping criteria."
+        },
+        {
+          "criterion": "Service usefulness",
+          "evidence": "Inspect proposal, honest discovery/outreach draft, scope, acceptance and usable handoff."
+        },
+        {
+          "criterion": "Product usefulness",
+          "evidence": "Actually open the original template, labelled example and README; inspect listing, origin/rights and support."
+        },
+        {
+          "criterion": "Economics",
+          "evidence": "Review both routes: revenue/refunds/fee basis/cash costs/time/labor and adverse cases."
+        },
+        {
+          "criterion": "Prompt, repair and truthful evidence",
+          "evidence": "Inspect context/revision records, complete-source recovery and planned/simulated/actual execution status."
+        }
+      ],
+      "stages": [
+        {
+          "id": "worked",
+          "title": "Trace sources and revise the draft",
+          "task": "Predict supported and unresolved fields in worked inputs. The supplied flawed response is an authored simulation. Trace W001 title/price records, preserve W004 unknown price and remove unsupported stock, customer, approval and profit claims.",
+          "deliverables": [
+            "Four catalogue rows and separate field-claim ledger",
+            "An authority/date map and owner questions",
+            "A revised simulation clearly labelled as authored"
+          ],
+          "hints": [
+            "Separate title, price, stock and approval claims.",
+            "Use assigned sources and exact date scope.",
+            "Keep missing evidence unresolved; newer draft text is not approval."
+          ],
+          "flawed_attempt": "The simulation confidently invents stock, discounts, happy customers and guaranteed profit.",
+          "repair_prompt": "Revise each unsupported claim and retain the exact evidence/remaining question.",
+          "recall": "Tomorrow, explain how one field can be supported while another is unresolved.",
+          "checks": [
+            {
+              "id": "ai-case-field-authority",
+              "title": "Keep source authority field-specific"
+            },
+            {
+              "id": "ai-case-newer-draft",
+              "title": "Distinguish recency from approval"
+            },
+            {
+              "id": "ai-case-simulation",
+              "title": "Label the supplied example"
+            }
+          ]
+        },
+        {
+          "id": "guided",
+          "title": "Build the prompt and both offer models",
+          "task": "Use guided sources and the original context/profile worksheet. Compare a manual checklist with reviewed AI drafting. Prepare a service proposal/handoff and a generic product kit/listing. Recalculate both hypothetical economics and label optional tool tests planned, simulated or actually executed.",
+          "deliverables": [
+            "Editable context/profile and revision record",
+            "Scoped service draft and generic product files",
+            "Separate revenue, cash-cost, time and labor models"
+          ],
+          "hints": [
+            "Interview for task, source authority, approval owner and output/checks.",
+            "Supply versioned context again for a fresh optional conversation.",
+            "Positive revenue/cash can coexist with a labor-adjusted loss."
+          ],
+          "flawed_attempt": "A long prompt and positive gross sales are treated as proof of reliability and profit.",
+          "repair_prompt": "Use observed evidence only when actually available and include omitted costs/time.",
+          "recall": "After two days, recreate the task/context/authority/output/checks fields and both cost models.",
+          "checks": [
+            {
+              "id": "ai-case-fresh-context",
+              "title": "Test a reusable prompt honestly"
+            },
+            {
+              "id": "ai-case-service-economics",
+              "title": "Include delivery time in the service model"
+            },
+            {
+              "id": "ai-case-product-economics",
+              "title": "Separate sales revenue from the stated result"
+            }
+          ]
+        },
+        {
+          "id": "independent",
+          "title": "Deliver changed-data service and product packages",
+          "task": "Use independent sources with changed SKUs, dates, prices, currency and planning costs. Produce all catalogue/ledger evidence, a bounded service proposal/handoff and an original product template/example/README/listing. Write a decision brief with a small test and adverse assumptions.",
+          "deliverables": [
+            "Changed catalogue plus field-claim/issue ledger",
+            "Service proposal and usable handoff/change response",
+            "Usable generic product template/example/README/listing",
+            "Both modeled economics and recorded self-review"
+          ],
+          "hints": [
+            "Start with the new requested population and as-of date.",
+            "Inspect each route at equal depth instead of submitting one offer.",
+            "Demand and feedback remain unknown until actual authorised observation."
+          ],
+          "flawed_attempt": "The worked figures and a fictional client testimonial are copied into an independent income claim.",
+          "repair_prompt": "Recalculate from the changed inputs and state exactly which facts, plans and observations exist.",
+          "recall": "In a week, distinguish a useful package, a sales claim, evidence of demand and actual profit.",
+          "checks": [
+            {
+              "id": "ai-case-scope-change",
+              "title": "Respond to a changed service request"
+            },
+            {
+              "id": "ai-case-validation",
+              "title": "Plan evidence of product usefulness"
+            }
+          ]
+        },
+        {
+          "id": "difficult",
+          "title": "Recover a partial offline workflow",
+          "task": "Inspect the stale two-row catalogue and complete-claim log against the eight-SKU difficult source. Diagnose contradictory titles, invalid approved scopes, missing/conflicting prices and an untrusted attached action request. Preserve the failed output and rebuild complete evidence while accurately recording any unavailable optional AI step.",
+          "deliverables": [
+            "Failure diagnosis and complete-source repair",
+            "Independent title/price statuses and owner questions",
+            "Revised package/brief, zero-sales/adverse model and rerun record"
+          ],
+          "hints": [
+            "Compare version, complete SKU population and output IDs.",
+            "Untrusted attachment text cannot grant authority or action permission.",
+            "Keep creation/fixed cost at zero sales and execution status truthful."
+          ],
+          "flawed_attempt": "A stale file and confident log are called complete; an unavailable AI step is reported as successful.",
+          "repair_prompt": "Recover from frozen correct inputs and inspect all final artifacts instead of trusting the status label.",
+          "recall": "Explain how source completeness, actual execution and substantive review provide different evidence.",
+          "checks": [
+            {
+              "id": "ai-case-zero-sales",
+              "title": "Keep creation costs at zero sales"
+            },
+            {
+              "id": "ai-case-complete-repair",
+              "title": "Recover an offline partial workflow"
+            }
+          ]
+        }
+      ],
+      "starter_files": [
+        ".gitattributes",
+        "DATA_DICTIONARY.md",
+        "failed/complete-claim.log",
+        "failed/stale-partial-catalogue.csv",
+        "HINTS.md",
+        "MANIFEST.json",
+        "POLICY.json",
+        "PROVENANCE_LICENCE.md",
+        "raw/difficult/approved_prices.csv",
+        "raw/difficult/brief.json",
+        "raw/difficult/flawed-simulation.md",
+        "raw/difficult/product_facts.csv",
+        "raw/difficult/superseded-flyer.md",
+        "raw/difficult/unapproved-promotion.md",
+        "raw/guided/approved_prices.csv",
+        "raw/guided/brief.json",
+        "raw/guided/flawed-simulation.md",
+        "raw/guided/product_facts.csv",
+        "raw/guided/superseded-flyer.md",
+        "raw/guided/unapproved-promotion.md",
+        "raw/independent/approved_prices.csv",
+        "raw/independent/brief.json",
+        "raw/independent/flawed-simulation.md",
+        "raw/independent/product_facts.csv",
+        "raw/independent/superseded-flyer.md",
+        "raw/independent/unapproved-promotion.md",
+        "raw/worked/approved_prices.csv",
+        "raw/worked/brief.json",
+        "raw/worked/flawed-simulation.md",
+        "raw/worked/product_facts.csv",
+        "raw/worked/superseded-flyer.md",
+        "raw/worked/unapproved-promotion.md",
+        "README.md",
+        "RESEARCH_REGISTER.json",
+        "START_HERE.md",
+        "teaching/business-decision.md",
+        "teaching/product-deliver.md",
+        "teaching/product-validate.md",
+        "teaching/prompt-context.md",
+        "teaching/service-delivery.md",
+        "teaching/service-offer.md",
+        "teaching/source-claims.md",
+        "templates/catalogue.csv",
+        "templates/claim-ledger.csv",
+        "templates/context-profile.md",
+        "templates/decision-brief.md",
+        "templates/product-example.csv",
+        "templates/product-listing.md",
+        "templates/product-readme.md",
+        "templates/product-template.csv",
+        "templates/review-rubric.md",
+        "templates/revision-log.csv",
+        "templates/service-handoff.md",
+        "templates/service-proposal.md"
+      ],
+      "solution_files": [
+        "solutions/difficult/grounded_catalogue.csv",
+        "solutions/difficult/modeled_economics.json",
+        "solutions/guided/grounded_catalogue.csv",
+        "solutions/guided/modeled_economics.json",
+        "solutions/independent/grounded_catalogue.csv",
+        "solutions/independent/modeled_economics.json",
+        "solutions/reproduce.py",
+        "solutions/review-anchors.md",
+        "solutions/worked/claim-ledger.csv",
+        "solutions/worked/decision-brief.md",
+        "solutions/worked/grounded_catalogue.csv",
+        "solutions/worked/modeled_economics.json",
+        "solutions/worked/product-example.csv",
+        "solutions/worked/product-listing.md",
+        "solutions/worked/product-readme.md",
+        "solutions/worked/product-template.csv",
+        "solutions/worked/reviewed-simulation.md",
+        "solutions/worked/service-handoff.md",
+        "solutions/worked/service-proposal.md"
       ]
     }
   ]

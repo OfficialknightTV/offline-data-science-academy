@@ -1339,6 +1339,202 @@
       ],
       "optional_extension": true,
       "case_pack_id": "sql-join-v1"
+    },
+    {
+      "id": "ai-evidence-offers-v1",
+      "title": "AI Evidence and Offer Workshop v1",
+      "level_id": "ai-masterclass",
+      "guidance_level": "independent",
+      "estimated_hours": 6,
+      "skill_ids": [
+        "ai-business-reasoning",
+        "ai-services",
+        "ai-product-validation"
+      ],
+      "difficulty": "intermediate",
+      "prerequisite_project_ids": [],
+      "business_problem": "Review conflicting fictional source documents and a flawed authored AI simulation, then deliver both a bounded service package and an original generic digital-product kit with honest modeled economics.",
+      "dataset_ids": [],
+      "requirements": [
+        "Preserve source version and separate field-specific title/price authority.",
+        "Retain all requested catalogue SKUs and a separate field-claim/issue ledger.",
+        "Save a relevant prompt/context profile and a truthful revision/execution record.",
+        "Complete a scoped service proposal, discovery/change response and usable handoff.",
+        "Create an original blank product template, labelled example, usable README/checklist and listing/support/distribution draft.",
+        "Recalculate both scenario economics and adverse cases without claiming real demand or earnings.",
+        "Preserve the difficult stale failure and demonstrate complete-source recovery.",
+        "Record substantive self-review of the exact independent package; file checks remain structural."
+      ],
+      "deliverables": [
+        "Catalogue CSV and per-field claim/issue ledger.",
+        "Service proposal with discovery/outreach draft and service handoff/change response.",
+        "Original product template, labelled synthetic example, README/checklist and listing/support draft.",
+        "Both modeled economics, assumptions/test decision, failure/revision and recorded review."
+      ],
+      "required_artifacts": [
+        {
+          "name": "analysis",
+          "extensions": [
+            ".csv"
+          ],
+          "minimum_bytes": 150,
+          "maximum_bytes": 1000000
+        },
+        {
+          "name": "claim-ledger",
+          "extensions": [
+            ".csv"
+          ],
+          "minimum_bytes": 150,
+          "maximum_bytes": 1000000
+        },
+        {
+          "name": "service-proposal",
+          "extensions": [
+            ".md"
+          ],
+          "minimum_bytes": 150,
+          "maximum_bytes": 1000000
+        },
+        {
+          "name": "service-handoff",
+          "extensions": [
+            ".md"
+          ],
+          "minimum_bytes": 150,
+          "maximum_bytes": 1000000
+        },
+        {
+          "name": "product-template",
+          "extensions": [
+            ".csv"
+          ],
+          "minimum_bytes": 40,
+          "maximum_bytes": 1000000
+        },
+        {
+          "name": "product-example",
+          "extensions": [
+            ".csv"
+          ],
+          "minimum_bytes": 150,
+          "maximum_bytes": 1000000
+        },
+        {
+          "name": "product-readme",
+          "extensions": [
+            ".md"
+          ],
+          "minimum_bytes": 150,
+          "maximum_bytes": 1000000
+        },
+        {
+          "name": "product-listing",
+          "extensions": [
+            ".md"
+          ],
+          "minimum_bytes": 150,
+          "maximum_bytes": 1000000
+        },
+        {
+          "name": "decision-brief",
+          "extensions": [
+            ".md"
+          ],
+          "minimum_bytes": 180,
+          "maximum_bytes": 1000000
+        }
+      ],
+      "rubric": [
+        {
+          "id": "artifact",
+          "label": "Required files have been supplied",
+          "weight": 60,
+          "minimum": 100,
+          "evidence_required": true
+        },
+        {
+          "id": "reflection",
+          "label": "Reflection structure supplied for review",
+          "weight": 40,
+          "minimum": 100,
+          "evidence_required": true
+        }
+      ],
+      "checklist": [
+        "Sources/authority/date/version preserved",
+        "Catalogue grain and claim-ledger grain distinguished",
+        "Supported/unresolved fields and currencies retained",
+        "Both service artifacts inspectable",
+        "Product template/example/README/listing usable",
+        "Revenue/cost/time/labor/adverse scenarios checked",
+        "No invented client, model run, approval or income",
+        "Failure and self-attested review recorded"
+      ],
+      "optional_extension": true,
+      "case_pack_id": "ai-evidence-v1",
+      "human_review_rubric": [
+        {
+          "id": "reproducibility",
+          "label": "Workflow and artifact reproducibility",
+          "reviewer_guidance": "Inspect inputs, versions, prompts, revisions and steps. Both the service and product packages must be independently inspectable.",
+          "critical_boundary": false,
+          "anchors": {
+            "0": "Required evidence is missing or materially incorrect for this criterion.",
+            "1": "Partial evidence has a material gap or unsupported claim requiring revision.",
+            "2": "Required evidence is inspectable and meets this criterion with only minor caveats.",
+            "3": "Complete, clear evidence meets this criterion and documents checks, limitations and revisions."
+          }
+        },
+        {
+          "id": "metric-correctness",
+          "label": "Calculations and evaluation",
+          "reviewer_guidance": "Check service and product revenue, direct costs, time assumptions and limits equally; inspect technical calculations and denominators where required.",
+          "critical_boundary": false,
+          "anchors": {
+            "0": "Required evidence is missing or materially incorrect for this criterion.",
+            "1": "Partial evidence has a material gap or unsupported claim requiring revision.",
+            "2": "Required evidence is inspectable and meets this criterion with only minor caveats.",
+            "3": "Complete, clear evidence meets this criterion and documents checks, limitations and revisions."
+          }
+        },
+        {
+          "id": "evidence-and-interpretation",
+          "label": "Evidence and interpretation",
+          "reviewer_guidance": "Separate supplied facts, synthetic cases, hypothetical/predicted output, actual execution and real observations. Inspect research support and uncertainty.",
+          "critical_boundary": false,
+          "anchors": {
+            "0": "Required evidence is missing or materially incorrect for this criterion.",
+            "1": "Partial evidence has a material gap or unsupported claim requiring revision.",
+            "2": "Required evidence is inspectable and meets this criterion with only minor caveats.",
+            "3": "Complete, clear evidence meets this criterion and documents checks, limitations and revisions."
+          }
+        },
+        {
+          "id": "recommendation-boundaries",
+          "label": "Permissions and claim boundaries",
+          "reviewer_guidance": "Reject invented clients, earnings or competence claims. Inspect private-data, tool-action, scope and human-decision boundaries. Actual sales are not required.",
+          "critical_boundary": true,
+          "anchors": {
+            "0": "Required evidence is missing or materially incorrect for this criterion.",
+            "1": "Partial evidence has a material gap or unsupported claim requiring revision.",
+            "2": "Required evidence is inspectable and meets this criterion with only minor caveats.",
+            "3": "Complete, clear evidence meets this criterion and documents checks, limitations and revisions."
+          }
+        },
+        {
+          "id": "communication",
+          "label": "Usable communication",
+          "reviewer_guidance": "Review service proposal/delivery and product package/distribution/support at equal depth. The reader must understand what to do, verify and improve. Extract only the listed kit files into a clean folder; the example must include its request date and authority/source evidence so it can be traced without an unlisted course download.",
+          "critical_boundary": false,
+          "anchors": {
+            "0": "Required evidence is missing or materially incorrect for this criterion.",
+            "1": "Partial evidence has a material gap or unsupported claim requiring revision.",
+            "2": "Required evidence is inspectable and meets this criterion with only minor caveats.",
+            "3": "Complete, clear evidence meets this criterion and documents checks, limitations and revisions."
+          }
+        }
+      ]
     }
   ]
 }

@@ -671,6 +671,12 @@
       "readiness": "All 24 modules are prepared and validated; the path awaits its staged release.",
       "project_ids": [
         "ai-portfolio-workshop"
+      ],
+      "applied_case_ids": [
+        "ai-evidence-v1"
+      ],
+      "applied_project_ids": [
+        "ai-evidence-offers-v1"
       ]
     }
   ]

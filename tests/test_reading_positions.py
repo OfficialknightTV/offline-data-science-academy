@@ -126,7 +126,7 @@ class ReadingPositionTests(unittest.TestCase):
         self.assertEqual(before,after)
         rows = self.connection.execute('SELECT key FROM settings').fetchall()
         self.assertEqual([row[0] for row in rows],['reading-position:'+self.lesson_id])
-        self.assertEqual(set(services.appearance_settings(self.connection)),{'theme','reading_size','motion','learning_path'})
+        self.assertEqual(set(services.appearance_settings(self.connection)),{'theme','reading_size','motion','learning_path','profile_name'})
 
     def test_invalid_requests_unknown_routes_and_locked_lessons(self):
         before = self.snapshot()

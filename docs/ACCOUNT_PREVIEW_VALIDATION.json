@@ -1,0 +1,115 @@
+{
+  "release": "applied-cases-1.2.0",
+  "status": "tested-candidate-awaiting-live-verification",
+  "private_account": "single existing owner identity",
+  "local_access": "full without sign-in",
+  "public_preview": {
+    "courses": 3,
+    "lesson_samples": 6,
+    "max_sections_per_sample": 2,
+    "temporary_practice": 1
+  },
+  "python_account_tests": 16,
+  "browser_accounts": 75,
+  "browser_session_edges": 9,
+  "browser_ai_case": 48,
+  "browser_roadmap": 65,
+  "protected_hashes_unchanged": 31,
+  "compressed_assets": {
+    "baseline": 61024,
+    "candidate": 97185,
+    "additional": 36161,
+    "budget": 100000
+  },
+  "live_edge": "pending",
+  "real_owner_sso": "not verified; synthetic fixture authentication is mocked; in-app Browser service file is missing",
+  "learner_backup": "retained privately; digests match before release",
+  "limits": [
+    "No new signup or additional learner accounts",
+    "No real learner trial or human pedagogical certification",
+    "No actual AI model run or income experiment"
+  ],
+  "full_gate": {
+    "tests": 263,
+    "result": "all offline gates passed",
+    "focused_final_account_tests": 16,
+    "final_ui_syntax": "passed"
+  },
+  "loading_comparison": {
+    "published": {
+      "ready_ms": 214.65999999940396,
+      "resource_bytes": 393453.2,
+      "requests": 25.8
+    },
+    "candidate": {
+      "ready_ms": 227.69999999701977,
+      "resource_bytes": 412737,
+      "requests": 27
+    },
+    "samples": [
+      {
+        "mode": "published",
+        "ready_ms": 234.70000000298023,
+        "resource_bytes": 395513,
+        "requests": 26
+      },
+      {
+        "mode": "published",
+        "ready_ms": 224.40000000596046,
+        "resource_bytes": 395513,
+        "requests": 26
+      },
+      {
+        "mode": "published",
+        "ready_ms": 198.5,
+        "resource_bytes": 385214,
+        "requests": 25
+      },
+      {
+        "mode": "published",
+        "ready_ms": 206.19999998807907,
+        "resource_bytes": 395513,
+        "requests": 26
+      },
+      {
+        "mode": "published",
+        "ready_ms": 209.5,
+        "resource_bytes": 395513,
+        "requests": 26
+      },
+      {
+        "mode": "candidate",
+        "ready_ms": 217.79999999701977,
+        "resource_bytes": 412737,
+        "requests": 27
+      },
+      {
+        "mode": "candidate",
+        "ready_ms": 226.20000000298023,
+        "resource_bytes": 412737,
+        "requests": 27
+      },
+      {
+        "mode": "candidate",
+        "ready_ms": 227.09999999403954,
+        "resource_bytes": 412737,
+        "requests": 27
+      },
+      {
+        "mode": "candidate",
+        "ready_ms": 241,
+        "resource_bytes": 412737,
+        "requests": 27
+      },
+      {
+        "mode": "candidate",
+        "ready_ms": 226.3999999910593,
+        "resource_bytes": 412737,
+        "requests": 27
+      }
+    ],
+    "boundary": "Same local browser and lesson overview; synthetic candidate progress differs. Not a Cloudflare/network benchmark.",
+    "ready_change_percent": 6.07,
+    "resource_change_percent": 4.9
+  }
+}

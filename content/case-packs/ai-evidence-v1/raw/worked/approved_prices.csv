@@ -1,0 +1,4 @@
+price_id,sku,currency,unit_price_cents,valid_from,valid_to
+W-P01,W001,ZAR,14900,2026-10-01,2026-12-01
+W-P02,W002,ZAR,24900,2026-10-01,2026-12-01
+W-P03,W003,ZAR,34900,2026-10-01,2026-12-01

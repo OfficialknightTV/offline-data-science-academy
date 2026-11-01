@@ -25,7 +25,7 @@ const AcademyCases=(()=>{
    if(session.busy)return;const body=editor.value;if(!body.trim()){feedback.textContent='Write an observation before saving.';return;}
    session.busy=true;tell('Saving…');const revision=draft.revision;
    // Resolve a possible prior create whose response was lost before creating again.
-   const items=await api('/notes');let existing=Array.isArray(items)?items.find(n=>n.id===draft.note_id)||items.find(n=>n.title===p.title+' — decision log'&&n.body===(draft.last_attempt||body)):null;
+   const items=await api('/notes'),relevant=Array.isArray(items)?items.filter(n=>n.target_type==='general'&&n.target_id===p.id):null;let existing=relevant?.find(n=>n.id===draft.note_id)||relevant?.find(n=>n.title===p.title+' — decision log'&&n.body===(draft.last_attempt||body));
    if(draft.last_attempt&&!Array.isArray(items)){session.busy=false;tell('Previous save could not be confirmed. Your browser draft is retained; retry when Notes is available.');return;}
    draft.last_attempt=body;cache();
    const result=await api('/notes'+(existing?'/'+existing.id:''),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:p.title+' — decision log',body,target_type:'general',target_id:p.id,tags:['case-pack',p.id]})});

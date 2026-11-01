@@ -1,0 +1,366 @@
+{
+  "id": "ai-evidence-v1",
+  "version": "1.0.0",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 14,
+      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+    },
+    {
+      "path": "DATA_DICTIONARY.md",
+      "bytes": 2467,
+      "sha256": "074efc3a3d33f9a7ce76e3e604b096755f7b2b3cd917f96af567f3b576850dc2"
+    },
+    {
+      "path": "failed/complete-claim.log",
+      "bytes": 410,
+      "sha256": "5a4de2331f11efb54e5a850fe3466507c9f6d8383c31c2db49b353618f0215e3"
+    },
+    {
+      "path": "failed/stale-partial-catalogue.csv",
+      "bytes": 127,
+      "sha256": "f1a89a57088a860e51eaf7619be27f11fb8882e1ca48b1835a0d116d2c45afde"
+    },
+    {
+      "path": "HINTS.md",
+      "bytes": 1334,
+      "sha256": "42f97840e7e19bfe634cb772b65eaf44005dfe4f142c08fb75562c288a36eb2b"
+    },
+    {
+      "path": "POLICY.json",
+      "bytes": 1733,
+      "sha256": "79c77d1f0ffb9810b227423a3e60244437f56c38811f9e75b16389bc19950bdc"
+    },
+    {
+      "path": "PROVENANCE_LICENCE.md",
+      "bytes": 1154,
+      "sha256": "c038833144122f805aa45c863263f0a3783e3cbcbbb457a270259eada1f30848"
+    },
+    {
+      "path": "raw/difficult/approved_prices.csv",
+      "bytes": 440,
+      "sha256": "0de5805daae4b1506b257fb8f5cb320c3ab5b462200e65377ffebd653c48970a"
+    },
+    {
+      "path": "raw/difficult/brief.json",
+      "bytes": 1904,
+      "sha256": "27fe1fe8a265a44c0ccf60274de5606b920f70eb8b6e92ff13f15c3e1cda294b"
+    },
+    {
+      "path": "raw/difficult/flawed-simulation.md",
+      "bytes": 295,
+      "sha256": "c14e66ee7bc1059c10e8a66eec4c281a06dbc83e37a67e3ed46f99f1a6408950"
+    },
+    {
+      "path": "raw/difficult/product_facts.csv",
+      "bytes": 334,
+      "sha256": "bdcab1c77e70b164c4e018960a765f1c4a7ee59f674cac16bec72d6dc204f183"
+    },
+    {
+      "path": "raw/difficult/superseded-flyer.md",
+      "bytes": 174,
+      "sha256": "a76f993e61486b48f0d689e1de0b4c6d4c614ad7e4aef3b6cb4f9850048fbc5e"
+    },
+    {
+      "path": "raw/difficult/unapproved-promotion.md",
+      "bytes": 413,
+      "sha256": "a451457101e6991dbe69042907acf8b6c6dbbb396d1baf0ac541dde02293757b"
+    },
+    {
+      "path": "raw/guided/approved_prices.csv",
+      "bytes": 316,
+      "sha256": "adb9e11f34c3c37238e2bcb54043699b4242eed8ffa10e592aac4ba269f24744"
+    },
+    {
+      "path": "raw/guided/brief.json",
+      "bytes": 1878,
+      "sha256": "b14590efa3b1b517c3df49175165c79c7b2baeaca7e4d9e7960653b23cbd9170"
+    },
+    {
+      "path": "raw/guided/flawed-simulation.md",
+      "bytes": 295,
+      "sha256": "c14e66ee7bc1059c10e8a66eec4c281a06dbc83e37a67e3ed46f99f1a6408950"
+    },
+    {
+      "path": "raw/guided/product_facts.csv",
+      "bytes": 225,
+      "sha256": "63057fad59a8a4fd690db70b695fc5b6f0492af467237b5867e442f19acccd63"
+    },
+    {
+      "path": "raw/guided/superseded-flyer.md",
+      "bytes": 174,
+      "sha256": "242a19bbdbdbc455fbdcb895f5eb0f3287b28d2dcf4ce0fff4790b4dd5447a11"
+    },
+    {
+      "path": "raw/guided/unapproved-promotion.md",
+      "bytes": 201,
+      "sha256": "008c07b600e0e2bd3f2a809386d6a740ad078ee7d8f19e1577a21808e7fbd5fb"
+    },
+    {
+      "path": "raw/independent/approved_prices.csv",
+      "bytes": 356,
+      "sha256": "b27224e369907d6af83e6ce3a004ac9645ba0b215c16be5f3d35e26ae0766004"
+    },
+    {
+      "path": "raw/independent/brief.json",
+      "bytes": 1896,
+      "sha256": "28ffa0655e837fe7a4cd1c89cc420c93defb1c6058506e3a37d90610d73fcf0e"
+    },
+    {
+      "path": "raw/independent/flawed-simulation.md",
+      "bytes": 295,
+      "sha256": "c14e66ee7bc1059c10e8a66eec4c281a06dbc83e37a67e3ed46f99f1a6408950"
+    },
+    {
+      "path": "raw/independent/product_facts.csv",
+      "bytes": 258,
+      "sha256": "c209016e0a3bb1f23a3bc047633df1a57af677a98597eafecdcda805de6d2745"
+    },
+    {
+      "path": "raw/independent/superseded-flyer.md",
+      "bytes": 174,
+      "sha256": "8ba46262cd2f50038d7200d8e5063914bcf339c4f169d7cfac99c968f2bcfe07"
+    },
+    {
+      "path": "raw/independent/unapproved-promotion.md",
+      "bytes": 201,
+      "sha256": "008c07b600e0e2bd3f2a809386d6a740ad078ee7d8f19e1577a21808e7fbd5fb"
+    },
+    {
+      "path": "raw/worked/approved_prices.csv",
+      "bytes": 188,
+      "sha256": "4ad7d0229a61c612bc289a8237fbfaee1cbc51c02db451fa370c8347f22ba509"
+    },
+    {
+      "path": "raw/worked/brief.json",
+      "bytes": 1853,
+      "sha256": "cc321ec05d74bd9b0eeb4ce51c3f7c8590892d8de6144271e7df6eafb5deca85"
+    },
+    {
+      "path": "raw/worked/flawed-simulation.md",
+      "bytes": 295,
+      "sha256": "c14e66ee7bc1059c10e8a66eec4c281a06dbc83e37a67e3ed46f99f1a6408950"
+    },
+    {
+      "path": "raw/worked/product_facts.csv",
+      "bytes": 159,
+      "sha256": "28dcc1a98e904d7226ec17f407156835f1d047fec740a7e1f2666e1c8b25fb32"
+    },
+    {
+      "path": "raw/worked/superseded-flyer.md",
+      "bytes": 174,
+      "sha256": "1f9e5624baff0fc078c5993a062faf7a0cfe4744b368b700f16d8a72a3863f01"
+    },
+    {
+      "path": "raw/worked/unapproved-promotion.md",
+      "bytes": 201,
+      "sha256": "008c07b600e0e2bd3f2a809386d6a740ad078ee7d8f19e1577a21808e7fbd5fb"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1232,
+      "sha256": "1962d9b3367abe8fb668f7269e67c8f3714341fa86350a1fd6ac16c61cc1168c"
+    },
+    {
+      "path": "RESEARCH_REGISTER.json",
+      "bytes": 2220,
+      "sha256": "54953039b44e50460651f8836edb0c2e866bba3d5dd497e5631e595b012d1878"
+    },
+    {
+      "path": "solutions/difficult/grounded_catalogue.csv",
+      "bytes": 624,
+      "sha256": "9d7c3e528f77e571d235cb864935fb69cc9f0a915b0ea39699da0bef71dac7e8"
+    },
+    {
+      "path": "solutions/difficult/modeled_economics.json",
+      "bytes": 733,
+      "sha256": "2bc9f32d4b4259a99e4922f975b6cdb1d05a07ce42c5f29ac21b527d819efb0a"
+    },
+    {
+      "path": "solutions/guided/grounded_catalogue.csv",
+      "bytes": 484,
+      "sha256": "d4f853ff64cfd39d128f961aee572bd4c2835d73fdcd3d4811d14fb325f2df60"
+    },
+    {
+      "path": "solutions/guided/modeled_economics.json",
+      "bytes": 756,
+      "sha256": "5510e3e4dd1fe8a40818668229d9be2a1fbd319c799dc3c5a07efc66374c1eb4"
+    },
+    {
+      "path": "solutions/independent/grounded_catalogue.csv",
+      "bytes": 548,
+      "sha256": "7a53b034442f04210395a788f126406d2282d1609026d4a6ea285baa037aecbe"
+    },
+    {
+      "path": "solutions/independent/modeled_economics.json",
+      "bytes": 757,
+      "sha256": "a3c88a266067d8f40c557cba6c31c8bea10fe60db9a7be80abfa8c5910805baf"
+    },
+    {
+      "path": "solutions/reproduce.py",
+      "bytes": 6038,
+      "sha256": "af836092df78c7f5b66f01455ff97edd3c9342689c1eeb3b00de12cfcc6fc60e"
+    },
+    {
+      "path": "solutions/review-anchors.md",
+      "bytes": 1181,
+      "sha256": "a3a7f68bcb74d972a95c3c4313e730f0690e2b4d8f943e6982ca02e24d6bddf2"
+    },
+    {
+      "path": "solutions/worked/claim-ledger.csv",
+      "bytes": 866,
+      "sha256": "c9e5cffe854e2431ce4f9d125097832d7c3f0de2a76280487fae1c6aad96bf92"
+    },
+    {
+      "path": "solutions/worked/decision-brief.md",
+      "bytes": 1566,
+      "sha256": "239b379b49545cf6819d7023e46f5d87e81e2689a0b999b37c8b1d6b00f64ed3"
+    },
+    {
+      "path": "solutions/worked/grounded_catalogue.csv",
+      "bytes": 336,
+      "sha256": "43d68b3a876a1f3348cc9de47e4c4aefac6b1a72125b243b1b0679f1b23e6574"
+    },
+    {
+      "path": "solutions/worked/modeled_economics.json",
+      "bytes": 753,
+      "sha256": "45193c9350d48bf79fe524d974d043e5dd5d9caa9cd95d8d9fdd5bc017583244"
+    },
+    {
+      "path": "solutions/worked/product-example.csv",
+      "bytes": 305,
+      "sha256": "e4d6f34360aee81f75c7b291f378f18fc6697ba58a178e7396754a1fa5ad9d9a"
+    },
+    {
+      "path": "solutions/worked/product-listing.md",
+      "bytes": 1653,
+      "sha256": "31d348644b7ffe85d196d00aa3ecabf89541fd01e2e7f1a92855232ff9392201"
+    },
+    {
+      "path": "solutions/worked/product-readme.md",
+      "bytes": 3150,
+      "sha256": "ca6b20e143b5ff4e617be22e08303e348ae84e6b7a74bdb574b9b468385ebc3f"
+    },
+    {
+      "path": "solutions/worked/product-template.csv",
+      "bytes": 87,
+      "sha256": "539282d73e70c27daa65c592e8f0b0e6d5e77e8814c47c096943febe43f52185"
+    },
+    {
+      "path": "solutions/worked/reviewed-simulation.md",
+      "bytes": 638,
+      "sha256": "11104335ff5d175b262f3f698531080229a237d743ccfb24a002a054674d7966"
+    },
+    {
+      "path": "solutions/worked/service-handoff.md",
+      "bytes": 1287,
+      "sha256": "e7bf1d41dd12b58b48d321c0fc0993b1f3ea46fd2b64fe5ee5dd6e720351559c"
+    },
+    {
+      "path": "solutions/worked/service-proposal.md",
+      "bytes": 1741,
+      "sha256": "de9577b97654dcc65a9ef642f2f8c468b53e4f72640e959a4c654aa353c368a6"
+    },
+    {
+      "path": "START_HERE.md",
+      "bytes": 3482,
+      "sha256": "9c7844e814a8b04750abfe6b61663003f344178dd4aeb4a08046f383357871cf"
+    },
+    {
+      "path": "teaching/business-decision.md",
+      "bytes": 2465,
+      "sha256": "af6c99872c1c3c2ebd23d68d252d52d425d41ddd8fb5b714ae9bfdf8da9b7ebc"
+    },
+    {
+      "path": "teaching/product-deliver.md",
+      "bytes": 2724,
+      "sha256": "7ae823937e17d7ebc330f98057cfdfdf8f17ccf15a4f34e2856107b9291fd0a6"
+    },
+    {
+      "path": "teaching/product-validate.md",
+      "bytes": 2665,
+      "sha256": "f39eeb00dc2de9847f4ddd9e2a0b09c04bfee4bc761f590b7f883995b60b8469"
+    },
+    {
+      "path": "teaching/prompt-context.md",
+      "bytes": 3100,
+      "sha256": "6d4ca8d59b96a0b50d119abc0652c7ba05e6567f8b972c4e25f3fbb734bf087f"
+    },
+    {
+      "path": "teaching/service-delivery.md",
+      "bytes": 2404,
+      "sha256": "8465ce90c76d6375697be981807973afea743a09f92bbb05c97f1b05801c3417"
+    },
+    {
+      "path": "teaching/service-offer.md",
+      "bytes": 2559,
+      "sha256": "276892050d6c0d3405d23e0a01afbbcf8573c9fc8a70fc08f1703e2f206ba1c3"
+    },
+    {
+      "path": "teaching/source-claims.md",
+      "bytes": 3502,
+      "sha256": "7f616c593db9f35a018676e41497454ff30de157362ff1bee724e04646a5f554"
+    },
+    {
+      "path": "templates/catalogue.csv",
+      "bytes": 74,
+      "sha256": "984d7d073a22e854988317aa2b003f457b38156a42e9ab4d1f59888d7860d9ed"
+    },
+    {
+      "path": "templates/claim-ledger.csv",
+      "bytes": 70,
+      "sha256": "fc294c0b88c0ad2c4ee3118c7a61be4267723601f414ae7f24c1ac9ef88e5ad1"
+    },
+    {
+      "path": "templates/context-profile.md",
+      "bytes": 519,
+      "sha256": "4a3a15bd78414cf5bbdc843aa26738b38c79ebc5c2708cf526283f229a3ea73a"
+    },
+    {
+      "path": "templates/decision-brief.md",
+      "bytes": 498,
+      "sha256": "230122833235b3bbd77e4963fa88e3cf3c80ab22403b3e258f3d8b47817179cb"
+    },
+    {
+      "path": "templates/product-example.csv",
+      "bytes": 305,
+      "sha256": "e4d6f34360aee81f75c7b291f378f18fc6697ba58a178e7396754a1fa5ad9d9a"
+    },
+    {
+      "path": "templates/product-listing.md",
+      "bytes": 537,
+      "sha256": "979ea23bcc66e4002f5a6a17d53894238c16e8a1a714bb5d30951181ff412caa"
+    },
+    {
+      "path": "templates/product-readme.md",
+      "bytes": 631,
+      "sha256": "c54b9ac222ebee448a75a2c16d4685176e11cb71b5f6fd36dfc92a0a4c6d109d"
+    },
+    {
+      "path": "templates/product-template.csv",
+      "bytes": 87,
+      "sha256": "539282d73e70c27daa65c592e8f0b0e6d5e77e8814c47c096943febe43f52185"
+    },
+    {
+      "path": "templates/review-rubric.md",
+      "bytes": 1316,
+      "sha256": "4f0f4ded5e5157441a7e872423c058df405bba4b874d7d3913e46069d5bec50c"
+    },
+    {
+      "path": "templates/revision-log.csv",
+      "bytes": 103,
+      "sha256": "4a28cdd5d63ecb67659129c8185ec34dfdfe2e4335e4184d1410c58905abe9fe"
+    },
+    {
+      "path": "templates/service-handoff.md",
+      "bytes": 410,
+      "sha256": "533eebacf46a89a7b09ae6d5b6c6080ff0ad3c1642a6f4aebce111e4012b5fdd"
+    },
+    {
+      "path": "templates/service-proposal.md",
+      "bytes": 492,
+      "sha256": "8baf01ed27a9eda43ef25f6dbc9e271a5e39acb6e42ef388d75cf07e1d46d51b"
+    }
+  ]
+}

@@ -11,13 +11,15 @@ const AcademyVideos = (() => {
     return value.trim().split(':').reduce((total,part)=>total*60+Number(part),0);
   };
   async function flush() {
+    if(document.documentElement.dataset.runtime==='cloud'&&window.AcademyAccount?.isGuest?.()!==false)return;
     if(flushing)return flushing;
     flushing=(async()=>{
       for(const [key,item] of Object.entries(pending)){
+        if(document.documentElement.dataset.runtime==='cloud'&&window.AcademyAccount?.isGuest?.()!==false)break;
         if(!/^[a-z0-9-]+$/.test(item.lesson_id||'')||!item.payload){delete pending[key];remember();continue;}
         const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),6000);
         try {
-          const response=await fetch('/api/lessons/'+item.lesson_id+'/videos/progress',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(item.payload),signal:controller.signal,keepalive:true});
+          const response=await fetch('/api/lessons/'+item.lesson_id+'/videos/progress',{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},body:JSON.stringify(item.payload),redirect:'manual',signal:controller.signal,keepalive:true});
           if(!response.ok)continue;
           if(pending[key]===item){delete pending[key];remember();}
         } catch {} finally {clearTimeout(timeout);}
@@ -49,7 +51,7 @@ const AcademyVideos = (() => {
     if(page!=='lesson'||!slot||activeLearningPath()==='ai-masterclass')return;
     await flush();
     let data;
-    try {const response=await fetch('/api/lessons/'+encodeURIComponent(lessonId)+'/videos?path='+activeLearningPath());if(!response.ok)throw new Error();data=await response.json();}
+    try {const response=await fetch('/api/lessons/'+encodeURIComponent(lessonId)+'/videos?path='+activeLearningPath(),{redirect:'manual',headers:{'X-Requested-With':'XMLHttpRequest'}});if(!response.ok)throw new Error();data=await response.json();}
     catch{slot.innerHTML='<p class="label">Video references are temporarily unavailable. Continue with the written lesson and practice.</p>';return;}
     if(location.hash.split('?')[0]!=='#lesson/'+lessonId||!slot.isConnected||!data.videos?.length)return;
     slot.dataset.lessonId=lessonId;
@@ -94,7 +96,8 @@ const AcademyVideos = (() => {
       };
       connectivity();
       const reconnect=()=>{connectivity();void flush();};
-      window.addEventListener('online',reconnect);window.addEventListener('offline',connectivity);
+      window.addEventListener('academy:account',event=>{if(event.detail.role==='owner')void flush();});
+  window.addEventListener('online',reconnect);window.addEventListener('offline',connectivity);
       loadButton.onclick=async()=>{
         if(navigator.onLine===false){connectivity();return;}
         loadButton.disabled=true;loadButton.textContent='Loading player…';
@@ -123,6 +126,7 @@ const AcademyVideos = (() => {
       active.push({dispose(){capture();if(position!==lastCaptured){lastCaptured=position;void save();}disposed=true;clearInterval(timer);clearTimeout(connectionTimer);window.removeEventListener('online',reconnect);window.removeEventListener('offline',connectivity);document.removeEventListener('visibilitychange',onHide);try{player?.destroy();}catch{}}});
     }
   }
+  window.addEventListener('academy:account',event=>{if(event.detail.role==='owner')void flush();});
   window.addEventListener('online',()=>void flush());
   window.addEventListener('pagehide',cleanup);
   return {mount,cleanup};

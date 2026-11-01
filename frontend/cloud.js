@@ -15,6 +15,7 @@ async function cloudSyncPage() {
 }
 
 async function enhanceCloudPage() {
+  if(window.AcademyAccount?.isGuest())return;
   const info = await api('/runtime');
   const footer = document.querySelector('.side-foot');
   let status = document.querySelector('#cloud-sync-status');
@@ -52,6 +53,7 @@ async function enhanceCloudPage() {
 }
 
 setInterval(async () => {
+  if(window.AcademyAccount?.isGuest())return;
   const info = await api('/runtime');
   if (!info.state) return;
   const link = document.querySelector('#cloud-sync-status a');

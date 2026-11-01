@@ -114,6 +114,9 @@ class AcademyHandler(BaseHTTPRequestHandler):
         if path == "/api/creator-record":
             from backend.creator_record import registered
             return self.send_document(json.dumps(registered(), ensure_ascii=False, indent=2).encode("utf-8"), "application/json; charset=utf-8", "MBANI_Creator_Record.json")
+        if path == '/api/account':
+            from backend.cloud_preview import owner_profile
+            return self.send_json(owner_profile('muhammadokouya@gmail.com',mode='local'))
         if path == "/api/runtime":
             manager = getattr(self.server, "sync_manager", None)
             from backend.lesson_sections import UI_VERSION
@@ -326,14 +329,18 @@ class AcademyHandler(BaseHTTPRequestHandler):
         if path == "/api/settings":
             try:
                 length = int(self.headers.get("Content-Length", "0"))
-                if not 0 < length <= 256:
+                if not 0 < length <= 1024:
                     raise ValueError()
                 payload = json.loads(self.rfile.read(length))
                 allowed = {"theme": {"light", "dark", "system"}, "reading_size": {"standard", "large"}, "motion": {"system", "reduce"}, "learning_path": learning_paths.PATH_IDS}
-                if not isinstance(payload, dict) or not payload or any(key not in allowed or value not in allowed[key] for key,value in payload.items()):
+                if not isinstance(payload, dict) or not payload or any(key != 'profile_name' and (key not in allowed or value not in allowed[key]) for key,value in payload.items()):
                     raise ValueError()
+                if 'profile_name' in payload:
+                    value=payload['profile_name']
+                    if not isinstance(value,str) or not 1<=len(value.strip())<=120 or any(ord(c)<32 or ord(c)==127 for c in value):raise ValueError()
+                    payload['profile_name']=value.strip()
             except (ValueError, AttributeError, TypeError):
-                return self.send_json({"error": "Choose a valid appearance, reading preference or learning path."}, HTTPStatus.BAD_REQUEST)
+                return self.send_json({"error":"Choose valid preferences and a display name of 1-120 characters."},HTTPStatus.BAD_REQUEST)
             connection = connect(self.database_path)
             try:
                 for key,value in payload.items():

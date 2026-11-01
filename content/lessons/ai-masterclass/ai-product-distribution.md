@@ -41,3 +41,17 @@ Use the official terms and fee pages of any external platform you eventually cho
 - Microsoft: https://github.com/microsoft/generative-ai-for-beginners
 
 Reviewed 31 October 2026. See the AI research register for accessible supporting material and review limits. Use Prompt workshop, scenarios and external setup guides from the Academy navigation. These pages contain written teaching and do not start video playback or external AI calls.
+
+## AI case: package, explain and support a reusable product
+
+Use your own original instructions and templates for the `ai-evidence-v1` generic review kit. Assemble an editable blank ledger, a labelled synthetic example, a short start guide, a checklist, change/version notes, a licence/origin record and support/limitation notes. Keep client-specific data separate from reusable work. This pack's original synthetic data dedication does not grant rights to MBANI artwork, certificates, software, paid creator templates or another person's customer material.
+
+Test the packaged files as a new reader. Extract into a clean folder, follow only the README, open every file and attempt the small missing-price task. Check links, encodings, identifiers, example labels and the difference between blank templates and worked answers. An archive with all filenames can still have unusable instructions; retain issues and revisions instead of calling a file-presence check a quality review.
+
+Draft a product listing that names the user, problem, contents, prerequisites, file formats, synthetic example, limitations and support boundary. It can promise the files and described workflow you have actually supplied. It cannot promise guaranteed earnings, perfect AI accuracy, nonexistent clients, accreditation or an approval you do not hold. Real testimonials or observations require real permission/evidence. Keep the listing as a draft; the Academy does not create a storefront or publish it.
+
+Write a distribution plan using a channel appropriate to the intended user. Include what you need to verify on that channel's current official rules/fees before any external sale, a small truthful demonstration, an update process and a way to handle questions or corrections. A scheduled content plan is not evidence of an audience. Compare actual observations only if you later conduct a permitted test; otherwise retain the plan as planned.
+
+Support is part of the product. Specify which questions the README answers, what you can help with, what data you do not need, expected revision boundaries and how users identify the current version. Include estimated support time in the product economics; do not hide it behind the idea of passive income. Record one adverse scenario and a stop/revise condition.
+
+Submit the generic package and listing/support draft alongside the service proposal and service handoff. Both routes require a clear problem, checked evidence, realistic scope, useful files, honest numbers and a recorded review. Save your prompt/profile and reasoning in Notes. Recall in a week: explain the difference between a useful repeatable package, a sales claim, observed demand and actual profit using this changed case.

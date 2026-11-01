@@ -15,3 +15,6 @@ scripts/build_shop_workbooks.mjs text eol=lf
 
 scripts/build_sql_case.py text eol=lf
 scripts/check_sql_case.py text eol=lf
+
+scripts/build_ai_case.py text eol=lf
+scripts/check_ai_case.py text eol=lf

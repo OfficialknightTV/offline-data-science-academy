@@ -90,7 +90,7 @@ class CloudSyncTests(unittest.TestCase):
         handler = InProcessHandler(self.database, "/api/settings", "POST", b'{"theme":"dark","reading_size":"large","motion":"reduce","learning_path":"data-science"}')
         self.assertEqual(handler.status, 200)
         handler = InProcessHandler(self.database, "/api/settings")
-        self.assertEqual(json.loads(handler.wfile.getvalue()), {"theme":"dark","reading_size":"large","motion":"reduce","learning_path":"data-science"})
+        self.assertEqual(json.loads(handler.wfile.getvalue()), {"theme":"dark","reading_size":"large","motion":"reduce","learning_path":"data-science","profile_name":""})
         self.assertNotEqual(self.snapshot()["digest"], before)
         for body in (b'{"theme":"unknown"}', b'{"theme":[]}', b'{"arbitrary":"value"}', b'[]'):
             self.assertEqual(InProcessHandler(self.database, "/api/settings", "POST", body).status, 400)

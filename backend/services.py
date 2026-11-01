@@ -30,8 +30,8 @@ def learning_activity(connection):
 
 
 def appearance_settings(connection):
-    defaults = {"theme": "system", "reading_size": "standard", "motion": "system", "learning_path": "data-science"}
-    for key, value in connection.execute("SELECT key,value FROM settings WHERE key IN ('appearance','reading_size','motion','learning_path')"):
+    defaults = {"theme": "system", "reading_size": "standard", "motion": "system", "learning_path": "data-science", "profile_name": ""}
+    for key, value in connection.execute("SELECT key,value FROM settings WHERE key IN ('appearance','reading_size','motion','learning_path','profile_name')"):
         defaults["theme" if key == "appearance" else key] = value
     return defaults
 

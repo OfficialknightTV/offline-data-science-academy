@@ -1,0 +1,9 @@
+sku,title,title_status,price_status,unit_price_cents,currency,source_refs
+D001,Fictional desk item 1,supported,priced,15950,ZAR,D-F01;D-P01
+D002,Fictional desk item 2,supported,invalid_approved_record,,,D-F02;D-P02;D-P09
+D003,Fictional desk item 3,supported,missing_or_expired,,,D-F03;D-P03
+D004,Fictional desk item 4,supported,missing_or_expired,,,D-F04
+D005,Fictional desk item 5,supported,conflicting_approved,,,D-F05;D-P04;D-P08
+D006,Fictional desk item 6,supported,priced,65950,USD,D-F06;D-P05
+D007,Fictional desk item 7,supported,unsupported_price,,,D-F07;D-P06
+D008,,title_conflict,priced,85950,ZAR,D-F08;D-F09;D-P07

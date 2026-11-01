@@ -395,3 +395,13 @@ html[data-motion="reduce"] .mbani-studio *,html[data-motion="reduce"] .mbani-stu
 .case-reading{max-width:68ch;font-size:17px;line-height:1.7;margin-top:24px}.case-reading li{margin-bottom:8px}#case-working-log{display:block;width:100%;margin-top:8px}html[data-reading-size="large"] .case-reading{font-size:19px}
 
 body[data-view="case"] #app li code{white-space:normal;overflow-wrap:anywhere}
+/* Profile and the bounded public course preview share the Studio components. */
+.account-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.account-panel input:not([type=checkbox]){display:block;width:100%;padding:12px;margin:8px 0 16px;min-height:44px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px}
+.account-panel dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:24px 0}.account-panel dd{margin:0;overflow-wrap:anywhere}.account-panel dt{font-weight:600}
+.account-panel fieldset{border:0;margin:0;padding:0;min-width:0}.account-progress{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.guest-intro{display:flex;justify-content:space-between;align-items:center;gap:32px;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:24px 0 40px}.guest-intro>div{max-width:68ch}.guest-intro .button{white-space:normal}.guest-course-card .course-cover img{width:100%;height:auto}
+html[data-access=guest] #path-preference[hidden]{display:none}html[data-access=guest] .lesson-outline .button{text-align:left;justify-content:flex-start;margin:4px 0;width:100%;white-space:normal}html[data-access=guest] .lesson-outline [aria-current=true]{border-color:var(--accent);color:var(--accent)}
+@media(max-width:767px){.account-open{display:none!important}.account-grid,.account-progress{grid-template-columns:1fr}.guest-intro{flex-direction:column;align-items:stretch;gap:16px}.account-panel dl{grid-template-columns:1fr;gap:4px}.account-panel dd{margin-bottom:12px}}
+
+@media(max-width:767px){html[data-access=guest] .lesson-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -61,6 +61,7 @@ def main() -> int:
         ("Academy health", [python, "scripts/academy_health.py"]),
         ("Frontend syntax", ["node", "--check", "frontend/app.js"]),
         ("Learning views syntax", ["node", "--check", "frontend/experience.js"]),
+        ("Account UI syntax", ["node", "--check", "frontend/account.js"]),
         ("Appearance syntax", ["node", "--check", "frontend/theme.js"]),
         ("Cloud UI syntax", ["node", "--check", "frontend/cloud.js"]),
         ("Certificate UI syntax", ["node", "--check", "frontend/certificates.js"]),
@@ -73,6 +74,8 @@ def main() -> int:
         ("Shop case independent reconciliation", [python, "scripts/check_shop_case.py"]),
         ("SQL case independent reconciliation", [python, "scripts/check_sql_case.py"]),
         ("SQL case portable reproduction", [python, "content/case-packs/sql-join-v1/solutions/reproduce.py", "--compare"]),
+        ("AI case independent field and arithmetic derivation", [python, "scripts/check_ai_case.py"]),
+        ("AI case portable reproduction", [python, "content/case-packs/ai-evidence-v1/solutions/reproduce.py", "--compare"]),
         ("Lesson rendering", ["node", "tests/test_lesson_renderer.cjs"]),
         ("Regression suite", [python, "-m", "unittest", "discover", "-s", "tests", "-q"]),
     ]

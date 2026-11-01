@@ -10,6 +10,7 @@ import zlib
 
 from workers import DurableObject, Response, WorkerEntrypoint
 from resources import FILES
+from backend import cloud_preview
 
 ROOT = Path("/tmp/academy")
 os.environ["ACADEMY_PROJECT_ROOT"] = str(ROOT)
@@ -180,6 +181,11 @@ class AcademyLearner(DurableObject):
 class Default(WorkerEntrypoint):
     async def fetch(self, request):
         parsed = urlparse(request.url)
+        if parsed.hostname != cloud_preview.CLOUD_HOST:
+            return reply({'error':'Use the canonical Academy hostname.'},403)
+        public = cloud_preview.public_response(FILES,parsed.path,str(request.method))
+        if public is not None:
+            return Response(public['body'],status=public['status'],headers=public['headers'])
         if parsed.path.startswith("/verify/"):
             # The creator record and explicit certificate capability links expose
             # only their approved public fields. Learner APIs remain protected.
@@ -213,12 +219,21 @@ class Default(WorkerEntrypoint):
                 return reply({"error": "Sync authentication required."}, 401)
             if parsed.path not in {"/api/sync/snapshot", "/api/sync/health"}:
                 return reply({"error": "Not found."}, 404)
-        elif (request.headers.get("Cf-Access-Authenticated-User-Email") or "").lower() != str(self.env.OWNER_EMAIL).lower():
-            return reply({"error": "Sign in through the Academy's Cloudflare Access login."}, 403)
+        elif not cloud_preview.owner_identity(request.headers,self.env.OWNER_EMAIL):
+            return reply({"error":"Owner sign-in is required for the full cloud workspace.","authentication_required":True},401)
+        if parsed.path == '/api/account':
+            if request.method != 'GET':return reply({'error':'Method not allowed.'},405)
+            return reply(cloud_preview.owner_profile(self.env.OWNER_EMAIL))
+        if parsed.path in {'/api','/api/owner/login'}:
+            if request.method != 'GET':return reply({'error':'Method not allowed.'},405)
+            return Response('',status=303,headers={'Location':'/#account','Cache-Control':'no-store','Referrer-Policy':'no-referrer'})
         if request.method in {"POST", "DELETE"} and not sync:
             origin = request.headers.get("Origin")
             if origin and origin != f"{parsed.scheme}://{parsed.netloc}":
                 return reply({"error": "Request origin does not match the Academy."}, 403)
+        if parsed.path == '/api/owner/logout':
+            if request.method != 'POST':return reply({'error':'Method not allowed.'},405)
+            return reply({'logout_url':'https://'+cloud_preview.CLOUD_HOST+'/cdn-cgi/access/logout'})
         length = request.headers.get("Content-Length")
         limit = MAX_SNAPSHOT_BYTES + 100_000 if sync else 1_500_000
         if length and (not length.isdigit() or int(length) > limit):

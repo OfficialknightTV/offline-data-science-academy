@@ -1,0 +1,19 @@
+{
+  "service": {
+    "modeled_net_revenue_cents": 199000,
+    "cash_remainder_before_omitted_costs_cents": 181000,
+    "modeled_labor_value_cents": 108000,
+    "labor_adjusted_remainder_cents": 73000
+  },
+  "product": {
+    "modeled_gross_revenue_cents": 149000,
+    "modeled_refunds_cents": 14900,
+    "modeled_net_revenue_cents": 134100,
+    "fictional_fee_on_gross_cents": 11920,
+    "processing_cents": 3000,
+    "cash_remainder_before_omitted_costs_cents": 111680,
+    "modeled_labor_value_cents": 180000,
+    "labor_adjusted_remainder_cents": -68320
+  },
+  "boundary": "All figures are hypothetical ZAR classroom scenarios. Fee schedules are fictional; tax/other overhead may be omitted. None is observed revenue, earnings, demand or a guarantee."
+}

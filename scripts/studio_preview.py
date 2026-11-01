@@ -23,7 +23,7 @@ def main():
         if '--case-review' in sys.argv:
             document = json.loads((root/'content/curriculum/curriculum.json').read_text(encoding='utf-8'))
             graph = {lesson['id']:lesson['prerequisites'] for lesson in document['lessons']}
-            pending = ['analytics-decision-contract','analytics-spreadsheet-cleaning','analytics-spreadsheet-formulas','analytics-decision-brief','sql-join-relational-tables','sql-ctes-and-query-stages','sql-window-functions']
+            pending = ['analytics-decision-contract','analytics-spreadsheet-cleaning','analytics-spreadsheet-formulas','analytics-decision-brief','sql-join-relational-tables','sql-ctes-and-query-stages','sql-window-functions','ai-research-verification','ai-business-reasoning','ai-master-prompts','ai-services','ai-client-delivery','ai-product-validation','ai-product-distribution']
             prepared = set()
             while pending:
                 lesson = pending.pop()
@@ -50,6 +50,17 @@ def main():
             shutil.copyfile(sql_source/'solutions/reconcile.sql',target/'analysis.sql')
             shutil.copyfile(sql_source/'solutions/independent/decision_log.csv',target/'decision-log.csv')
             (target/'brief.md').write_text('Synthetic UI fixture. Finding: inspect source lines, periods and currency. Recommendation: use the complete query and exception reconciliation. Limitation: this is not a learner or substantive human review. '*2,encoding='utf-8')
+
+        ai_source = root/'content/case-packs/ai-evidence-v1'
+        if ai_source.is_dir():
+            target = root/'workspace/projects/ai-evidence-offers-v1'
+            target.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(ai_source/'solutions/independent/grounded_catalogue.csv',target/'analysis.csv')
+            shutil.copyfile(ai_source/'solutions/worked/claim-ledger.csv',target/'claim-ledger.csv')
+            for name in ['service-proposal.md','service-handoff.md','product-template.csv','product-example.csv','product-readme.md','product-listing.md','decision-brief.md']:
+                shutil.copyfile(ai_source/'solutions/worked'/name,target/name)
+            # Deliberately labelled file-structure fixture, never a learner result or human review.
+            (target/'decision-brief.md').write_text('Synthetic UI fixture only. Finding: source authority and modeled money need review. Recommendation: inspect both service and product artifacts. Limitation: these fixture files are not a learner submission, commercial readiness or substantive human judgement. '*2,encoding='utf-8')
 
         evidence = root / 'workspace/projects/analytics-guided-sales'
         evidence.mkdir(parents=True, exist_ok=True)
