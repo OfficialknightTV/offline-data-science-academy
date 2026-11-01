@@ -14,7 +14,7 @@ import urllib.request
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "2.2.0"
+VERSION = "2.2.1"
 PYTHON_VERSION = "3.14.10"
 PYTHON_SHA256 = "90905e64a840557d8c1bc4f5b74db3d7ee85e3ffb217611cac1c7813acea4159"
 PYTHON_URL = f"https://www.python.org/ftp/python/{PYTHON_VERSION}/python-{PYTHON_VERSION}-embed-amd64.zip"
@@ -85,6 +85,13 @@ def build(output: Path) -> Path:
         shutil.copyfile(ROOT / relative, target)
     for filename in ["dependencies.json", "probe_environment.py"]:
         shutil.copyfile(ROOT / "desktop" / filename, payload / filename)
+    icon = ROOT / "desktop/assets/mbani-academy.ico"
+    icon_manifest = json.loads((icon.parent / "icon-manifest.json").read_text(encoding="utf-8"))
+    icon_source = ROOT / icon_manifest["source"]
+    if (hashlib.sha256(icon.read_bytes()).hexdigest() != icon_manifest["ico"]["sha256"]
+            or hashlib.sha256(icon_source.read_bytes()).hexdigest() != icon_manifest["source_sha256"]):
+        raise ValueError("Windows icon or its locked MBANI source does not match the icon manifest.")
+    shutil.copyfile(icon, payload / icon.name)
     (payload / "README.txt").write_text(
         "MBANI Academy for Windows\n\nOpen MBANI Academy.exe. Keep its launcher open while learning.\n"
         "Python is included; no internet or separate Python setup is required for core learning.\n"
@@ -95,9 +102,11 @@ def build(output: Path) -> Path:
         "See app\\docs\\WINDOWS_INSTALL.md for usage and limitations.\n", encoding="utf-8")
     csc = Path(os.environ["WINDIR"]) / "Microsoft.NET/Framework64/v4.0.30319/csc.exe"
     subprocess.run([str(csc), "/nologo", "/target:winexe", "/platform:anycpu", "/optimize+",
+                    "/win32icon:" + str(icon),
                     "/reference:System.Windows.Forms.dll", "/reference:System.Drawing.dll", "/reference:System.Web.Extensions.dll",
                     "/out:" + str(payload / "MBANI Academy.exe"), str(ROOT / "desktop/Launcher.cs")], check=True)
     subprocess.run([str(csc), "/nologo", "/target:winexe", "/platform:anycpu", "/optimize+", "/codepage:65001",
+                    "/win32icon:" + str(icon),
                     "/reference:System.Windows.Forms.dll", "/reference:System.Drawing.dll", "/reference:System.Web.Extensions.dll", "/reference:System.Core.dll",
                     "/out:" + str(payload / "MBANI Setup Check.exe"), str(ROOT / "desktop/DependencyCheck.cs")], check=True)
     (payload / "MBANI Academy.exe.config").write_text(
@@ -109,7 +118,8 @@ def build(output: Path) -> Path:
                     ["git", "-c", f"safe.directory={ROOT.as_posix()}", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                 "working_tree_changes_included": True, "python": {"version": PYTHON_VERSION, "url": PYTHON_URL, "sha256": PYTHON_SHA256},
                 "nsis": {"version": NSIS_VERSION, "url": NSIS_URL, "sha256": hashlib.sha256(nsis_zip.read_bytes()).hexdigest()},
-                "learner_data_included": False, "cloud_credentials_included": False, "files": files}
+                "learner_data_included": False, "cloud_credentials_included": False,
+                "icon": icon_manifest, "files": files}
     (payload / "package-manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     uninstall = stage / "uninstall-files.nsh"
     all_files = [p.relative_to(payload) for p in payload.rglob("*") if p.is_file()]
@@ -138,6 +148,7 @@ def build(output: Path) -> Path:
     setup = output / f"MBANI-Academy-{VERSION}-Windows-x64-Setup.exe"
     candidate_setup = stage / setup.name
     subprocess.run([str(compiler), "/V2", f"/DVERSION={VERSION}", f"/DPAYLOAD={payload}",
+                    f"/DAPP_ICON={icon}",
                     f"/DOUTPUT={candidate_setup}", f"/DDELETE_LIST={uninstall}", f"/DINSTALL_LIST={install_list}", str(ROOT / "desktop/installer.nsi")], check=True)
     shutil.copyfile(candidate_setup, output / (setup.name + ".new"))
     (output / (setup.name + ".new")).replace(setup)

@@ -26,6 +26,8 @@ Var DependencyDialog
 Var DependencyButton
 Var CoreOnly
 
+!define MUI_ICON "${APP_ICON}"
+!define MUI_UNICON "${APP_ICON}"
 !define MUI_WELCOMEPAGE_TITLE "Install MBANI Academy"
 !define MUI_WELCOMEPAGE_TEXT "Learn on your Windows PC, including offline.$\r$\n$\r$\nThe Academy runtime is included. You do not need to install Python.$\r$\n$\r$\nYour learning progress is kept separately from the app. Updates and uninstalling retain that progress."
 !insertmacro MUI_PAGE_WELCOME

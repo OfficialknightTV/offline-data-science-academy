@@ -270,6 +270,7 @@ internal sealed class DependencyWindow:Form {
     private readonly ComboBox python=new ComboBox();private readonly Button again=new Button(),next=new Button();private readonly CheckBox coreOnly=new CheckBox();private Button browse;
     internal DependencyWindow(string report,string initialPython) {
         reportPath=report;preferred=initialPython;Text="MBANI Academy Setup — Learning tools";ClientSize=new Size(1000,670);MinimumSize=new Size(820,560);
+        Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         StartPosition=FormStartPosition.CenterParent;Font=new Font("Segoe UI",10);BackColor=Color.FromArgb(247,247,245);
         Label title=new Label{Text="Prepare your learning tools",Font=new Font("Segoe UI",20,FontStyle.Bold),AutoSize=true,Location=new Point(18,15)};Controls.Add(title);
         Label intro=new Label{Text="The core runtime is included. Review external tools now, open their official installers, then Check again.\nAdvanced downloads need internet and may be large. This checker never installs packages or changes PATH.",Location=new Point(20,60),Size=new Size(960,48),Anchor=AnchorStyles.Top|AnchorStyles.Left|AnchorStyles.Right};Controls.Add(intro);

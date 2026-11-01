@@ -16,7 +16,7 @@ If .NET Framework is missing, setup provides Microsoft's official link before at
 
 ## Install and use
 
-Run `MBANI-Academy-2.2.0-Windows-x64-Setup.exe`. It installs for your current Windows user without administrator access and creates desktop and Start-menu shortcuts. Open **MBANI Academy**. The small launcher starts the local app and opens the Academy in an Edge application window, or your default browser when Edge is unavailable. Keep the launcher open while learning; closing it stops the local server. Core learning needs no terminal command or separate Python installation.
+Run `MBANI-Academy-2.2.1-Windows-x64-Setup.exe`. The launcher, learning-tools checker, setup and uninstaller use the silver MBANI symbol on a dark app tile. It installs for your current Windows user without administrator access and creates desktop and Start-menu shortcuts. Open **MBANI Academy**. The small launcher starts the local app and opens the Academy in an Edge application window, or your default browser when Edge is unavailable. Keep the launcher open while learning; closing it stops the local server. Core learning needs no terminal command or separate Python installation.
 
 The installer works offline after download. Written lessons, included datasets, local Python/SQL practice, assessments, notes and projects work locally. Optional videos, cloud access/sync and external services still require connectivity. Jupyter, spreadsheet applications and optional external data/model frameworks remain separate tools; the included runtime does not install them.
 

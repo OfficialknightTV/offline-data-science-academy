@@ -176,6 +176,7 @@ internal static class AcademyDesktop {
 internal sealed class AcademyWindow : Form {
     internal AcademyWindow() {
         Text = "MBANI Academy"; ClientSize = new Size(520, 270); StartPosition = FormStartPosition.CenterScreen;
+        Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = false;
         BackColor = Color.FromArgb(247, 247, 245); Font = new Font("Segoe UI", 10);
         Label heading = new Label { Text = "MBANI Academy", Font = new Font("Segoe UI", 22, FontStyle.Bold), AutoSize = true, Location = new Point(24, 20) };
