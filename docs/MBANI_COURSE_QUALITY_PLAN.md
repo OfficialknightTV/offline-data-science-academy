@@ -1,6 +1,6 @@
 # MBANI course-quality plan
 
-**APPROVED - implementation in progress. Shop pilot released on 31 October 2026; the shared Analytics SQL investigation is released on 1 November 2026; release status in DEPLOYMENT_STATUS.md.**
+**APPROVED - implementation in progress. Shop pilot released on 31 October 2026; the shared Analytics SQL investigation and AI source-review/offer workshop released on 1 November 2026; release status in DEPLOYMENT_STATUS.md.**
 
 Build one excellent Analytics learning sequence, validate it, then apply its teaching and design standards across the existing Academy. The goal is a coherent MBANI learning experience with original explanations, cases, reasoning and feedback. More pages, effects or certificates do not establish educational quality.
 
@@ -76,3 +76,5 @@ For each unit, require an objective/evidence map, checked examples and answer ke
 The first complete unit is the original Shop Revenue v1 pilot: four changed datasets, worked/guided/independent/difficult tasks, checked spreadsheet files, staged feedback and reviewable deliverables. Its objective map is in SHOP_PILOT_COVERAGE.md and actual checks are in SHOP_PILOT_VALIDATION.json. The broader Analytics, AI and Data Science extensions remain pending; only complete validated units are released. User approval to implement the plan is recorded; online review is not a prerequisite for further work.
 
 The second complete unit is `sql-join-v1`, extending the existing joins, CTE and window lessons. Its original four-stage cases, 249 order lines, historical-price failure/repair, coverage and actual verification are in SQL_CASE_COVERAGE.md and SQL_CASE_VALIDATION.json. Further Analytics/AI/Data Science improvements remain pending.
+
+The third complete unit is `ai-evidence-v1`, extending seven AI lessons with source authority, flawed-output review and balanced service/product casework. Four changed variants, ten bounded checks, independently reconciled field/economics results and an optional nine-artifact project are released. AI_CASE_RELEASE.md records validation and limits; no real model run, learner trial or income experiment is claimed. Profile and limited cloud preview are released alongside it, preserving full local access. This unit does not complete the broader curriculum rewrite.

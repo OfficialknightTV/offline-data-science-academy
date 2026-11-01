@@ -1,6 +1,6 @@
 {
   "release": "applied-cases-1.2.0",
-  "status": "tested-candidate-awaiting-live-verification",
+  "status": "live-verified",
   "private_account": "single existing owner identity",
   "local_access": "full without sign-in",
   "public_preview": {
@@ -21,9 +21,15 @@
     "additional": 36161,
     "budget": 100000
   },
-  "live_edge": "pending",
-  "real_owner_sso": "not verified; synthetic fixture authentication is mocked; in-app Browser service file is missing",
-  "learner_backup": "retained privately; digests match before release",
+  "live_edge": {
+    "passed": 24,
+    "guest_private_denials": "passed",
+    "forged_identity_and_tested_path_variants": "denied",
+    "public_creator_verification": "passed",
+    "owner_login_link": "reached Cloudflare Access sign-in UI; no OTP requested",
+    "private_data_exposed_in_tested_responses": false
+  },
+  "real_owner_sso": "not performed; synthetic fixture authentication is mocked; live owner link reached the actual provider UI",
   "limits": [
     "No new signup or additional learner accounts",
     "No real learner trial or human pedagogical certification",
@@ -111,5 +117,57 @@
     "boundary": "Same local browser and lesson overview; synthetic candidate progress differs. Not a Cloudflare/network benchmark.",
     "ready_change_percent": 6.07,
     "resource_change_percent": 4.9
+  },
+  "verified_date": "2026-11-01",
+  "deployment": {
+    "url": "https://offline-data-science-academy.muhammadokouya.workers.dev",
+    "source_commit": "774fbea",
+    "worker_version": "24fb135e-2a06-4c01-b047-042c548c5948",
+    "deployment_id": "6400309d-c4f6-4dd6-8e79-1c92045ec41a",
+    "traffic_percent": 100,
+    "bundle_sha256": "d75bcc6be22e64ef43ffaab4c124f645cea201ca8bf0744bce5c3e07d4d7b2db",
+    "content_hash": "b5f4b666d7da4bc8a7a96b6ee7b0ef283b7d97097500e49e9a977d91cded7a28",
+    "temporary_staging": "deleted; absence verified"
+  },
+  "live_browser": {
+    "passed": 14,
+    "application_runtime_errors": 0,
+    "guest_writes": 0,
+    "guest_video_requests": 0,
+    "script": "tests/browser/account_live.js",
+    "console_boundary": "Expected guest 401 and provider sign-in decorative-image CSP error occurred; no claim of zero console errors"
+  },
+  "real_owner_logout_end_to_end": "not performed; covered in synthetic fixture only",
+  "access_policy": {
+    "owner_application_scope": "canonical hostname /api",
+    "owner_identity": "existing single-email Allow policy retained",
+    "owner_session_hours": 168,
+    "sync": "existing more-specific bypass plus Worker device-bearer enforcement retained",
+    "identity_verification": "Cloudflare Access edge; no independent Worker JWT verification"
+  },
+  "learner_preservation": {
+    "paired_backups": "retained privately before upgrade",
+    "learner_tables": 17,
+    "all_rows_and_workspace_files": "match pre-upgrade backups",
+    "completed_lessons": 6,
+    "durable_object_namespace": "unchanged",
+    "cloud_revision": 18,
+    "sync_state": "synced",
+    "sync_confirmed_at": "2026-11-01T01:10:35.338437+00:00",
+    "selected_course": "original data-science preference preserved"
+  },
+  "live_transfer": {
+    "cloud_python": "passed",
+    "cloud_sql": "passed",
+    "curriculum": "matches local",
+    "progress": "matches local",
+    "stale_upload": "rejected",
+    "unauthenticated_sync": "rejected"
+  },
+  "ai_starter_download": {
+    "bytes": 38673,
+    "browser_saved": true,
+    "exact_http_payload_and_zip_crc": "passed",
+    "answers": "separate"
   }
 }
