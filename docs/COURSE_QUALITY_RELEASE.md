@@ -2,6 +2,8 @@
 
 Release `course-quality-2.0.0` implements the approved whole-corpus review in CONTENT_REVIEW_2026-11-01.md. This is a targeted teaching and assessment upgrade across the existing three courses. It does not establish a complete rewrite, external accreditation or measured beginner outcomes.
 
+**Live and verified:** local PC, GitHub branch `academy/mbani-learning-experience`, and [Cloudflare](https://offline-data-science-academy.muhammadokouya.workers.dev/#dashboard). Application source `93edece6c59e1fd4e712cdb6a25c091201d7d036`; Worker `0ec908ac-5fd7-40e9-805e-48eb518fc68c`, deployment `8af70f62-41e7-4c54-b407-c1cd8d9728a1` at 100%.
+
 ## What learners receive
 
 Python practice now asks for a small named function and checks several changed inputs, rather than accepting a printed sample answer. All 36 current coding exercises and 46 coding assessment questions use bounded function contracts. A function scaffold is explained in the variables lesson. Five early Analytics activities use manual calculations or factual answers so beginners do not need Python before its module. The installation lesson now precedes VS Code in Data Science; stable lesson IDs and shared progress remain intact.
@@ -40,7 +42,7 @@ Course certificates remain separate from the whole-Academy award. Certificate ar
 
 COURSE_QUALITY_VALIDATION.json records the full gate, 29 focused browser checks, 82 contract/reference checks, 59 algorithm checks across both Python runners, protected asset hashes, local loading samples, paired learner backup and final deployment/readback evidence. The loading comparison alternates five samples per version after warm-up using isolated copies of the same learner state; it is not a cloud/network benchmark. Browser checks include all four planned widths in both themes, draft recovery, assessment history/feedback and no external requests on an AI lesson.
 
-Publication requires the full gate, matching staged source digest, paired learner backups and paused sync. After both copies use the new curriculum, compare every learner table and evidence file with the backup before resuming sync. Keep the existing Durable Object and access policies.
+The full gate passed 276 tests and 93 rendered lessons / 91 code blocks. Live checks passed 25 HTTP edge assertions and 14 guest-browser assertions. Source readback matched all 28 deployed modules. Paired backups preceded publication with sync paused; afterward, every row in all 17 learner tables and every workspace file matched the backup, including six completed lessons. Both copies match curriculum `e251a933bd62fb14c1632fc37299be2821cdcdebf377883baac81941474b5973` and learner digest `519b2024fd63c31a786cd2730d9cb7984b222660d3f7aa4900bcc044cf375587`, at cloud revision 19. Sync resumed and reported `synced` at 2026-11-01T07:13:43.184150+00:00. The Durable Object, bindings and access policies were retained; temporary staging was deleted and absence verified. All 31 checked artwork/certificate assets retain their hashes. Local mean readiness changed -0.25%; decoded resources changed +0.13%; compressed app.js added 148 bytes, with CSS unchanged.
 
 ## Remaining quality work
 
