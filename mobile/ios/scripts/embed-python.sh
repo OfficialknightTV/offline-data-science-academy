@@ -8,6 +8,11 @@ if [[ "${PLATFORM_NAME:-}" != "iphoneos" && "${PLATFORM_NAME:-}" != "iphonesimul
 fi
 
 FRAMEWORK="Generated/Vendor/Python.xcframework"
+read -r -a ACADEMY_ARCHITECTURES <<< "${ARCHS:-}"
+if [[ ${#ACADEMY_ARCHITECTURES[@]} -ne 1 ]]; then
+  echo 'Build one Python slice at a time. For a simulator build, pass ARCHS="$(uname -m)" to xcodebuild.' >&2
+  exit 1
+fi
 if [[ ! -f "$PROJECT_DIR/$FRAMEWORK/build/utils.sh" ]]; then
   echo "Run python3 scripts/prepare.py --download-runtime, then xcodegen generate." >&2
   exit 1

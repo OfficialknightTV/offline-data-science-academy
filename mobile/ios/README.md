@@ -36,7 +36,7 @@ For a simulator build:
 xcodebuild -project MBANIAcademy.xcodeproj -scheme MBANIAcademy \
   -sdk iphonesimulator -configuration Debug \
   -destination 'generic/platform=iOS Simulator' \
-  -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+  -derivedDataPath build CODE_SIGNING_ALLOWED=NO ARCHS="$(uname -m)" build
 ```
 
 Select an installed iPhone simulator in Xcode and run the `MBANIAcademy` scheme's tests. The UI smoke opens the dashboard, course catalogue and practice view, then reopens the app. Confirm the Python runtime loads `_sqlite3` and the other transformed extension frameworks; host-side tests cannot establish this.

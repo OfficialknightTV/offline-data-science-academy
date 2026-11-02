@@ -46,14 +46,23 @@ static NSString *PythonError(void) {
     config.site_import = 0;
     config.buffered_stdio = 0;
     status = PyConfig_SetBytesString(&config, &config.home, pythonHome.UTF8String);
-    if (!PyStatus_Exception(status)) {
-        status = PyConfig_SetBytesString(&config, &config.pythonpath_env, resourceRoot.UTF8String);
-    }
     if (!PyStatus_Exception(status)) status = Py_InitializeFromConfig(&config);
     NSString *failure = PyStatus_Exception(status) ?
         [NSString stringWithUTF8String:status.err_msg ?: "Python initialization failed."] : nil;
     PyConfig_Clear(&config);
     if (failure) return AcademyError(error, failure);
+
+    // Isolated configuration ignores PYTHONPATH. Add only the fixed bundled
+    // resource directory through the C API before importing the adapter.
+    PyObject *searchPath = PySys_GetObject("path"); // borrowed reference
+    PyObject *appPath = PyUnicode_FromString(resourceRoot.UTF8String);
+    if (!searchPath || !appPath || PyList_Insert(searchPath, 0, appPath) < 0) {
+        failure = PythonError();
+        Py_XDECREF(appPath);
+        PyEval_SaveThread();
+        return AcademyError(error, failure);
+    }
+    Py_DECREF(appPath);
 
     PyObject *module = PyImport_ImportModule("academy_ios");
     PyObject *initializer = module ? PyObject_GetAttrString(module, "initialize") : NULL;
