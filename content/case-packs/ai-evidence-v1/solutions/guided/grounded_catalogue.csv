@@ -1,0 +1,7 @@
+sku,title,title_status,price_status,unit_price_cents,currency,source_refs
+G001,Fictional desk item 1,supported,priced,15250,ZAR,G-F01;G-P01
+G002,Fictional desk item 2,supported,priced,25250,ZAR,G-F02;G-P02
+G003,Fictional desk item 3,supported,missing_or_expired,,,G-F03;G-P03
+G004,Fictional desk item 4,supported,missing_or_expired,,,G-F04
+G005,Fictional desk item 5,supported,conflicting_approved,,,G-F05;G-P04;G-P06
+G006,Fictional desk item 6,supported,priced,65250,USD,G-F06;G-P05

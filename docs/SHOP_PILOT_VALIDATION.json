@@ -1,0 +1,28 @@
+{
+  "starter": {
+    "bytes": 102392,
+    "files": 28,
+    "sha256": "ae1cecb049d9535a5968f4d903f5ac7a3c4eb822b787e2ad57e9e6c6d10e31fb",
+    "content_disposition": "attachment; filename=\"shop-revenue-v1-starter.zip\"",
+    "crc": "passed"
+  },
+  "answers": {
+    "bytes": 156438,
+    "files": 51,
+    "sha256": "8ad29a0d17bd3979d4c564c49981b3184d3180586d2131090c542d4eb44ee16c",
+    "content_disposition": "attachment; filename=\"shop-revenue-v1-answers.zip\"",
+    "crc": "passed"
+  },
+  "verified_at_utc": "2026-10-31T19:52:17.105254+00:00",
+  "regression_tests_passed": 195,
+  "browser_checks_passed": 37,
+  "native_spreadsheet_checks_passed": 31,
+  "independent_rows": 733,
+  "accepted_lines": 495,
+  "template_answer_cells_blank": true,
+  "portable_reference_reproduction": "passed",
+  "browser_download_persistence": "Playwright-controlled browser canceled disk saves and reported bundle.txt; complete ZIP delivery, filename headers and CRC validated via direct HTTP client.",
+  "source_status": "live locally and on Cloudflare; learner equality verified at sync revision 16",
+  "case_asset_digest": "afe0deedfe4cd5a1f0c6a51b1b75ffcdce8a64286480e0511ba54a31935e90ef",
+  "release_record": "shop-pilot-release-20261031.json"
+}

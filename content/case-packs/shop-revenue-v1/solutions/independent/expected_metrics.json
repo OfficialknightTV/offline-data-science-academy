@@ -1,0 +1,68 @@
+{
+  "answer_basis": "Exact-cent reference derived from frozen raw files under POLICY.json; independent comparison recorded separately.",
+  "distinct_in_period_sale_orders": 73,
+  "distinct_nonblank_transaction_keys": 175,
+  "duplicate_export_rows": 38,
+  "excluded_out_of_window_lines": 2,
+  "gross_sales_cents": 999245,
+  "included_lines": 158,
+  "included_return_lines": 13,
+  "included_sale_lines": 145,
+  "lookup_conflicting_product_ids": [
+    "PX90"
+  ],
+  "lookup_raw_rows": 11,
+  "lookup_resolved_products": 8,
+  "monthly_change_cents": -45571,
+  "monthly_change_percent": "-9.15",
+  "months": {
+    "2026-03": {
+      "gross_sales_cents": 500772,
+      "net_revenue_cents": 498073,
+      "net_units": 180,
+      "refund_cents": 2699,
+      "return_lines": 1,
+      "sale_lines": 73,
+      "sale_orders": 37,
+      "units_returned": 1,
+      "units_sold": 181
+    },
+    "2026-04": {
+      "gross_sales_cents": 498473,
+      "net_revenue_cents": 452502,
+      "net_units": 162,
+      "refund_cents": 45971,
+      "return_lines": 12,
+      "sale_lines": 72,
+      "sale_orders": 36,
+      "units_returned": 18,
+      "units_sold": 180
+    }
+  },
+  "net_revenue_cents": 950575,
+  "net_units": 342,
+  "policy_version": "1.0.0",
+  "quarantined_rows": 16,
+  "raw_rows": 214,
+  "reason_counts": {
+    "ambiguous_date": 1,
+    "amount_mismatch": 1,
+    "conflicting_lookup_key": 1,
+    "conflicting_transaction_key": 2,
+    "cumulative_returns_exceed_sale": 2,
+    "duplicate_exact": 38,
+    "included": 158,
+    "invalid_amount": 1,
+    "invalid_date": 1,
+    "invalid_quantity": 1,
+    "out_of_window": 2,
+    "return_before_sale": 1,
+    "return_original_not_valid_sale": 1,
+    "return_price_mismatch": 1,
+    "return_product_currency_mismatch": 1,
+    "unknown_product": 1,
+    "unsupported_currency": 1
+  },
+  "refund_cents": 48670,
+  "variant": "independent"
+}

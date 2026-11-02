@@ -1,12 +1,57 @@
 # Build status
 
-Last updated: 2026-09-13
+Last updated: 2026-11-02
 
 The Academy is being delivered incrementally. A phase marked complete has been tested; a planned curriculum title is not presented as completed lesson content.
 
 Agent reviews are optional quality checks. Direct implementation and verification continue even when no agent capacity is available.
 
 ## Latest verified increment
+
+2026-11-02 iOS preparation: native iPhone/iPad project, bundled Python runtime,
+socket-free shared backend, mobile file exports, backup restore/recovery and
+MBANI app assets are saved under `mobile/ios`. All 50portable component checks,
+seven additional isolated phone-size browser checks and both native simulator
+smokes passed. Hosted Mac run `41408857434` compiled source `ad3b524`, tested
+navigation/reopen and native PDF sharing, and verified/rendered the exported
+one-page portrait creator certificate. Notebook bundles now include their CSV
+and provenance; import/generation/restore quotas keep accepted evidence within
+backup limits. The original simulator artifact finished downloading and its
+SHA256 matches GitHub. All 31locked artwork/certificate source hashes remain
+unchanged. Physical-device signing and checks remain pending; no installable
+signed IPA is claimed. See `mobile/ios/README.md` and
+`docs/IOS_PREPARATION_VALIDATION.json` for evidence and limits.
+
+2026-10-30 video support: all 59 lessons now have focused video cards backed by
+33 source videos, with Bro Code preferred for matching programming/data topics.
+Creator identities and titles were confirmed through YouTube oEmbed; chapter
+lists and the original StatQuest index informed the mappings. Cards include
+compatibility guidance and an original practice prompt. Click-to-load embedding,
+manual/automatic bookmarks, optional watched markers and offline browser save
+recovery work without an API key. Schema 18 includes viewing notes in existing
+backups and sync. The full offline gate passed 110 tests; twenty-two browser
+assertions passed across all 59 lesson cards. Actual muted Bro Code playback
+advanced and saved its position, which survived reload. Cloudflare deployment
+`728bc463aab140dabaaad8e5e07af8bf` contains this implementation. All previously
+saved learner rows and workspace files were unchanged by the migration, with six
+real completed lessons retained and no synthetic viewing notes in the real DB.
+See `docs/VIDEO_SUPPORT.md`, `docs/VIDEO_COVERAGE.md` and
+`docs/VIDEO_VALIDATION.md` for scope and evidence.
+
+2026-10-30 certificates: course and whole-Academy completion gates, immutable
+evidence records, private print/JSON downloads, and an explicitly published
+MBANI creator record for Merveille Okouya Mbani. The creator certificate records
+Codex assistance and twelve inspected creations with no project links. Its QR
+was independently decoded and the public registry verified without login;
+private learner APIs still redirect to owner authentication. The full offline
+gate passed 104 tests and thirteen focused certificate browser checks passed on
+an isolated fixture database. Schema 17 and Cloudflare deployment
+`b96aeaa2a29b4ca6b25a91335db528ab` preserved all six real completed lessons;
+local/cloud learner-state digests match. Print masters are one-page vector PDFs
+with embedded fonts, plus visually inspected 600 DPI PNGs. See
+`docs/CERTIFICATES.md` and `docs/CERTIFICATE_VALIDATION.md`.
+
+2026-10-30 MBANI learning experience: dedicated dashboard, searchable/filterable course cards and outlines, lesson navigation and inline checks, coding laboratory filters, accessible saved appearance/reading preferences, portable backup export and locked MBANI-only vector master. Five foundation lessons were expanded and five optional practice checks added. Current coverage is 19 levels, 59 lessons, 105 exercises, 9 datasets and 11 projects. The full gate passed 93 tests; 39 browser checks plus focused true/false, fill-in and keyboard-exit checks passed. The Cloudflare curriculum upgrade preserved all six real completed lessons and the learner-state digest. Work is delivered on `academy/mbani-learning-experience`; historical increments below retain their original scope and dates. See `docs/LEARNING_EXPERIENCE_REPORT.md` and `docs/LEARNING_EXPERIENCE_VALIDATION.md` for evidence and remaining limits.
 
 2026-09-13 Portfolio & Career foundations increment: Level 18 now contains honest evidence inventory, inspectable local README/case-study, and review/interview-evidence lessons, with eight exercises and a prerequisite-gated practical checkpoint. The content distinguishes local artifacts and self-attestation from external approval, credentials, client work, publishing permission, or employability. An independent lifecycle audit corrected the beginner directory map, made Jupyter start in a visible local command window with a real Ctrl+C close path, and added `py -3` launcher fallback. The strengthened full offline release gate passed: 79 regression tests plus documentation, Windows installation, content, educational, accessibility, health, frontend, and lesson-rendering checks.
 

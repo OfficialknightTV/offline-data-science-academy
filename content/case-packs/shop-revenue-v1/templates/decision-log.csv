@@ -1,0 +1,1 @@
+export_row_id,transaction_line_id,action,reason,normalized_date,month,record_type,original_transaction_line_id,product_id,quantity,unit_price_cents,signed_amount_cents,price_origin,amount_origin,currency,duplicate_of_export_row_id

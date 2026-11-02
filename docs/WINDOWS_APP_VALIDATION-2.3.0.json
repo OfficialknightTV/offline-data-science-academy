@@ -1,0 +1,226 @@
+{
+  "release": "windows-desktop-2.3.0",
+  "core_content_release": "course-core-2.1.0",
+  "verified_at_utc": "2026-11-02T00:19:13.065636+00:00",
+  "status": "Private dependency installer and MBANI setup design built; core, native setup, isolation and private Python runtime checks passed; complete online tool installation not yet verified",
+  "installer": {
+    "name": "MBANI-Academy-2.3.0-Windows-x64-Setup.exe",
+    "bytes": 12395041,
+    "sha256": "574fa5560cd927bdd6832a67ce9955fa7b8bd534a539b084934db7189530df4f",
+    "signed": false
+  },
+  "portable": {
+    "name": "MBANI-Academy-2.3.0-Windows-x64-Portable.zip",
+    "bytes": 13832279,
+    "sha256": "d30c4d29198809f23b67d6c07ed671d7e0ab807af370675c262a72d836424bcb",
+    "all_manifest_hashes_match": true
+  },
+  "packaged_files": 476,
+  "bundled_python": {
+    "version": "3.14.10",
+    "url": "https://www.python.org/ftp/python/3.14.10/python-3.14.10-embed-amd64.zip",
+    "sha256": "90905e64a840557d8c1bc4f5b74db3d7ee85e3ffb217611cac1c7813acea4159"
+  },
+  "nsis": {
+    "version": "3.13",
+    "url": "https://downloads.sourceforge.net/project/nsis/NSIS%203/3.13/nsis-3.13.zip",
+    "sha256": "ba63dffc4410ee89193e1cb5a41989991bd77c61068da17e3156d136b7b0b3d8"
+  },
+  "private_tools": {
+    "destination": "<selected installation folder>/Tools",
+    "catalogue": "desktop/private-tools.json",
+    "scientific_lock": "desktop/requirements-science.lock",
+    "scientific_lock_sha256": "fec84a52c339d915ead12898ecfc1bc666217f5cd5fa1a5284142d0238a83f99",
+    "scientific_wheels": 113,
+    "target": {
+      "implementation": "CPython",
+      "python_version": "3.13.17",
+      "platform": "win_amd64",
+      "abi": "cp313",
+      "cpu_only": true
+    },
+    "default": "Private tools; download preparation is explicit. Full practical setup blocks missing tools; core-only choice remains available.",
+    "silent": "/S /DOWNLOADTOOLS downloads and configures; /S /COREONLY permits pending tools without downloading; bare /S rejects incomplete readiness.",
+    "full_online_installation_tested": false
+  },
+  "academy_regression_gate": {
+    "passed": true,
+    "tests": 316,
+    "modules": 24,
+    "mode": "Sequential modules in fresh processes",
+    "initial_single_process_result": "315 passed; one host MemoryError during test setup. All 316 passed in the bounded rerun.",
+    "other_offline_gates": "Passed before the initial regression-suite memory failure",
+    "batched_log_sha256": "f55e635393222a19358de52102278f10da2f136dda1675dfe46af4337ee07044",
+    "record": "WINDOWS_ACADEMY_BATCH_VALIDATION.json"
+  },
+  "wizard_check_count": 13,
+  "wizard_checks": [
+    "Readiness decision self-tests passed",
+    "Private embedded runtime cannot satisfy external Python readiness",
+    "Removed saved custom environment stays unverified instead of silently switching",
+    "Saved valid interpreter is rechecked and retained on reopening",
+    "Silent full setup stops before installation when advanced tools are missing",
+    "MBANI wordmark header and private download action appear in actual setup windows",
+    "Interactive dependency review appears before app files are installed",
+    "Interactive full setup blocks continuation until external tools are ready",
+    "Continuation explicitly states pending learning tools",
+    "Check again performs a fresh scan without opening downloads",
+    "Finish page and saved readiness report preserve actual pending-tool state",
+    "Readiness report covers all 15 bundled/core/external/optional tool entries",
+    "Interactive test-mode installation uninstalls without touching real registration"
+  ],
+  "checker_decision_tests": [
+    "Full supported environment accepted",
+    "32-bit external environment rejected",
+    "Missing pip is not full environment",
+    "Older external Python is not marked ready",
+    "Malformed probe remains unverified",
+    "Private embedded runtime excluded from learning environment",
+    "Store alias excluded",
+    "PowerShell literal quoting preserves apostrophes",
+    "Repair commands reuse an existing learning environment",
+    "Missing Python has official guidance",
+    "Unique dependency IDs",
+    "Official download actions use HTTPS",
+    "PyTorch tied to actual external example",
+    "Unneeded services not forced into setup"
+  ],
+  "lifecycle_check_count": 14,
+  "lifecycle_checks": [
+    "Actual silent per-user installation without external Python on PATH",
+    "Silent installation records checked prerequisites and explicit advanced-tool readiness",
+    "Installed payload hashes match; no learner database, workspace or device credentials",
+    "Unavailable learner folder produces a handled launcher error",
+    "Compiled Windows launcher starts and stops bundled Python with Unicode/spaced data path",
+    "Installed app serves all three courses locally without login or cloud pairing",
+    "Written lesson, guided sections, private Notes and saved reading position",
+    "Offline practice kit and applied-case downloads have valid complete ZIPs",
+    "Bundled safe Python subprocess works; prohibited import rejected; SQLite/FTS5 available",
+    "Reinstallation/update retains learner database, Notes and saved reading position",
+    "Portable progress backup restores into installed app, retaining a safety copy",
+    "Real native launcher window opens; installer refuses update while app is running",
+    "Closing the native launcher stops its own server cleanly",
+    "Actual uninstall removes app, retains learner data and preserves unknown files"
+  ],
+  "icon_check_count": 10,
+  "icon_checks": [
+    "Existing source SVG still matches the protected brand-lock hash",
+    "Canonical ICO contains all ten square 32-bit resolutions with valid frame bounds",
+    "Actual silent TESTMODE COREONLY installation uses an isolated short directory",
+    "Setup contains all ten exact canonical icon image resources",
+    "Launcher contains all ten exact canonical icon image resources",
+    "Checker contains all ten exact canonical icon image resources",
+    "Uninstaller contains all ten exact canonical icon image resources",
+    "Actual launcher WM_GETICON/class icon renders canonical pixels; close stops its private server",
+    "Actual learning-tools WM_GETICON/class icon renders canonical pixels; settled checker cancels cleanly",
+    "Test-mode uninstall completes and preserves isolated learner files"
+  ],
+  "managed_installer_check_count": 25,
+  "managed_installer_checks": [
+    "Drive root rejected",
+    "User home rejected",
+    "Existing unrelated folder rejected without altering files",
+    "Unrelated file remains intact",
+    "Owned tools root accepted",
+    "Relative path escape rejected",
+    "Absolute package path rejected",
+    "Alternate data stream path rejected",
+    "Traversal ZIP rejected",
+    "Traversal ZIP did not write outside stage",
+    "Symlink ZIP entry rejected",
+    "Partial download resumes without duplicating bytes",
+    "Exact archive length and hash accepted",
+    "Corrupt cached download rejected by SHA-256",
+    "Oversized stream rejected before installing any archive",
+    "Child environment isolates Python, pip and notebook configuration",
+    "Parent PATH remains unchanged",
+    "Selection report cannot point outside the owned tools tree",
+    "Code JSON comments and trailing commas do not corrupt string values",
+    "Interrupted scientific package installation requires repair",
+    "Repair reinstalls complete pinned wheels into the private environment",
+    "Only a verified unchanged scientific lock avoids forced repair",
+    "Unowned partial science folder remains untouched",
+    "Interrupted owned venv is retained before recreation at its original final path",
+    "Closing owned process job terminates its child"
+  ],
+  "actual_private_runtime_check_count": 8,
+  "actual_private_runtime_checks": [
+    "Actual official NuGet archive matches the packaged pinned hash and size",
+    "Production InstallArchive extracted the real pinned NuGet package from its private cache",
+    "Production extraction wrote the expected version and hash ownership receipt",
+    "The C#-extracted Python actually starts with pip, ensurepip and SSL available",
+    "A working venv and pip use only the C#-extracted private Python base",
+    "The pip command resolves inside the private scientific environment",
+    "Repeated production installation reuses the verified private package without a download",
+    "Parent PATH and user/machine registry PATH values remain unchanged"
+  ],
+  "actual_private_runtime_record": "PRIVATE_RUNTIME_MANAGER_VALIDATION.json",
+  "protected_hashes": {
+    "checked": 31,
+    "mismatches": []
+  },
+  "setup_brand": {
+    "revision": "academy-setup-brand-3",
+    "sources": [
+      {
+        "file": "frontend/assets/mbani-parent.svg",
+        "sha256": "78b9d207ef1d5425bddf3ae41ac1c8d567c2b84827c9f9170d3e899a3e16879f",
+        "source_revision": "MBANI-DATA-ACADEMY-1"
+      },
+      {
+        "file": "desktop/assets/mbani-academy.png",
+        "sha256": "d7e88ac54611601f62f4ab6f2fd6119fb65161f0b83d2c2a472f005decfb896b",
+        "source_revision": "MBANI-ARTWORK-1.0"
+      }
+    ],
+    "treatment": "Original silver wordmark and existing Academy icon scaled proportionately with clear space on neutral dark native setup surfaces. Source vector paths, gradients, proportions and colours unchanged. Amber is a separate Academy interface accent.",
+    "native_sizes": "Measured NSIS SegoeUI10 sidebar194x411 and visible header176x74 controls; BMP exports388x822 and352x148 are rendered at2x and must use AspectFitHeight. PNG helper wordmark300x72.",
+    "renderer": {
+      "sharp": "0.35.5",
+      "vips": "8.18.7"
+    },
+    "files": [
+      {
+        "file": "setup-sidebar.bmp",
+        "width": 388,
+        "height": 822,
+        "bytes": 956862,
+        "sha256": "15d40da969573aa356cc32d8ccfa9a73f404ff22348cc4b591ba4c5e29d98a75"
+      },
+      {
+        "file": "setup-header.bmp",
+        "width": 352,
+        "height": 148,
+        "bytes": 156342,
+        "sha256": "5f65167e2f51cc0ac8d68669d13c6e7d37dbfecd41c4e8ff0a1aa9e54c169d60"
+      },
+      {
+        "file": "setup-wordmark.png",
+        "width": 300,
+        "height": 72,
+        "bytes": 5407,
+        "sha256": "e40798451e06b0b6acde743c9d8fd6303b83072248df0e899ef1f30d11035456"
+      }
+    ]
+  },
+  "setup_previews": [
+    "docs\\previews\\windows-setup-2.3.0.png",
+    "docs\\previews\\windows-directory-2.3.0.png",
+    "docs\\previews\\windows-tools-2.3.0.png"
+  ],
+  "privacy": {
+    "owner_learner_data_used": false,
+    "global_path_or_registry_changes": false,
+    "global_dependency_installations": false,
+    "cloud_deployment": false
+  },
+  "limits": [
+    "Large scientific wheels, VS Code, Git and Calc were not fully downloaded/installed; publisher metadata and full dependency resolution are distinct from end-to-end readiness.",
+    "Unsigned binaries; existing Windows PC only, no clean VM or alternate-DPI test.",
+    "Test-mode lifecycle checks skip real shell registration and shortcuts.",
+    "Cached archive reuse checks its receipt and expected executable, rather than hashing every extracted support DLL.",
+    "Downloaded Tools tree and learner data remain after uninstall.",
+    "Previous human learning/editor/cloud-authentication review limits remain; manual accessibility review remains deferred.",
+    "Linux, iOS and Android are not built in this release."
+  ]
+}

@@ -1,50 +1,295 @@
 {
   "exercises": [
     {
-      "id": "eng-manifest-counts", "lesson_id": "eng-provenance-manifests-and-reruns", "title": "Check a manifest count relationship", "type": "python_code", "guidance_level": "independent", "difficulty": "intermediate", "skill_id": "pipeline-provenance", "tool_id": "python",
-      "prompt": "Input count is 10, accepted count is 7, rejected count is 3, and published count is 7. Print manifest-ready when input equals accepted plus rejected and accepted equals published; otherwise print manifest-incomplete.",
-      "metadata": {"starter_code": "input_count = 10\naccepted_count = 7\nrejected_count = 3\npublished_count = 7\n# Print the manifest status.", "expected_output": "manifest-ready"},
-      "hints": ["There are two required comparisons.", "Use and to require both relationships.", "Publish count must match accepted count for this one-to-one example."],
-      "solution": "input_count = 10\naccepted_count = 7\nrejected_count = 3\npublished_count = 7\nif input_count == accepted_count + rejected_count and accepted_count == published_count:\n    print('manifest-ready')\nelse:\n    print('manifest-incomplete')",
-      "explanation": "Both count relationships hold, so the supplied run is manifest-ready. This does not establish source permissions, content correctness, or actual file integrity."
+      "id": "eng-manifest-counts",
+      "lesson_id": "eng-provenance-manifests-and-reruns",
+      "title": "Check a manifest count relationship",
+      "type": "python_code",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "pipeline-provenance",
+      "tool_id": "python",
+      "prompt": "Implement `solve(total, accepted, rejected, published)`. Return 'manifest-ready' only if total=accepted+rejected and accepted=published; otherwise 'manifest-incomplete'. Counts are nonnegative integers.\n\nExample: `solve(10, 7, 3, 7)` returns `'manifest-ready'`. Return the value; do not print it. Several changed inputs, including boundaries, are checked.",
+      "metadata": {
+        "starter_code": "def solve(total, accepted, rejected, published):\n    # calculate using the parameters, then return the result\n    return 0",
+        "expected_output": "manifest-ready",
+        "function_contract": {
+          "id": "eng-manifest-counts",
+          "version": 2,
+          "function_name": "solve",
+          "parameters": [
+            "total",
+            "accepted",
+            "rejected",
+            "published"
+          ],
+          "return_description": "Return 'manifest-ready' only if total=accepted+rejected and accepted=published; otherwise 'manifest-incomplete'. Counts are nonnegative integers.",
+          "cases": [
+            {
+              "args": [
+                10,
+                7,
+                3,
+                7
+              ],
+              "expected": "manifest-ready"
+            },
+            {
+              "args": [
+                9,
+                6,
+                2,
+                6
+              ],
+              "expected": "manifest-incomplete"
+            },
+            {
+              "args": [
+                9,
+                6,
+                3,
+                5
+              ],
+              "expected": "manifest-incomplete"
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Use the supplied parameters rather than copying example numbers.",
+        "Trace a different input and any empty-list or equality boundary in the prompt."
+      ],
+      "solution": "def solve(total,accepted,rejected,published):\n    return 'manifest-ready' if total == accepted+rejected and accepted == published else 'manifest-incomplete'",
+      "explanation": "Return 'manifest-ready' only if total=accepted+rejected and accepted=published; otherwise 'manifest-incomplete'. Counts are nonnegative integers. The supplied example follows this rule; a constant sample answer fails changed-input checks. Review parameter use, output order and the stated equality boundary."
     },
     {
-      "id": "eng-versioned-rerun", "lesson_id": "eng-provenance-manifests-and-reruns", "title": "Handle a source-version change", "type": "multiple_choice", "guidance_level": "independent", "difficulty": "intermediate", "skill_id": "pipeline-lineage",
+      "id": "eng-versioned-rerun",
+      "lesson_id": "eng-provenance-manifests-and-reruns",
+      "title": "Handle a source-version change",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "pipeline-lineage",
       "prompt": "The source snapshot changes but the pipeline code does not. What should happen?",
-      "metadata": {"options": [{"id":"a","text":"Reuse the old manifest because code is unchanged."},{"id":"b","text":"Create a new run record that references the new source version and compare it with the earlier result."},{"id":"c","text":"Overwrite the old output without recording the change."}],"correct_option":"b"},
-      "hints": ["Provenance includes source version, not only code.", "A changed source can change results even with identical code.", "A comparison helps explain differences."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Reuse the old manifest because code is unchanged."
+          },
+          {
+            "id": "b",
+            "text": "Create a new run record that references the new source version and compare it with the earlier result."
+          },
+          {
+            "id": "c",
+            "text": "Overwrite the old output without recording the change."
+          }
+        ],
+        "correct_option": "b"
+      },
+      "hints": [
+        "Provenance includes source version, not only code.",
+        "A changed source can change results even with identical code.",
+        "A comparison helps explain differences."
+      ],
       "solution": "Create a new run record that references the new source version and compare it with the earlier result.",
       "explanation": "A new source snapshot needs a new run record. The manifest enables explanation; it does not prove source truth or access rights."
     },
     {
-      "id": "eng-reconcile-counts", "lesson_id": "eng-pipeline-stage-reconciliation", "title": "Check a pipeline count invariant", "type": "python_code", "guidance_level": "partially_guided", "difficulty": "intermediate", "skill_id": "pipeline-reconciliation", "tool_id": "python",
-      "prompt": "Input count is 15, accepted count is 11, and rejected count is 3. Print reconciled when input equals accepted plus rejected; otherwise print stop-and-investigate.",
-      "metadata": {"starter_code": "input_count = 15\naccepted_count = 11\nrejected_count = 3\n# Print the reconciliation status.", "expected_output": "stop-and-investigate"},
-      "hints": ["Add accepted and rejected counts.", "Compare that sum with input_count.", "Use the exact output phrase requested."],
-      "solution": "input_count = 15\naccepted_count = 11\nrejected_count = 3\nif input_count == accepted_count + rejected_count:\n    print('reconciled')\nelse:\n    print('stop-and-investigate')",
-      "explanation": "11 plus 3 is 14, not 15, so the stage counts do not reconcile. This check identifies a count problem; it does not diagnose its cause or prove correct data."
+      "id": "eng-reconcile-counts",
+      "lesson_id": "eng-pipeline-stage-reconciliation",
+      "title": "Check a pipeline count invariant",
+      "type": "python_code",
+      "guidance_level": "partially_guided",
+      "difficulty": "intermediate",
+      "skill_id": "pipeline-reconciliation",
+      "tool_id": "python",
+      "prompt": "Implement `solve(total, accepted, rejected)`. Return 'counts-reconcile' if total=accepted+rejected, otherwise 'stop-and-investigate'.\n\nExample: `solve(15, 11, 3)` returns `'stop-and-investigate'`. Return the value; do not print it. Several changed inputs, including boundaries, are checked.",
+      "metadata": {
+        "starter_code": "def solve(total, accepted, rejected):\n    # calculate using the parameters, then return the result\n    return 0",
+        "expected_output": "stop-and-investigate",
+        "function_contract": {
+          "id": "eng-reconcile-counts",
+          "version": 2,
+          "function_name": "solve",
+          "parameters": [
+            "total",
+            "accepted",
+            "rejected"
+          ],
+          "return_description": "Return 'counts-reconcile' if total=accepted+rejected, otherwise 'stop-and-investigate'.",
+          "cases": [
+            {
+              "args": [
+                15,
+                11,
+                3
+              ],
+              "expected": "stop-and-investigate"
+            },
+            {
+              "args": [
+                10,
+                7,
+                3
+              ],
+              "expected": "counts-reconcile"
+            },
+            {
+              "args": [
+                0,
+                0,
+                0
+              ],
+              "expected": "counts-reconcile"
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Use the supplied parameters rather than copying example numbers.",
+        "Trace a different input and any empty-list or equality boundary in the prompt."
+      ],
+      "solution": "def solve(total,accepted,rejected):\n    return 'counts-reconcile' if total == accepted+rejected else 'stop-and-investigate'",
+      "explanation": "Return 'counts-reconcile' if total=accepted+rejected, otherwise 'stop-and-investigate'. The supplied example follows this rule; a constant sample answer fails changed-input checks. Review parameter use, output order and the stated equality boundary."
     },
     {
-      "id": "eng-grain-boundary", "lesson_id": "eng-pipeline-stage-reconciliation", "title": "Interpret a changed row count", "type": "multiple_choice", "guidance_level": "independent", "difficulty": "intermediate", "skill_id": "pipeline-grain", 
+      "id": "eng-grain-boundary",
+      "lesson_id": "eng-pipeline-stage-reconciliation",
+      "title": "Interpret a changed row count",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "pipeline-grain",
       "prompt": "A transformation changes daily order rows into weekly summaries. What should the run record include?",
-      "metadata": {"options": [{"id":"a","text":"A claim that every stage must always have identical row counts."},{"id":"b","text":"Input and output grain, grouping key, expected count relationship, and transformation version."},{"id":"c","text":"Only the final summary count."}],"correct_option":"b"},
-      "hints": ["Aggregation intentionally changes row count.", "A reviewer needs to understand the grain change.", "Versioning identifies the transformation used."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "A claim that every stage must always have identical row counts."
+          },
+          {
+            "id": "b",
+            "text": "Input and output grain, grouping key, expected count relationship, and transformation version."
+          },
+          {
+            "id": "c",
+            "text": "Only the final summary count."
+          }
+        ],
+        "correct_option": "b"
+      },
+      "hints": [
+        "Aggregation intentionally changes row count.",
+        "A reviewer needs to understand the grain change.",
+        "Versioning identifies the transformation used."
+      ],
       "solution": "Input and output grain, grouping key, expected count relationship, and transformation version.",
       "explanation": "A valid aggregation has a documented relationship between its input and output grain. A bare count cannot explain whether that relationship is expected."
     },
     {
-      "id": "eng-positive-amount-contract", "lesson_id": "eng-data-contracts-and-row-validation", "title": "Validate supplied amount records", "type": "python_code", "guidance_level": "partially_guided", "difficulty": "intermediate", "skill_id": "data-contract-validation", "tool_id": "python",
-      "prompt": "Amounts are [1, 500, None, 0, -1]. Print the number of valid positive values, then invalid values. Inputs are already integers or None; do not claim this validates arbitrary files or source rights.",
-      "metadata": {"starter_code": "amounts = [1, 500, None, 0, -1]\n# Print valid positive amounts, then invalid amounts.", "expected_output": "2\n3"},
-      "hints": ["None is invalid for this classroom contract.", "Zero and negative values are invalid.", "Count valid positive values separately."],
-      "solution": "amounts = [1, 500, None, 0, -1]\nvalid = 0\ninvalid = 0\nfor amount in amounts:\n    if amount == None:\n        invalid = invalid + 1\n    elif amount <= 0:\n        invalid = invalid + 1\n    else:\n        valid = valid + 1\nprint(valid)\nprint(invalid)",
-      "explanation": "1 and 500 are valid; None, 0, and -1 are invalid under the stated contract. The calculation does not establish source provenance or data meaning."
+      "id": "eng-positive-amount-contract",
+      "lesson_id": "eng-data-contracts-and-row-validation",
+      "title": "Validate supplied amount records",
+      "type": "python_code",
+      "guidance_level": "partially_guided",
+      "difficulty": "intermediate",
+      "skill_id": "data-contract-validation",
+      "tool_id": "python",
+      "prompt": "Implement `solve(values)`. Return [accepted count, rejected count]. Accept numeric values greater than zero; reject None, zero and negatives.\n\nExample: `solve([1, 500, None, 0, -1])` returns `[2, 3]`. Return the value; do not print it. Several changed inputs, including boundaries, are checked.",
+      "metadata": {
+        "starter_code": "def solve(values):\n    # calculate using the parameters, then return the result\n    return 0",
+        "expected_output": "[2, 3]",
+        "function_contract": {
+          "id": "eng-positive-amount-contract",
+          "version": 2,
+          "function_name": "solve",
+          "parameters": [
+            "values"
+          ],
+          "return_description": "Return [accepted count, rejected count]. Accept numeric values greater than zero; reject None, zero and negatives.",
+          "cases": [
+            {
+              "args": [
+                [
+                  1,
+                  500,
+                  null,
+                  0,
+                  -1
+                ]
+              ],
+              "expected": [
+                2,
+                3
+              ]
+            },
+            {
+              "args": [
+                [
+                  0,
+                  null
+                ]
+              ],
+              "expected": [
+                0,
+                2
+              ]
+            },
+            {
+              "args": [
+                [
+                  2,
+                  3
+                ]
+              ],
+              "expected": [
+                2,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Use the supplied parameters rather than copying example numbers.",
+        "Trace a different input and any empty-list or equality boundary in the prompt."
+      ],
+      "solution": "def solve(values):\n    accepted = 0\n    for value in values:\n        if value != None:\n            if value > 0:\n                accepted = accepted + 1\n    return [accepted,len(values)-accepted]",
+      "explanation": "Return [accepted count, rejected count]. Accept numeric values greater than zero; reject None, zero and negatives. The supplied example follows this rule; a constant sample answer fails changed-input checks. Review parameter use, output order and the stated equality boundary."
     },
     {
-      "id": "eng-contract-failure-record", "lesson_id": "eng-data-contracts-and-row-validation", "title": "Record a pipeline contract failure", "type": "multiple_choice", "guidance_level": "independent", "difficulty": "intermediate", "skill_id": "pipeline-lineage",
+      "id": "eng-contract-failure-record",
+      "lesson_id": "eng-data-contracts-and-row-validation",
+      "title": "Record a pipeline contract failure",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "pipeline-lineage",
       "prompt": "A pipeline rejects many rows after a source update. Which record is most useful before changing the validation rule?",
-      "metadata": {"options": [{"id":"a","text":"Only the new output file, with invalid rows deleted."},{"id":"b","text":"Source and contract versions, run time, input/output/rejection counts, failed rule, and safe investigation evidence."},{"id":"c","text":"A promise that the previous data must have been wrong."}],"correct_option":"b"},
-      "hints": ["A failure needs enough context to reproduce and investigate.", "Versions establish what changed.", "Deletion can erase useful evidence."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Only the new output file, with invalid rows deleted."
+          },
+          {
+            "id": "b",
+            "text": "Source and contract versions, run time, input/output/rejection counts, failed rule, and safe investigation evidence."
+          },
+          {
+            "id": "c",
+            "text": "A promise that the previous data must have been wrong."
+          }
+        ],
+        "correct_option": "b"
+      },
+      "hints": [
+        "A failure needs enough context to reproduce and investigate.",
+        "Versions establish what changed.",
+        "Deletion can erase useful evidence."
+      ],
       "solution": "Source and contract versions, run time, input/output/rejection counts, failed rule, and safe investigation evidence.",
       "explanation": "This lineage record supports investigation and a defensible rerun. It does not justify exposing private row details or changing a rule without review."
     }

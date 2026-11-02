@@ -1,0 +1,3 @@
+Fictional flawed run: exit=0; exported 5 preview rows with LIMIT 5.
+Operator conclusion: complete and all orders reconciled.
+This conclusion is deliberately unsupported. Compare IDs/count with frozen difficult inputs.

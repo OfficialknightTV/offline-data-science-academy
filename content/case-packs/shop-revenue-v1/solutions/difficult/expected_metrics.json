@@ -1,0 +1,71 @@
+{
+  "answer_basis": "Exact-cent reference derived from frozen raw files under POLICY.json; independent comparison recorded separately.",
+  "distinct_in_period_sale_orders": 82,
+  "distinct_nonblank_transaction_keys": 198,
+  "duplicate_export_rows": 76,
+  "excluded_out_of_window_lines": 2,
+  "gross_sales_cents": 982458,
+  "included_lines": 179,
+  "included_return_lines": 17,
+  "included_sale_lines": 162,
+  "lookup_conflicting_product_ids": [
+    "PX90"
+  ],
+  "lookup_raw_rows": 11,
+  "lookup_resolved_products": 8,
+  "monthly_change_cents": -89895,
+  "monthly_change_percent": "-18.29",
+  "months": {
+    "2026-03": {
+      "gross_sales_cents": 494128,
+      "net_revenue_cents": 491379,
+      "net_units": 201,
+      "refund_cents": 2749,
+      "return_lines": 1,
+      "sale_lines": 82,
+      "sale_orders": 42,
+      "units_returned": 1,
+      "units_sold": 202
+    },
+    "2026-04": {
+      "gross_sales_cents": 488330,
+      "net_revenue_cents": 401484,
+      "net_units": 168,
+      "refund_cents": 86846,
+      "return_lines": 16,
+      "sale_lines": 80,
+      "sale_orders": 40,
+      "units_returned": 32,
+      "units_sold": 200
+    }
+  },
+  "net_revenue_cents": 892863,
+  "net_units": 369,
+  "policy_version": "1.0.0",
+  "quarantined_rows": 19,
+  "raw_rows": 276,
+  "reason_counts": {
+    "ambiguous_date": 1,
+    "amount_mismatch": 1,
+    "conflicting_lookup_key": 1,
+    "conflicting_transaction_key": 2,
+    "cumulative_returns_exceed_sale": 2,
+    "duplicate_exact": 76,
+    "included": 179,
+    "invalid_amount": 1,
+    "invalid_date": 1,
+    "invalid_price": 1,
+    "invalid_quantity": 1,
+    "missing_transaction_key": 1,
+    "out_of_window": 2,
+    "return_before_sale": 1,
+    "return_original_not_valid_sale": 1,
+    "return_price_mismatch": 1,
+    "return_product_currency_mismatch": 1,
+    "sale_has_original_reference": 1,
+    "unknown_product": 1,
+    "unsupported_currency": 1
+  },
+  "refund_cents": 89595,
+  "variant": "difficult"
+}

@@ -19,7 +19,7 @@ def canonical(value) -> bytes:
 
 def curriculum_digest(content: Path) -> str:
     digest = hashlib.sha256()
-    for path in sorted((item for item in content.rglob("*") if item.is_file()),
+    for path in sorted((item for item in content.rglob("*") if item.is_file() and "__pycache__" not in item.parts and item.suffix != ".pyc"),
                        key=lambda item: item.relative_to(content).as_posix()):
         digest.update(path.relative_to(content).as_posix().encode())
         digest.update(b"\0")
@@ -107,10 +107,12 @@ def inspect(state: dict, content_hash: str):
         raise
 
 
-def restore(state: dict, database: Path, workspace: Path, content_hash: str) -> None:
+def restore(state: dict, database: Path, workspace: Path, content_hash: str, *, trusted_bootstrap=False) -> None:
     incoming, files = inspect(state, content_hash)
     try:
-        if database.exists():
+        # Trusted internal recovery uses already saved or captured state.
+        # Network sync always checks schemas and preserves immutable records.
+        if database.exists() and not trusted_bootstrap:
             existing = sqlite3.connect(database)
             try:
                 old_schema = existing.execute("SELECT type,name,sql FROM sqlite_master WHERE sql IS NOT NULL ORDER BY type,name").fetchall()
@@ -121,6 +123,10 @@ def restore(state: dict, database: Path, workspace: Path, content_hash: str) -> 
                 incoming_reviews = {row[0]: row for row in incoming.execute("SELECT * FROM human_submission_reviews")}
                 if any(incoming_reviews.get(row[0]) != row for row in old_reviews):
                     raise ValueError("Sync cannot remove or alter an existing append-only human review.")
+                old_certificates = existing.execute("SELECT * FROM certificates").fetchall()
+                incoming_certificates = {row[0]: row for row in incoming.execute("SELECT * FROM certificates")}
+                if any(incoming_certificates.get(row[0]) != row for row in old_certificates):
+                    raise ValueError("Sync cannot remove or alter an issued certificate record.")
             finally:
                 existing.close()
         # Validate every destination before changing any data.
@@ -145,3 +151,15 @@ def restore(state: dict, database: Path, workspace: Path, content_hash: str) -> 
             target.write_bytes(body)
     finally:
         incoming.close()
+
+
+def hydrate_saved(state, database, workspace, content_hash, initialise):
+    """Load a trusted durable snapshot before reseeding a newer curriculum.
+
+    The caller retains the original durable payload until this fully succeeds.
+    Device uploads must continue to use restore() with the current content hash.
+    """
+    restore(state, database, workspace, state["content_hash"], trusted_bootstrap=True)
+    connection = initialise(database)
+    connection.close()
+    return capture(database, workspace, content_hash)

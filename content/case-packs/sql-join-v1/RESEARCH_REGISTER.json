@@ -1,0 +1,53 @@
+{
+  "reviewed_at": "2026-10-31",
+  "originality": "Original fictional records, cases, explanations and calculations; no transcript/template copied. Product behaviour checked against primary sources.",
+  "sources": [
+    {
+      "url": "https://www.sqlite.org/lang_select.html",
+      "creator": "SQLite project",
+      "topics": [
+        "join combinations",
+        "ON/WHERE",
+        "left joins",
+        "DISTINCT",
+        "aggregate NULL handling"
+      ],
+      "accessible_support": "Official SELECT documentation",
+      "limitations": "SQL semantics do not authorise a business price choice or establish data quality."
+    },
+    {
+      "url": "https://www.sqlite.org/lang_with.html",
+      "creator": "SQLite project",
+      "topics": [
+        "ordinary CTE statement scope",
+        "query stages"
+      ],
+      "accessible_support": "Official WITH documentation",
+      "limitations": "A CTE is not a durable checkpoint or a universal performance guarantee."
+    },
+    {
+      "url": "https://www.sqlite.org/windowfunctions.html",
+      "creator": "SQLite project",
+      "topics": [
+        "PARTITION BY",
+        "ORDER BY",
+        "ROWS frames",
+        "row-preserving windows"
+      ],
+      "accessible_support": "Official window-functions documentation",
+      "limitations": "A deterministic order is not evidence of an intraday event time or a valid join."
+    },
+    {
+      "url": "https://docs.python.org/3/library/sqlite3.html",
+      "creator": "Python Software Foundation",
+      "topics": [
+        "local SQLite connection",
+        "parameterised insertion",
+        "query results"
+      ],
+      "accessible_support": "Official standard-library documentation",
+      "limitations": "Installed distributions differ; the setup probe is required. No external database GUI test is claimed."
+    }
+  ],
+  "video_policy": "Existing Bro Code support is retained in eligible Science/Analytics lessons; this pack works offline without watching a video. No AI-context player added."
+}

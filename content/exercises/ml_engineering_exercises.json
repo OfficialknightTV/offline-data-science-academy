@@ -1,117 +1,261 @@
 {
   "exercises": [
-{
-  "id": "mle-comparable-errors",
-  "lesson_id": "mle-model-comparison-records",
-  "title": "Compare errors on the same observations",
-  "type": "python_code",
-  "guidance_level": "independent",
-  "difficulty": "intermediate",
-  "skill_id": "model-comparison-calculation",
-  "tool_id": "python",
-  "prompt": "Actual validation values are [6, 12, 18]. Baseline predictions are [12, 12, 12]; candidate predictions are [7, 10, 20]. Print each mean absolute error rounded to two decimals, baseline first. Keep observations and predictions in the supplied order.",
-  "metadata": {
-    "starter_code": "actual = [6, 12, 18]\npredictions = [[12, 12, 12], [7, 10, 20]]\n# Calculate each MAE on the same three observations.",
-    "expected_output": "4.0\n1.67"
-  },
-  "hints": [
-    "Subtract each prediction from its corresponding observation.",
-    "Turn negative errors positive before adding.",
-    "Divide each total by three, then round."
-  ],
-  "solution": "actual = [6, 12, 18]\npredictions = [[12, 12, 12], [7, 10, 20]]\nfor candidate in predictions:\n    total = 0\n    for index in range(len(actual)):\n        error = actual[index] - candidate[index]\n        if error < 0:\n            error = -error\n        total = total + error\n    print(round(total / len(actual), 2))",
-  "explanation": "Baseline absolute errors are 6, 0, 6; candidate errors are 1, 2, 2. The candidate has lower observed MAE on these three rows, which does not establish general superiority."
-},
-{
-  "id": "mle-comparison-population",
-  "lesson_id": "mle-model-comparison-records",
-  "title": "Check comparison populations",
-  "type": "multiple_choice",
-  "guidance_level": "independent",
-  "difficulty": "intermediate",
-  "skill_id": "model-comparison-validity",
-  "prompt": "Candidate A reports MAE on every validation row. Candidate B reports a lower MAE but omitted rows where it failed to predict. What is the appropriate next step?",
-  "metadata": {
-    "options": [
-      {
-        "id": "a",
-        "text": "Select B because its displayed MAE is lower."
+    {
+      "id": "mle-comparable-errors",
+      "lesson_id": "mle-model-comparison-records",
+      "title": "Compare errors on the same observations",
+      "type": "python_code",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "model-comparison-calculation",
+      "tool_id": "python",
+      "prompt": "Implement `solve(actual, baseline, candidate)`. Return [baseline MAE, candidate MAE], rounded to two decimals. All three numeric lists are aligned, nonempty and equal length.\n\nExample: `solve([6, 12, 18], [12, 12, 12], [7, 10, 20])` returns `[4, 1.67]`. Return the value; do not print it. Several changed inputs, including boundaries, are checked.",
+      "metadata": {
+        "starter_code": "def solve(actual, baseline, candidate):\n    # calculate using the parameters, then return the result\n    return 0",
+        "expected_output": "[4, 1.67]",
+        "function_contract": {
+          "id": "mle-comparable-errors",
+          "version": 2,
+          "function_name": "solve",
+          "parameters": [
+            "actual",
+            "baseline",
+            "candidate"
+          ],
+          "return_description": "Return [baseline MAE, candidate MAE], rounded to two decimals. All three numeric lists are aligned, nonempty and equal length.",
+          "cases": [
+            {
+              "args": [
+                [
+                  6,
+                  12,
+                  18
+                ],
+                [
+                  12,
+                  12,
+                  12
+                ],
+                [
+                  7,
+                  10,
+                  20
+                ]
+              ],
+              "expected": [
+                4,
+                1.67
+              ]
+            },
+            {
+              "args": [
+                [
+                  2,
+                  6
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  5
+                ]
+              ],
+              "expected": [
+                4,
+                0.5
+              ]
+            },
+            {
+              "args": [
+                [
+                  5
+                ],
+                [
+                  5
+                ],
+                [
+                  7
+                ]
+              ],
+              "expected": [
+                0,
+                2
+              ]
+            }
+          ]
+        }
       },
-      {
-        "id": "b",
-        "text": "Investigate failures and reconcile coverage under a shared evaluation protocol before ranking candidates."
+      "hints": [
+        "Use the supplied parameters rather than copying example numbers.",
+        "Trace a different input and any empty-list or equality boundary in the prompt."
+      ],
+      "solution": "def solve(actual,baseline,candidate):\n    b = 0\n    c = 0\n    for i in range(len(actual)):\n        d = actual[i]-baseline[i]\n        e = actual[i]-candidate[i]\n        b = b + max(d,-d)\n        c = c + max(e,-e)\n    return [round(b/len(actual),2),round(c/len(actual),2)]",
+      "explanation": "Return [baseline MAE, candidate MAE], rounded to two decimals. All three numeric lists are aligned, nonempty and equal length. The supplied example follows this rule; a constant sample answer fails changed-input checks. Review parameter use, output order and the stated equality boundary."
+    },
+    {
+      "id": "mle-comparison-population",
+      "lesson_id": "mle-model-comparison-records",
+      "title": "Check comparison populations",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "model-comparison-validity",
+      "prompt": "Candidate A reports MAE on every validation row. Candidate B reports a lower MAE but omitted rows where it failed to predict. What is the appropriate next step?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Select B because its displayed MAE is lower."
+          },
+          {
+            "id": "b",
+            "text": "Investigate failures and reconcile coverage under a shared evaluation protocol before ranking candidates."
+          },
+          {
+            "id": "c",
+            "text": "Delete the same rows from A without documenting exclusions."
+          }
+        ],
+        "correct_option": "b"
       },
-      {
-        "id": "c",
-        "text": "Delete the same rows from A without documenting exclusions."
-      }
-    ],
-    "correct_option": "b"
-  },
-  "hints": [
-    "The scores describe different populations.",
-    "Missing predictions can conceal difficult cases.",
-    "Coverage and exclusions belong in the comparison record."
-  ],
-  "solution": "Investigate failures and reconcile coverage under a shared evaluation protocol before ranking candidates.",
-  "explanation": "A lower score on a reduced population is not a fair ranking. Record prediction failures and evaluate under the same explicit protocol; do not silently remove difficult cases."
-},
-{
-  "id": "mle-frozen-center",
-  "lesson_id": "mle-repeatable-pipelines",
-  "title": "Apply a frozen preparation parameter",
-  "type": "python_code",
-  "guidance_level": "independent",
-  "difficulty": "intermediate",
-  "skill_id": "pipeline-application",
-  "tool_id": "python",
-  "prompt": "Use training [4, 8, 12] to fit its mean once. For evaluation [10, 11, 20], predict 1 when value minus the training mean is at least 3, otherwise 0. Print the mean, then each prediction separately. Keep the rows and threshold unchanged.",
-  "metadata": {
-    "starter_code": "training = [4, 8, 12]\nevaluation = [10, 11, 20]\n# Fit once, then apply the frozen center.",
-    "expected_output": "8.0\n0\n1\n1"
-  },
-  "hints": [
-    "Calculate sum(training) / len(training) before evaluating.",
-    "Subtract the same saved mean from each evaluation value.",
-    "The comparison includes equality at 3."
-  ],
-  "solution": "training = [4, 8, 12]\nevaluation = [10, 11, 20]\ncenter = sum(training) / len(training)\nprint(center)\nfor value in evaluation:\n    if value - center >= 3:\n        print(1)\n    else:\n        print(0)",
-  "explanation": "The center is 8. Centered evaluation values are 2, 3, and 12, producing 0, 1, and 1. Matching this output checks the supplied example; inspect fitting boundaries and test changed inputs to establish broader correctness."
-},
-{
-  "id": "mle-rerun-diagnosis",
-  "lesson_id": "mle-repeatable-pipelines",
-  "title": "Diagnose a preparation change",
-  "type": "multiple_choice",
-  "guidance_level": "independent",
-  "difficulty": "intermediate",
-  "skill_id": "pipeline-debugging",
-  "prompt": "Training rows and preparation code are unchanged, but changing only evaluation rows changes the fitted center. What should you investigate first?",
-  "metadata": {
-    "options": [
-      {
-        "id": "a",
-        "text": "Whether evaluation rows were included in fitting."
+      "hints": [
+        "The scores describe different populations.",
+        "Missing predictions can conceal difficult cases.",
+        "Coverage and exclusions belong in the comparison record."
+      ],
+      "solution": "Investigate failures and reconcile coverage under a shared evaluation protocol before ranking candidates.",
+      "explanation": "A lower score on a reduced population is not a fair ranking. Record prediction failures and evaluate under the same explicit protocol; do not silently remove difficult cases."
+    },
+    {
+      "id": "mle-frozen-center",
+      "lesson_id": "mle-repeatable-pipelines",
+      "title": "Apply a frozen preparation parameter",
+      "type": "python_code",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "pipeline-application",
+      "tool_id": "python",
+      "prompt": "Implement `solve(training, evaluation, threshold)`. Fit the mean once on nonempty training. Return a list starting with that mean followed by 1 for each evaluation value whose value-minus-mean is at least threshold, otherwise 0. Do not fit evaluation data.\n\nExample: `solve([4, 8, 12], [10, 11, 20], 3)` returns `[8, 0, 1, 1]`. Return the value; do not print it. Several changed inputs, including boundaries, are checked.",
+      "metadata": {
+        "starter_code": "def solve(training, evaluation, threshold):\n    # calculate using the parameters, then return the result\n    return 0",
+        "expected_output": "[8, 0, 1, 1]",
+        "function_contract": {
+          "id": "mle-frozen-center",
+          "version": 2,
+          "function_name": "solve",
+          "parameters": [
+            "training",
+            "evaluation",
+            "threshold"
+          ],
+          "return_description": "Fit the mean once on nonempty training. Return a list starting with that mean followed by 1 for each evaluation value whose value-minus-mean is at least threshold, otherwise 0. Do not fit evaluation data.",
+          "cases": [
+            {
+              "args": [
+                [
+                  4,
+                  8,
+                  12
+                ],
+                [
+                  10,
+                  11,
+                  20
+                ],
+                3
+              ],
+              "expected": [
+                8,
+                0,
+                1,
+                1
+              ]
+            },
+            {
+              "args": [
+                [
+                  5,
+                  10,
+                  15
+                ],
+                [
+                  12,
+                  13,
+                  19
+                ],
+                3
+              ],
+              "expected": [
+                10,
+                0,
+                1,
+                1
+              ]
+            },
+            {
+              "args": [
+                [
+                  2,
+                  4
+                ],
+                [
+                  2,
+                  3
+                ],
+                0
+              ],
+              "expected": [
+                3,
+                0,
+                1
+              ]
+            }
+          ]
+        }
       },
-      {
-        "id": "b",
-        "text": "Whether the decision threshold should be raised until the score improves."
+      "hints": [
+        "Use the supplied parameters rather than copying example numbers.",
+        "Trace a different input and any empty-list or equality boundary in the prompt."
+      ],
+      "solution": "def solve(training,evaluation,threshold):\n    centre = sum(training)/len(training)\n    result = [centre]\n    for value in evaluation:\n        result = result + [1 if value-centre >= threshold else 0]\n    return result",
+      "explanation": "Fit the mean once on nonempty training. Return a list starting with that mean followed by 1 for each evaluation value whose value-minus-mean is at least threshold, otherwise 0. Do not fit evaluation data. The supplied example follows this rule; a constant sample answer fails changed-input checks. Review parameter use, output order and the stated equality boundary."
+    },
+    {
+      "id": "mle-rerun-diagnosis",
+      "lesson_id": "mle-repeatable-pipelines",
+      "title": "Diagnose a preparation change",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "pipeline-debugging",
+      "prompt": "Training rows and preparation code are unchanged, but changing only evaluation rows changes the fitted center. What should you investigate first?",
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Whether evaluation rows were included in fitting."
+          },
+          {
+            "id": "b",
+            "text": "Whether the decision threshold should be raised until the score improves."
+          },
+          {
+            "id": "c",
+            "text": "Whether identical results are impossible for arithmetic."
+          }
+        ],
+        "correct_option": "a"
       },
-      {
-        "id": "c",
-        "text": "Whether identical results are impossible for arithmetic."
-      }
-    ],
-    "correct_option": "a"
-  },
-  "hints": [
-    "The center should depend only on training rows.",
-    "Changing later inputs must not refit preparation.",
-    "Trace which rows reach the fitting calculation."
-  ],
-  "solution": "Whether evaluation rows were included in fitting.",
-  "explanation": "This observation indicates a dependency on evaluation data or another uncontrolled input. Trace the fitting inputs before changing settings; do not tune against final test results."
-},
+      "hints": [
+        "The center should depend only on training rows.",
+        "Changing later inputs must not refit preparation.",
+        "Trace which rows reach the fitting calculation."
+      ],
+      "solution": "Whether evaluation rows were included in fitting.",
+      "explanation": "This observation indicates a dependency on evaluation data or another uncontrolled input. Trace the fitting inputs before changing settings; do not tune against final test results."
+    },
     {
       "id": "mle-range-contract",
       "lesson_id": "mle-feature-contracts",
@@ -121,18 +265,76 @@
       "difficulty": "intermediate",
       "skill_id": "feature-range-validation",
       "tool_id": "python",
-      "prompt": "Values are integers or None: [0, 365, 5, None, -2, 400]. Accept only non-missing values from 0 through 365 inclusive. Print the accepted count, then rejected count. Preserve all inputs.",
+      "prompt": "Implement `solve(values, lower, upper)`. Return [accepted count, rejected count]. Accept non-None numbers within the inclusive bounds.\n\nExample: `solve([0, 365, 5, None, -2, 400], 0, 365)` returns `[3, 3]`. Return the value; do not print it. Several changed inputs, including boundaries, are checked.",
       "metadata": {
-        "starter_code": "values = [0, 365, 5, None, -2, 400]\n# Count accepted and rejected values.",
-        "expected_output": "3\n3"
+        "starter_code": "def solve(values, lower, upper):\n    # calculate using the parameters, then return the result\n    return 0",
+        "expected_output": "[3, 3]",
+        "function_contract": {
+          "id": "mle-range-contract",
+          "version": 2,
+          "function_name": "solve",
+          "parameters": [
+            "values",
+            "lower",
+            "upper"
+          ],
+          "return_description": "Return [accepted count, rejected count]. Accept non-None numbers within the inclusive bounds.",
+          "cases": [
+            {
+              "args": [
+                [
+                  0,
+                  365,
+                  5,
+                  null,
+                  -2,
+                  400
+                ],
+                0,
+                365
+              ],
+              "expected": [
+                3,
+                3
+              ]
+            },
+            {
+              "args": [
+                [
+                  2,
+                  4
+                ],
+                2,
+                4
+              ],
+              "expected": [
+                2,
+                0
+              ]
+            },
+            {
+              "args": [
+                [
+                  null,
+                  1
+                ],
+                2,
+                4
+              ],
+              "expected": [
+                0,
+                2
+              ]
+            }
+          ]
+        }
       },
       "hints": [
-        "Handle None before numerical comparisons.",
-        "Reject values below zero or above 365.",
-        "Print both counts on separate lines."
+        "Use the supplied parameters rather than copying example numbers.",
+        "Trace a different input and any empty-list or equality boundary in the prompt."
       ],
-      "solution": "values = [0, 365, 5, None, -2, 400]\naccepted = 0\nrejected = 0\nfor value in values:\n    if value == None:\n        rejected = rejected + 1\n    elif value < 0 or value > 365:\n        rejected = rejected + 1\n    else:\n        accepted = accepted + 1\nprint(accepted)\nprint(rejected)",
-      "explanation": "0, 365, and 5 satisfy the inclusive classroom contract. These checks assume integer-or-None inputs and establish neither source timing nor arbitrary type validation."
+      "solution": "def solve(values,lower,upper):\n    accepted = 0\n    for value in values:\n        if value != None:\n            if lower <= value and value <= upper:\n                accepted = accepted + 1\n    return [accepted,len(values)-accepted]",
+      "explanation": "Return [accepted count, rejected count]. Accept non-None numbers within the inclusive bounds. The supplied example follows this rule; a constant sample answer fails changed-input checks. Review parameter use, output order and the stated equality boundary."
     }
   ]
 }

@@ -1,1 +1,52 @@
-{"exercises":[{"id":"analysis-profile-supplied-rows","lesson_id":"analysis-load-and-profile-local-csv","title":"Profile supplied sale rows","type":"python_code","guidance_level":"partially_guided","difficulty":"beginner","skill_id":"data-profiling","tool_id":"python","dataset_ids":["starter-sales"],"prompt":"Print the count of supplied sale rows.","metadata":{"starter_code":"rows = [1, 2, 3, 4]\n# Print the row count.","expected_output":"4"},"hints":["Use len."],"solution":"rows = [1, 2, 3, 4]\nprint(len(rows))","explanation":"The supplied list has four rows; this does not establish dataset quality."},{"id":"analysis-count-missing-revenue","lesson_id":"analysis-cleaning-log-and-missingness","title":"Count missing supplied revenue values","type":"python_code","guidance_level":"partially_guided","difficulty":"beginner","skill_id":"data-cleaning","tool_id":"python","dataset_ids":["starter-sales"],"prompt":"Count and print blank values in the supplied revenue list.","metadata":{"starter_code":"revenue = [120, '', 80]\nmissing = 0\n# Count blanks.","expected_output":"1"},"hints":["Compare each value with an empty string."],"solution":"revenue = [120, '', 80]\nmissing = 0\nfor value in revenue:\n    if value == '':\n        missing = missing + 1\nprint(missing)","explanation":"One supplied value is blank; the count does not choose a treatment."}]}
+{
+  "exercises": [
+    {
+      "id": "analysis-profile-supplied-rows",
+      "lesson_id": "analysis-load-and-profile-local-csv",
+      "title": "Profile supplied sale rows",
+      "type": "fill_blank",
+      "guidance_level": "partially_guided",
+      "difficulty": "beginner",
+      "skill_id": "data-profiling",
+      "tool_id": "python",
+      "dataset_ids": [
+        "starter-sales"
+      ],
+      "prompt": "The supplied rows have IDs [1, 2, 3, 4]. How many rows are supplied? Enter a number. No Python is needed.",
+      "metadata": {
+        "accepted_answers": [
+          "4"
+        ]
+      },
+      "hints": [
+        "Use the definitions and arithmetic in the prompt. No software installation is needed."
+      ],
+      "solution": "4",
+      "explanation": "There are four row IDs. This count says nothing about customer uniqueness or whether rows are valid."
+    },
+    {
+      "id": "analysis-count-missing-revenue",
+      "lesson_id": "analysis-cleaning-log-and-missingness",
+      "title": "Count missing supplied revenue values",
+      "type": "fill_blank",
+      "guidance_level": "partially_guided",
+      "difficulty": "beginner",
+      "skill_id": "data-cleaning",
+      "tool_id": "python",
+      "dataset_ids": [
+        "starter-sales"
+      ],
+      "prompt": "Revenue values are [120, empty, 80, 0]. How many values are missing? Treat zero as observed. Enter a number.",
+      "metadata": {
+        "accepted_answers": [
+          "1"
+        ]
+      },
+      "hints": [
+        "Use the definitions and arithmetic in the prompt. No software installation is needed."
+      ],
+      "solution": "1",
+      "explanation": "Only the empty entry is missing. Zero is an observed amount and should not automatically become missing."
+    }
+  ]
+}

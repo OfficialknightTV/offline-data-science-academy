@@ -9,11 +9,82 @@
       "difficulty": "intermediate",
       "skill_id": "ml-training-only-preparation",
       "tool_id": "python",
-      "prompt": "Training values are [4, None, 8, 12]. Held-out values are [None, 80]. Calculate the mean of observed training values only. Print that replacement, then print each held-out value, replacing None with the saved mean. Keep all supplied values unchanged. Do not include held-out values when fitting the replacement.",
-      "metadata": {"starter_code": "training = [4, None, 8, 12]\nheld_out = [None, 80]\n# Fit the replacement on observed training values only.\n# Print it and apply it to the held-out values.", "expected_output": "8.0\n8.0\n80"},
-      "hints": ["Accumulate a total and count only when the training value is not None.", "Divide the training total by its observed count once, before the held-out loop.", "Print the replacement, then loop over held_out and replace only None."],
-      "solution": "training = [4, None, 8, 12]\nheld_out = [None, 80]\ntotal = 0\ncount = 0\nfor value in training:\n    if value != None:\n        total = total + value\n        count = count + 1\nreplacement = total / count\nprint(replacement)\nfor value in held_out:\n    if value == None:\n        print(replacement)\n    else:\n        print(value)",
-      "explanation": "The observed training mean is (4 + 8 + 12) / 3 = 8. Held-out 80 does not affect that value. This output check verifies the supplied calculation; it cannot prove that arbitrary learner code prevents leakage for every dataset. Test changed held-out values and an all-missing training column as described in the lesson."
+      "prompt": "Implement `solve(training, held_out)`. Return [training replacement mean, ...filled held-out values]. Fit only observed training numbers. At least one training value is observed; None denotes missing.\n\nExample: `solve([4, None, 8, 12], [None, 80])` returns `[8, 8, 80]`. Return the value; do not print it. Several changed inputs, including boundaries, are checked.",
+      "metadata": {
+        "starter_code": "def solve(training, held_out):\n    # calculate using the parameters, then return the result\n    return 0",
+        "expected_output": "[8, 8, 80]",
+        "function_contract": {
+          "id": "ml-training-only-imputation",
+          "version": 2,
+          "function_name": "solve",
+          "parameters": [
+            "training",
+            "held_out"
+          ],
+          "return_description": "Return [training replacement mean, ...filled held-out values]. Fit only observed training numbers. At least one training value is observed; None denotes missing.",
+          "cases": [
+            {
+              "args": [
+                [
+                  4,
+                  null,
+                  8,
+                  12
+                ],
+                [
+                  null,
+                  80
+                ]
+              ],
+              "expected": [
+                8,
+                8,
+                80
+              ]
+            },
+            {
+              "args": [
+                [
+                  2,
+                  null,
+                  6
+                ],
+                [
+                  100,
+                  null
+                ]
+              ],
+              "expected": [
+                4,
+                100,
+                4
+              ]
+            },
+            {
+              "args": [
+                [
+                  0
+                ],
+                [
+                  null,
+                  0
+                ]
+              ],
+              "expected": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Use the supplied parameters rather than copying example numbers.",
+        "Trace a different input and any empty-list or equality boundary in the prompt."
+      ],
+      "solution": "def solve(training,held_out):\n    observed = []\n    for value in training:\n        if value != None:\n            observed = observed + [value]\n    mean = sum(observed)/len(observed)\n    result = [mean]\n    for value in held_out:\n        result = result + [mean if value == None else value]\n    return result",
+      "explanation": "Return [training replacement mean, ...filled held-out values]. Fit only observed training numbers. At least one training value is observed; None denotes missing. The supplied example follows this rule; a constant sample answer fails changed-input checks. Review parameter use, output order and the stated equality boundary."
     },
     {
       "id": "ml-missing-training-policy",
@@ -24,8 +95,28 @@
       "difficulty": "intermediate",
       "skill_id": "ml-preparation-boundaries",
       "prompt": "Every training value of a feature is missing. The final test set has observed values. What should the workflow do before proceeding?",
-      "metadata": {"options": [{"id": "a", "text": "Use the final test mean to fill training values."}, {"id": "b", "text": "Pause and choose a documented policy, such as dropping the unusable feature, using training evidence and domain requirements."}, {"id": "c", "text": "Silently substitute zero and describe the feature as measured."}], "correct_option": "b"},
-      "hints": ["The final test must remain outside preparation decisions.", "A missing feature is not automatically equivalent to a measured zero.", "An explicit policy makes the limitation visible and reviewable."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Use the final test mean to fill training values."
+          },
+          {
+            "id": "b",
+            "text": "Pause and choose a documented policy, such as dropping the unusable feature, using training evidence and domain requirements."
+          },
+          {
+            "id": "c",
+            "text": "Silently substitute zero and describe the feature as measured."
+          }
+        ],
+        "correct_option": "b"
+      },
+      "hints": [
+        "The final test must remain outside preparation decisions.",
+        "A missing feature is not automatically equivalent to a measured zero.",
+        "An explicit policy makes the limitation visible and reviewable."
+      ],
       "solution": "Pause and choose a documented policy using training evidence and domain requirements.",
       "explanation": "No observed training values means a training mean cannot be calculated. A documented decision is needed; neither test information nor an invented measurement solves that evidence gap."
     },
@@ -38,8 +129,28 @@
       "difficulty": "beginner",
       "skill_id": "ml-problem-framing",
       "prompt": "You want to predict whether an order will arrive late before it ships. Which field is leakage?",
-      "metadata": {"options": [{"id": "a", "text": "Distance to destination"}, {"id": "b", "text": "Delivery confirmation timestamp"}, {"id": "c", "text": "Shipping method selected at checkout"}], "correct_option": "b"},
-      "hints": ["Ask when the value becomes known.", "The prediction happens before shipping and delivery.", "A confirmation is known after the outcome."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Distance to destination"
+          },
+          {
+            "id": "b",
+            "text": "Delivery confirmation timestamp"
+          },
+          {
+            "id": "c",
+            "text": "Shipping method selected at checkout"
+          }
+        ],
+        "correct_option": "b"
+      },
+      "hints": [
+        "Ask when the value becomes known.",
+        "The prediction happens before shipping and delivery.",
+        "A confirmation is known after the outcome."
+      ],
       "solution": "Delivery confirmation timestamp",
       "explanation": "A delivery confirmation is only known after delivery, so it cannot fairly help a pre-shipping prediction."
     },
@@ -52,8 +163,28 @@
       "difficulty": "beginner",
       "skill_id": "ml-error-costs",
       "prompt": "A safety alert must flag genuinely dangerous items for review. Which error should the team examine first because the dangerous item was missed?",
-      "metadata": {"options": [{"id": "a", "text": "False positive: a safe item is flagged."}, {"id": "b", "text": "False negative: a dangerous item is not flagged."}, {"id": "c", "text": "True negative: a safe item is not flagged."}], "correct_option": "b"},
-      "hints": ["Start with what actually happened: the item was dangerous.", "The model did not flag it.", "A negative prediction when the true outcome is positive is a false negative."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "False positive: a safe item is flagged."
+          },
+          {
+            "id": "b",
+            "text": "False negative: a dangerous item is not flagged."
+          },
+          {
+            "id": "c",
+            "text": "True negative: a safe item is not flagged."
+          }
+        ],
+        "correct_option": "b"
+      },
+      "hints": [
+        "Start with what actually happened: the item was dangerous.",
+        "The model did not flag it.",
+        "A negative prediction when the true outcome is positive is a false negative."
+      ],
       "solution": "False negative: a dangerous item is not flagged.",
       "explanation": "A false negative misses a genuinely dangerous item. The acceptable trade-off still depends on the review burden, harm, and the safeguards around the alert."
     },
@@ -66,8 +197,28 @@
       "difficulty": "beginner",
       "skill_id": "ml-model-selection",
       "prompt": "A target named `paid_late` contains yes or no. What is the task and a sensible baseline?",
-      "metadata": {"options": [{"id": "a", "text": "Classification; predict the majority class."}, {"id": "b", "text": "Regression; predict the average yes/no."}, {"id": "c", "text": "Clustering; ignore the target."}], "correct_option": "a"},
-      "hints": ["The target has categories, not a numeric quantity.", "A baseline should be simple and measurable.", "The most frequent class is a common classification baseline."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Classification; predict the majority class."
+          },
+          {
+            "id": "b",
+            "text": "Regression; predict the average yes/no."
+          },
+          {
+            "id": "c",
+            "text": "Clustering; ignore the target."
+          }
+        ],
+        "correct_option": "a"
+      },
+      "hints": [
+        "The target has categories, not a numeric quantity.",
+        "A baseline should be simple and measurable.",
+        "The most frequent class is a common classification baseline."
+      ],
       "solution": "Classification; predict the majority class.",
       "explanation": "Yes/no is a categorical target. A majority-class baseline tells you whether a model improves on the simplest prediction."
     },
@@ -80,11 +231,58 @@
       "difficulty": "beginner",
       "skill_id": "ml-evaluation",
       "tool_id": "python",
-      "prompt": "A held-out test produced 8 true positives, 9 true negatives, 2 false positives, and 1 false negative. Write Python that prints accuracy as a decimal.",
-      "metadata": {"starter_code": "true_positive = 8\ntrue_negative = 9\nfalse_positive = 2\nfalse_negative = 1\n# calculate and print accuracy", "expected_output": "0.85"},
-      "hints": ["Correct predictions are true positives plus true negatives.", "All predictions include all four cells.", "Divide correct by all predictions."],
-      "solution": "true_positive = 8\ntrue_negative = 9\nfalse_positive = 2\nfalse_negative = 1\ncorrect = true_positive + true_negative\ntotal = correct + false_positive + false_negative\nprint(correct / total)",
-      "explanation": "There are 17 correct predictions out of 20 held-out cases, so accuracy is 0.85."
+      "prompt": "Implement `solve(tp, tn, fp, fn)`. Return accuracy as a decimal: (TP+TN)/(TP+TN+FP+FN). Counts are nonnegative and total is positive.\n\nExample: `solve(8, 9, 2, 1)` returns `0.85`. Return the value; do not print it. Several changed inputs, including boundaries, are checked.",
+      "metadata": {
+        "starter_code": "def solve(tp, tn, fp, fn):\n    # calculate using the parameters, then return the result\n    return 0",
+        "expected_output": "0.85",
+        "function_contract": {
+          "id": "ml-calculate-accuracy",
+          "version": 2,
+          "function_name": "solve",
+          "parameters": [
+            "tp",
+            "tn",
+            "fp",
+            "fn"
+          ],
+          "return_description": "Return accuracy as a decimal: (TP+TN)/(TP+TN+FP+FN). Counts are nonnegative and total is positive.",
+          "cases": [
+            {
+              "args": [
+                8,
+                9,
+                2,
+                1
+              ],
+              "expected": 0.85
+            },
+            {
+              "args": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "expected": 0.5
+            },
+            {
+              "args": [
+                0,
+                0,
+                2,
+                1
+              ],
+              "expected": 0
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Use the supplied parameters rather than copying example numbers.",
+        "Trace a different input and any empty-list or equality boundary in the prompt."
+      ],
+      "solution": "def solve(tp,tn,fp,fn):\n    return (tp+tn)/(tp+tn+fp+fn)",
+      "explanation": "Return accuracy as a decimal: (TP+TN)/(TP+TN+FP+FN). Counts are nonnegative and total is positive. The supplied example follows this rule; a constant sample answer fails changed-input checks. Review parameter use, output order and the stated equality boundary."
     },
     {
       "id": "ml-evaluate-frozen-rule",
@@ -95,11 +293,74 @@
       "difficulty": "beginner",
       "skill_id": "ml-evaluation",
       "tool_id": "python",
-      "prompt": "A simple classroom rule predicts `yes` when a held-out value is 5 or higher. Complete the loop so it prints the rule's held-out accuracy. Do not change the held-out cases or threshold. The expected output is `1.0`.",
-      "metadata": {"starter_code": "held_out = [(3, 'no'), (9, 'yes'), (6, 'yes'), (1, 'no')]\nthreshold = 5\ncorrect = 0\nfor value, actual in held_out:\n    # predict yes when value is at least threshold\n    # count a correct prediction\n    correct = correct\nprint(correct / len(held_out))", "expected_output": "1.0"},
-      "hints": ["Keep the held-out list unchanged: it represents the test cases.", "Use a conditional expression or if/else to make a yes/no prediction from value and threshold.", "Increase correct only when prediction equals actual."],
-      "solution": "held_out = [(3, 'no'), (9, 'yes'), (6, 'yes'), (1, 'no')]\nthreshold = 5\ncorrect = 0\nfor value, actual in held_out:\n    prediction = 'yes' if value >= threshold else 'no'\n    if prediction == actual:\n        correct = correct + 1\nprint(correct / len(held_out))",
-      "explanation": "The threshold is fixed before inspecting these held-out cases. This evaluates one transparent rule on new examples; it does not prove the rule is safe or ready to deploy."
+      "prompt": "Implement `solve(values, labels, threshold)`. Predict 'yes' when value >= threshold, otherwise 'no'. Return the proportion matching aligned supplied labels. Lists are nonempty and equal length.\n\nExample: `solve([3, 9, 6, 1], ['no', 'yes', 'yes', 'no'], 5)` returns `1`. Return the value; do not print it. Several changed inputs, including boundaries, are checked.",
+      "metadata": {
+        "starter_code": "def solve(values, labels, threshold):\n    # calculate using the parameters, then return the result\n    return 0",
+        "expected_output": "1",
+        "function_contract": {
+          "id": "ml-evaluate-frozen-rule",
+          "version": 2,
+          "function_name": "solve",
+          "parameters": [
+            "values",
+            "labels",
+            "threshold"
+          ],
+          "return_description": "Predict 'yes' when value >= threshold, otherwise 'no'. Return the proportion matching aligned supplied labels. Lists are nonempty and equal length.",
+          "cases": [
+            {
+              "args": [
+                [
+                  3,
+                  9,
+                  6,
+                  1
+                ],
+                [
+                  "no",
+                  "yes",
+                  "yes",
+                  "no"
+                ],
+                5
+              ],
+              "expected": 1
+            },
+            {
+              "args": [
+                [
+                  2,
+                  5
+                ],
+                [
+                  "yes",
+                  "yes"
+                ],
+                5
+              ],
+              "expected": 0.5
+            },
+            {
+              "args": [
+                [
+                  1
+                ],
+                [
+                  "yes"
+                ],
+                2
+              ],
+              "expected": 0
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Use the supplied parameters rather than copying example numbers.",
+        "Trace a different input and any empty-list or equality boundary in the prompt."
+      ],
+      "solution": "def solve(values,labels,threshold):\n    correct = 0\n    for i in range(len(values)):\n        prediction = 'yes' if values[i] >= threshold else 'no'\n        if prediction == labels[i]:\n            correct = correct + 1\n    return correct/len(values)",
+      "explanation": "Predict 'yes' when value >= threshold, otherwise 'no'. Return the proportion matching aligned supplied labels. Lists are nonempty and equal length. The supplied example follows this rule; a constant sample answer fails changed-input checks. Review parameter use, output order and the stated equality boundary."
     },
     {
       "id": "ml-build-majority-baseline",
@@ -110,11 +371,50 @@
       "difficulty": "beginner",
       "skill_id": "ml-model-selection",
       "tool_id": "python",
-      "prompt": "Using only the standard library, print the most common label in this small training set. The expected output is `yes`.",
-      "metadata": {"starter_code": "counts = {'yes': 3, 'no': 2}\n# print the label with the larger count", "expected_output": "yes"},
-      "hints": ["A dictionary can count repeated labels.", "Compare counts, not label spelling.", "Print the label with the largest count."],
-      "solution": "counts = {'yes': 3, 'no': 2}\nmajority = 'yes' if counts['yes'] > counts['no'] else 'no'\nprint(majority)",
-      "explanation": "A majority baseline predicts the most frequent training label. It is simple, reproducible, and a useful reference before a more complex model."
+      "prompt": "Implement `solve(yes_count, no_count)`. Return the more common training label, 'yes' or 'no'. On a tie choose 'no'. Both counts are nonnegative.\n\nExample: `solve(3, 2)` returns `'yes'`. Return the value; do not print it. Several changed inputs, including boundaries, are checked.",
+      "metadata": {
+        "starter_code": "def solve(yes_count, no_count):\n    # calculate using the parameters, then return the result\n    return 0",
+        "expected_output": "yes",
+        "function_contract": {
+          "id": "ml-build-majority-baseline",
+          "version": 2,
+          "function_name": "solve",
+          "parameters": [
+            "yes_count",
+            "no_count"
+          ],
+          "return_description": "Return the more common training label, 'yes' or 'no'. On a tie choose 'no'. Both counts are nonnegative.",
+          "cases": [
+            {
+              "args": [
+                3,
+                2
+              ],
+              "expected": "yes"
+            },
+            {
+              "args": [
+                2,
+                3
+              ],
+              "expected": "no"
+            },
+            {
+              "args": [
+                2,
+                2
+              ],
+              "expected": "no"
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Use the supplied parameters rather than copying example numbers.",
+        "Trace a different input and any empty-list or equality boundary in the prompt."
+      ],
+      "solution": "def solve(yes_count,no_count):\n    return 'yes' if yes_count > no_count else 'no'",
+      "explanation": "Return the more common training label, 'yes' or 'no'. On a tie choose 'no'. Both counts are nonnegative. The supplied example follows this rule; a constant sample answer fails changed-input checks. Review parameter use, output order and the stated equality boundary."
     },
     {
       "id": "ml-split-leakage-independent",
@@ -125,8 +425,28 @@
       "difficulty": "intermediate",
       "skill_id": "ml-data-splitting",
       "prompt": "You predict whether a customer will cancel before the next billing date. Which field must be excluded because it arrives after the outcome?",
-      "metadata": {"options": [{"id":"a","text":"Customer tenure at the prediction date"},{"id":"b","text":"Cancellation-confirmed timestamp"},{"id":"c","text":"Plan type at the prediction date"}],"correct_option":"b"},
-      "hints": ["Name the prediction moment first.","Ask when each field becomes known.","A confirmation after the outcome cannot be used before it."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Customer tenure at the prediction date"
+          },
+          {
+            "id": "b",
+            "text": "Cancellation-confirmed timestamp"
+          },
+          {
+            "id": "c",
+            "text": "Plan type at the prediction date"
+          }
+        ],
+        "correct_option": "b"
+      },
+      "hints": [
+        "Name the prediction moment first.",
+        "Ask when each field becomes known.",
+        "A confirmation after the outcome cannot be used before it."
+      ],
       "solution": "Cancellation-confirmed timestamp",
       "explanation": "A post-outcome confirmation leaks the target into the features and would not be available at the prediction moment."
     },
@@ -139,11 +459,67 @@
       "difficulty": "intermediate",
       "skill_id": "ml-error-metrics",
       "tool_id": "python",
-      "prompt": "For TP=8, TN=9, FP=2, and FN=1, print accuracy rounded to two decimals, then recall rounded to two decimals.",
-      "metadata": {"starter_code":"true_positive = 8\ntrue_negative = 9\nfalse_positive = 2\nfalse_negative = 1\n# calculate accuracy and recall","expected_output":"0.85\n0.89"},
-      "hints": ["Accuracy is (TP + TN) divided by all four cells.","Recall is TP divided by TP plus FN.","Round each result to two decimals and print on separate lines."],
-      "solution":"true_positive = 8\ntrue_negative = 9\nfalse_positive = 2\nfalse_negative = 1\ntotal = true_positive + true_negative + false_positive + false_negative\naccuracy = (true_positive + true_negative) / total\nrecall = true_positive / (true_positive + false_negative)\nprint(round(accuracy, 2))\nprint(round(recall, 2))",
-      "explanation":"Accuracy is 17/20 = 0.85 and recall is 8/9 = 0.89. The metrics answer different questions and require the positive class to be defined."
+      "prompt": "Implement `solve(tp, tn, fp, fn)`. Return [accuracy, recall], each rounded to two decimals. Total and TP+FN are positive.\n\nExample: `solve(8, 9, 2, 1)` returns `[0.85, 0.89]`. Return the value; do not print it. Several changed inputs, including boundaries, are checked.",
+      "metadata": {
+        "starter_code": "def solve(tp, tn, fp, fn):\n    # calculate using the parameters, then return the result\n    return 0",
+        "expected_output": "[0.85, 0.89]",
+        "function_contract": {
+          "id": "ml-confusion-matrix-metrics",
+          "version": 2,
+          "function_name": "solve",
+          "parameters": [
+            "tp",
+            "tn",
+            "fp",
+            "fn"
+          ],
+          "return_description": "Return [accuracy, recall], each rounded to two decimals. Total and TP+FN are positive.",
+          "cases": [
+            {
+              "args": [
+                8,
+                9,
+                2,
+                1
+              ],
+              "expected": [
+                0.85,
+                0.89
+              ]
+            },
+            {
+              "args": [
+                12,
+                11,
+                3,
+                2
+              ],
+              "expected": [
+                0.82,
+                0.86
+              ]
+            },
+            {
+              "args": [
+                0,
+                3,
+                1,
+                2
+              ],
+              "expected": [
+                0.5,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Use the supplied parameters rather than copying example numbers.",
+        "Trace a different input and any empty-list or equality boundary in the prompt."
+      ],
+      "solution": "def solve(tp,tn,fp,fn):\n    return [round((tp+tn)/(tp+tn+fp+fn),2),round(tp/(tp+fn),2)]",
+      "explanation": "Return [accuracy, recall], each rounded to two decimals. Total and TP+FN are positive. The supplied example follows this rule; a constant sample answer fails changed-input checks. Review parameter use, output order and the stated equality boundary."
     },
     {
       "id": "ml-evaluation-record-independent",
@@ -154,10 +530,30 @@
       "difficulty": "intermediate",
       "skill_id": "ml-reproducibility",
       "prompt": "Which record best supports an honest repeat of a held-out evaluation?",
-      "metadata": {"options":[{"id":"a","text":"Only the highest score from the model tried"},{"id":"b","text":"Dataset version, split rule, baseline, metric definition, result, and limitation"},{"id":"c","text":"A screenshot of the final chart without the query or code"}],"correct_option":"b"},
-      "hints":["A result needs enough context to rerun and challenge it.","Include the baseline and split, not only the winning score.","Choose the complete evidence record."],
-      "solution":"Dataset version, split rule, baseline, metric definition, result, and limitation",
-      "explanation":"A reproducible record makes the population, method, comparison, result, and uncertainty inspectable. It still does not prove deployment readiness."
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Only the highest score from the model tried"
+          },
+          {
+            "id": "b",
+            "text": "Dataset version, split rule, baseline, metric definition, result, and limitation"
+          },
+          {
+            "id": "c",
+            "text": "A screenshot of the final chart without the query or code"
+          }
+        ],
+        "correct_option": "b"
+      },
+      "hints": [
+        "A result needs enough context to rerun and challenge it.",
+        "Include the baseline and split, not only the winning score.",
+        "Choose the complete evidence record."
+      ],
+      "solution": "Dataset version, split rule, baseline, metric definition, result, and limitation",
+      "explanation": "A reproducible record makes the population, method, comparison, result, and uncertainty inspectable. It still does not prove deployment readiness."
     }
   ]
 }

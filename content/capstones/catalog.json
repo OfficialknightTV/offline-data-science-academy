@@ -1,10 +1,65 @@
 {
   "human_review_rubric": [
-    {"id":"reproducibility","label":"Reproducibility","reviewer_guidance":"Review whether another learner can identify the local data, steps, and artifacts needed to inspect the result.","critical_boundary":false,"anchors":{"0":"No usable evidence of a repeatable process.","1":"Some steps or inputs are named, but material gaps prevent inspection.","2":"Data, method, and key steps are sufficiently documented to repeat the analysis with minor clarification.","3":"A clear, complete local trail allows an independent reviewer to reproduce and inspect the result."}},
-    {"id":"metric-correctness","label":"Metric correctness","reviewer_guidance":"Check row grain, denominator, aggregation, units, and any comparison against the stated question.","critical_boundary":false,"anchors":{"0":"Metrics are absent, materially wrong, or cannot be traced to the data.","1":"A metric is named but grain, denominator, units, or calculation has a material ambiguity.","2":"Metrics and calculations are appropriate with only minor caveats.","3":"Metrics are precisely defined, correctly calculated, and checked against grain and scope."}},
-    {"id":"evidence-and-interpretation","label":"Evidence and interpretation","reviewer_guidance":"Check that observed results, assumptions, and interpretation are visibly separated and proportionate to the evidence.","critical_boundary":false,"anchors":{"0":"Claims are unsupported or confuse evidence with interpretation.","1":"Some evidence is shown, but important claims overreach or assumptions are hidden.","2":"Evidence supports the main interpretation, with assumptions or uncertainty substantially disclosed.","3":"Evidence, assumptions, uncertainty, and interpretation are clearly separated and carefully proportionate."}},
-    {"id":"recommendation-boundaries","label":"Recommendation boundaries","reviewer_guidance":"Check that the recommendation fits the local data and does not claim causation, deployment readiness, or an automated high-stakes decision beyond the evidence.","critical_boundary":true,"anchors":{"0":"Recommendation is unsafe, unsupported, or crosses a stated decision boundary.","1":"Recommendation has a material boundary or scope problem requiring revision.","2":"Recommendation is evidence-bound and names the main limitation or human-review boundary.","3":"Recommendation is cautious, actionable within scope, and explicitly protects all relevant decision boundaries."}},
-    {"id":"communication","label":"Communication","reviewer_guidance":"Check whether a stakeholder can find the question, result, recommendation, limitation, and next step without reconstructing the analysis.","critical_boundary":false,"anchors":{"0":"The work is too unclear or incomplete to review.","1":"Main points are present but structure, labels, or audience fit materially hinder use.","2":"The decision question, evidence, recommendation, and limitation are clear with minor presentation issues.","3":"The work is concise, well-labelled, and decision-ready for the stated audience without hiding uncertainty."}}
+    {
+      "id": "reproducibility",
+      "label": "Reproducibility",
+      "reviewer_guidance": "Review whether another learner can identify the local data, steps, and artifacts needed to inspect the result.",
+      "critical_boundary": false,
+      "anchors": {
+        "0": "No usable evidence of a repeatable process.",
+        "1": "Some steps or inputs are named, but material gaps prevent inspection.",
+        "2": "Data, method, and key steps are sufficiently documented to repeat the analysis with minor clarification.",
+        "3": "A clear, complete local trail allows an independent reviewer to reproduce and inspect the result."
+      }
+    },
+    {
+      "id": "metric-correctness",
+      "label": "Metric correctness",
+      "reviewer_guidance": "Check row grain, denominator, aggregation, units, and any comparison against the stated question.",
+      "critical_boundary": false,
+      "anchors": {
+        "0": "Metrics are absent, materially wrong, or cannot be traced to the data.",
+        "1": "A metric is named but grain, denominator, units, or calculation has a material ambiguity.",
+        "2": "Metrics and calculations are appropriate with only minor caveats.",
+        "3": "Metrics are precisely defined, correctly calculated, and checked against grain and scope."
+      }
+    },
+    {
+      "id": "evidence-and-interpretation",
+      "label": "Evidence and interpretation",
+      "reviewer_guidance": "Check that observed results, assumptions, and interpretation are visibly separated and proportionate to the evidence.",
+      "critical_boundary": false,
+      "anchors": {
+        "0": "Claims are unsupported or confuse evidence with interpretation.",
+        "1": "Some evidence is shown, but important claims overreach or assumptions are hidden.",
+        "2": "Evidence supports the main interpretation, with assumptions or uncertainty substantially disclosed.",
+        "3": "Evidence, assumptions, uncertainty, and interpretation are clearly separated and carefully proportionate."
+      }
+    },
+    {
+      "id": "recommendation-boundaries",
+      "label": "Recommendation boundaries",
+      "reviewer_guidance": "Check that the recommendation fits the local data and does not claim causation, deployment readiness, or an automated high-stakes decision beyond the evidence.",
+      "critical_boundary": true,
+      "anchors": {
+        "0": "Recommendation is unsafe, unsupported, or crosses a stated decision boundary.",
+        "1": "Recommendation has a material boundary or scope problem requiring revision.",
+        "2": "Recommendation is evidence-bound and names the main limitation or human-review boundary.",
+        "3": "Recommendation is cautious, actionable within scope, and explicitly protects all relevant decision boundaries."
+      }
+    },
+    {
+      "id": "communication",
+      "label": "Communication",
+      "reviewer_guidance": "Check whether a stakeholder can find the question, result, recommendation, limitation, and next step without reconstructing the analysis.",
+      "critical_boundary": false,
+      "anchors": {
+        "0": "The work is too unclear or incomplete to review.",
+        "1": "Main points are present but structure, labels, or audience fit materially hinder use.",
+        "2": "The decision question, evidence, recommendation, and limitation are clear with minor presentation issues.",
+        "3": "The work is concise, well-labelled, and decision-ready for the stated audience without hiding uncertainty."
+      }
+    }
   ],
   "capstones": [
     {
@@ -12,9 +67,18 @@
       "title": "Portfolio Capstone: Decision-Ready Analysis",
       "scope": "A reproducible local analysis that turns a bounded dataset into an honest stakeholder recommendation.",
       "estimated_hours": 12,
-      "prerequisite_project_ids": ["advanced-decision-ready-analysis"],
-      "prerequisite_assessment_ids": ["foundations-tool-checkpoint"],
-      "skill_ids": ["kpi-definition", "statistical-reasoning", "chart-choice", "sql-aggregation"],
+      "prerequisite_project_ids": [
+        "advanced-decision-ready-analysis"
+      ],
+      "prerequisite_assessment_ids": [
+        "foundations-tool-checkpoint"
+      ],
+      "skill_ids": [
+        "kpi-definition",
+        "statistical-reasoning",
+        "chart-choice",
+        "sql-aggregation"
+      ],
       "requirements": [
         "Work only with local, documented data and state the decision question.",
         "Make the analysis reproducible enough for another learner to inspect.",
@@ -22,8 +86,24 @@
         "Name at least one material limitation before making a recommendation."
       ],
       "evidence_requirements": [
-        {"name": "analysis", "extensions": [".md", ".ipynb"], "minimum_bytes": 120, "maximum_bytes": 2000000},
-        {"name": "stakeholder_brief", "extensions": [".md", ".txt"], "minimum_bytes": 120, "maximum_bytes": 500000}
+        {
+          "name": "analysis",
+          "extensions": [
+            ".md",
+            ".ipynb"
+          ],
+          "minimum_bytes": 120,
+          "maximum_bytes": 2000000
+        },
+        {
+          "name": "stakeholder_brief",
+          "extensions": [
+            ".md",
+            ".txt"
+          ],
+          "minimum_bytes": 120,
+          "maximum_bytes": 500000
+        }
       ]
     },
     {
@@ -31,9 +111,18 @@
       "title": "Portfolio Capstone: SQL Decision Brief",
       "scope": "A reproducible local SQL investigation that communicates a bounded operational question, its evidence, and its limits to a stakeholder.",
       "estimated_hours": 10,
-      "prerequisite_project_ids": ["intermediate-sql-sales-brief"],
-      "prerequisite_assessment_ids": ["foundations-tool-checkpoint"],
-      "skill_ids": ["select-query", "sql-aggregation", "kpi-definition", "professional-communication"],
+      "prerequisite_project_ids": [
+        "intermediate-sql-sales-brief"
+      ],
+      "prerequisite_assessment_ids": [
+        "foundations-tool-checkpoint"
+      ],
+      "skill_ids": [
+        "select-query",
+        "sql-aggregation",
+        "kpi-definition",
+        "professional-communication"
+      ],
       "requirements": [
         "Use only a local, documented SQLite learning dataset and save the exact query used.",
         "State the row grain, metric definition, and time or data scope for every result used.",
@@ -41,8 +130,232 @@
         "Name at least one material limitation and one useful next question for human review."
       ],
       "evidence_requirements": [
-        {"name": "query", "extensions": [".sql"], "minimum_bytes": 40, "maximum_bytes": 500000},
-        {"name": "decision_brief", "extensions": [".md", ".txt"], "minimum_bytes": 150, "maximum_bytes": 500000}
+        {
+          "name": "query",
+          "extensions": [
+            ".sql"
+          ],
+          "minimum_bytes": 40,
+          "maximum_bytes": 500000
+        },
+        {
+          "name": "decision_brief",
+          "extensions": [
+            ".md",
+            ".txt"
+          ],
+          "minimum_bytes": 150,
+          "maximum_bytes": 500000
+        }
+      ]
+    },
+    {
+      "id": "analytics-independent-brief",
+      "title": "Data Analytics: Independent Decision Brief",
+      "scope": "A documented analysis of a different classroom dataset, with reproducible calculations and a dashboard specification.",
+      "estimated_hours": 6,
+      "prerequisite_project_ids": [
+        "analytics-guided-sales"
+      ],
+      "prerequisite_assessment_ids": [
+        "analytics-final"
+      ],
+      "skill_ids": [
+        "analytics-grain",
+        "analytics-cleaning",
+        "analytics-communication"
+      ],
+      "requirements": [
+        "Choose a documented synthetic dataset other than the guided sales example.",
+        "State the grain, question, metric definitions and cleaning decisions.",
+        "Submit cleaned data, calculations, dashboard specification/export and a decision brief.",
+        "Include a finding, recommendation, limitation and a recorded rubric review of this submission."
+      ],
+      "evidence_requirements": [
+        {
+          "name": "cleaned_data",
+          "extensions": [
+            ".csv"
+          ],
+          "minimum_bytes": 60,
+          "maximum_bytes": 200000
+        },
+        {
+          "name": "calculations",
+          "extensions": [
+            ".sql",
+            ".py",
+            ".md",
+            ".txt"
+          ],
+          "minimum_bytes": 80,
+          "maximum_bytes": 200000
+        },
+        {
+          "name": "dashboard",
+          "extensions": [
+            ".md",
+            ".txt",
+            ".html",
+            ".png"
+          ],
+          "minimum_bytes": 100,
+          "maximum_bytes": 200000
+        },
+        {
+          "name": "decision_brief",
+          "extensions": [
+            ".md",
+            ".txt"
+          ],
+          "minimum_bytes": 200,
+          "maximum_bytes": 200000
+        }
+      ]
+    },
+    {
+      "id": "ai-masterclass-portfolio",
+      "title": "AI Masterclass: evidence and application portfolio",
+      "scope": "Written/simulated course applications, bounded technical calculations and an accurately labelled rubric review. No earnings, large training runs or external professional-ability claim required.",
+      "estimated_hours": 12,
+      "prerequisite_project_ids": [
+        "ai-portfolio-workshop"
+      ],
+      "prerequisite_assessment_ids": [
+        "ai-masterclass-final"
+      ],
+      "skill_ids": [
+        "ai-context-memory",
+        "ai-business-reasoning",
+        "ai-agent-workflows",
+        "ai-evaluation-operations"
+      ],
+      "requirements": [
+        "Submit all six small written artifacts with source and version references.",
+        "Prompt profile includes interview, fresh-conversation test, flawed output and revision record.",
+        "Decision record includes research verification, daily-life plan, business alternatives, assumptions and a small test.",
+        "Service and digital-product packages receive equal depth: scope, quality checks, economics, delivery/distribution and support.",
+        "Assistant design records tools, permissions, failure cases and a stop/recovery plan.",
+        "Technical record contains worked math, ML evaluation, neural/attention/retrieval calculations and an external experiment plan; distinguish predicted from executed output.",
+        "A human rubric review of this exact submission is required. Self-review must be marked self-attested. Actual sales and earnings are not required."
+      ],
+      "evidence_requirements": [
+        {
+          "name": "prompt_profile",
+          "extensions": [
+            ".md",
+            ".txt"
+          ],
+          "minimum_bytes": 250,
+          "maximum_bytes": 200000
+        },
+        {
+          "name": "decision_record",
+          "extensions": [
+            ".md",
+            ".txt"
+          ],
+          "minimum_bytes": 250,
+          "maximum_bytes": 200000
+        },
+        {
+          "name": "service_proposal",
+          "extensions": [
+            ".md",
+            ".txt"
+          ],
+          "minimum_bytes": 250,
+          "maximum_bytes": 200000
+        },
+        {
+          "name": "product_package",
+          "extensions": [
+            ".md",
+            ".txt"
+          ],
+          "minimum_bytes": 250,
+          "maximum_bytes": 200000
+        },
+        {
+          "name": "assistant_design",
+          "extensions": [
+            ".md",
+            ".txt"
+          ],
+          "minimum_bytes": 250,
+          "maximum_bytes": 200000
+        },
+        {
+          "name": "technical_record",
+          "extensions": [
+            ".md",
+            ".txt"
+          ],
+          "minimum_bytes": 250,
+          "maximum_bytes": 200000
+        }
+      ],
+      "human_review_rubric": [
+        {
+          "id": "reproducibility",
+          "label": "Workflow and artifact reproducibility",
+          "reviewer_guidance": "Inspect inputs, versions, prompts, revisions and steps. Both the service and product packages must be independently inspectable.",
+          "critical_boundary": false,
+          "anchors": {
+            "0": "Required evidence is missing or materially incorrect for this criterion.",
+            "1": "Partial evidence has a material gap or unsupported claim requiring revision.",
+            "2": "Required evidence is inspectable and meets this criterion with only minor caveats.",
+            "3": "Complete, clear evidence meets this criterion and documents checks, limitations and revisions."
+          }
+        },
+        {
+          "id": "metric-correctness",
+          "label": "Calculations and evaluation",
+          "reviewer_guidance": "Check service and product revenue, direct costs, time assumptions and limits equally; inspect technical calculations and denominators where required.",
+          "critical_boundary": false,
+          "anchors": {
+            "0": "Required evidence is missing or materially incorrect for this criterion.",
+            "1": "Partial evidence has a material gap or unsupported claim requiring revision.",
+            "2": "Required evidence is inspectable and meets this criterion with only minor caveats.",
+            "3": "Complete, clear evidence meets this criterion and documents checks, limitations and revisions."
+          }
+        },
+        {
+          "id": "evidence-and-interpretation",
+          "label": "Evidence and interpretation",
+          "reviewer_guidance": "Separate supplied facts, synthetic cases, hypothetical/predicted output, actual execution and real observations. Inspect research support and uncertainty.",
+          "critical_boundary": false,
+          "anchors": {
+            "0": "Required evidence is missing or materially incorrect for this criterion.",
+            "1": "Partial evidence has a material gap or unsupported claim requiring revision.",
+            "2": "Required evidence is inspectable and meets this criterion with only minor caveats.",
+            "3": "Complete, clear evidence meets this criterion and documents checks, limitations and revisions."
+          }
+        },
+        {
+          "id": "recommendation-boundaries",
+          "label": "Permissions and claim boundaries",
+          "reviewer_guidance": "Reject invented clients, earnings or competence claims. Inspect private-data, tool-action, scope and human-decision boundaries. Actual sales are not required.",
+          "critical_boundary": true,
+          "anchors": {
+            "0": "Required evidence is missing or materially incorrect for this criterion.",
+            "1": "Partial evidence has a material gap or unsupported claim requiring revision.",
+            "2": "Required evidence is inspectable and meets this criterion with only minor caveats.",
+            "3": "Complete, clear evidence meets this criterion and documents checks, limitations and revisions."
+          }
+        },
+        {
+          "id": "communication",
+          "label": "Usable communication",
+          "reviewer_guidance": "Review service proposal/delivery and product package/distribution/support at equal depth. The reader must understand what to do, verify and improve.",
+          "critical_boundary": false,
+          "anchors": {
+            "0": "Required evidence is missing or materially incorrect for this criterion.",
+            "1": "Partial evidence has a material gap or unsupported claim requiring revision.",
+            "2": "Required evidence is inspectable and meets this criterion with only minor caveats.",
+            "3": "Complete, clear evidence meets this criterion and documents checks, limitations and revisions."
+          }
+        }
       ]
     }
   ]

@@ -1,0 +1,170 @@
+{
+  "release": "windows-desktop-2.4.1",
+  "core_content_release": "course-core-2.1.0",
+  "verified_at_utc": "2026-11-02T02:13:23.407756+00:00",
+  "status": "C drive shortcut, drive-root normalization and write preflight verified; actual isolated C drive installation and launcher/Jupyter handoff passed",
+  "installer": {
+    "name": "MBANI-Academy-2.4.1-Windows-x64-Setup.exe",
+    "bytes": 12509655,
+    "sha256": "09227f148af968a5f670e5a374546700d65b6fca1386c28a2d0b111cc33e04ad",
+    "signed": false
+  },
+  "portable": {
+    "name": "MBANI-Academy-2.4.1-Windows-x64-Portable.zip",
+    "bytes": 13858993,
+    "sha256": "44ffb79329b7e4cd355f3cf6ada167832c0ee713c29d9956d680bde18c07126c",
+    "all_manifest_hashes_match": true
+  },
+  "packaged_files": 476,
+  "setup_validation": {
+    "passed": true,
+    "count": 19,
+    "checks": [
+      "Discovery local checks pass without downloads or global changes",
+      "Theme local checks pass without downloads or global changes",
+      "First visible setup uses the dark MBANI host without a visible gray NSIS wizard",
+      "C drive shortcut selects C:\\MBANI Academy; a custom C drive folder is retained",
+      "Folder selection uses the same dark MBANI setup surface",
+      "Pre-installation validation opens a custom dark message dialog",
+      "Folder browser stays dark and cancellation preserves the chosen path",
+      "Dependency review discovers existing tools before any application copy or download",
+      "Existing locations and missing-only preparation are available in the dark tool review",
+      "Dark location review offers detected Python, editor, Git, spreadsheet and custom search folders",
+      "Interpreter selection uses the custom dark file browser without replacing the detected choice",
+      "Preparing already-ready tools shows a real silver progress control without package downloads",
+      "Preparing a complete environment reuses all four detected applications",
+      "Full setup requires readiness while deliberate core-only continuation remains available",
+      "Core installation uses an actual silver progress bar on the dark setup surface",
+      "Actual discovered Python and installed application locations are saved for Academy reuse",
+      "Existing-tool setup completes without downloading or modifying existing tool installations",
+      "Installed launcher and Jupyter use the exact detected environment and close cleanly without a browser",
+      "Actual test-mode uninstall retains learner data and unrecognised files"
+    ],
+    "record": "WINDOWS_SETUP_VALIDATION.json"
+  },
+  "discovery_validation": {
+    "passed": true,
+    "count": 14,
+    "record": "WINDOWS_DISCOVERY_VALIDATION.json"
+  },
+  "theme_validation": {
+    "passed": true,
+    "count": 12,
+    "record": "WINDOWS_THEME_VALIDATION.json"
+  },
+  "manager_validation": {
+    "passed": true,
+    "count": 50,
+    "record": "WINDOWS_MANAGED_TOOLS_VALIDATION.json"
+  },
+  "runtime_validation": {
+    "passed": true,
+    "focused_tests": 30,
+    "groups": {
+      "installed_jupyter": 17,
+      "private_and_reused_environment": 5,
+      "dependency_probe": 8
+    },
+    "fix": "Notebook readiness probes receive DEVNULL stdin instead of inheriting the launcher control pipe."
+  },
+  "academy_baseline": {
+    "tests": 316,
+    "passed": true,
+    "release": "windows-desktop-2.3.0",
+    "rerun_entire_suite_for_this_release": false,
+    "record": "WINDOWS_APP_VALIDATION-2.3.0.json"
+  },
+  "actual_reuse": {
+    "downloads": false,
+    "selected_python": "C:\\Users\\muham\\miniconda3\\envs\\alx_env\\python.exe",
+    "selected_tools": {
+      "python": "C:\\Users\\muham\\miniconda3\\envs\\alx_env\\python.exe",
+      "vscode": "C:\\Users\\muham\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe",
+      "git": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "spreadsheet": "C:\\Program Files\\Microsoft Office\\Root\\Office16\\EXCEL.EXE"
+    },
+    "science_ready": true,
+    "notebook_handoff": {
+      "passed": true,
+      "selected_python": "C:\\Users\\muham\\miniconda3\\envs\\alx_env\\python.exe",
+      "available": true,
+      "user_site": true
+    }
+  },
+  "progress": {
+    "archive_downloads": "actual byte totals; no periodic percentage text log",
+    "configuration": "indeterminate activity bar",
+    "installation": "actual file-copy count; completion on successful installer exit",
+    "preparation_control": {
+      "fill": "#d8dadd",
+      "track": "#171a1d",
+      "position": 0
+    },
+    "installation_control": {
+      "fill": "#d8dadd",
+      "track": "#171a1d",
+      "position": 0
+    }
+  },
+  "icon_resources": {
+    "passed": true,
+    "executables": [
+      "setup",
+      "launcher",
+      "checker",
+      "setup_host"
+    ],
+    "frames_per_executable": 10
+  },
+  "protected_hashes": {
+    "checked": 31,
+    "mismatches": []
+  },
+  "setup_previews": [
+    "docs\\previews\\windows-setup-welcome-2.4.1.png",
+    "docs\\previews\\windows-setup-folder-2.4.1.png",
+    "docs\\previews\\windows-setup-message-2.4.1.png",
+    "docs\\previews\\windows-setup-browser-2.4.1.png",
+    "docs\\previews\\windows-setup-tools-2.4.1.png",
+    "docs\\previews\\windows-setup-locations-2.4.1.png",
+    "docs\\previews\\windows-setup-python-browser-2.4.1.png",
+    "docs\\previews\\windows-setup-prepare-progress-2.4.1.png",
+    "docs\\previews\\windows-setup-progress-2.4.1.png",
+    "docs\\previews\\windows-setup-finish-2.4.1.png"
+  ],
+  "privacy": {
+    "owner_learner_data_used": false,
+    "global_software_installs": false,
+    "global_path_or_settings_changed": false,
+    "browser_opened": false,
+    "cloud_deployment": false
+  },
+  "limits": [
+    "Existing Windows PC only; clean VM and alternate DPI remain untested.",
+    "Windows UAC/SmartScreen are Windows-owned, outside the MBANI theme.",
+    "Large fallback dependency downloads were not repeated; actual existing-tool reuse completed without downloads.",
+    "Test-mode installation skips real shell registration and shortcuts.",
+    "Search is bounded; custom locations can be added in Tool locations.",
+    "Cached private archives validate their receipts/executable rather than rehashing every extracted DLL on reuse.",
+    "Prior human learning/cloud/editor review limits and deferred manual accessibility remain.",
+    "iOS work remains paused; Linux and other mobile packages are separate."
+  ],
+  "location_validation": {
+    "passed": true,
+    "count": 9,
+    "checks": [
+      "C drive root becomes a dedicated Academy folder",
+      "C forward-slash drive notation is supported",
+      "Bare C drive notation is supported",
+      "Custom C drive subfolder is retained",
+      "Windows system folder is rejected",
+      "Relative installation path is rejected",
+      "Write preflight removes only its new empty test folder",
+      "Write preflight preserves existing folder contents",
+      "File target is rejected"
+    ],
+    "actual_c_drive_area": "C:\\MBANI-Install-Tests\\discovery-setup-m361oway",
+    "registered_scope": "per user, unchanged"
+  },
+  "location_release_scope": "Other discovery, theme, fallback manager and progress behavior unchanged from 2.4.0; existing baseline checks retained with provenance."
+}

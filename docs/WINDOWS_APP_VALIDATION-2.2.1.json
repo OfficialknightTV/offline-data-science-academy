@@ -1,0 +1,170 @@
+{
+  "release": "windows-desktop-2.2.1",
+  "core_content_release": "course-core-2.1.0",
+  "verified_at_utc": "2026-11-01T18:56:32.655571+00:00",
+  "status": "icon-aware installer built; fresh lifecycle and native icon checks passed",
+  "installer": {
+    "name": "MBANI-Academy-2.2.1-Windows-x64-Setup.exe",
+    "bytes": 12331022,
+    "sha256": "58c1d6bf89d37bf620f5e29b565875855e0de72560bd7b0a1a778947b8a0ca5f",
+    "signed": false
+  },
+  "portable": {
+    "name": "MBANI-Academy-2.2.1-Windows-x64-Portable.zip",
+    "bytes": 13800856,
+    "sha256": "e200d94d9e3872efa0224008017c7b0b3630cdbe5ed27b444ce2ea4ebeb530b8",
+    "all_manifest_hashes_match": true
+  },
+  "bundled_python": {
+    "version": "3.14.10",
+    "url": "https://www.python.org/ftp/python/3.14.10/python-3.14.10-embed-amd64.zip",
+    "sha256": "90905e64a840557d8c1bc4f5b74db3d7ee85e3ffb217611cac1c7813acea4159"
+  },
+  "nsis": {
+    "version": "3.13",
+    "url": "https://downloads.sourceforge.net/project/nsis/NSIS%203/3.13/nsis-3.13.zip",
+    "sha256": "ba63dffc4410ee89193e1cb5a41989991bd77c61068da17e3156d136b7b0b3d8"
+  },
+  "packaged_files": 472,
+  "upfront_tools": 15,
+  "default": "full-practical setup blocks continuation while required learning tools remain missing; explicit core-only choice is available",
+  "silent": "/S rejects missing advanced tools; /S /COREONLY permits and records pending tools",
+  "selected_environment": "one saved external Python; exact interpreter and private matching Jupyter kernels; embedded runtime excluded",
+  "academy_regression_gate": {
+    "passed": true,
+    "tests": 313,
+    "log_sha256": "51e49a4c968d471919e03e4874d5651653b88a642a85e8be983496b0ae60845d",
+    "evidence_release": "windows-desktop-2.2.0",
+    "rerun_for_this_release": false,
+    "basis": "No backend or curriculum changes in the icon revision."
+  },
+  "wizard_check_count": 12,
+  "wizard_checks": [
+    "Readiness decision self-tests passed",
+    "Private embedded runtime cannot satisfy external Python readiness",
+    "Removed saved custom environment stays unverified instead of silently switching",
+    "Saved valid interpreter is rechecked and retained on reopening",
+    "Silent full setup stops before installation when advanced tools are missing",
+    "Interactive dependency review appears before app files are installed",
+    "Interactive full setup blocks continuation until external tools are ready",
+    "Continuation explicitly states pending learning tools",
+    "Check again performs a fresh scan without opening downloads",
+    "Finish page and saved readiness report preserve actual pending-tool state",
+    "Readiness report covers all 15 bundled/core/external/optional tool entries",
+    "Interactive test-mode installation uninstalls without touching real registration"
+  ],
+  "checker_decision_tests": [
+    "Full supported environment accepted",
+    "32-bit external environment rejected",
+    "Missing pip is not full environment",
+    "Older external Python is not marked ready",
+    "Malformed probe remains unverified",
+    "Private embedded runtime excluded from learning environment",
+    "Store alias excluded",
+    "PowerShell literal quoting preserves apostrophes",
+    "Repair commands reuse an existing learning environment",
+    "Missing Python has official guidance",
+    "Unique dependency IDs",
+    "Official download actions use HTTPS",
+    "PyTorch tied to actual external example",
+    "Unneeded services not forced into setup"
+  ],
+  "lifecycle_check_count": 15,
+  "lifecycle_checks": [
+    "Actual silent per-user installation without external Python on PATH",
+    "Silent installation records checked prerequisites and explicit advanced-tool readiness",
+    "Installed payload hashes match; no learner database, workspace or device credentials",
+    "Unavailable learner folder produces a handled launcher error",
+    "Compiled Windows launcher starts and stops bundled Python with Unicode/spaced data path",
+    "Installed app serves all three courses locally without login or cloud pairing",
+    "Written lesson, guided sections, private Notes and saved reading position",
+    "Offline practice kit and applied-case downloads have valid complete ZIPs",
+    "Bundled safe Python subprocess works; prohibited import rejected; SQLite/FTS5 available",
+    "Reinstallation/update retains learner database, Notes and saved reading position",
+    "Portable progress backup restores into installed app, retaining a safety copy",
+    "Launcher and Notebook status use the exact interpreter saved by setup",
+    "Real native launcher window opens; installer refuses update while app is running",
+    "Closing the native launcher stops its own server cleanly",
+    "Actual uninstall removes app, retains learner data and preserves unknown files"
+  ],
+  "protected_hashes": {
+    "checked": 31,
+    "mismatches": []
+  },
+  "external_dependency_installations_performed": false,
+  "owner_data_used_for_tests": false,
+  "limits": [
+    "Unsigned binaries; no clean-machine VM test",
+    "Real shell shortcuts and Installed-app registration skipped in isolated test mode",
+    "Official buttons not clicked by the automated UI test; catalogue URLs checked against official documentation",
+    "No real Notebook server or scientific-package installation in this test run; selected-kernel contracts covered by focused tests",
+    "Human beginner/pedagogy, personal editor/cloud-authentication checks remain pending; manual accessibility remains deferred",
+    "Linux, iOS and Android not built in this milestone",
+    "Icon shell cache, registered shortcuts and alternate display scaling were not tested."
+  ],
+  "icon": {
+    "source": "frontend/assets/mbani-icon.svg",
+    "source_sha256": "e6f49ac9f329fc8cb44db2bedb13510764f34f92ee8ac95104e9c5dc28a3dd38",
+    "source_revision": "MBANI-ARTWORK-1.0",
+    "treatment": "Original silver symbol, proportionately scaled with clear space on a neutral dark rounded square; source bytes unchanged.",
+    "sizes": [
+      16,
+      20,
+      24,
+      32,
+      40,
+      48,
+      64,
+      96,
+      128,
+      256
+    ],
+    "format": "32-bit BGRA DIB frames with alpha and AND masks",
+    "renderer": {
+      "sharp": "0.35.5",
+      "vips": "8.18.7"
+    },
+    "png": {
+      "file": "mbani-academy.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "d7e88ac54611601f62f4ab6f2fd6119fb65161f0b83d2c2a472f005decfb896b"
+    },
+    "ico": {
+      "file": "mbani-academy.ico",
+      "sha256": "bb4741ced0266661f6b16a8a33af74769ce69590b645c0ee27217cc59182da9f"
+    }
+  },
+  "wizard_evidence": {
+    "release": "windows-desktop-2.2.0",
+    "rerun_for_this_release": false,
+    "record": "WINDOWS_APP_VALIDATION-2.2.0.json"
+  },
+  "checker_decision_evidence": {
+    "release": "windows-desktop-2.2.0",
+    "rerun_for_this_release": false
+  },
+  "lifecycle_evidence": {
+    "passed": true,
+    "date": "2026-11-01T18:54:05.035410+00:00",
+    "rerun_for_this_release": true
+  },
+  "icon_verification": {
+    "passed": true,
+    "date": "2026-11-01T18:55:34.142541+00:00",
+    "count": 10,
+    "checks": [
+      "Existing source SVG still matches the protected brand-lock hash",
+      "Canonical ICO contains all ten square 32-bit resolutions with valid frame bounds",
+      "Actual silent TESTMODE COREONLY installation uses an isolated short directory",
+      "Setup contains all ten exact canonical icon image resources",
+      "Launcher contains all ten exact canonical icon image resources",
+      "Checker contains all ten exact canonical icon image resources",
+      "Uninstaller contains all ten exact canonical icon image resources",
+      "Actual launcher WM_GETICON/class icon renders canonical pixels; close stops its private server",
+      "Actual learning-tools WM_GETICON/class icon renders canonical pixels; settled checker cancels cleanly",
+      "Test-mode uninstall completes and preserves isolated learner files"
+    ],
+    "record": "WINDOWS_ICON_VALIDATION.json"
+  }
+}

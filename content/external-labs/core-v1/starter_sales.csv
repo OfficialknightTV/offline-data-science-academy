@@ -1,0 +1,7 @@
+order_id,order_date,region,category,product,units,revenue
+1001,2026-01-03,North,Office,Notebook,3,105.00
+1002,2026-01-04,South,Office,Pen Set,2,97.00
+1003,2026-01-04,North,Lifestyle,Water Bottle,1,120.00
+1004,2026-01-05,East,Home,Desk Lamp,1,260.00
+1005,2026-01-06,South,Office,Notebook,5,175.00
+1006,2026-01-07,East,Lifestyle,Water Bottle,2,240.00

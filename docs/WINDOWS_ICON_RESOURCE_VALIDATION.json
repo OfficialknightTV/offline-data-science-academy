@@ -1,0 +1,77 @@
+{
+  "passed": true,
+  "resources": {
+    "setup": [
+      {
+        "group": "103",
+        "matching_sizes": [
+          16,
+          20,
+          24,
+          32,
+          40,
+          48,
+          64,
+          96,
+          128,
+          256
+        ],
+        "frame_count": 10
+      }
+    ],
+    "launcher": [
+      {
+        "group": "32512",
+        "matching_sizes": [
+          16,
+          20,
+          24,
+          32,
+          40,
+          48,
+          64,
+          96,
+          128,
+          256
+        ],
+        "frame_count": 10
+      }
+    ],
+    "checker": [
+      {
+        "group": "32512",
+        "matching_sizes": [
+          16,
+          20,
+          24,
+          32,
+          40,
+          48,
+          64,
+          96,
+          128,
+          256
+        ],
+        "frame_count": 10
+      }
+    ],
+    "setup_host": [
+      {
+        "group": "32512",
+        "matching_sizes": [
+          16,
+          20,
+          24,
+          32,
+          40,
+          48,
+          64,
+          96,
+          128,
+          256
+        ],
+        "frame_count": 10
+      }
+    ]
+  }
+}

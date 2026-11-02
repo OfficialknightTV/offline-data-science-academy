@@ -1,0 +1,2614 @@
+{
+  "version": 2,
+  "recipes": {
+    "mean": {
+      "parameters": [
+        "values"
+      ],
+      "rule": "Return the arithmetic mean of a nonempty list of numbers.",
+      "solution": "def solve(values):\n    return sum(values) / len(values)",
+      "cases": [
+        {
+          "args": [
+            [
+              18,
+              24,
+              30
+            ]
+          ],
+          "expected": 24
+        },
+        {
+          "args": [
+            [
+              2,
+              4
+            ]
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            [
+              -3,
+              0,
+              3
+            ]
+          ],
+          "expected": 0
+        }
+      ]
+    },
+    "interval": {
+      "parameters": [
+        "estimate",
+        "standard_error"
+      ],
+      "rule": "Return [lower, upper] for estimate ± 1.96 × standard_error, each rounded to two decimals. standard_error is nonnegative.",
+      "solution": "def solve(estimate,standard_error):\n    margin = 1.96 * standard_error\n    return [round(estimate-margin,2),round(estimate+margin,2)]",
+      "cases": [
+        {
+          "args": [
+            72,
+            4
+          ],
+          "expected": [
+            64.16,
+            79.84
+          ]
+        },
+        {
+          "args": [
+            50,
+            2.5
+          ],
+          "expected": [
+            45.1,
+            54.9
+          ]
+        },
+        {
+          "args": [
+            10,
+            0
+          ],
+          "expected": [
+            10,
+            10
+          ]
+        }
+      ]
+    },
+    "rates": {
+      "parameters": [
+        "a_success",
+        "a_total",
+        "b_success",
+        "b_total"
+      ],
+      "rule": "Return [A rate, B rate] as decimals. Both totals are positive; counts are descriptive.",
+      "solution": "def solve(a_success,a_total,b_success,b_total):\n    return [a_success/a_total,b_success/b_total]",
+      "cases": [
+        {
+          "args": [
+            12,
+            100,
+            9,
+            100
+          ],
+          "expected": [
+            0.12,
+            0.09
+          ]
+        },
+        {
+          "args": [
+            18,
+            120,
+            16,
+            200
+          ],
+          "expected": [
+            0.15,
+            0.08
+          ]
+        },
+        {
+          "args": [
+            0,
+            10,
+            3,
+            3
+          ],
+          "expected": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "count": {
+      "parameters": [
+        "rows"
+      ],
+      "rule": "Return the number of supplied rows, including an empty list.",
+      "solution": "def solve(rows):\n    return len(rows)",
+      "cases": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4
+            ]
+          ],
+          "expected": 4
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              7
+            ]
+          ],
+          "expected": 1
+        }
+      ]
+    },
+    "missing": {
+      "parameters": [
+        "values"
+      ],
+      "rule": "Return the count of empty strings or None. Zero is a valid value.",
+      "solution": "def solve(values):\n    count = 0\n    for value in values:\n        if value == '' or value == None:\n            count = count + 1\n    return count",
+      "cases": [
+        {
+          "args": [
+            [
+              120,
+              "",
+              80
+            ]
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            [
+              null,
+              0,
+              "",
+              5
+            ]
+          ],
+          "expected": 2
+        },
+        {
+          "args": [
+            [
+              0,
+              4
+            ]
+          ],
+          "expected": 0
+        }
+      ]
+    },
+    "mae": {
+      "parameters": [
+        "actual",
+        "predicted"
+      ],
+      "rule": "Return mean absolute error rounded to two decimals. Lists are aligned, equal length and nonempty. Compute absolute difference using max(difference, -difference).",
+      "solution": "def solve(actual,predicted):\n    total = 0\n    for i in range(len(actual)):\n        d = actual[i] - predicted[i]\n        total = total + max(d,-d)\n    return round(total/len(actual),2)",
+      "cases": [
+        {
+          "args": [
+            [
+              3,
+              7,
+              11
+            ],
+            [
+              2,
+              9,
+              10
+            ]
+          ],
+          "expected": 1.33
+        },
+        {
+          "args": [
+            [
+              10,
+              20
+            ],
+            [
+              10,
+              16
+            ]
+          ],
+          "expected": 2
+        },
+        {
+          "args": [
+            [
+              4
+            ],
+            [
+              4
+            ]
+          ],
+          "expected": 0
+        }
+      ]
+    },
+    "relu": {
+      "parameters": [
+        "scores"
+      ],
+      "rule": "Return a list with each negative score replaced by zero; preserve order.",
+      "solution": "def solve(scores):\n    result = []\n    for score in scores:\n        result = result + [max(0,score)]\n    return result",
+      "cases": [
+        {
+          "args": [
+            [
+              -1,
+              4,
+              -2,
+              6
+            ]
+          ],
+          "expected": [
+            0,
+            4,
+            0,
+            6
+          ]
+        },
+        {
+          "args": [
+            [
+              0,
+              -3
+            ]
+          ],
+          "expected": [
+            0,
+            0
+          ]
+        },
+        {
+          "args": [
+            [
+              2,
+              3
+            ]
+          ],
+          "expected": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    "weighted": {
+      "parameters": [
+        "x",
+        "w",
+        "bias"
+      ],
+      "rule": "Return [z, activation], where z is the dot product plus bias and activation=max(0,z). Equal-length numeric lists may be empty.",
+      "solution": "def solve(x,w,bias):\n    z = bias\n    for i in range(len(x)):\n        z = z + x[i]*w[i]\n    return [z,max(0,z)]",
+      "cases": [
+        {
+          "args": [
+            [
+              4,
+              1
+            ],
+            [
+              0.5,
+              -1
+            ],
+            0
+          ],
+          "expected": [
+            1,
+            1
+          ]
+        },
+        {
+          "args": [
+            [
+              2
+            ],
+            [
+              3
+            ],
+            -7
+          ],
+          "expected": [
+            -1,
+            0
+          ]
+        },
+        {
+          "args": [
+            [],
+            [],
+            2
+          ],
+          "expected": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    "manifest": {
+      "parameters": [
+        "total",
+        "accepted",
+        "rejected",
+        "published"
+      ],
+      "rule": "Return 'manifest-ready' only if total=accepted+rejected and accepted=published; otherwise 'manifest-incomplete'. Counts are nonnegative integers.",
+      "solution": "def solve(total,accepted,rejected,published):\n    return 'manifest-ready' if total == accepted+rejected and accepted == published else 'manifest-incomplete'",
+      "cases": [
+        {
+          "args": [
+            10,
+            7,
+            3,
+            7
+          ],
+          "expected": "manifest-ready"
+        },
+        {
+          "args": [
+            9,
+            6,
+            2,
+            6
+          ],
+          "expected": "manifest-incomplete"
+        },
+        {
+          "args": [
+            9,
+            6,
+            3,
+            5
+          ],
+          "expected": "manifest-incomplete"
+        }
+      ]
+    },
+    "reconcile": {
+      "parameters": [
+        "total",
+        "accepted",
+        "rejected"
+      ],
+      "rule": "Return 'counts-reconcile' if total=accepted+rejected, otherwise 'stop-and-investigate'.",
+      "solution": "def solve(total,accepted,rejected):\n    return 'counts-reconcile' if total == accepted+rejected else 'stop-and-investigate'",
+      "cases": [
+        {
+          "args": [
+            15,
+            11,
+            3
+          ],
+          "expected": "stop-and-investigate"
+        },
+        {
+          "args": [
+            10,
+            7,
+            3
+          ],
+          "expected": "counts-reconcile"
+        },
+        {
+          "args": [
+            0,
+            0,
+            0
+          ],
+          "expected": "counts-reconcile"
+        }
+      ]
+    },
+    "positive": {
+      "parameters": [
+        "values"
+      ],
+      "rule": "Return [accepted count, rejected count]. Accept numeric values greater than zero; reject None, zero and negatives.",
+      "solution": "def solve(values):\n    accepted = 0\n    for value in values:\n        if value != None:\n            if value > 0:\n                accepted = accepted + 1\n    return [accepted,len(values)-accepted]",
+      "cases": [
+        {
+          "args": [
+            [
+              1,
+              500,
+              null,
+              0,
+              -1
+            ]
+          ],
+          "expected": [
+            2,
+            3
+          ]
+        },
+        {
+          "args": [
+            [
+              0,
+              null
+            ]
+          ],
+          "expected": [
+            0,
+            2
+          ]
+        },
+        {
+          "args": [
+            [
+              2,
+              3
+            ]
+          ],
+          "expected": [
+            2,
+            0
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "parameters": [
+        "actual",
+        "baseline",
+        "candidate"
+      ],
+      "rule": "Return [baseline MAE, candidate MAE], rounded to two decimals. All three numeric lists are aligned, nonempty and equal length.",
+      "solution": "def solve(actual,baseline,candidate):\n    b = 0\n    c = 0\n    for i in range(len(actual)):\n        d = actual[i]-baseline[i]\n        e = actual[i]-candidate[i]\n        b = b + max(d,-d)\n        c = c + max(e,-e)\n    return [round(b/len(actual),2),round(c/len(actual),2)]",
+      "cases": [
+        {
+          "args": [
+            [
+              6,
+              12,
+              18
+            ],
+            [
+              12,
+              12,
+              12
+            ],
+            [
+              7,
+              10,
+              20
+            ]
+          ],
+          "expected": [
+            4,
+            1.67
+          ]
+        },
+        {
+          "args": [
+            [
+              2,
+              6
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "expected": [
+            4,
+            0.5
+          ]
+        },
+        {
+          "args": [
+            [
+              5
+            ],
+            [
+              5
+            ],
+            [
+              7
+            ]
+          ],
+          "expected": [
+            0,
+            2
+          ]
+        }
+      ]
+    },
+    "center": {
+      "parameters": [
+        "training",
+        "evaluation",
+        "threshold"
+      ],
+      "rule": "Fit the mean once on nonempty training. Return a list starting with that mean followed by 1 for each evaluation value whose value-minus-mean is at least threshold, otherwise 0. Do not fit evaluation data.",
+      "solution": "def solve(training,evaluation,threshold):\n    centre = sum(training)/len(training)\n    result = [centre]\n    for value in evaluation:\n        result = result + [1 if value-centre >= threshold else 0]\n    return result",
+      "cases": [
+        {
+          "args": [
+            [
+              4,
+              8,
+              12
+            ],
+            [
+              10,
+              11,
+              20
+            ],
+            3
+          ],
+          "expected": [
+            8,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "args": [
+            [
+              5,
+              10,
+              15
+            ],
+            [
+              12,
+              13,
+              19
+            ],
+            3
+          ],
+          "expected": [
+            10,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "args": [
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            0
+          ],
+          "expected": [
+            3,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "range": {
+      "parameters": [
+        "values",
+        "lower",
+        "upper"
+      ],
+      "rule": "Return [accepted count, rejected count]. Accept non-None numbers within the inclusive bounds.",
+      "solution": "def solve(values,lower,upper):\n    accepted = 0\n    for value in values:\n        if value != None:\n            if lower <= value and value <= upper:\n                accepted = accepted + 1\n    return [accepted,len(values)-accepted]",
+      "cases": [
+        {
+          "args": [
+            [
+              0,
+              365,
+              5,
+              null,
+              -2,
+              400
+            ],
+            0,
+            365
+          ],
+          "expected": [
+            3,
+            3
+          ]
+        },
+        {
+          "args": [
+            [
+              2,
+              4
+            ],
+            2,
+            4
+          ],
+          "expected": [
+            2,
+            0
+          ]
+        },
+        {
+          "args": [
+            [
+              null,
+              1
+            ],
+            2,
+            4
+          ],
+          "expected": [
+            0,
+            2
+          ]
+        }
+      ]
+    },
+    "impute": {
+      "parameters": [
+        "training",
+        "held_out"
+      ],
+      "rule": "Return [training replacement mean, ...filled held-out values]. Fit only observed training numbers. At least one training value is observed; None denotes missing.",
+      "solution": "def solve(training,held_out):\n    observed = []\n    for value in training:\n        if value != None:\n            observed = observed + [value]\n    mean = sum(observed)/len(observed)\n    result = [mean]\n    for value in held_out:\n        result = result + [mean if value == None else value]\n    return result",
+      "cases": [
+        {
+          "args": [
+            [
+              4,
+              null,
+              8,
+              12
+            ],
+            [
+              null,
+              80
+            ]
+          ],
+          "expected": [
+            8,
+            8,
+            80
+          ]
+        },
+        {
+          "args": [
+            [
+              2,
+              null,
+              6
+            ],
+            [
+              100,
+              null
+            ]
+          ],
+          "expected": [
+            4,
+            100,
+            4
+          ]
+        },
+        {
+          "args": [
+            [
+              0
+            ],
+            [
+              null,
+              0
+            ]
+          ],
+          "expected": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "accuracy": {
+      "parameters": [
+        "tp",
+        "tn",
+        "fp",
+        "fn"
+      ],
+      "rule": "Return accuracy as a decimal: (TP+TN)/(TP+TN+FP+FN). Counts are nonnegative and total is positive.",
+      "solution": "def solve(tp,tn,fp,fn):\n    return (tp+tn)/(tp+tn+fp+fn)",
+      "cases": [
+        {
+          "args": [
+            8,
+            9,
+            2,
+            1
+          ],
+          "expected": 0.85
+        },
+        {
+          "args": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "expected": 0.5
+        },
+        {
+          "args": [
+            0,
+            0,
+            2,
+            1
+          ],
+          "expected": 0
+        }
+      ]
+    },
+    "rule_accuracy": {
+      "parameters": [
+        "values",
+        "labels",
+        "threshold"
+      ],
+      "rule": "Predict 'yes' when value >= threshold, otherwise 'no'. Return the proportion matching aligned supplied labels. Lists are nonempty and equal length.",
+      "solution": "def solve(values,labels,threshold):\n    correct = 0\n    for i in range(len(values)):\n        prediction = 'yes' if values[i] >= threshold else 'no'\n        if prediction == labels[i]:\n            correct = correct + 1\n    return correct/len(values)",
+      "cases": [
+        {
+          "args": [
+            [
+              3,
+              9,
+              6,
+              1
+            ],
+            [
+              "no",
+              "yes",
+              "yes",
+              "no"
+            ],
+            5
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            [
+              2,
+              5
+            ],
+            [
+              "yes",
+              "yes"
+            ],
+            5
+          ],
+          "expected": 0.5
+        },
+        {
+          "args": [
+            [
+              1
+            ],
+            [
+              "yes"
+            ],
+            2
+          ],
+          "expected": 0
+        }
+      ]
+    },
+    "majority": {
+      "parameters": [
+        "yes_count",
+        "no_count"
+      ],
+      "rule": "Return the more common training label, 'yes' or 'no'. On a tie choose 'no'. Both counts are nonnegative.",
+      "solution": "def solve(yes_count,no_count):\n    return 'yes' if yes_count > no_count else 'no'",
+      "cases": [
+        {
+          "args": [
+            3,
+            2
+          ],
+          "expected": "yes"
+        },
+        {
+          "args": [
+            2,
+            3
+          ],
+          "expected": "no"
+        },
+        {
+          "args": [
+            2,
+            2
+          ],
+          "expected": "no"
+        }
+      ]
+    },
+    "metrics": {
+      "parameters": [
+        "tp",
+        "tn",
+        "fp",
+        "fn"
+      ],
+      "rule": "Return [accuracy, recall], each rounded to two decimals. Total and TP+FN are positive.",
+      "solution": "def solve(tp,tn,fp,fn):\n    return [round((tp+tn)/(tp+tn+fp+fn),2),round(tp/(tp+fn),2)]",
+      "cases": [
+        {
+          "args": [
+            8,
+            9,
+            2,
+            1
+          ],
+          "expected": [
+            0.85,
+            0.89
+          ]
+        },
+        {
+          "args": [
+            12,
+            11,
+            3,
+            2
+          ],
+          "expected": [
+            0.82,
+            0.86
+          ]
+        },
+        {
+          "args": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "expected": [
+            0.5,
+            0
+          ]
+        }
+      ]
+    },
+    "rollback": {
+      "parameters": [
+        "flags"
+      ],
+      "rule": "Return 'rollback-record-ready' only when every supplied flag equals 1, otherwise 'rollback-record-incomplete'. The flag list has exactly 3 items. This checks recorded flags, not substantive review.",
+      "solution": "def solve(flags):\n    ready = 1\n    for flag in flags:\n        if flag != 1:\n            ready = 0\n    return 'rollback-record-ready' if ready == 1 else 'rollback-record-incomplete'",
+      "cases": [
+        {
+          "args": [
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "expected": "rollback-record-ready"
+        },
+        {
+          "args": [
+            [
+              1,
+              1,
+              0
+            ]
+          ],
+          "expected": "rollback-record-incomplete"
+        },
+        {
+          "args": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "expected": "rollback-record-incomplete"
+        }
+      ]
+    },
+    "release": {
+      "parameters": [
+        "flags"
+      ],
+      "rule": "Return 'release-record-complete' only when every supplied flag equals 1, otherwise 'release-record-incomplete'. The flag list has exactly 3 items. This checks recorded flags, not substantive review.",
+      "solution": "def solve(flags):\n    ready = 1\n    for flag in flags:\n        if flag != 1:\n            ready = 0\n    return 'release-record-complete' if ready == 1 else 'release-record-incomplete'",
+      "cases": [
+        {
+          "args": [
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "expected": "release-record-complete"
+        },
+        {
+          "args": [
+            [
+              1,
+              1,
+              0
+            ]
+          ],
+          "expected": "release-record-incomplete"
+        },
+        {
+          "args": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "expected": "release-record-incomplete"
+        }
+      ]
+    },
+    "review": {
+      "parameters": [
+        "flags"
+      ],
+      "rule": "Return 'review-record-complete' only when every supplied flag equals 1, otherwise 'review-record-incomplete'. The flag list has exactly 3 items. This checks recorded flags, not substantive review.",
+      "solution": "def solve(flags):\n    ready = 1\n    for flag in flags:\n        if flag != 1:\n            ready = 0\n    return 'review-record-complete' if ready == 1 else 'review-record-incomplete'",
+      "cases": [
+        {
+          "args": [
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "expected": "review-record-complete"
+        },
+        {
+          "args": [
+            [
+              1,
+              1,
+              0
+            ]
+          ],
+          "expected": "review-record-incomplete"
+        },
+        {
+          "args": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "expected": "review-record-incomplete"
+        }
+      ]
+    },
+    "release4": {
+      "parameters": [
+        "flags"
+      ],
+      "rule": "Return 'release-record-complete' only when every supplied flag equals 1, otherwise 'release-hold'. The flag list has exactly 4 items. This checks recorded flags, not substantive review.",
+      "solution": "def solve(flags):\n    ready = 1\n    for flag in flags:\n        if flag != 1:\n            ready = 0\n    return 'release-record-complete' if ready == 1 else 'release-hold'",
+      "cases": [
+        {
+          "args": [
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "expected": "release-record-complete"
+        },
+        {
+          "args": [
+            [
+              1,
+              1,
+              1,
+              0
+            ]
+          ],
+          "expected": "release-hold"
+        },
+        {
+          "args": [
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "expected": "release-hold"
+        }
+      ]
+    },
+    "coverage": {
+      "parameters": [
+        "relevant",
+        "retrieved"
+      ],
+      "rule": "Return [relevant retrieved count, total relevant count]. Both ID lists contain unique strings. Use exact ID equality.",
+      "solution": "def solve(relevant,retrieved):\n    found = 0\n    for wanted in relevant:\n        for item in retrieved:\n            if wanted == item:\n                found = found + 1\n    return [found,len(relevant)]",
+      "cases": [
+        {
+          "args": [
+            [
+              "policy-1",
+              "policy-3",
+              "policy-4"
+            ],
+            [
+              "policy-2",
+              "policy-3"
+            ]
+          ],
+          "expected": [
+            1,
+            3
+          ]
+        },
+        {
+          "args": [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b",
+              "a"
+            ]
+          ],
+          "expected": [
+            2,
+            2
+          ]
+        },
+        {
+          "args": [
+            [
+              "a"
+            ],
+            []
+          ],
+          "expected": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "coverage_review": {
+      "parameters": [
+        "relevant",
+        "retrieved"
+      ],
+      "rule": "Return [relevant retrieved count, total relevant count, status]. Use 'evidence-present' only if every relevant ID is retrieved, otherwise 'review-required'. Relevant is nonempty; lists contain unique strings. Coverage alone does not verify a claim.",
+      "solution": "def solve(relevant,retrieved):\n    found = 0\n    for wanted in relevant:\n        for item in retrieved:\n            if wanted == item:\n                found = found + 1\n    return [found,len(relevant),'evidence-present' if found == len(relevant) else 'review-required']",
+      "cases": [
+        {
+          "args": [
+            [
+              "a",
+              "c"
+            ],
+            [
+              "b",
+              "c"
+            ]
+          ],
+          "expected": [
+            1,
+            2,
+            "review-required"
+          ]
+        },
+        {
+          "args": [
+            [
+              "x"
+            ],
+            [
+              "x"
+            ]
+          ],
+          "expected": [
+            1,
+            1,
+            "evidence-present"
+          ]
+        },
+        {
+          "args": [
+            [
+              "x",
+              "y"
+            ],
+            []
+          ],
+          "expected": [
+            0,
+            2,
+            "review-required"
+          ]
+        }
+      ]
+    },
+    "rank": {
+      "parameters": [
+        "ids",
+        "scores"
+      ],
+      "rule": "Return [best ID, best score]. Choose highest score; break ties by alphabetically smallest ID. Equal-length lists are nonempty; IDs are unique.",
+      "solution": "def solve(ids,scores):\n    best = 0\n    for i in range(len(ids)):\n        if scores[i] > scores[best] or (scores[i] == scores[best] and ids[i] < ids[best]):\n            best = i\n    return [ids[best],scores[best]]",
+      "cases": [
+        {
+          "args": [
+            [
+              "guide-2",
+              "guide-1"
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "expected": [
+            "guide-1",
+            5
+          ]
+        },
+        {
+          "args": [
+            [
+              "b",
+              "a"
+            ],
+            [
+              6,
+              2
+            ]
+          ],
+          "expected": [
+            "b",
+            6
+          ]
+        },
+        {
+          "args": [
+            [
+              "x"
+            ],
+            [
+              -1
+            ]
+          ],
+          "expected": [
+            "x",
+            -1
+          ]
+        }
+      ]
+    },
+    "dot": {
+      "parameters": [
+        "x",
+        "w"
+      ],
+      "rule": "Return the dot product of equal-length numeric lists. Empty lists return zero.",
+      "solution": "def solve(x,w):\n    total = 0\n    for i in range(len(x)):\n        total = total + x[i]*w[i]\n    return total",
+      "cases": [
+        {
+          "args": [
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              3,
+              4,
+              2
+            ]
+          ],
+          "expected": 8
+        },
+        {
+          "args": [
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              -1
+            ]
+          ],
+          "expected": 5
+        },
+        {
+          "args": [
+            [],
+            []
+          ],
+          "expected": 0
+        }
+      ]
+    },
+    "errors": {
+      "parameters": [
+        "actual",
+        "predicted"
+      ],
+      "rule": "Return [false positives, false negatives] for aligned lists of binary 0/1 labels, including empty lists.",
+      "solution": "def solve(actual,predicted):\n    fp = 0\n    fn = 0\n    for i in range(len(actual)):\n        if actual[i] == 0 and predicted[i] == 1:\n            fp = fp + 1\n        if actual[i] == 1 and predicted[i] == 0:\n            fn = fn + 1\n    return [fp,fn]",
+      "cases": [
+        {
+          "args": [
+            [
+              1,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0
+            ]
+          ],
+          "expected": [
+            1,
+            2
+          ]
+        },
+        {
+          "args": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "expected": [
+            2,
+            0
+          ]
+        },
+        {
+          "args": [
+            [],
+            []
+          ],
+          "expected": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "intent": {
+      "parameters": [
+        "tokens"
+      ],
+      "rule": "Count exact lowercase 'refund' and 'late' tokens. Return [route, refund count, late count]. Refund takes priority, then late routes to 'delivery-review'; otherwise 'general-review'.",
+      "solution": "def solve(tokens):\n    refund = 0\n    late = 0\n    for token in tokens:\n        if token == 'refund':\n            refund = refund + 1\n        if token == 'late':\n            late = late + 1\n    route = 'refund-review' if refund > 0 else ('delivery-review' if late > 0 else 'general-review')\n    return [route,refund,late]",
+      "cases": [
+        {
+          "args": [
+            [
+              "delivery",
+              "late"
+            ]
+          ],
+          "expected": [
+            "delivery-review",
+            0,
+            1
+          ]
+        },
+        {
+          "args": [
+            [
+              "late",
+              "refund",
+              "refund"
+            ]
+          ],
+          "expected": [
+            "refund-review",
+            2,
+            1
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": [
+            "general-review",
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "refund_route": {
+      "parameters": [
+        "tokens"
+      ],
+      "rule": "Return [refund count, late count, route], counting exact lowercase tokens. Use 'refund-review' when at least one refund token occurs, otherwise 'general-review'.",
+      "solution": "def solve(tokens):\n    refund = 0\n    late = 0\n    for token in tokens:\n        if token == 'refund':\n            refund = refund + 1\n        if token == 'late':\n            late = late + 1\n    return [refund,late,'refund-review' if refund > 0 else 'general-review']",
+      "cases": [
+        {
+          "args": [
+            [
+              "where",
+              "is",
+              "my",
+              "refund"
+            ]
+          ],
+          "expected": [
+            1,
+            0,
+            "refund-review"
+          ]
+        },
+        {
+          "args": [
+            [
+              "late",
+              "late"
+            ]
+          ],
+          "expected": [
+            0,
+            2,
+            "general-review"
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": [
+            0,
+            0,
+            "general-review"
+          ]
+        }
+      ]
+    },
+    "tokens": {
+      "parameters": [
+        "tokens"
+      ],
+      "rule": "Return counts in the fixed order [late, thanks, refund]. Match exact lowercase tokens; ignore every other token.",
+      "solution": "def solve(tokens):\n    counts = [0,0,0]\n    for token in tokens:\n        if token == 'late':\n            counts[0] = counts[0]+1\n        if token == 'thanks':\n            counts[1] = counts[1]+1\n        if token == 'refund':\n            counts[2] = counts[2]+1\n    return counts",
+      "cases": [
+        {
+          "args": [
+            [
+              "late",
+              "late",
+              "thanks",
+              "refund",
+              "late"
+            ]
+          ],
+          "expected": [
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "args": [
+            [
+              "unknown",
+              "thanks"
+            ]
+          ],
+          "expected": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "portfolio": {
+      "parameters": [
+        "required",
+        "documented"
+      ],
+      "rule": "Return 'portfolio-ready' when the nonnegative counts match; otherwise 'evidence-gap'. This is a count check, not a quality judgment.",
+      "solution": "def solve(required,documented):\n    return 'portfolio-ready' if required == documented else 'evidence-gap'",
+      "cases": [
+        {
+          "args": [
+            6,
+            5
+          ],
+          "expected": "evidence-gap"
+        },
+        {
+          "args": [
+            6,
+            6
+          ],
+          "expected": "portfolio-ready"
+        },
+        {
+          "args": [
+            3,
+            4
+          ],
+          "expected": "evidence-gap"
+        }
+      ]
+    },
+    "readme": {
+      "parameters": [
+        "required",
+        "documented"
+      ],
+      "rule": "Return 'readme-ready' when the nonnegative counts match; otherwise 'readme-gap'. This is a count check, not a quality judgment.",
+      "solution": "def solve(required,documented):\n    return 'readme-ready' if required == documented else 'readme-gap'",
+      "cases": [
+        {
+          "args": [
+            6,
+            5
+          ],
+          "expected": "readme-gap"
+        },
+        {
+          "args": [
+            6,
+            6
+          ],
+          "expected": "readme-ready"
+        },
+        {
+          "args": [
+            3,
+            4
+          ],
+          "expected": "readme-gap"
+        }
+      ]
+    },
+    "explanation": {
+      "parameters": [
+        "required",
+        "documented"
+      ],
+      "rule": "Return 'explanation-complete' when the nonnegative counts match; otherwise 'explanation-gap'. This is a count check, not a quality judgment.",
+      "solution": "def solve(required,documented):\n    return 'explanation-complete' if required == documented else 'explanation-gap'",
+      "cases": [
+        {
+          "args": [
+            6,
+            5
+          ],
+          "expected": "explanation-gap"
+        },
+        {
+          "args": [
+            6,
+            6
+          ],
+          "expected": "explanation-complete"
+        },
+        {
+          "args": [
+            3,
+            4
+          ],
+          "expected": "explanation-gap"
+        }
+      ]
+    },
+    "evidence": {
+      "parameters": [
+        "required",
+        "documented"
+      ],
+      "rule": "Return 'evidence-complete' when the nonnegative counts match; otherwise 'evidence-gap'. This is a count check, not a quality judgment.",
+      "solution": "def solve(required,documented):\n    return 'evidence-complete' if required == documented else 'evidence-gap'",
+      "cases": [
+        {
+          "args": [
+            6,
+            5
+          ],
+          "expected": "evidence-gap"
+        },
+        {
+          "args": [
+            6,
+            6
+          ],
+          "expected": "evidence-complete"
+        },
+        {
+          "args": [
+            3,
+            4
+          ],
+          "expected": "evidence-gap"
+        }
+      ]
+    },
+    "readiness": {
+      "parameters": [
+        "total",
+        "completed",
+        "missing",
+        "duplicates"
+      ],
+      "rule": "Return 'evidence-ready' if total equals completed+missing+duplicates; otherwise 'investigate-data'. Do not treat this arithmetic identity as proof of quality.",
+      "solution": "def solve(total,completed,missing,duplicates):\n    return 'evidence-ready' if total == completed+missing+duplicates else 'investigate-data'",
+      "cases": [
+        {
+          "args": [
+            12,
+            8,
+            2,
+            2
+          ],
+          "expected": "evidence-ready"
+        },
+        {
+          "args": [
+            16,
+            11,
+            3,
+            2
+          ],
+          "expected": "evidence-ready"
+        },
+        {
+          "args": [
+            10,
+            7,
+            1,
+            1
+          ],
+          "expected": "investigate-data"
+        }
+      ]
+    },
+    "rate": {
+      "parameters": [
+        "success",
+        "total"
+      ],
+      "rule": "Return success/total as a decimal. Total is positive.",
+      "solution": "def solve(success,total):\n    return success/total",
+      "cases": [
+        {
+          "args": [
+            9,
+            60
+          ],
+          "expected": 0.15
+        },
+        {
+          "args": [
+            0,
+            3
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            4,
+            4
+          ],
+          "expected": 1
+        }
+      ]
+    },
+    "net": {
+      "parameters": [
+        "sales",
+        "refunds"
+      ],
+      "rule": "Return sales minus refunds. Inputs are nonnegative; a negative result is allowed.",
+      "solution": "def solve(sales,refunds):\n    return sales-refunds",
+      "cases": [
+        {
+          "args": [
+            12500,
+            430
+          ],
+          "expected": 12070
+        },
+        {
+          "args": [
+            200,
+            25
+          ],
+          "expected": 175
+        },
+        {
+          "args": [
+            0,
+            30
+          ],
+          "expected": -30
+        }
+      ]
+    },
+    "total": {
+      "parameters": [
+        "values"
+      ],
+      "rule": "Return the sum of a numeric list, including zero for an empty list.",
+      "solution": "def solve(values):\n    return sum(values)",
+      "cases": [
+        {
+          "args": [
+            [
+              18,
+              24,
+              31
+            ]
+          ],
+          "expected": 73
+        },
+        {
+          "args": [
+            [
+              7,
+              11,
+              4
+            ]
+          ],
+          "expected": 22
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": 0
+        }
+      ]
+    },
+    "label": {
+      "parameters": [
+        "revenue",
+        "threshold"
+      ],
+      "rule": "Return 'high revenue' when revenue >= threshold, otherwise 'standard revenue'. Equality is high revenue.",
+      "solution": "def solve(revenue,threshold):\n    return 'high revenue' if revenue >= threshold else 'standard revenue'",
+      "cases": [
+        {
+          "args": [
+            800,
+            1000
+          ],
+          "expected": "standard revenue"
+        },
+        {
+          "args": [
+            1000,
+            1000
+          ],
+          "expected": "high revenue"
+        },
+        {
+          "args": [
+            1500,
+            1000
+          ],
+          "expected": "high revenue"
+        }
+      ]
+    },
+    "target": {
+      "parameters": [
+        "orders",
+        "target"
+      ],
+      "rule": "Return the number of supplied order amounts >= target.",
+      "solution": "def solve(orders,target):\n    count = 0\n    for amount in orders:\n        if amount >= target:\n            count = count + 1\n    return count",
+      "cases": [
+        {
+          "args": [
+            [
+              8,
+              12,
+              10,
+              5,
+              14
+            ],
+            10
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            [
+              10
+            ],
+            10
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            [],
+            10
+          ],
+          "expected": 0
+        }
+      ]
+    },
+    "average2": {
+      "parameters": [
+        "a",
+        "b"
+      ],
+      "rule": "Return the arithmetic mean of the two numbers.",
+      "solution": "def solve(a,b):\n    return (a+b)/2",
+      "cases": [
+        {
+          "args": [
+            14,
+            22
+          ],
+          "expected": 18
+        },
+        {
+          "args": [
+            0,
+            10
+          ],
+          "expected": 5
+        },
+        {
+          "args": [
+            -4,
+            4
+          ],
+          "expected": 0
+        }
+      ]
+    },
+    "precision_recall": {
+      "parameters": [
+        "tp",
+        "fp",
+        "fn"
+      ],
+      "rule": "Return [precision, recall] as decimals. TP+FP and TP+FN are positive.",
+      "solution": "def solve(tp,fp,fn):\n    return [tp/(tp+fp),tp/(tp+fn)]",
+      "cases": [
+        {
+          "args": [
+            18,
+            6,
+            2
+          ],
+          "expected": [
+            0.75,
+            0.9
+          ]
+        },
+        {
+          "args": [
+            2,
+            2,
+            2
+          ],
+          "expected": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "args": [
+            0,
+            2,
+            3
+          ],
+          "expected": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "cost": {
+      "parameters": [
+        "input_tokens",
+        "output_tokens",
+        "input_rate",
+        "output_rate"
+      ],
+      "rule": "Return the cost rounded to three decimals. Rates are fictional units per million tokens; token counts are nonnegative.",
+      "solution": "def solve(input_tokens,output_tokens,input_rate,output_rate):\n    return round((input_tokens*input_rate+output_tokens*output_rate)/1000000,3)",
+      "cases": [
+        {
+          "args": [
+            5000,
+            1000,
+            2,
+            8
+          ],
+          "expected": 0.018
+        },
+        {
+          "args": [
+            10000,
+            5000,
+            1,
+            4
+          ],
+          "expected": 0.03
+        },
+        {
+          "args": [
+            0,
+            0,
+            2,
+            8
+          ],
+          "expected": 0
+        }
+      ]
+    },
+    "final_net": {
+      "parameters": [
+        "sales",
+        "refunds"
+      ],
+      "rule": "Return total sales minus total refunds from two possibly empty numeric lists.",
+      "solution": "def solve(sales,refunds):\n    return sum(sales)-sum(refunds)",
+      "cases": [
+        {
+          "args": [
+            [
+              50,
+              70
+            ],
+            [
+              10
+            ]
+          ],
+          "expected": 110
+        },
+        {
+          "args": [
+            [],
+            [
+              3
+            ]
+          ],
+          "expected": -3
+        },
+        {
+          "args": [
+            [
+              8
+            ],
+            []
+          ],
+          "expected": 8
+        }
+      ]
+    },
+    "final_rate": {
+      "parameters": [
+        "revenue",
+        "units"
+      ],
+      "rule": "Return total revenue divided by total units from two aligned lists. Total units is positive.",
+      "solution": "def solve(revenue,units):\n    return sum(revenue)/sum(units)",
+      "cases": [
+        {
+          "args": [
+            [
+              120,
+              80
+            ],
+            [
+              2,
+              8
+            ]
+          ],
+          "expected": 20
+        },
+        {
+          "args": [
+            [
+              20,
+              40
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "expected": 12
+        },
+        {
+          "args": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "expected": 0
+        }
+      ]
+    },
+    "final_interval": {
+      "parameters": [
+        "mean_a",
+        "mean_b",
+        "se"
+      ],
+      "rule": "Return [A-minus-B difference, lower, upper], using difference ± 1.96×se; round all to two decimals.",
+      "solution": "def solve(mean_a,mean_b,se):\n    difference = mean_a-mean_b\n    return [round(difference,2),round(difference-1.96*se,2),round(difference+1.96*se,2)]",
+      "cases": [
+        {
+          "args": [
+            20,
+            17,
+            1
+          ],
+          "expected": [
+            3,
+            1.04,
+            4.96
+          ]
+        },
+        {
+          "args": [
+            10,
+            12,
+            0
+          ],
+          "expected": [
+            -2,
+            -2,
+            -2
+          ]
+        },
+        {
+          "args": [
+            5,
+            5,
+            2
+          ],
+          "expected": [
+            0,
+            -3.92,
+            3.92
+          ]
+        }
+      ]
+    },
+    "final_profile": {
+      "parameters": [
+        "amounts"
+      ],
+      "rule": "Return [row count, observed amount total, missing count]. None is missing; zero is observed.",
+      "solution": "def solve(amounts):\n    total = 0\n    missing = 0\n    for amount in amounts:\n        if amount == None:\n            missing = missing+1\n        else:\n            total = total+amount\n    return [len(amounts),total,missing]",
+      "cases": [
+        {
+          "args": [
+            [
+              10,
+              null,
+              0,
+              5
+            ]
+          ],
+          "expected": [
+            4,
+            15,
+            1
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "args": [
+            [
+              null,
+              null
+            ]
+          ],
+          "expected": [
+            2,
+            0,
+            2
+          ]
+        }
+      ]
+    },
+    "final_baseline": {
+      "parameters": [
+        "yes_count",
+        "no_count",
+        "test_labels"
+      ],
+      "rule": "Choose the training majority ('no' on a tie), then return its accuracy on the nonempty supplied test labels.",
+      "solution": "def solve(yes_count,no_count,test_labels):\n    label = 'yes' if yes_count > no_count else 'no'\n    correct = 0\n    for actual in test_labels:\n        if actual == label:\n            correct = correct+1\n    return correct/len(test_labels)",
+      "cases": [
+        {
+          "args": [
+            4,
+            2,
+            [
+              "yes",
+              "no",
+              "yes"
+            ]
+          ],
+          "expected": 0.6666666666666666
+        },
+        {
+          "args": [
+            2,
+            2,
+            [
+              "no",
+              "no"
+            ]
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            1,
+            3,
+            [
+              "yes"
+            ]
+          ],
+          "expected": 0
+        }
+      ]
+    },
+    "final_impute": {
+      "parameters": [
+        "training",
+        "test"
+      ],
+      "rule": "Fit the mean on observed training numbers, fill None in test with that mean, then return the filled test mean. Both observed training and test are nonempty.",
+      "solution": "def solve(training,test):\n    total = 0\n    count = 0\n    for v in training:\n        if v != None:\n            total = total+v\n            count = count+1\n    replacement = total/count\n    filled_total = 0\n    for v in test:\n        filled_total = filled_total+(replacement if v == None else v)\n    return filled_total/len(test)",
+      "cases": [
+        {
+          "args": [
+            [
+              2,
+              null,
+              6
+            ],
+            [
+              null,
+              10
+            ]
+          ],
+          "expected": 7
+        },
+        {
+          "args": [
+            [
+              0
+            ],
+            [
+              null,
+              0
+            ]
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              4,
+              8
+            ],
+            [
+              12,
+              18
+            ]
+          ],
+          "expected": 15
+        }
+      ]
+    },
+    "final_improvement": {
+      "parameters": [
+        "actual",
+        "baseline",
+        "candidate"
+      ],
+      "rule": "Return baseline MAE minus candidate MAE, rounded to two decimals. Lists are aligned and nonempty. Positive means candidate has lower MAE.",
+      "solution": "def solve(actual,baseline,candidate):\n    difference = 0\n    for i in range(len(actual)):\n        b = actual[i]-baseline[i]\n        c = actual[i]-candidate[i]\n        difference = difference+max(b,-b)-max(c,-c)\n    return round(difference/len(actual),2)",
+      "cases": [
+        {
+          "args": [
+            [
+              2,
+              6
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "expected": 3.5
+        },
+        {
+          "args": [
+            [
+              5
+            ],
+            [
+              5
+            ],
+            [
+              7
+            ]
+          ],
+          "expected": -2
+        },
+        {
+          "args": [
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "expected": 0
+        }
+      ]
+    },
+    "final_forecast": {
+      "parameters": [
+        "training",
+        "future"
+      ],
+      "rule": "Forecast every future observation as the final training value. Return MAE rounded to two decimals. Both lists are nonempty and time ordered.",
+      "solution": "def solve(training,future):\n    prediction = training[len(training)-1]\n    total = 0\n    for actual in future:\n        d = actual-prediction\n        total = total+max(d,-d)\n    return round(total/len(future),2)",
+      "cases": [
+        {
+          "args": [
+            [
+              8,
+              10
+            ],
+            [
+              12,
+              8
+            ]
+          ],
+          "expected": 2
+        },
+        {
+          "args": [
+            [
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              1,
+              3
+            ],
+            [
+              8
+            ]
+          ],
+          "expected": 5
+        }
+      ]
+    },
+    "final_error_cost": {
+      "parameters": [
+        "actual",
+        "predicted",
+        "fp_cost",
+        "fn_cost"
+      ],
+      "rule": "Return total error cost. Aligned lists contain 0/1; false positives cost fp_cost and false negatives cost fn_cost.",
+      "solution": "def solve(actual,predicted,fp_cost,fn_cost):\n    cost = 0\n    for i in range(len(actual)):\n        if actual[i] == 0 and predicted[i] == 1:\n            cost = cost+fp_cost\n        if actual[i] == 1 and predicted[i] == 0:\n            cost = cost+fn_cost\n    return cost",
+      "cases": [
+        {
+          "args": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            2,
+            5
+          ],
+          "expected": 7
+        },
+        {
+          "args": [
+            [],
+            [],
+            2,
+            5
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            2,
+            5
+          ],
+          "expected": 10
+        }
+      ]
+    },
+    "final_gradient": {
+      "parameters": [
+        "x",
+        "w",
+        "target",
+        "rate"
+      ],
+      "rule": "For the linear unit prediction=w*x and half squared loss, return the new weight after one descent step: w−rate*(prediction−target)*x. Round to four decimals.",
+      "solution": "def solve(x,w,target,rate):\n    prediction = w*x\n    gradient = (prediction-target)*x\n    return round(w-rate*gradient,4)",
+      "cases": [
+        {
+          "args": [
+            2,
+            1,
+            3,
+            0.1
+          ],
+          "expected": 1.2
+        },
+        {
+          "args": [
+            1,
+            2,
+            0,
+            0.25
+          ],
+          "expected": 1.5
+        },
+        {
+          "args": [
+            0,
+            4,
+            9,
+            0.1
+          ],
+          "expected": 4
+        }
+      ]
+    },
+    "final_recall": {
+      "parameters": [
+        "relevant",
+        "retrieved"
+      ],
+      "rule": "Return relevant-document recall rounded to two decimals. relevant is nonempty; both lists contain unique exact IDs.",
+      "solution": "def solve(relevant,retrieved):\n    found = 0\n    for wanted in relevant:\n        for item in retrieved:\n            if wanted == item:\n                found = found+1\n    return round(found/len(relevant),2)",
+      "cases": [
+        {
+          "args": [
+            [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            [
+              "a",
+              "c",
+              "x"
+            ]
+          ],
+          "expected": 0.5
+        },
+        {
+          "args": [
+            [
+              "a"
+            ],
+            []
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b",
+              "a"
+            ]
+          ],
+          "expected": 1
+        }
+      ]
+    },
+    "final_discrepancies": {
+      "parameters": [
+        "total",
+        "accepted",
+        "rejected",
+        "published"
+      ],
+      "rule": "Return [unaccounted input rows, accepted-minus-published rows]. Negative discrepancies are allowed and need investigation.",
+      "solution": "def solve(total,accepted,rejected,published):\n    return [total-accepted-rejected,accepted-published]",
+      "cases": [
+        {
+          "args": [
+            20,
+            14,
+            5,
+            12
+          ],
+          "expected": [
+            1,
+            2
+          ]
+        },
+        {
+          "args": [
+            10,
+            7,
+            3,
+            7
+          ],
+          "expected": [
+            0,
+            0
+          ]
+        },
+        {
+          "args": [
+            10,
+            8,
+            3,
+            9
+          ],
+          "expected": [
+            -1,
+            -1
+          ]
+        }
+      ]
+    },
+    "final_missing_flags": {
+      "parameters": [
+        "flags"
+      ],
+      "rule": "Return how many required flags are not equal to 1. Flags only record checks; they do not prove quality.",
+      "solution": "def solve(flags):\n    missing = 0\n    for flag in flags:\n        if flag != 1:\n            missing = missing+1\n    return missing",
+      "cases": [
+        {
+          "args": [
+            [
+              1,
+              0,
+              1,
+              0
+            ]
+          ],
+          "expected": 2
+        },
+        {
+          "args": [
+            [
+              1,
+              1
+            ]
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "expected": 3
+        }
+      ]
+    },
+    "final_review_counts": {
+      "parameters": [
+        "required",
+        "recorded"
+      ],
+      "rule": "Return [covered count, shortfall] from nonnegative required and recorded counts. Covered=min(required,recorded); shortfall=max(0,required-recorded).",
+      "solution": "def solve(required,recorded):\n    return [min(required,recorded),max(0,required-recorded)]",
+      "cases": [
+        {
+          "args": [
+            5,
+            3
+          ],
+          "expected": [
+            3,
+            2
+          ]
+        },
+        {
+          "args": [
+            5,
+            7
+          ],
+          "expected": [
+            5,
+            0
+          ]
+        },
+        {
+          "args": [
+            0,
+            0
+          ],
+          "expected": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "final_portfolio": {
+      "parameters": [
+        "required",
+        "documented"
+      ],
+      "rule": "Return the number of required field IDs absent from documented. Both string lists contain unique IDs.",
+      "solution": "def solve(required,documented):\n    missing = 0\n    for field in required:\n        found = 0\n        for item in documented:\n            if field == item:\n                found = 1\n        if found == 0:\n            missing = missing+1\n    return missing",
+      "cases": [
+        {
+          "args": [
+            [
+              "source",
+              "method",
+              "limits"
+            ],
+            [
+              "source",
+              "method"
+            ]
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            [],
+            [
+              "extra"
+            ]
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              "a",
+              "b"
+            ],
+            []
+          ],
+          "expected": 2
+        }
+      ]
+    }
+  }
+}

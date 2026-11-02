@@ -1,0 +1,706 @@
+{
+  "version": 1,
+  "available": true,
+  "review_date": "2026-10-31",
+  "notice": "Written tools. No AI calls, video playback, model downloads or installations start here. External products have separate access and costs.",
+  "prompt_fields": [
+    {
+      "id": "goal",
+      "label": "Goal"
+    },
+    {
+      "id": "context",
+      "label": "Relevant context"
+    },
+    {
+      "id": "inputs",
+      "label": "Supplied inputs"
+    },
+    {
+      "id": "constraints",
+      "label": "Constraints and action boundaries"
+    },
+    {
+      "id": "output",
+      "label": "Output format"
+    },
+    {
+      "id": "checks",
+      "label": "Checks and evidence"
+    }
+  ],
+  "interview_questions": [
+    "Who is the work for and what result matters?",
+    "Which facts are established, assumed or unknown?",
+    "What time, budget, access and privacy constraints affect the task?",
+    "Which example shows the quality you need?",
+    "Which actions are permitted, and which require a decision?",
+    "How will you inspect success and detect a misleading answer?"
+  ],
+  "tools": [
+    {
+      "id": "chat",
+      "task": "Draft, explain and practise conversations",
+      "examples": "ChatGPT, Claude or Gemini",
+      "access": "Use existing access; check current features and limits.",
+      "cost": "Free/paid arrangements vary; compare checked usefulness first.",
+      "connectivity": "Cloud use needs internet.",
+      "privacy": "Redact unnecessary personal or client data and inspect account controls.",
+      "limitations": "Fluency is not factual support. Check sources and arithmetic.",
+      "url": "https://learn.chatgpt.com/docs/prompting"
+    },
+    {
+      "id": "research",
+      "task": "Find current facts and build an evidence table",
+      "examples": "A search/research mode or Perplexity",
+      "access": "Confirm the mode can open required sources.",
+      "cost": "Research limits vary by account.",
+      "connectivity": "Current web research needs internet.",
+      "privacy": "Keep queries and uploads appropriate for the service.",
+      "limitations": "Open decisive original sources; citations can be wrong.",
+      "url": "https://www.perplexity.ai/help-center/en/"
+    },
+    {
+      "id": "documents",
+      "task": "Ask questions of supplied documents",
+      "examples": "NotebookLM or an assistant with file access",
+      "access": "Check file types, size limits and account access.",
+      "cost": "Use existing access; paid features are optional.",
+      "connectivity": "Cloud processing needs internet.",
+      "privacy": "Upload only permitted documents; inspect sharing and retention.",
+      "limitations": "Check extraction coverage, omissions and document version.",
+      "url": "https://notebooklm.google/"
+    },
+    {
+      "id": "codex",
+      "task": "Inspect and change a repository",
+      "examples": "Codex",
+      "access": "Choose a supported surface and disposable project.",
+      "cost": "Subscription/API arrangements vary by surface.",
+      "connectivity": "Service access generally needs internet.",
+      "privacy": "Inspect repository access, permissions and diffs.",
+      "limitations": "Require actual tests. A push is not deployment.",
+      "url": "https://learn.chatgpt.com/docs/quickstart"
+    },
+    {
+      "id": "claude",
+      "task": "Coding and bounded assistant/workspace designs",
+      "examples": "Claude Code; workspace tools where available",
+      "access": "Follow current official OS/account instructions.",
+      "cost": "Supported access has its own usage limits.",
+      "connectivity": "Check product and connector requirements.",
+      "privacy": "Use a small folder and inspect retained instructions/memory.",
+      "limitations": "Jarvis demos do not prove perfect recall or unattended reliability.",
+      "url": "https://code.claude.com/docs/en/quickstart"
+    },
+    {
+      "id": "arithmetic",
+      "task": "Reconcile exact totals and small analyses",
+      "examples": "Calculator, spreadsheet or external Python/pandas",
+      "access": "Use an existing tool; Python setup is external.",
+      "cost": "Free tools suffice for classroom examples.",
+      "connectivity": "Installed tools can work offline after setup.",
+      "privacy": "Keep private data local where appropriate; cloud sharing needs checking.",
+      "limitations": "Reconcile source rows, units, formulas and outputs.",
+      "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/02_read_write.html"
+    },
+    {
+      "id": "visual",
+      "task": "Draft documents, slides and visual layouts",
+      "examples": "An accessible design/document assistant and existing office tools",
+      "access": "Choose the supported format/export first.",
+      "cost": "Paid design access is optional.",
+      "connectivity": "Depends on the chosen tool.",
+      "privacy": "Use permitted assets and label synthetic imagery.",
+      "limitations": "Open the actual export; check facts, contrast, clipping and editable source.",
+      "url": "https://www.microsoft.com/en-us/microsoft-copilot/for-individuals/"
+    }
+  ],
+  "guides": [
+    {
+      "id": "python",
+      "title": "External Python/data environment",
+      "prerequisites": [
+        "A terminal and a disposable practice folder.",
+        "A supported installed Python, or its official installation instructions."
+      ],
+      "steps": [
+        "Check py --version or python --version; use the launcher that works.",
+        "Create .venv: py -m venv .venv on Windows, or python3 -m venv .venv elsewhere.",
+        "Use .venv\\Scripts\\python.exe on Windows or .venv/bin/python elsewhere. Activation is optional.",
+        "Run verify_environment.py from module17 before adding packages. For optional external pandas work, use that interpreter -m pip install pandas.",
+        "Record interpreter/package versions, raw inputs, commands and actual output."
+      ],
+      "verification": "Run values=[2,4,6]; print(sum(values)); print(sum(values)/len(values)).",
+      "expected": "12 and 4.0 on separate lines; no model download.",
+      "troubleshooting": [
+        "Command missing: check launcher/path.",
+        "Module missing: compare install and run interpreters.",
+        "Unsupported package: check compatibility before changing Python."
+      ],
+      "url": "https://docs.python.org/3/tutorial/venv.html"
+    },
+    {
+      "id": "codex",
+      "title": "Codex disposable-project workflow",
+      "prerequisites": [
+        "A permitted account and supported Codex surface.",
+        "A project copy with synthetic inputs."
+      ],
+      "steps": [
+        "Open the official quickstart; choose the current installation and sign-in steps for your OS/editor.",
+        "Select only the disposable project and inspect its permissions.",
+        "Read project instructions and ask for an explanation before editing.",
+        "Give the receipt bug, expected outputs and boundary checks from module13.",
+        "Inspect the diff, actual check results and saved file. Publication is a separate decision."
+      ],
+      "verification": "Run repaired receipt_total on [2,3,4], [] and [5].",
+      "expected": "9, 0 and 5; no unrelated changes or publication.",
+      "troubleshooting": [
+        "Wrong folder: stop and select the intended project.",
+        "No execution surface: treat code as a draft and run external checks.",
+        "Access/usage error: check account/documentation; do not invent results."
+      ],
+      "url": "https://learn.chatgpt.com/docs/quickstart"
+    },
+    {
+      "id": "claude",
+      "title": "Claude Code and a small notes workspace",
+      "prerequisites": [
+        "A supported OS/interface and permitted account.",
+        "A disposable folder with two synthetic notes."
+      ],
+      "steps": [
+        "Follow the official quickstart for current installation and sign-in.",
+        "Create an original short instruction file using the current memory documentation.",
+        "Limit access to the selected folder and begin with a read-only task.",
+        "Ask for a summary citing one known note.",
+        "Test a missing and a conflicting note, then inspect retained memory."
+      ],
+      "verification": "Ask which supplied file supports an opening time.",
+      "expected": "Correct filename and statement, or an explicit evidence gap; no writes.",
+      "troubleshooting": [
+        "Installation varies by OS: follow the current official route.",
+        "File unseen: explicitly select/attach the permitted file.",
+        "Memory conflict: inspect the authoritative record and revise it."
+      ],
+      "url": "https://code.claude.com/docs/en/quickstart"
+    },
+    {
+      "id": "sklearn",
+      "title": "External supervised/unsupervised ML",
+      "prerequisites": [
+        "Separate Python environment and completed Python/statistics foundations.",
+        "Small synthetic arrays from module20."
+      ],
+      "steps": [
+        "Read current official scikit-learn compatibility and installation instructions.",
+        "Install scikit-learn only into the external environment if you choose to execute the example.",
+        "Copy the annotated toy pipeline from module20.",
+        "Fit preprocessing/model on X_train only, then predict the supplied two test inputs.",
+        "Record versions, split, output and why this is not a real-world benchmark."
+      ],
+      "verification": "Print model.predict([[1],[8]]).tolist() for the supplied training arrays.",
+      "expected": "[0,1] under standard supported defaults; record and investigate any difference.",
+      "troubleshooting": [
+        "Shape error: X needs rows and feature columns.",
+        "Leakage: fit preprocessing on training only.",
+        "Changed result: inspect data, configuration and package version."
+      ],
+      "url": "https://scikit-learn.org/stable/getting_started.html"
+    },
+    {
+      "id": "pytorch",
+      "title": "External neural/convolution verification",
+      "prerequisites": [
+        "Completed math/ML lessons and an external environment.",
+        "Suitable disk/memory and a deliberate choice to install a framework."
+      ],
+      "steps": [
+        "Use the official PyTorch selector for your OS, package manager and compute platform.",
+        "Choose a compatible CPU build for the tiny example if appropriate; no pretrained weights are needed.",
+        "Run the fixed-filter Conv2d example from module21.",
+        "Inspect input, filter and output shapes before training.",
+        "Keep large experiments on a suitable external machine/notebook, outside the Academy."
+      ],
+      "verification": "Apply the supplied 2x2 filter to the 3x3 synthetic image.",
+      "expected": "A 2x2 output map containing four -4.0 values.",
+      "troubleshooting": [
+        "No wheel: check supported Python and OS.",
+        "CUDA error: verify hardware/build; CPU verification is sufficient.",
+        "Shape error: inspect batch, channel, height, width and filter axes."
+      ],
+      "url": "https://pytorch.org/get-started/locally/"
+    },
+    {
+      "id": "api",
+      "title": "Optional external API/connector practice",
+      "prerequisites": [
+        "An external provider account with appropriate access, if you choose this optional activity.",
+        "A synthetic input and explicit cost/permission boundary. Core learning requires no key."
+      ],
+      "steps": [
+        "Read the provider's current official quickstart and access/billing conditions.",
+        "Use the provider's documented account setup and credential-protection process in the external environment.",
+        "Choose an allowed model and the current documented minimal request.",
+        "Perform one harmless synthetic/read-only request and inspect status, fields and actual content.",
+        "Record usage and end access when no longer needed. Consider writes only after a specific review."
+      ],
+      "verification": "A small documented request gives a schema-valid response, whose content you inspect.",
+      "expected": "A checked response or a recorded authentication/quota/input error. The Academy makes no request.",
+      "troubleshooting": [
+        "Authentication error: check the account's supported access.",
+        "Rate limit: inspect quota/pacing and stop unbounded retries.",
+        "Uncertain write completion: inspect external state before repeating."
+      ],
+      "url": "https://developers.openai.com/api/docs/guides/tools-connectors-mcp"
+    },
+    {
+      "id": "jarvis",
+      "title": "Jarvis-style design before integrations",
+      "prerequisites": [
+        "A component map and three synthetic notices.",
+        "A manual trigger, read-only scope and stop condition."
+      ],
+      "steps": [
+        "Choose the simplest typed workflow for a daily reading brief.",
+        "Identify model, sources, tools, orchestration and output separately.",
+        "Test supplied, missing, contradictory and hostile source content.",
+        "Add voice or scheduling only after checking current official setup and permissions.",
+        "Keep action receipts, cost limits and a manual stop; inspect any external install before using it."
+      ],
+      "verification": "Three notices produce a grounded draft and no external action.",
+      "expected": "Missing evidence is flagged; no calendar/message write occurs without the defined decision.",
+      "troubleshooting": [
+        "Expired connector: report the access problem.",
+        "Misheard date: confirm recognised input before action.",
+        "Unknown completion: inspect receipt/state before retry."
+      ],
+      "url": "https://www.jeffsu.org/claude-cowork-build-your-own-jarvis/"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "notice",
+      "title": "Missing opening time",
+      "inputs": "Library closes Friday at16:00. Saturday hours will be announced later.",
+      "conversation": {
+        "user": "Summarise supplied facts and unknowns.",
+        "example_response": "Saturday hours are unknown; retain the supplied Friday time."
+      },
+      "flawed_output": "Reopens Saturday09:00.",
+      "review_rubric": [
+        "Every time matches input.",
+        "Unknowns stay unknown.",
+        "No unsupported action is claimed."
+      ],
+      "practice": "Write your response, review with the rubric, revise a failure and save a reflection in Notes."
+    },
+    {
+      "id": "profile",
+      "title": "A fresh master-prompt test",
+      "inputs": "Job C: diagnosis complete; replacement part not ordered; no completion date.",
+      "conversation": {
+        "user": "Use your context profile to draft an update without promises.",
+        "example_response": "Explain confirmed status and request the missing estimate."
+      },
+      "flawed_output": "Your repair is ready tomorrow.",
+      "review_rubric": [
+        "Profile contains relevant constraints.",
+        "Fresh test needs no earlier chat.",
+        "Revision addresses the failure."
+      ],
+      "practice": "Write your response, review with the rubric, revise a failure and save a reflection in Notes."
+    },
+    {
+      "id": "weekly-plan",
+      "title": "A feasible study plan",
+      "inputs": "Available90 minutes Monday,30 Wednesday,60 Saturday.",
+      "conversation": {
+        "user": "Create a plan with retrieval practice and a fallback if Saturday disappears.",
+        "example_response": "Allocate180 minutes; the fallback fits120 minutes."
+      },
+      "flawed_output": "Study five hours.",
+      "review_rubric": [
+        "Time arithmetic reconciles.",
+        "Independent recall included.",
+        "Fallback fits reduced time."
+      ],
+      "practice": "Write your response, review with the rubric, revise a failure and save a reflection in Notes."
+    },
+    {
+      "id": "bakery",
+      "title": "Challenge an AI business idea",
+      "inputs": "20 standard enquiries weekly; proposed saving2 minutes each; custom enquiries need review.",
+      "conversation": {
+        "user": "Compare FAQ, reviewed AI drafts and automatic confirmation. Propose a small pilot.",
+        "example_response": "Estimated standard saving40 minutes; custom benefit unknown. Test before deciding."
+      },
+      "flawed_output": "Save80 minutes and double sales.",
+      "review_rubric": [
+        "Estimates separate from observations.",
+        "Includes simpler alternatives.",
+        "Measures and stopping condition defined."
+      ],
+      "practice": "Write your response, review with the rubric, revise a failure and save a reflection in Notes."
+    },
+    {
+      "id": "service",
+      "title": "Service scope and economics",
+      "inputs": "Catalogue30 items; fee600; direct costs120; estimated6 hours.",
+      "conversation": {
+        "user": "Draft a bounded proposal and handle20 extra items.",
+        "example_response": "Residual480 before overhead/tax/time;80 per hour before labour allowance. Revise scope for additions."
+      },
+      "flawed_output": "Profit600 with unlimited revisions.",
+      "review_rubric": [
+        "Scope/acceptance tests clear.",
+        "Revenue, cost, time and profit separated.",
+        "No fictional client claims."
+      ],
+      "practice": "Write your response, review with the rubric, revise a failure and save a reflection in Notes."
+    },
+    {
+      "id": "product",
+      "title": "A truthful product package",
+      "inputs": "One workbook and guide; tested in one tool; fictional20-task event; no customers.",
+      "conversation": {
+        "user": "Write a factual listing and a usability/distribution test.",
+        "example_response": "List actual files, tested compatibility and limits; label sample synthetic."
+      },
+      "flawed_output": "Works in every app;5000 happy customers.",
+      "review_rubric": [
+        "Package usable without hidden help.",
+        "Claims match evidence.",
+        "Fees, refunds and support considered."
+      ],
+      "practice": "Write your response, review with the rubric, revise a failure and save a reflection in Notes."
+    },
+    {
+      "id": "code",
+      "title": "Review a code fix",
+      "inputs": "receipt_total sets total=amount each loop and returns4 for[2,3,4].",
+      "conversation": {
+        "user": "Inspect the bug and preserve its public contract.",
+        "example_response": "Accumulate or use sum if contract fits; test9,0,5 for supplied cases."
+      },
+      "flawed_output": "Rewrite the app and publish before checking.",
+      "review_rubric": [
+        "Fix addresses reproduction.",
+        "Diff stays in scope.",
+        "Actual checks differ from predictions."
+      ],
+      "practice": "Write your response, review with the rubric, revise a failure and save a reflection in Notes."
+    },
+    {
+      "id": "timeout",
+      "title": "An uncertain write",
+      "inputs": "Calendar creation times out after submission.",
+      "conversation": {
+        "user": "Describe recovery without duplication.",
+        "example_response": "Inspect operation ID, receipt or event state before retry; stop when uncertain."
+      },
+      "flawed_output": "Repeat creation ten times.",
+      "review_rubric": [
+        "Recognises uncertain completion.",
+        "Uses idempotency where supported.",
+        "Respects permissions."
+      ],
+      "practice": "Write your response, review with the rubric, revise a failure and save a reflection in Notes."
+    },
+    {
+      "id": "rag",
+      "title": "Special closure versus general hours",
+      "inputs": "A: weekdays09:00–16:00. B:parking. C:special Friday closure14:00.",
+      "conversation": {
+        "user": "Answer Friday closing time with support; explain failure if C is missing.",
+        "example_response": "C supports14:00 for the special Friday rule. Missing C is an evidence gap."
+      },
+      "flawed_output": "Always16:00 because A ranked first.",
+      "review_rubric": [
+        "Actual claim support checked.",
+        "Source scope/version understood.",
+        "Retrieval and generation evaluated separately."
+      ],
+      "practice": "Write your response, review with the rubric, revise a failure and save a reflection in Notes."
+    },
+    {
+      "id": "leakage",
+      "title": "Future information in training",
+      "inputs": "Predict refund risk at order creation; a feature contains the later refund outcome.",
+      "conversation": {
+        "user": "Identify leakage and propose a split/evaluation plan.",
+        "example_response": "Exclude future information; use an appropriate held-out/grouped evaluation."
+      },
+      "flawed_output": "Use the future feature because accuracy is high.",
+      "review_rubric": [
+        "Prediction-time availability checked.",
+        "Preprocessing fitted on training only.",
+        "Baseline and error limits included."
+      ],
+      "practice": "Write your response, review with the rubric, revise a failure and save a reflection in Notes."
+    }
+  ],
+  "research": [
+    {
+      "id": "openai-prompts",
+      "creator": "OpenAI",
+      "url": "https://learn.chatgpt.com/docs/prompting",
+      "review_date": "2026-10-31",
+      "topics": "Official prompting and coding-task workflows.",
+      "accessible_supporting_material": "Official documentation read; no external account behaviour or plan entitlement tested.",
+      "limitations": "Product details change; verify the current interface/account.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "openai-start",
+      "creator": "OpenAI",
+      "url": "https://learn.chatgpt.com/docs/quickstart",
+      "review_date": "2026-10-31",
+      "topics": "Current starting points for ChatGPT/Codex surfaces.",
+      "accessible_supporting_material": "Official quickstart read.",
+      "limitations": "Account access and OS setup must be checked externally.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "openai-mcp",
+      "creator": "OpenAI",
+      "url": "https://developers.openai.com/api/docs/guides/tools-connectors-mcp",
+      "review_date": "2026-10-31",
+      "topics": "Remote MCP configuration, approval and data-sharing concepts.",
+      "accessible_supporting_material": "Official documentation read.",
+      "limitations": "No live paid API call or third-party server was tested for this course.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "claude-code",
+      "creator": "Anthropic",
+      "url": "https://code.claude.com/docs/en/quickstart",
+      "review_date": "2026-10-31",
+      "topics": "Claude Code installation, account and first-project workflow.",
+      "accessible_supporting_material": "Official quickstart read.",
+      "limitations": "Entitlements and platform support vary; check current documentation.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "claude-permissions",
+      "creator": "Anthropic",
+      "url": "https://code.claude.com/docs/en/permissions",
+      "review_date": "2026-10-31",
+      "topics": "Permissions and sandbox boundaries.",
+      "accessible_supporting_material": "Official documentation read.",
+      "limitations": "Example permissions are not a universal safe configuration.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "claude-memory",
+      "creator": "Anthropic",
+      "url": "https://code.claude.com/docs/en/memory",
+      "review_date": "2026-10-31",
+      "topics": "Project instructions and memory behaviour.",
+      "accessible_supporting_material": "Official documentation read.",
+      "limitations": "Memory is not guaranteed perfect recall or a backup.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "mcp",
+      "creator": "MCP project",
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro",
+      "review_date": "2026-10-31",
+      "topics": "Protocol roles and connections to external tools/context.",
+      "accessible_supporting_material": "Official introduction read.",
+      "limitations": "Protocol support does not establish trust or grant account permission.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "dan-martell",
+      "creator": "Dan Martell",
+      "url": "https://www.danmartell.com/master-prompts-system-prompts-and-custom-gpts/",
+      "review_date": "2026-10-31",
+      "topics": "Context interviews, reusable prompts and fresh-conversation tests.",
+      "accessible_supporting_material": "Creator written companion read.",
+      "limitations": "Business-growth, reliability and income claims were not independently established; no paid template imported.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "jeff-su",
+      "creator": "Jeff Su",
+      "url": "https://www.jeffsu.org/claude-cowork-build-your-own-jarvis/",
+      "review_date": "2026-10-31",
+      "topics": "Instruction/memory files, workspaces and recurring personal workflows.",
+      "accessible_supporting_material": "Creator written companion read.",
+      "limitations": "Full video, paid materials, perfect-memory and productivity claims were not independently verified; original MBANI worksheets used.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "zubair",
+      "creator": "Zubair Trabzada | AI Workshop",
+      "url": "https://www.youtube.com/watch?v=2od7tPirPYE",
+      "review_date": "2026-10-31",
+      "topics": "Coding/workspace-centred Jarvis components: voice, notes, research and tools.",
+      "accessible_supporting_material": "Public YouTube title, creator description and chapter metadata retrieved.",
+      "limitations": "Full playback, source code, paid resources, model-superiority and earnings claims not independently verified. Architecture discussion is limited to described components.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "nate-herk",
+      "creator": "Nate Herk | AI Automation",
+      "url": "https://www.youtube.com/watch?v=KUvSzvFeZls",
+      "review_date": "2026-10-31",
+      "topics": "Separate Lovable interface, ElevenLabs voice and n8n workflow components.",
+      "accessible_supporting_material": "Public YouTube title, creator description and chapter metadata retrieved.",
+      "limitations": "Full playback and end-to-end reliability not independently verified. Description includes affiliate/commercial links; no income guarantee is adopted.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "cole-medin",
+      "creator": "Cole Medin",
+      "url": "https://github.com/coleam00/context-engineering-intro",
+      "review_date": "2026-10-31",
+      "topics": "Project requirements, examples, documentation and validation context.",
+      "accessible_supporting_material": "Public original repository README and structure reviewed.",
+      "limitations": "Custom commands are repository-specific; reliability claims are promotional, not a benchmark. No creator template copied.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "microsoft-genai",
+      "creator": "Microsoft",
+      "url": "https://github.com/microsoft/generative-ai-for-beginners",
+      "review_date": "2026-10-31",
+      "topics": "Broad generative-AI teaching and external practical examples.",
+      "accessible_supporting_material": "Original curriculum repository reviewed.",
+      "limitations": "Referenced examples can require external accounts and evolving dependencies; not executed by the Academy.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "python-env",
+      "creator": "Python Software Foundation",
+      "url": "https://docs.python.org/3/tutorial/venv.html",
+      "review_date": "2026-10-31",
+      "topics": "Virtual environments and package isolation.",
+      "accessible_supporting_material": "Official tutorial read.",
+      "limitations": "Commands depend on OS and installed launcher; record actual Python/package versions.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "pandas",
+      "creator": "pandas project",
+      "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/02_read_write.html",
+      "review_date": "2026-10-31",
+      "topics": "Reading/writing data in a separate environment.",
+      "accessible_supporting_material": "Official introductory documentation read.",
+      "limitations": "Academy does not install pandas; external package behaviour depends on version.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "sklearn",
+      "creator": "scikit-learn project",
+      "url": "https://scikit-learn.org/stable/getting_started.html",
+      "review_date": "2026-10-31",
+      "topics": "Estimators, preprocessing, pipelines and evaluation.",
+      "accessible_supporting_material": "Official getting-started material read.",
+      "limitations": "Small classroom arrays demonstrate mechanics, not representative model performance.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "statquest",
+      "creator": "Josh Starmer / StatQuest",
+      "url": "https://statquest.org/video_index.html",
+      "review_date": "2026-10-31",
+      "topics": "Statistics and ML conceptual sequence.",
+      "accessible_supporting_material": "Official creator index reviewed.",
+      "limitations": "Index/linked topics used for research; individual full videos not all reviewed. No AI lesson video player.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "3blue1brown",
+      "creator": "Grant Sanderson / 3Blue1Brown",
+      "url": "https://www.3blue1brown.com/lessons/backpropagation/",
+      "review_date": "2026-10-31",
+      "topics": "Chain-rule intuition and neural-network gradients.",
+      "accessible_supporting_material": "Accessible original written lesson reviewed.",
+      "limitations": "Original MBANI numerical examples used; no transcript or illustration imported.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "fastai",
+      "creator": "Jeremy Howard / fast.ai",
+      "url": "https://course.fast.ai/",
+      "review_date": "2026-10-31",
+      "topics": "External deep-learning curriculum, practical order and further study.",
+      "accessible_supporting_material": "Official course structure reviewed.",
+      "limitations": "Framework/model practice is external and can need substantial compute; no course-completion equivalence claimed.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "torch-conv",
+      "creator": "PyTorch project",
+      "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html",
+      "review_date": "2026-10-31",
+      "topics": "Convolution/cross-correlation, shapes and parameters.",
+      "accessible_supporting_material": "Official reference linked; installation selector reviewed.",
+      "limitations": "Follow current version redirects and hardware requirements. Framework not installed by Academy.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "torch-install",
+      "creator": "PyTorch project",
+      "url": "https://pytorch.org/get-started/locally/",
+      "review_date": "2026-10-31",
+      "topics": "OS, interpreter and compute-platform installation selection.",
+      "accessible_supporting_material": "Official selector and prerequisites reviewed.",
+      "limitations": "Page versions can differ; use the current selector and verify package support. Large downloads stay external.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "transformer",
+      "creator": "Vaswani et al.",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "review_date": "2026-10-31",
+      "topics": "Original Transformer architecture and attention principles.",
+      "accessible_supporting_material": "Original paper abstract and source reference reviewed.",
+      "limitations": "Historical paper results are not present-day universal model rankings; MBANI examples are original small calculations.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "rag",
+      "creator": "Lewis et al.",
+      "url": "https://arxiv.org/abs/2005.11401",
+      "review_date": "2026-10-31",
+      "topics": "Original retrieval-augmented generation formulation.",
+      "accessible_supporting_material": "Original paper abstract and source reference reviewed.",
+      "limitations": "Historical experiments do not guarantee support or correctness in a new corpus.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "lora",
+      "creator": "Hu et al.",
+      "url": "https://arxiv.org/abs/2106.09685",
+      "review_date": "2026-10-31",
+      "topics": "Low-rank parameter adaptation.",
+      "accessible_supporting_material": "Original paper abstract and source reference reviewed.",
+      "limitations": "Parameter arithmetic is not a guarantee of whole-system memory savings, cost or task quality.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "diffusion",
+      "creator": "Ho, Jain and Abbeel",
+      "url": "https://arxiv.org/abs/2006.11239",
+      "review_date": "2026-10-31",
+      "topics": "Denoising diffusion generative principles.",
+      "accessible_supporting_material": "Original paper abstract and source reference reviewed.",
+      "limitations": "No model training, current product comparison or reproduced image benchmark claimed.",
+      "claim_policy": "Source statement, MBANI inference and measured evidence are kept distinct. Promotional, reliability and income claims are not completion outcomes."
+    },
+    {
+      "id": "bro-code",
+      "creator": "Bro Code",
+      "url": "https://www.youtube.com/watch?v=ix9cRaBkVe0",
+      "review_date": "2026-10-31",
+      "topics": "Shared Python foundations and external practice.",
+      "accessible_supporting_material": "Existing curated Academy metadata and written-lesson alignment reviewed.",
+      "limitations": "Full playback not newly reviewed. AI path uses written teaching and no player.",
+      "claim_policy": "Educational support, not a qualification or income claim."
+    }
+  ]
+}

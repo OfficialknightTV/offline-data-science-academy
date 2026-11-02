@@ -1,0 +1,62 @@
+[
+  {
+    "id": "T1",
+    "split": "train",
+    "text": "refund requested for broken item",
+    "label": "review"
+  },
+  {
+    "id": "T2",
+    "split": "train",
+    "text": "late parcel please help",
+    "label": "review"
+  },
+  {
+    "id": "T3",
+    "split": "train",
+    "text": "thanks for the update",
+    "label": "general"
+  },
+  {
+    "id": "T4",
+    "split": "train",
+    "text": "opening hours please",
+    "label": "general"
+  },
+  {
+    "id": "T5",
+    "split": "train",
+    "text": "broken box and late delivery",
+    "label": "review"
+  },
+  {
+    "id": "T6",
+    "split": "train",
+    "text": "thank you team",
+    "label": "general"
+  },
+  {
+    "id": "E1",
+    "split": "test",
+    "text": "my item is broken",
+    "label": "review"
+  },
+  {
+    "id": "E2",
+    "split": "test",
+    "text": "it is not broken thanks",
+    "label": "general"
+  },
+  {
+    "id": "E3",
+    "split": "test",
+    "text": "delivery never arrived",
+    "label": "review"
+  },
+  {
+    "id": "E4",
+    "split": "test",
+    "text": "thanks for helping",
+    "label": "general"
+  }
+]

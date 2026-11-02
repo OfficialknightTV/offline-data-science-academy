@@ -1,0 +1,76 @@
+[
+  {
+    "pdf": "Merveille_Okouya_Mbani_Certificate_of_Creation.pdf",
+    "pdf_bytes": 155450,
+    "pdf_sha256": "f54e7d4ea1e6d63ce6ad45a94d400524b600bf1eca0ab19f91966ed7ea8182ee",
+    "png": "Merveille_Okouya_Mbani_Certificate_of_Creation_600dpi.png",
+    "png_bytes": 942755,
+    "png_sha256": "cea62fc4737d063f99328194e73b8f71f9f43cb32bedbaa528a57a241ccb8582",
+    "pixels": [
+      4958,
+      7016
+    ],
+    "dpi": 600,
+    "pages": 1,
+    "fonts_embedded": {
+      "/AAAAAA+Consolas": true,
+      "/BAAAAA+ArialMT": true,
+      "/CAAAAA+Georgia": true,
+      "/DAAAAA+ArialMT": true
+    }
+  },
+  {
+    "pdf": "MBANI_Course_Certificate_PREVIEW.pdf",
+    "pdf_bytes": 148032,
+    "pdf_sha256": "0eec4b48d0c91c1f5d6241fd4412f4627deeaa51b9beab65b62f6d698c05c9b0",
+    "png": "MBANI_Course_Certificate_PREVIEW_600dpi.png",
+    "png_bytes": 572772,
+    "png_sha256": "5e6d3be8781e7780a35911d102c7b7baecc5184648a95e6e4f03c0cf2b765e46",
+    "pixels": [
+      7016,
+      4958
+    ],
+    "dpi": 600,
+    "pages": 1,
+    "fonts_embedded": {
+      "/AAAAAA+ArialMT": true,
+      "/BAAAAA+Arial-BoldMT": true,
+      "/CAAAAA+Arial-BoldMT": true,
+      "/DAAAAA+Georgia": true,
+      "/EAAAAA+Georgia-Bold": true,
+      "/FAAAAA+ArialMT": true,
+      "/GAAAAA+Consolas": true
+    },
+    "raster_images_in_pdf": 0,
+    "qr_decoded": true,
+    "qr_destination": "https://offline-data-science-academy.muhammadokouya.workers.dev/verify/certificate/preview",
+    "status": "DESIGN PREVIEW - NOT ISSUED"
+  },
+  {
+    "pdf": "MBANI_Academy_Certificate_PREVIEW.pdf",
+    "pdf_bytes": 148913,
+    "pdf_sha256": "251c594305633824e2913a0ddc65cdccf2738ab306d34fa2efad8b484d808c80",
+    "png": "MBANI_Academy_Certificate_PREVIEW_600dpi.png",
+    "png_bytes": 576396,
+    "png_sha256": "ae26045783fb1d8313c536a1199329a07c7bd7004a937013d4b18bdcd964d913",
+    "pixels": [
+      7016,
+      4958
+    ],
+    "dpi": 600,
+    "pages": 1,
+    "fonts_embedded": {
+      "/AAAAAA+ArialMT": true,
+      "/BAAAAA+Arial-BoldMT": true,
+      "/CAAAAA+Arial-BoldMT": true,
+      "/DAAAAA+Georgia": true,
+      "/EAAAAA+Georgia-Bold": true,
+      "/FAAAAA+ArialMT": true,
+      "/GAAAAA+Consolas": true
+    },
+    "raster_images_in_pdf": 0,
+    "qr_decoded": true,
+    "qr_destination": "https://offline-data-science-academy.muhammadokouya.workers.dev/verify/certificate/preview",
+    "status": "DESIGN PREVIEW - NOT ISSUED"
+  }
+]

@@ -10,6 +10,7 @@ import zlib
 
 from workers import DurableObject, Response, WorkerEntrypoint
 from resources import FILES
+from backend import cloud_preview
 
 ROOT = Path("/tmp/academy")
 os.environ["ACADEMY_PROJECT_ROOT"] = str(ROOT)
@@ -25,9 +26,9 @@ def install_resources():
 
 from backend.app import initialise_database
 from backend.config import DATABASE_PATH, LEARNER_WORKSPACE, CONTENT_DIR
-from backend.cloud_snapshot import capture, restore, canonical, curriculum_digest, MAX_SNAPSHOT_BYTES
+from backend.cloud_snapshot import capture, restore, hydrate_saved, canonical, curriculum_digest, MAX_SNAPSHOT_BYTES
 from backend.transport import InProcessHandler
-from backend import services, portable_runner, jupyter
+from backend import services, portable_runner, jupyter, lesson_sections, case_packs
 
 # Runtime selection happens once, never from learner input.
 services.run_python = portable_runner.run
@@ -60,11 +61,15 @@ class AcademyLearner(DurableObject):
         record = self.sql.exec("SELECT revision,COALESCE(payload, '') AS payload FROM academy_state WHERE id=1").one()
         self.revision = int(record.revision)
         self.initialized = bool(str(record.payload))
-        connection = initialise_database(DATABASE_PATH)
-        connection.close()
         if self.initialized:
             snapshot = json.loads(zlib.decompress(base64.b64decode(str(record.payload))))
-            restore(snapshot, DATABASE_PATH, LEARNER_WORKSPACE, CONTENT_HASH)
+            current = hydrate_saved(snapshot, DATABASE_PATH, LEARNER_WORKSPACE, CONTENT_HASH, initialise_database)
+            if snapshot["content_hash"] != CONTENT_HASH or snapshot["digest"] != current["digest"]:
+                self.sql.exec("INSERT OR IGNORE INTO academy_backups VALUES (?,?)", self.revision, str(record.payload))
+                self._persist(current)
+        else:
+            connection = initialise_database(DATABASE_PATH)
+            connection.close()
         self.digest = capture(DATABASE_PATH, LEARNER_WORKSPACE, CONTENT_HASH)["digest"]
 
     def _capture(self):
@@ -83,7 +88,9 @@ class AcademyLearner(DurableObject):
             # A JSON RPC envelope avoids SDK-dependent JS null/object coercion.
             return json.dumps(self._handle(path, method, body))
         except Exception:
-            restore(previous, DATABASE_PATH, LEARNER_WORKSPACE, CONTENT_HASH)
+            # Internal rollback restores the last durable state, including when
+            # a newly inserted immutable record could not be persisted.
+            restore(previous, DATABASE_PATH, LEARNER_WORKSPACE, CONTENT_HASH, trusted_bootstrap=True)
             raise
 
     def _handle(self, path, method, body):
@@ -96,10 +103,19 @@ class AcademyLearner(DurableObject):
             connection = connect(DATABASE_PATH)
             try:
                 dashboard = services.dashboard(connection)
+                reading_sample = lesson_sections.reading_position(connection, CONTENT_DIR, "fnd-files-and-directories")
+                section_sample = len(lesson_sections._accessible_sections(connection, CONTENT_DIR, "fnd-files-and-directories"))
+                from backend import lesson_videos, learning_paths
+                videos = lesson_videos.validate_catalog(CONTENT_DIR, {row[0] for row in connection.execute("SELECT id FROM lessons")})
+                video_support = {"lessons": len(videos["lessons"]), "sources": len(videos["resources"]),
+                    "saved_notes": connection.execute("SELECT COUNT(*) FROM video_progress").fetchone()[0]}
+                applied_cases = [{"id": p["id"], "version": p["version"], "asset_digest": hashlib.sha256(canonical(case_packs.detail(CONTENT_DIR, p["id"])["files"])).hexdigest()} for p in case_packs.catalog(CONTENT_DIR)]
+                paths = [{"id":p["id"], "status":p["status"], "lessons":p["lessons_total"], "modules":len(p["modules"]), "video_enabled":p["video_enabled"]} for p in learning_paths.catalog(connection, CONTENT_DIR)["paths"]]
             finally:
                 connection.close()
             return {"status": 200, "json": {"mode": "cloud", "revision": self.revision,
-                "dashboard": dashboard,
+                "dashboard": dashboard, "video_support": video_support, "paths": paths, "case_packs": applied_cases, "content_release": case_packs.release(CONTENT_DIR),
+                "ui_version": lesson_sections.UI_VERSION, "guided_reading": {"sections": section_sample, "position_ready": bool(reading_sample["section_id"])},
                 "python_ok": python_ok, "python_output": python_output, "sql_ok": sql_ok, "sql_output": sql_output,
                 "content_hash": CONTENT_HASH}}
         if parsed.path == "/api/sync/snapshot":
@@ -119,7 +135,7 @@ class AcademyLearner(DurableObject):
             return {"status": 200, "json": {"revision": self.revision, "digest": state["digest"]}}
         before = self._capture()["digest"]
         if parsed.path == "/api/runtime":
-            return {"status": 200, "json": {"mode": "cloud", "configured": True, "state": "cloud", "message": "Your online progress is saved on Cloudflare. Your PC syncs automatically while its Academy is running."}}
+            return {"status": 200, "json": {"mode": "cloud", "ui_version": lesson_sections.UI_VERSION, "content_release": case_packs.release(CONTENT_DIR), "configured": True, "state": "cloud", "message": "Your online progress is saved on Cloudflare. Your PC syncs automatically while its Academy is running."}}
         if parsed.path == "/api/workspace" and method == "POST":
             payload = json.loads(body)
             name = payload.get("path", "")
@@ -165,6 +181,35 @@ class AcademyLearner(DurableObject):
 class Default(WorkerEntrypoint):
     async def fetch(self, request):
         parsed = urlparse(request.url)
+        if parsed.hostname != cloud_preview.CLOUD_HOST:
+            return reply({'error':'Use the canonical Academy hostname.'},403)
+        public = cloud_preview.public_response(FILES,parsed.path,str(request.method))
+        if public is not None:
+            return Response(public['body'],status=public['status'],headers=public['headers'])
+        if parsed.path.startswith("/verify/"):
+            # The creator record and explicit certificate capability links expose
+            # only their approved public fields. Learner APIs remain protected.
+            if request.method not in {"GET", "HEAD"}:
+                return reply({"error": "Method not allowed."}, 405)
+            from backend.creator_record import public_response
+            status, content_type, body = public_response(parsed.path, FILES)
+            from backend import certificate_verification
+            if certificate_verification.is_public_path(parsed.path):
+                if parsed.path.split("/")[3] == "preview":
+                    status, content_type, body = certificate_verification.public_response(None, parsed.path)
+                else:
+                    try:
+                        stub = self.env.ACADEMY.getByName(str(self.env.OWNER_EMAIL).lower())
+                        result = json.loads(str(await stub.handle(parsed.path, "GET", "")))
+                        status = int(result["status"])
+                        content_type = result["headers"]["Content-Type"]
+                        body = base64.b64decode(result["data"]).decode("utf-8")
+                    except Exception:
+                        return reply({"error": "Certificate verification is temporarily unavailable."}, 503)
+            return Response("" if request.method == "HEAD" else body, status=status, headers={
+                "Content-Type": content_type, "Cache-Control": "no-store",
+                "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer",
+                "Content-Security-Policy": "default-src 'none'; img-src data:; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"})
         sync = parsed.path.startswith("/api/sync/")
         if sync:
             token = request.headers.get("Authorization") or ""
@@ -174,12 +219,21 @@ class Default(WorkerEntrypoint):
                 return reply({"error": "Sync authentication required."}, 401)
             if parsed.path not in {"/api/sync/snapshot", "/api/sync/health"}:
                 return reply({"error": "Not found."}, 404)
-        elif (request.headers.get("Cf-Access-Authenticated-User-Email") or "").lower() != str(self.env.OWNER_EMAIL).lower():
-            return reply({"error": "Sign in through the Academy's Cloudflare Access login."}, 403)
+        elif not cloud_preview.owner_identity(request.headers,self.env.OWNER_EMAIL):
+            return reply({"error":"Owner sign-in is required for the full cloud workspace.","authentication_required":True},401)
+        if parsed.path == '/api/account':
+            if request.method != 'GET':return reply({'error':'Method not allowed.'},405)
+            return reply(cloud_preview.owner_profile(self.env.OWNER_EMAIL))
+        if parsed.path in {'/api','/api/owner/login'}:
+            if request.method != 'GET':return reply({'error':'Method not allowed.'},405)
+            return Response('',status=303,headers={'Location':'/#account','Cache-Control':'no-store','Referrer-Policy':'no-referrer'})
         if request.method in {"POST", "DELETE"} and not sync:
             origin = request.headers.get("Origin")
             if origin and origin != f"{parsed.scheme}://{parsed.netloc}":
                 return reply({"error": "Request origin does not match the Academy."}, 403)
+        if parsed.path == '/api/owner/logout':
+            if request.method != 'POST':return reply({'error':'Method not allowed.'},405)
+            return reply({'logout_url':'https://'+cloud_preview.CLOUD_HOST+'/cdn-cgi/access/logout'})
         length = request.headers.get("Content-Length")
         limit = MAX_SNAPSHOT_BYTES + 100_000 if sync else 1_500_000
         if length and (not length.isdigit() or int(length) > limit):

@@ -1,0 +1,10 @@
+fact_id,sku,approved_title
+D-F01,D001,Fictional desk item 1
+D-F02,D002,Fictional desk item 2
+D-F03,D003,Fictional desk item 3
+D-F04,D004,Fictional desk item 4
+D-F05,D005,Fictional desk item 5
+D-F06,D006,Fictional desk item 6
+D-F07,D007,Fictional desk item 7
+D-F08,D008,Fictional desk item 8
+D-F09,D008,Conflicting approved desk title

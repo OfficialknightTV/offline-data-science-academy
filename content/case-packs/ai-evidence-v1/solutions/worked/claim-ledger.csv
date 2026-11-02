@@ -1,0 +1,11 @@
+claim_id,sku,field,value,source_refs,date_scope,status,owner_question
+W001-title,W001,title,Fictional desk item 1,W-F01,2026-11-01,supported,
+W001-price,W001,price/currency,ZAR 149.00,W-P01,2026-11-01,supported,
+W002-title,W002,title,Fictional desk item 2,W-F02,2026-11-01,supported,
+W002-price,W002,price/currency,ZAR 249.00,W-P02,2026-11-01,supported,
+W003-title,W003,title,Fictional desk item 3,W-F03,2026-11-01,supported,
+W003-price,W003,price/currency,ZAR 349.00,W-P03,2026-11-01,supported,
+W004-title,W004,title,Fictional desk item 4,W-F04,2026-11-01,supported,
+W004-price,W004,price/currency,,,2026-11-01,unresolved,Provide approved W004 price/date scope
+stock,all,stock availability,,,2026-11-01,unsupported,Provide separate approved inventory evidence
+customers,all,900 happy clients,,,2026-11-01,unsupported simulation claim,Remove invented customer claim

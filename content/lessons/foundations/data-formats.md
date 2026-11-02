@@ -36,3 +36,27 @@ The format changes how you load and inspect data. Always look at a small sample 
 1. Open the first few lines without editing the source file.
 2. Confirm the delimiter, column names, and whether values are quoted.
 3. Check yourself: choose CSV or JSON for a flat sales table and explain why.
+
+## Worked example: inspect before calculating
+
+Imagine the synthetic CSV below. There are two data rows and three columns. The comma inside the quoted product name belongs to one field.
+
+```csv
+product,units,price
+"Tea, large",2,15
+Bread,3,12
+```
+
+Tea revenue is 2 times 15 = 30. Bread revenue is 3 times 12 = 36. The total is 66 currency units. The header is not a sale. Numeric conversion must succeed before arithmetic; missing prices must be investigated rather than silently treated as zero.
+
+## Guided practice
+
+Identify the header, one complete row and the quoted field. Explain why splitting every line on every comma is unsafe. A CSV parser understands quotes.
+
+## Independent challenge
+
+Represent a fictional learner with two course scores in JSON. Choose field names, numbers and nesting yourself. Then explain why a single table might be easier for a weekly sales total. Use the format check below to test your reasoning.
+
+## Check yourself and recap
+
+CSV is useful for flat tables. JSON directly represents nested objects and arrays. Neither format proves that values are complete or correct: inspect structure, types and missing values first.

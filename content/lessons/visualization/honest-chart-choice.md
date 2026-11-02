@@ -33,3 +33,12 @@ For revenue by region, choose a chart, give it a title, and write one sentence t
 1. Write the comparison question before selecting a chart.
 2. Label units, period, source, and the limitation of the sample.
 3. Check yourself: explain why a line chart would be misleading for unordered regions.
+
+## Inspect and construct an actual chart
+![Accepted April activity: East 150 ZAR, North 150 ZAR, South zero after returns; bars share a zero baseline.](/assets/learning/accepted-april-activity.svg)
+
+This original chart uses accepted fictional records. It labels period, currency and the exclusion boundary. South remains visible at zero. Exact values above provide a text alternative; the chart cannot reveal profit, unique customers or complete-period demand.
+
+Construct it in a spreadsheet: enter Region/Accepted amount with East 150, North 150, South 0; insert a horizontal bar chart, set the value-axis minimum to zero and show direct values. Add period, currency, source and exclusion notes. Compare every bar with the grouped table.
+
+Independent: chart the changed case after cleaning. A misleading version clips its axis at 200 and compares East 250 with North 205 while omitting South 60. It turns the real 250/205 ≈ 1.22 ratio into visible bars proportional to 50/5 = 10 and hides a category. Explain and repair both errors. Save your own chart or specification and exact-value table before opening answers. Review the claim as well as the chart.

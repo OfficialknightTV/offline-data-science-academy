@@ -98,7 +98,8 @@ def safe_range(*values):
 SAFE = {'print': safe_print, 'range': safe_range, 'len': builtins.len, 'sum': builtins.sum,
         'min': builtins.min, 'max': builtins.max, 'round': builtins.round, 'sorted': builtins.sorted}
 try:
-    exec(compile(%r, '<learner-code>', 'exec'), {'__builtins__': SAFE}, {})
+    namespace = {'__builtins__': SAFE}
+    exec(compile(%r, '<learner-code>', 'exec'), namespace, namespace)
 except Exception as error:
     sys.stdout.write('ACADEMY_ERROR:' + str(error))
     sys.exit(1)

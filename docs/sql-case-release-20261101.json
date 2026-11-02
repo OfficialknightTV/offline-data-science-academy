@@ -1,0 +1,41 @@
+{
+  "verified_at_utc": "2026-10-31T22:38:58.847357+00:00",
+  "source_commit": "c885a6d",
+  "content_release": "applied-cases-1.1.0",
+  "cloud_version": "28d3fe99-9c44-4134-936f-b0269b54d945",
+  "cloud_deployment": "dea8de5f-7387-4c78-a75e-de6f487cddc6",
+  "cloud_traffic_percent": 100,
+  "website": "https://offline-data-science-academy.muhammadokouya.workers.dev/#case/sql-join-v1",
+  "curriculum_hash": "3acf16aaca419b1cc5ea7a975d6a0f5f1c8e249f1bc791d162e230ec582f622f",
+  "cases": [
+    {
+      "id": "shop-revenue-v1",
+      "version": "1.0.0",
+      "asset_digest": "afe0deedfe4cd5a1f0c6a51b1b75ffcdce8a64286480e0511ba54a31935e90ef"
+    },
+    {
+      "id": "sql-join-v1",
+      "version": "1.0.0",
+      "asset_digest": "fe719c4cf543a4a3d57f8a83d600a0c83a9cd74cfd277fb033bab1ad52c0266f"
+    }
+  ],
+  "local_records_preserved": true,
+  "cloud_records_preserved": true,
+  "workspace_preserved": true,
+  "protected_artwork_document_hashes_unchanged": 31,
+  "prior_optional_project_requirement_fix_preserved": true,
+  "durable_object_namespace": "bb70e01f9ffb4943903a2f438f626200",
+  "sync_state": "synced",
+  "temporary_staging_removed": true,
+  "regression_tests": 222,
+  "sql_browser_checks": 40,
+  "shop_browser_checks": 37,
+  "learner_tables": 17,
+  "completed_lessons": 6,
+  "issued_learning_certificates": 0,
+  "cloud_revision": 17,
+  "public_creator_verification_status": 200,
+  "stale_upload": "rejected",
+  "unauthenticated_sync": "rejected",
+  "network_observation": "Intermittent network timeouts: the full read-only sync verifier passed with a 60-second request window; the app reported synced at revision 17. No learner state was discarded."
+}

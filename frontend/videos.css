@@ -1,0 +1,9 @@
+.video-card{border:1px solid var(--line);border-radius:12px;padding:22px;margin:20px 0;background:var(--soft)}
+.video-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.video-card h3{margin:16px 0 10px}
+.video-player-slot{width:100%;aspect-ratio:16/9;min-height:200px;background:#080808;border:1px solid #333;border-radius:9px;overflow:hidden;margin:20px 0}
+.video-player-slot iframe{display:block;width:100%;height:100%;border:0;min-height:200px}
+.video-placeholder{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;min-height:200px;height:100%;text-align:center;padding:20px;color:#b9bbbd;font:13px Arial,sans-serif}.video-play-symbol{font-size:38px;color:#e4e4e2}
+.video-actions{flex-wrap:wrap}.video-bookmark{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-top:18px}
+.video-bookmark label{font-size:13px;display:flex;flex-direction:column;gap:6px}.video-bookmark input{width:150px;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:14px Consolas,monospace}
+.video-guidance{border-top:1px solid var(--line);margin-top:18px;padding-top:10px}.video-status{min-height:1.5em}.video-actions [aria-pressed=true]{border-color:var(--ink)}
+@media(max-width:600px){.video-card{padding:15px}.video-actions .button{font-size:12px;padding:10px 12px}.video-bookmark{align-items:center}}

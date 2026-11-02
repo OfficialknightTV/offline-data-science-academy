@@ -1,0 +1,10 @@
+{
+  "revision": "MBANI-DATA-ACADEMY-1",
+  "rule": "Artwork is locked. Preserve vector paths, gradients, proportions and colours; a design change requires explicit user authorization.",
+  "assets": {
+    "mbani-icon.svg": "e6f49ac9f329fc8cb44db2bedb13510764f34f92ee8ac95104e9c5dc28a3dd38",
+    "mbani-parent.svg": "78b9d207ef1d5425bddf3ae41ac1c8d567c2b84827c9f9170d3e899a3e16879f"
+  },
+  "wordmark_source": "D:\\muham\\Downloads\\mbani-parent.svg",
+  "icon_source_revision": "MBANI-ARTWORK-1.0"
+}

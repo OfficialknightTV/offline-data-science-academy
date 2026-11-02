@@ -56,6 +56,9 @@ class SyncManager:
         return dict(self.state)
 
     def sync_once(self, choice=None):
+        if (self.directory / 'upgrade-paused').is_file():
+            self.state.update(state='upgrade', message='Sync is paused for the curriculum upgrade. Both copies are retained. It will resume after both versions and learner records have been verified.')
+            return self.status()
         if not self.sync_lock.acquire(blocking=False):
             return self.status()
         try:
@@ -63,6 +66,8 @@ class SyncManager:
             with self.lock:
                 local = capture(self.database, self.workspace, self.content_hash)
             cloud = remote.get("snapshot")
+            if cloud and cloud.get("content_hash") != self.content_hash:
+                raise ValueError("The PC and cloud curriculum versions differ. Update both copies before syncing.")
             base = self.metadata.get("digest")
             if cloud and local["digest"] == cloud["digest"]:
                 self._checkpoint(remote["revision"], local["digest"])

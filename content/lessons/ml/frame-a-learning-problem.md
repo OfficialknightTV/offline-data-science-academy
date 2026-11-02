@@ -24,3 +24,14 @@ For example, a safety alert that misses a dangerous item has a false negative. A
 ## Check yourself
 
 For a late-delivery warning, name one target, two pre-delivery features, and one field you must not use because it is known only after delivery. Then state which error would matter most to the people who act on the warning and why.
+
+## Follow a complete external experiment
+![Training fits eight rows, validation selects on two and test reports on two without returning to selection.](/assets/learning/model-evidence-flow.svg)
+
+The offline kit's model_lab.py reads twelve fictional chronological records, checks identity/units/splits, fits the eight training rows, compares a linear model with the training-mean baseline on validation, then reports held-out errors. Inspect experiment.json and actual predictions, rather than a supplied score.
+
+The worked fit is hours = 1 + 2 × kilometres. Validation predictions [19,21] against [19,20] have MAE .5 hours, versus baseline 9.5. After the stated selection rule, test predictions [23,25] against [22,25] have MAE .5, versus baseline 13.5. This small constructed sample demonstrates the chain; it cannot establish reliable delivery forecasting.
+
+Independent: change only the eight training targets by +1 in a copy, preserve validation/test, predict coefficients/errors, then execute and explain the change. Retain source, code, split, candidate choice and errors. For a difficult case, inspect a unit change: a value may pass a range check with the wrong meaning. State what needs source confirmation or human judgment.
+
+Primary reference on leakage and fitted preprocessing: https://scikit-learn.org/stable/common_pitfalls.html

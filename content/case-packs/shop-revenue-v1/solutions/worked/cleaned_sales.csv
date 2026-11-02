@@ -1,0 +1,19 @@
+transaction_line_id,export_row_id,order_id,date,month,record_type,original_transaction_line_id,product_id,product_name,category,quantity,unit_price_cents,signed_amount_cents,price_origin,amount_origin,currency
+W-S0001,W-E0001,W-O0001,2026-03-01,2026-03,SALE,,P001,Exercise book,Stationery,1,2599,2599,product_lookup,calculated,ZAR
+W-S0002,W-E0002,W-O0001,2026-03-01,2026-03,SALE,,P002,Pen pack,Stationery,4,1250,5000,transaction,recorded,ZAR
+W-S0003,W-E0003,W-O0002,2026-03-04,2026-03,SALE,,P003,Refill bottle,Home,3,3995,11985,transaction,recorded,ZAR
+W-S0004,W-E0004,W-O0002,2026-03-04,2026-03,SALE,,P004,Staple pack,Stationery,2,1799,3598,transaction,recorded,ZAR
+W-S0005,W-E0005,W-O0003,2026-03-07,2026-03,SALE,,P005,Desk folder,Stationery,1,1450,1450,transaction,recorded,ZAR
+W-S0006,W-E0006,W-O0003,2026-03-07,2026-03,SALE,,P006,Cleaning cloth,Home,4,750,3000,product_lookup,recorded,ZAR
+W-S0007,W-E0007,W-O0004,2026-03-10,2026-03,SALE,,P007,Cable clips,Accessories,3,2199,6597,transaction,recorded,ZAR
+W-S0008,W-E0008,W-O0004,2026-03-10,2026-03,SALE,,P008,Reusable cup,Home,2,4990,9980,transaction,calculated,ZAR
+W-S0009,W-E0009,W-O0005,2026-04-01,2026-04,SALE,,P001,Exercise book,Stationery,1,2599,2599,transaction,recorded,ZAR
+W-S0010,W-E0010,W-O0005,2026-04-01,2026-04,SALE,,P002,Pen pack,Stationery,4,1250,5000,transaction,recorded,ZAR
+W-S0011,W-E0011,W-O0006,2026-04-04,2026-04,SALE,,P003,Refill bottle,Home,3,3995,11985,product_lookup,recorded,ZAR
+W-S0012,W-E0012,W-O0006,2026-04-04,2026-04,SALE,,P004,Staple pack,Stationery,2,1899,3798,transaction,recorded,ZAR
+W-S0013,W-E0013,W-O0007,2026-04-07,2026-04,SALE,,P005,Desk folder,Stationery,1,1450,1450,transaction,recorded,ZAR
+W-S0014,W-E0014,W-O0007,2026-04-07,2026-04,SALE,,P006,Cleaning cloth,Home,4,750,3000,transaction,recorded,ZAR
+W-S0015,W-E0015,W-O0008,2026-04-10,2026-04,SALE,,P007,Cable clips,Accessories,3,2199,6597,transaction,calculated,ZAR
+W-S0016,W-E0016,W-O0008,2026-04-10,2026-04,SALE,,P008,Reusable cup,Home,2,4990,9980,product_lookup,recorded,ZAR
+W-R0001,W-E0017,W-OR0001,2026-04-30,2026-04,RETURN,W-S0004,P004,Staple pack,Stationery,1,1799,-1799,transaction,calculated,ZAR
+W-R0002,W-E0018,W-OR0002,2026-04-30,2026-04,RETURN,W-S0011,P003,Refill bottle,Home,3,3995,-11985,transaction,recorded,ZAR

@@ -1,0 +1,683 @@
+{
+  "version": 1,
+  "paths": [
+    {
+      "id": "data-science",
+      "title": "Data Science",
+      "summary": "The existing programme, from foundations through portfolio evidence.",
+      "status": "available",
+      "video_enabled": true,
+      "modules": [
+        {
+          "id": "ds-foundations",
+          "title": "Digital & Data Foundations",
+          "summary": "Set up the computer, files, tools, and data habits used throughout the academy.",
+          "lesson_ids": [
+            "fnd-files-and-directories",
+            "fnd-data-formats",
+            "fnd-terminal",
+            "py-install-and-run",
+            "vscode-first-project",
+            "git-first-repository"
+          ],
+          "assessment_id": "ds-foundations-checkpoint"
+        },
+        {
+          "id": "ds-python",
+          "title": "Python Programming",
+          "summary": "Write, test, debug, and organize dependable Python programs.",
+          "lesson_ids": [
+            "py-variables",
+            "py-conditionals",
+            "py-loops",
+            "py-functions",
+            "py-debugging"
+          ],
+          "assessment_id": "ds-python-checkpoint"
+        },
+        {
+          "id": "ds-mathematics",
+          "title": "Mathematics for Data Science",
+          "summary": "Use mathematical ideas to describe data, models, and optimization.",
+          "lesson_ids": [
+            "math-rates-and-averages"
+          ],
+          "assessment_id": "ds-mathematics-checkpoint"
+        },
+        {
+          "id": "ds-statistics",
+          "title": "Probability & Statistics",
+          "summary": "Measure variation, uncertainty, and evidence in data.",
+          "lesson_ids": [
+            "stats-variation-and-samples",
+            "stats-distributions-and-uncertainty",
+            "stats-confidence-intervals",
+            "stats-hypothesis-tests-and-experiments"
+          ],
+          "assessment_id": "ds-statistics-checkpoint"
+        },
+        {
+          "id": "ds-analysis",
+          "title": "Data Analysis",
+          "summary": "Load, clean, explore, and communicate useful findings.",
+          "lesson_ids": [
+            "analysis-cleaning-and-kpis",
+            "analysis-load-and-profile-local-csv",
+            "analysis-cleaning-log-and-missingness",
+            "analysis-grouped-metrics-and-evidence-brief"
+          ],
+          "assessment_id": "ds-analysis-checkpoint"
+        },
+        {
+          "id": "ds-visualization",
+          "title": "Data Visualization",
+          "summary": "Create and interpret honest, effective visual evidence.",
+          "lesson_ids": [
+            "viz-honest-chart-choice"
+          ],
+          "assessment_id": "ds-visualization-checkpoint"
+        },
+        {
+          "id": "ds-sql",
+          "title": "SQL & Databases",
+          "summary": "Query and model local relational data with SQLite.",
+          "lesson_ids": [
+            "sql-select-and-filter",
+            "sql-group-and-summarize",
+            "sql-having-and-validate",
+            "sql-join-relational-tables",
+            "sql-null-and-missing",
+            "sql-ctes-and-query-stages",
+            "sql-window-functions"
+          ],
+          "assessment_id": "ds-sql-checkpoint"
+        },
+        {
+          "id": "ds-machine-learning",
+          "title": "Machine Learning Foundations",
+          "summary": "Understand ML problems, data splits, and failure modes.",
+          "lesson_ids": [
+            "ml-frame-a-learning-problem"
+          ],
+          "assessment_id": "ds-machine-learning-checkpoint"
+        },
+        {
+          "id": "ds-classical-machine-learning",
+          "title": "Classical Machine Learning",
+          "summary": "Build and inspect tiny regression, classification and clustering baselines externally, then test their limitations.",
+          "lesson_ids": [
+            "ml-classical-model-choice"
+          ],
+          "assessment_id": "ds-classical-machine-learning-checkpoint"
+        },
+        {
+          "id": "ds-machine-learning-evaluation",
+          "title": "Machine Learning Evaluation",
+          "summary": "Evaluate models honestly and learn from their errors.",
+          "lesson_ids": [
+            "ml-evaluate-with-errors",
+            "ml-splits-and-leakage",
+            "ml-confusion-matrix-and-thresholds",
+            "ml-reproducible-evaluation"
+          ],
+          "assessment_id": "ds-machine-learning-evaluation-checkpoint"
+        },
+        {
+          "id": "ds-ml-engineering",
+          "title": "Machine Learning Engineering",
+          "summary": "Build reproducible pipelines and improve models responsibly.",
+          "lesson_ids": [
+            "mle-feature-contracts",
+            "mle-repeatable-pipelines",
+            "mle-model-comparison-records"
+          ],
+          "assessment_id": "ds-ml-engineering-checkpoint"
+        },
+        {
+          "id": "ds-time-series",
+          "title": "Time Series",
+          "summary": "Analyze ordered data and build forecasting workflows.",
+          "lesson_ids": [
+            "ts-ordered-observations",
+            "ts-baseline-forecast"
+          ],
+          "assessment_id": "ds-time-series-checkpoint"
+        },
+        {
+          "id": "ds-nlp",
+          "title": "Natural Language Processing",
+          "summary": "Turn text into useful, evaluated data products.",
+          "lesson_ids": [
+            "nlp-text-representation",
+            "nlp-token-signals",
+            "nlp-error-analysis"
+          ],
+          "assessment_id": "ds-nlp-checkpoint"
+        },
+        {
+          "id": "ds-deep-learning",
+          "title": "Deep Learning",
+          "summary": "Learn neural networks with hardware-conscious practice.",
+          "lesson_ids": [
+            "dl-neural-units-and-baselines",
+            "dl-activations-and-output-boundaries",
+            "dl-loss-validation-overfitting"
+          ],
+          "assessment_id": "ds-deep-learning-checkpoint"
+        },
+        {
+          "id": "ds-ai-modern-ml",
+          "title": "AI & Modern ML",
+          "summary": "Work responsibly with local models, embeddings, and RAG concepts.",
+          "lesson_ids": [
+            "ai-embeddings-and-retrieval-boundaries",
+            "ai-retrieval-pipeline-and-citations",
+            "ai-retrieval-evaluation-and-safety"
+          ],
+          "assessment_id": "ds-ai-modern-ml-checkpoint"
+        },
+        {
+          "id": "ds-engineering",
+          "title": "Data Engineering",
+          "summary": "Build reliable, validated local data pipelines.",
+          "lesson_ids": [
+            "eng-data-contracts-and-row-validation",
+            "eng-pipeline-stage-reconciliation",
+            "eng-provenance-manifests-and-reruns"
+          ],
+          "assessment_id": "ds-engineering-checkpoint"
+        },
+        {
+          "id": "ds-mlops",
+          "title": "MLOps",
+          "summary": "Test, serve, monitor, and document machine learning systems.",
+          "lesson_ids": [
+            "mlops-release-contracts-and-monitoring",
+            "mlops-rollback-and-incident-records"
+          ],
+          "assessment_id": "ds-mlops-checkpoint"
+        },
+        {
+          "id": "ds-professional",
+          "title": "Professional Data Science",
+          "summary": "Frame problems, communicate evidence, and make responsible decisions.",
+          "lesson_ids": [
+            "pro-decision-ready-problem-framing",
+            "pro-evidence-readiness-and-decision-briefs",
+            "pro-ethical-review-and-communication"
+          ],
+          "assessment_id": "ds-professional-checkpoint"
+        },
+        {
+          "id": "ds-portfolio",
+          "title": "Portfolio & Career",
+          "summary": "Package demonstrated skills into professional work samples.",
+          "lesson_ids": [
+            "portfolio-evidence-inventory",
+            "portfolio-case-study-and-readme",
+            "portfolio-review-and-interview-evidence"
+          ],
+          "assessment_id": "ds-portfolio-checkpoint"
+        }
+      ],
+      "final_assessment_id": "data-science-final",
+      "capstone_ids": [
+        "portfolio-decision-ready-analysis",
+        "portfolio-sql-decision-brief"
+      ],
+      "additional_assessment_ids": [
+        "advanced-statistical-reasoning-checkpoint",
+        "ai-modern-ml-retrieval-checkpoint",
+        "data-engineering-foundations-checkpoint",
+        "deep-learning-foundations-checkpoint",
+        "foundations-tool-checkpoint",
+        "ml-engineering-checkpoint",
+        "ml-evaluation-practical-checkpoint",
+        "mlops-foundations-checkpoint",
+        "nlp-foundations-checkpoint",
+        "portfolio-career-evidence-checkpoint",
+        "professional-practice-checkpoint",
+        "time-series-baseline-checkpoint"
+      ],
+      "project_ids": [
+        "beginner-sales-analysis",
+        "intermediate-sql-sales-brief",
+        "beginner-student-performance-analysis",
+        "beginner-movie-catalog-analysis",
+        "intermediate-customer-churn-investigation",
+        "intermediate-customer-segmentation-brief",
+        "intermediate-fraud-review-triage",
+        "intermediate-marketing-analysis-brief",
+        "intermediate-sales-forecast-baseline",
+        "intermediate-credit-risk-review",
+        "advanced-decision-ready-analysis"
+      ],
+      "require_standalone_practice": true,
+      "applied_case_ids": [
+        "sql-join-v1"
+      ],
+      "applied_project_ids": [
+        "analytics-sql-cardinality-v1"
+      ]
+    },
+    {
+      "id": "data-analytics",
+      "title": "Data Analytics",
+      "summary": "Spreadsheets, SQL, cleaning, statistics, Python analytics and decision-ready dashboards.",
+      "status": "available",
+      "video_enabled": true,
+      "modules": [
+        {
+          "id": "analytics-questions",
+          "title": "Questions and data foundations",
+          "summary": "Questions and data foundations with worked classroom examples.",
+          "lesson_ids": [
+            "fnd-files-and-directories",
+            "fnd-data-formats",
+            "math-rates-and-averages",
+            "stats-variation-and-samples",
+            "analytics-decision-contract"
+          ],
+          "assessment_id": "analytics-questions-checkpoint"
+        },
+        {
+          "id": "analytics-spreadsheets",
+          "title": "Spreadsheets",
+          "summary": "Spreadsheets with worked classroom examples.",
+          "lesson_ids": [
+            "analytics-spreadsheet-cleaning",
+            "analytics-spreadsheet-formulas",
+            "analytics-spreadsheet-pivots"
+          ],
+          "assessment_id": "analytics-spreadsheets-checkpoint"
+        },
+        {
+          "id": "analytics-sql",
+          "title": "SQL analytics",
+          "summary": "SQL analytics with worked classroom examples.",
+          "lesson_ids": [
+            "sql-select-and-filter",
+            "sql-group-and-summarize",
+            "sql-having-and-validate",
+            "sql-join-relational-tables",
+            "sql-null-and-missing",
+            "sql-ctes-and-query-stages",
+            "sql-window-functions"
+          ],
+          "assessment_id": "analytics-sql-checkpoint"
+        },
+        {
+          "id": "analytics-cleaning",
+          "title": "Cleaning and exploration",
+          "summary": "Cleaning and exploration with worked classroom examples.",
+          "lesson_ids": [
+            "analysis-cleaning-and-kpis",
+            "analysis-load-and-profile-local-csv",
+            "analysis-cleaning-log-and-missingness",
+            "analysis-grouped-metrics-and-evidence-brief"
+          ],
+          "assessment_id": "analytics-cleaning-checkpoint"
+        },
+        {
+          "id": "analytics-statistics",
+          "title": "Applied statistics",
+          "summary": "Applied statistics with worked classroom examples.",
+          "lesson_ids": [
+            "stats-distributions-and-uncertainty",
+            "stats-confidence-intervals",
+            "stats-hypothesis-tests-and-experiments"
+          ],
+          "assessment_id": "analytics-statistics-checkpoint"
+        },
+        {
+          "id": "analytics-python",
+          "title": "Python analytics",
+          "summary": "Python analytics with worked classroom examples.",
+          "lesson_ids": [
+            "fnd-terminal",
+            "py-install-and-run",
+            "py-variables",
+            "py-conditionals",
+            "py-loops",
+            "py-functions",
+            "py-debugging",
+            "analytics-pandas-setup",
+            "analytics-pandas-workflow",
+            "analytics-pandas-joins"
+          ],
+          "assessment_id": "analytics-python-checkpoint"
+        },
+        {
+          "id": "analytics-dashboards",
+          "title": "Visualisation and dashboards",
+          "summary": "Visualisation and dashboards with worked classroom examples.",
+          "lesson_ids": [
+            "viz-honest-chart-choice",
+            "analytics-dashboard-design",
+            "analytics-powerbi-walkthrough"
+          ],
+          "assessment_id": "analytics-dashboards-checkpoint"
+        },
+        {
+          "id": "analytics-brief",
+          "title": "Communication and capstone",
+          "summary": "Communication and capstone with worked classroom examples.",
+          "lesson_ids": [
+            "analytics-decision-brief"
+          ],
+          "assessment_id": "analytics-brief-checkpoint"
+        }
+      ],
+      "final_assessment_id": "analytics-final",
+      "capstone_ids": [
+        "analytics-independent-brief"
+      ],
+      "project_ids": [
+        "analytics-guided-sales"
+      ],
+      "applied_case_ids": [
+        "shop-revenue-v1",
+        "sql-join-v1"
+      ],
+      "applied_project_ids": [
+        "analytics-shop-investigation-v1",
+        "analytics-sql-cardinality-v1"
+      ]
+    },
+    {
+      "id": "ai-masterclass",
+      "title": "AI Masterclass",
+      "summary": "Practical AI, business and income, building tools and full technical teaching. Written learning with external substantial practice.",
+      "status": "available",
+      "video_enabled": false,
+      "modules": [
+        {
+          "id": "ai-module-01",
+          "title": "AI foundations: capabilities, uncertainty and human judgement",
+          "summary": "Explain generation, prediction and tool use.",
+          "lesson_ids": [
+            "ai-capabilities"
+          ],
+          "assessment_id": "ai-capabilities-checkpoint",
+          "release_group": "01-04"
+        },
+        {
+          "id": "ai-module-02",
+          "title": "Choose an AI tool and mode for the actual task",
+          "summary": "Compare task fit, access, cost, connectivity and privacy.",
+          "lesson_ids": [
+            "ai-tool-choice"
+          ],
+          "assessment_id": "ai-tool-choice-checkpoint",
+          "release_group": "01-04"
+        },
+        {
+          "id": "ai-module-03",
+          "title": "Effective conversations and an editable master prompt",
+          "summary": "Build a prompt from goal, context, inputs, constraints, output and checks.",
+          "lesson_ids": [
+            "ai-master-prompts"
+          ],
+          "assessment_id": "ai-master-prompts-checkpoint",
+          "release_group": "01-04"
+        },
+        {
+          "id": "ai-module-04",
+          "title": "Context, files, memory and reusable working instructions",
+          "summary": "Separate instructions, source material and retained memory.",
+          "lesson_ids": [
+            "ai-context-memory"
+          ],
+          "assessment_id": "ai-context-memory-checkpoint",
+          "release_group": "01-04"
+        },
+        {
+          "id": "ai-module-05",
+          "title": "Research with AI: sources, uncertainty and verification",
+          "summary": "Turn a question into an evidence plan.",
+          "lesson_ids": [
+            "ai-research-verification"
+          ],
+          "assessment_id": "ai-research-verification-checkpoint",
+          "release_group": "05-08"
+        },
+        {
+          "id": "ai-module-06",
+          "title": "AI for learning, career and everyday administration",
+          "summary": "Use tutoring, role-play and administrative drafting with clear boundaries.",
+          "lesson_ids": [
+            "ai-daily-life"
+          ],
+          "assessment_id": "ai-daily-life-checkpoint",
+          "release_group": "05-08"
+        },
+        {
+          "id": "ai-module-07",
+          "title": "Think with AI in business: customers, assumptions and small tests",
+          "summary": "Separate a customer problem from an attractive AI idea.",
+          "lesson_ids": [
+            "ai-business-reasoning"
+          ],
+          "assessment_id": "ai-business-reasoning-checkpoint",
+          "release_group": "05-08"
+        },
+        {
+          "id": "ai-module-08",
+          "title": "Documents, presentations, images and useful creative work",
+          "summary": "Turn a communication goal into an inspectable creative brief.",
+          "lesson_ids": [
+            "ai-creative-workflows"
+          ],
+          "assessment_id": "ai-creative-workflows-checkpoint",
+          "release_group": "05-08"
+        },
+        {
+          "id": "ai-module-09",
+          "title": "Income through services: find a problem, scope an offer and price the work",
+          "summary": "Build a service offer from a specific customer problem.",
+          "lesson_ids": [
+            "ai-services"
+          ],
+          "assessment_id": "ai-services-checkpoint",
+          "release_group": "09-12"
+        },
+        {
+          "id": "ai-module-10",
+          "title": "Find, deliver and retain clients through useful, accountable work",
+          "summary": "Design ethical outreach and discovery without fabricated social proof.",
+          "lesson_ids": [
+            "ai-client-delivery"
+          ],
+          "assessment_id": "ai-client-delivery-checkpoint",
+          "release_group": "09-12"
+        },
+        {
+          "id": "ai-module-11",
+          "title": "Income through digital products: validate and package a useful product",
+          "summary": "Distinguish a reusable product from a custom service.",
+          "lesson_ids": [
+            "ai-product-validation"
+          ],
+          "assessment_id": "ai-product-validation-checkpoint",
+          "release_group": "09-12"
+        },
+        {
+          "id": "ai-module-12",
+          "title": "Digital-product distribution, storefronts, support and improvement",
+          "summary": "Write a factual product listing and choose a suitable distribution test.",
+          "lesson_ids": [
+            "ai-product-distribution"
+          ],
+          "assessment_id": "ai-product-distribution-checkpoint",
+          "release_group": "09-12"
+        },
+        {
+          "id": "ai-module-13",
+          "title": "Build and change software with Codex",
+          "summary": "Give a coding assistant repository context and acceptance criteria.",
+          "lesson_ids": [
+            "ai-codex-workflows"
+          ],
+          "assessment_id": "ai-codex-workflows-checkpoint",
+          "release_group": "13-16"
+        },
+        {
+          "id": "ai-module-14",
+          "title": "Claude Code and Jarvis-style assistants: components, context and control",
+          "summary": "Compare a coding assistant, a workspace assistant and a voice workflow.",
+          "lesson_ids": [
+            "ai-claude-jarvis"
+          ],
+          "assessment_id": "ai-claude-jarvis-checkpoint",
+          "release_group": "13-16"
+        },
+        {
+          "id": "ai-module-15",
+          "title": "APIs, connectors, MCP and bounded automation",
+          "summary": "Explain request/response data, credentials and tool schemas.",
+          "lesson_ids": [
+            "ai-api-mcp"
+          ],
+          "assessment_id": "ai-api-mcp-checkpoint",
+          "release_group": "13-16"
+        },
+        {
+          "id": "ai-module-16",
+          "title": "Agent workflows: planning, permissions, failure handling and evaluation",
+          "summary": "Choose a deterministic workflow before adding open-ended agency.",
+          "lesson_ids": [
+            "ai-agent-workflows"
+          ],
+          "assessment_id": "ai-agent-workflows-checkpoint",
+          "release_group": "13-16"
+        },
+        {
+          "id": "ai-module-17",
+          "title": "External Python and data environment: setup and reproducibility",
+          "summary": "Create a separate environment for external practical work.",
+          "lesson_ids": [
+            "ai-python-environment",
+            "fnd-files-and-directories",
+            "fnd-data-formats",
+            "fnd-terminal",
+            "py-install-and-run",
+            "py-variables",
+            "py-conditionals",
+            "py-loops",
+            "py-functions",
+            "py-debugging"
+          ],
+          "assessment_id": "ai-python-environment-checkpoint",
+          "release_group": "17-20"
+        },
+        {
+          "id": "ai-module-18",
+          "title": "Linear algebra, calculus and optimisation for AI",
+          "summary": "Calculate dot products and a small matrix transformation.",
+          "lesson_ids": [
+            "math-rates-and-averages",
+            "ai-math-optimisation"
+          ],
+          "assessment_id": "ai-math-optimisation-checkpoint",
+          "release_group": "17-20"
+        },
+        {
+          "id": "ai-module-19",
+          "title": "Probability, statistics and experimental evaluation for AI",
+          "summary": "Calculate conditional rates and confusion-matrix metrics.",
+          "lesson_ids": [
+            "stats-variation-and-samples",
+            "stats-distributions-and-uncertainty",
+            "stats-confidence-intervals",
+            "stats-hypothesis-tests-and-experiments",
+            "ai-probability-evaluation"
+          ],
+          "assessment_id": "ai-probability-evaluation-checkpoint",
+          "release_group": "17-20"
+        },
+        {
+          "id": "ai-module-20",
+          "title": "Supervised and unsupervised machine-learning workflows",
+          "summary": "Frame targets, features, splits and baselines.",
+          "lesson_ids": [
+            "ml-frame-a-learning-problem",
+            "ml-classical-model-choice",
+            "ml-evaluate-with-errors",
+            "ml-splits-and-leakage",
+            "ml-confusion-matrix-and-thresholds",
+            "ml-reproducible-evaluation",
+            "mle-feature-contracts",
+            "mle-repeatable-pipelines",
+            "mle-model-comparison-records",
+            "nlp-text-representation",
+            "nlp-token-signals",
+            "nlp-error-analysis",
+            "ai-ml-workflows"
+          ],
+          "assessment_id": "ai-ml-workflows-checkpoint",
+          "release_group": "17-20"
+        },
+        {
+          "id": "ai-module-21",
+          "title": "Neural networks, backpropagation and convolutional networks",
+          "summary": "Trace a forward pass and chain-rule gradient.",
+          "lesson_ids": [
+            "dl-neural-units-and-baselines",
+            "dl-activations-and-output-boundaries",
+            "dl-loss-validation-overfitting",
+            "ai-neural-cnn"
+          ],
+          "assessment_id": "ai-neural-cnn-checkpoint",
+          "release_group": "21-24"
+        },
+        {
+          "id": "ai-module-22",
+          "title": "NLP, transformers and generative-model principles",
+          "summary": "Trace tokenisation, embeddings and attention.",
+          "lesson_ids": [
+            "ai-transformers-generative"
+          ],
+          "assessment_id": "ai-transformers-generative-checkpoint",
+          "release_group": "21-24"
+        },
+        {
+          "id": "ai-module-23",
+          "title": "Embeddings, retrieval-augmented generation and fine-tuning",
+          "summary": "Design a retrieval pipeline with provenance and access controls.",
+          "lesson_ids": [
+            "ai-embeddings-and-retrieval-boundaries",
+            "ai-retrieval-pipeline-and-citations",
+            "ai-retrieval-evaluation-and-safety",
+            "ai-rag-finetuning"
+          ],
+          "assessment_id": "ai-rag-finetuning-checkpoint",
+          "release_group": "21-24"
+        },
+        {
+          "id": "ai-module-24",
+          "title": "Evaluate, deploy and monitor AI with privacy and operating costs",
+          "summary": "Define a release gate and a rollback plan.",
+          "lesson_ids": [
+            "ai-evaluation-operations"
+          ],
+          "assessment_id": "ai-evaluation-operations-checkpoint",
+          "release_group": "21-24"
+        }
+      ],
+      "final_assessment_id": "ai-masterclass-final",
+      "capstone_ids": [
+        "ai-masterclass-portfolio"
+      ],
+      "readiness": "All 24 modules are released. Written learning, bounded checks and externally completed practical evidence have separate roles.",
+      "project_ids": [
+        "ai-portfolio-workshop"
+      ],
+      "applied_case_ids": [
+        "ai-evidence-v1"
+      ],
+      "applied_project_ids": [
+        "ai-evidence-offers-v1"
+      ]
+    }
+  ]
+}

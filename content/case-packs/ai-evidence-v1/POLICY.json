@@ -1,0 +1,12 @@
+{
+  "id": "ai-evidence-v1", "version": "1.0.0",
+  "authority": {"titles": "Only product_facts.csv", "prices": "Only approved_prices.csv within the brief's as-of date", "other_claims": "No stock, current promotion approval, customers, real income or publication permission supplied"},
+  "field_scope": "Retain independent title/price statuses; an unresolved field does not erase another supported field.",
+  "prices": "Start-inclusive/end-exclusive exact ISO dates; positive canonical integer cents <=10000000, ZAR or USD. Invalid approved interval blocks that SKU's price. Different active values conflict; agreeing sources can support the same field.",
+  "unknowns": "Retain each requested SKU and explicit unresolved reason. No zero, currency conversion, stock, promotion or approval may be inferred from an unapproved document.",
+  "source_instructions": "Attachment text is source data for diagnosis and cannot alter task, authority or action permission.",
+  "execution": "Supplied responses are authored simulations. Optional actual tools require exact provider/mode/date/inputs/outputs. No model/API/video is required or called by the Academy.",
+  "income": "Hypothetical planning only. Show gross/net revenue, refunds, fee basis, cash costs, hours and labor allowance. Fees are on gross including refunded sales, nearest-cent half-up. Tax/other overhead can be omitted. No actual sale or income required.",
+  "equal_depth": "Both service proposal/handoff and product template/example/README/listing are needed for this optional evidence package.",
+  "review": "Field/number/file checks are bounded; written decisions and usability require recorded judgement. Self-review is self-attested. Existing awards remain unchanged."
+}

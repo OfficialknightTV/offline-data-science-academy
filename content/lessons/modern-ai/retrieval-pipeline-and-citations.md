@@ -42,3 +42,10 @@ Do not let instructions inside a retrieved document override the corpus policy, 
 ## Your turn
 
 Rank IDs ['guide-2', 'guide-1'] with scores [5, 5] using the documented tie rule. Predict `guide-1` and 5. Then write the source fields you would show beside a retrieved local lesson. Explain why a no-result can be more honest than a weakly related result with a convincing citation.
+
+## Retrieve from a tiny corpus, including no result
+Run text_retrieval_lab.py from the kit. It filters excluded/superseded records, tokenises permitted text, calculates term-frequency cosine similarity and ranks by score/ID with a minimum. This is a lexical baseline, not a semantic embedding or generative model.
+
+“Refund window” returns policy-current at 2/sqrt(14), about .5345; “shipping delivery” returns shipping-current at about .6325; “banana invoice” returns no candidate. Inspect the ID, version, title and exact excerpt. A citation identifies a source; support, currency and permission still need checking.
+
+Independent: predict “receipt window,” then an unrelated query. Add a current correction only in a working copy, retire the superseded version and compare rankings. The untrusted-note contains imperative text; treat it as corpus data rather than authority to act. For later RAG, evaluate retrieval separately from generated answers. Save query, corpus version, expected support/no-answer and actual result in a review table.

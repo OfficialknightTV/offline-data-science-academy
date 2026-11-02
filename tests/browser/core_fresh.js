@@ -1,0 +1,38 @@
+async page=>{
+ const base='http://127.0.0.1:8001',checks=[];
+ const check=(v,label)=>{if(!v)throw Error(label);checks.push(label);};
+ const runtime=await page.request.get(base+'/api/runtime');
+ check(runtime.headers()['x-mbani-preview']==='synthetic','Synthetic learner header guards every test');
+ const ready=()=>page.waitForFunction(()=>document.querySelector('#app')?.getAttribute('aria-busy')==='false'&&document.querySelector('main h1'));
+ const go=async route=>{await page.goto(base+'/?core='+Date.now()+'#'+route);await ready();};
+ let requests=[];page.on('request',r=>requests.push(r.url()));
+ const before=await(await page.request.get(base+'/api/dashboard')).json();
+ check(before.completed_lessons===0,'Fresh learner starts with zero completed lessons');
+ await go('courses');check(await page.locator('.studio-course-card').count()===3,'Three distinct courses remain available');
+ check(await page.getByText('Isolated review learner · no real progress or cloud sync',{exact:true}).isVisible(),'Review learner is visibly distinguished');
+ await go('path/data-analytics');check(await page.locator('.module-row').count()===8,'Analytics opens before Data Science completion');
+ await go('lesson/fnd-files-and-directories?path=data-analytics');
+ check(await page.locator('.studio-lesson').count()===1,'First lesson has a guided reader');
+ const section=await page.locator('[data-section]').nth(1).getAttribute('data-section');
+ await page.locator('[data-section="'+section+'"]').click();
+ await page.waitForFunction(async args=>(await(await fetch('/api/lessons/'+args.id+'/reading-position')).json()).section_id===args.section,{id:'fnd-files-and-directories',section});
+ await page.reload();await ready();check(await page.locator('.lesson-pane:not([hidden])').getAttribute('data-pane')===section,'Reload recovers saved reading section');
+ await page.locator('[data-section="review"]').click();
+ check((await(await page.request.get(base+'/api/dashboard')).json()).completed_lessons===0,'Review does not silently complete a lesson');
+ const incomplete=await page.request.post(base+'/api/lessons/math-rates-and-averages/complete',{data:{}});
+ check(!(await incomplete.json()).completed,'Prerequisites prevent skipping the learning sequence');
+ const first=await(await page.request.get(base+'/api/lessons/fnd-files-and-directories')).json();
+ check(!first.locked,'Beginner introduction has no technical prerequisite');
+ const archive=await page.request.get(base+'/api/external-labs/core-v1/bundle');
+ check(archive.status()===200&&archive.headers()['content-type']==='application/zip','Offline practice kit downloads');
+ check((await archive.body()).length<200000,'Starter kit stays small');
+ check(archive.headers()['cache-control']==='private, no-store','Practice kit delivery is private');
+ await go('resources');check(await page.getByRole('link',{name:'Download practice kit',exact:true}).count()===1,'Resources provides a direct lab download');
+ await page.getByText('Check after your independent attempt',{exact:true}).click();
+ check(await page.getByRole('link',{name:'Download kit with answer notes'}).isVisible(),'Answer notes require a separate deliberate action');
+ await go('lesson/ai-capabilities?path=ai-masterclass');
+ check(await page.locator('iframe').count()===0,'AI introductory written work starts no video');
+ check(!requests.some(u=>u.includes('youtube')||u.includes('googlevideo')||u.includes('api.openai')||u.includes('api.anthropic')),'Core browsing starts no video/model call');
+ await page.screenshot({path:'output/playwright/core-fresh-learner.png',fullPage:true});
+ return {passed:checks.length,checks,reviewer:'automated browser agent',human_beginner_trial:'pending',manual_accessibility_review:'deferred; excluded from this milestone gate'};
+}

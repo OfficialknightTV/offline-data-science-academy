@@ -1,0 +1,5 @@
+order_line_id,order_id,ordered_on,product_id,currency,quantity
+W-L001,W-O001,2026-03-31,P001,ZAR,2
+W-L002,W-O002,2026-04-01,P001,ZAR,1
+W-L003,W-O003,2026-04-15,P002,ZAR,3
+W-L004,W-O004,2026-04-30,P002,ZAR,1

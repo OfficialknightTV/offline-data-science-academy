@@ -1,0 +1,33 @@
+{
+  "raw_order_lines": 83,
+  "distinct_source_orders": 83,
+  "included_lines": 59,
+  "included_orders": 59,
+  "dispositions": {
+    "include": 59,
+    "outside_window": 1,
+    "overlap_history": 6,
+    "unmatched_history": 9,
+    "unsupported_price": 8
+  },
+  "raw_price_rows": 30,
+  "canonical_price_rows": 29,
+  "identical_price_copies_collapsed": 1,
+  "catalogue_value_cents_by_currency": {
+    "ZAR": 295667
+  },
+  "monthly": [
+    {
+      "month": "2026-03",
+      "currency": "ZAR",
+      "catalogue_value_cents": 206213
+    },
+    {
+      "month": "2026-04",
+      "currency": "ZAR",
+      "catalogue_value_cents": 89454
+    }
+  ],
+  "naive_product_only_join_rows": 351,
+  "naive_invalid_mixed_currency_sum_cents": 1610295
+}

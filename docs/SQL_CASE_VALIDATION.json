@@ -1,0 +1,57 @@
+{
+  "shop-revenue-v1/starter": {
+    "bytes": 102392,
+    "files": 28,
+    "sha256": "ae1cecb049d9535a5968f4d903f5ac7a3c4eb822b787e2ad57e9e6c6d10e31fb",
+    "content_disposition": "attachment; filename=\"shop-revenue-v1-starter.zip\"",
+    "crc": "passed",
+    "browser_disk_save": "exact bytes verified"
+  },
+  "shop-revenue-v1/answers": {
+    "bytes": 156438,
+    "files": 51,
+    "sha256": "8ad29a0d17bd3979d4c564c49981b3184d3180586d2131090c542d4eb44ee16c",
+    "content_disposition": "attachment; filename=\"shop-revenue-v1-answers.zip\"",
+    "crc": "passed",
+    "browser_disk_save": "not requested"
+  },
+  "sql-join-v1/starter": {
+    "bytes": 27612,
+    "files": 30,
+    "sha256": "3cbc3622fa52952342cf8dea7d66b1906d7e1e114aba2eed4611ba4bee5dd520",
+    "content_disposition": "attachment; filename=\"sql-join-v1-starter.zip\"",
+    "crc": "passed",
+    "browser_disk_save": "exact bytes verified"
+  },
+  "sql-join-v1/answers": {
+    "bytes": 39759,
+    "files": 45,
+    "sha256": "a505e254fc4183c2667e9228f2dc8aeea39abd032c00e2509637726b72119546",
+    "content_disposition": "attachment; filename=\"sql-join-v1-answers.zip\"",
+    "crc": "passed",
+    "browser_disk_save": "not requested"
+  },
+  "release": "applied-cases-1.1.0",
+  "regression_tests": 222,
+  "sql_browser_checks": 40,
+  "shop_browser_regression_checks": 37,
+  "independent": {
+    "independent_raw_derivation_sha256": "ff8d6bb84ed102ed870df8dd930bf880dadd68d987f59d906b57c0d5922e7995",
+    "variants": 4,
+    "order_lines_compared": 249,
+    "price_rows_compared": 130,
+    "differences": 0,
+    "method": "Python calendar/date and integer loops; no SQL/builder imports; all raw derivations sealed before reading candidate files. This is a separate programmatic implementation, not an independent human review."
+  },
+  "portable_execution": {
+    "python": "3.14.5",
+    "sqlite": "3.50.4",
+    "comparison": "passed"
+  },
+  "content_hash": "3acf16aaca419b1cc5ea7a975d6a0f5f1c8e249f1bc791d162e230ec582f622f",
+  "sql_case_asset_digest": "fe719c4cf543a4a3d57f8a83d600a0c83a9cd74cfd277fb033bab1ad52c0266f",
+  "source_status": "live locally and on Cloudflare; matching learner records verified at sync revision 17",
+  "human_review": "Programmatic author review only; no real learner participation, independent human pedagogy review or third-party GUI execution claimed.",
+  "verified_at_utc": "2026-10-31T22:10:45.116880+00:00",
+  "release_record": "sql-case-release-20261101.json"
+}

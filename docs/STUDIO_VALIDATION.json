@@ -1,0 +1,994 @@
+{
+  "reviewed_at": "2026-10-31T12:04:01.555468+00:00",
+  "ui_version": "mbani-studio-amber-v1",
+  "browser": {
+    "workflow": {
+      "passed": 23,
+      "checks": [
+        "Catalogue has three distinct courses",
+        "Analytics overview keeps its eight modules",
+        "Exactly one guided pane is visible",
+        "Section navigation fetches the lesson only once",
+        "Position saves do not reopen the lesson",
+        "Reading and Review do not create assessment attempts",
+        "Reading does not complete lessons",
+        "Reload restores the saved section",
+        "Unknown section falls back to Overview",
+        "A failed position save survives reload",
+        "Pending position saves recover after reconnection",
+        "Escape restores Notes focus",
+        "Failed Notes save retains its Unicode browser draft",
+        "Notes save uses the existing learner Notes store",
+        "Repeated save updates a note without creating a duplicate",
+        "Notes keyboard focus wraps forward",
+        "Notes keyboard focus wraps backward",
+        "Practice answer state survives section changes",
+        "Phone lessons expose Contents",
+        "Phone outline starts collapsed",
+        "Phone Contents opens the outline",
+        "Choosing a section closes phone Contents",
+        "Guided lesson fits phone width"
+      ],
+      "isolatedLearner": true
+    },
+    "layout": {
+      "passed": 49,
+      "checks": [
+        {
+          "theme": "light",
+          "width": 1440,
+          "route": "dashboard",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "light",
+          "width": 1440,
+          "route": "courses",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "light",
+          "width": 1440,
+          "route": "path/data-analytics",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "light",
+          "width": 1440,
+          "route": "lesson/fnd-files-and-directories?path=data-analytics",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "light",
+          "width": 1440,
+          "route": "practice",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "light",
+          "width": 1440,
+          "route": "project/analytics-guided-sales?path=data-analytics",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "light",
+          "width": 1024,
+          "route": "dashboard",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "light",
+          "width": 1024,
+          "route": "courses",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "light",
+          "width": 1024,
+          "route": "path/data-analytics",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "light",
+          "width": 1024,
+          "route": "lesson/fnd-files-and-directories?path=data-analytics",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "light",
+          "width": 1024,
+          "route": "practice",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "light",
+          "width": 1024,
+          "route": "project/analytics-guided-sales?path=data-analytics",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "light",
+          "width": 390,
+          "route": "dashboard",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "light",
+          "width": 390,
+          "route": "courses",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "light",
+          "width": 390,
+          "route": "path/data-analytics",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "light",
+          "width": 390,
+          "route": "lesson/fnd-files-and-directories?path=data-analytics",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "light",
+          "width": 390,
+          "route": "practice",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "light",
+          "width": 390,
+          "route": "project/analytics-guided-sales?path=data-analytics",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "light",
+          "width": 320,
+          "route": "dashboard",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "light",
+          "width": 320,
+          "route": "courses",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "light",
+          "width": 320,
+          "route": "path/data-analytics",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "light",
+          "width": 320,
+          "route": "lesson/fnd-files-and-directories?path=data-analytics",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "light",
+          "width": 320,
+          "route": "practice",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "light",
+          "width": 320,
+          "route": "project/analytics-guided-sales?path=data-analytics",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "dark",
+          "width": 1440,
+          "route": "dashboard",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "dark",
+          "width": 1440,
+          "route": "courses",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "dark",
+          "width": 1440,
+          "route": "path/data-analytics",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "dark",
+          "width": 1440,
+          "route": "lesson/fnd-files-and-directories?path=data-analytics",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "dark",
+          "width": 1440,
+          "route": "practice",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "dark",
+          "width": 1440,
+          "route": "project/analytics-guided-sales?path=data-analytics",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "dark",
+          "width": 1024,
+          "route": "dashboard",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "dark",
+          "width": 1024,
+          "route": "courses",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "dark",
+          "width": 1024,
+          "route": "path/data-analytics",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "dark",
+          "width": 1024,
+          "route": "lesson/fnd-files-and-directories?path=data-analytics",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "dark",
+          "width": 1024,
+          "route": "practice",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "dark",
+          "width": 1024,
+          "route": "project/analytics-guided-sales?path=data-analytics",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "dark",
+          "width": 390,
+          "route": "dashboard",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "dark",
+          "width": 390,
+          "route": "courses",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "dark",
+          "width": 390,
+          "route": "path/data-analytics",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "dark",
+          "width": 390,
+          "route": "lesson/fnd-files-and-directories?path=data-analytics",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "dark",
+          "width": 390,
+          "route": "practice",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "dark",
+          "width": 390,
+          "route": "project/analytics-guided-sales?path=data-analytics",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "dark",
+          "width": 320,
+          "route": "dashboard",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "dark",
+          "width": 320,
+          "route": "courses",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "dark",
+          "width": 320,
+          "route": "path/data-analytics",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "dark",
+          "width": 320,
+          "route": "lesson/fnd-files-and-directories?path=data-analytics",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "dark",
+          "width": 320,
+          "route": "practice",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "theme": "dark",
+          "width": 320,
+          "route": "project/analytics-guided-sales?path=data-analytics",
+          "fit": true,
+          "targets": true
+        },
+        {
+          "reflow": "720 CSS pixels, equivalent layout width to 1440 at 200% zoom",
+          "large": {
+            "font": "19px",
+            "overflow": false
+          }
+        }
+      ],
+      "pageErrors": [],
+      "externalRequests": [],
+      "isolated": true
+    },
+    "edges": {
+      "passed": 15,
+      "checks": [
+        "Video player is click-to-load",
+        "Video support and bookmark persist through section switches",
+        "AI context contains no player or video support slot",
+        "Independent practice draft survives reload",
+        "Saved checklist status refreshes",
+        "Submission status refreshes separately from human review",
+        "Automatic checks do not display a quality score",
+        "Viewing submission feedback does not create a human review",
+        "Recorded human review is shown as its own explicit state",
+        "Cloud upload path excludes course query parameters",
+        "Returning to the saved section cancels the pending browser cursor",
+        "Latest cursor wins when an earlier save finishes late",
+        "Late note save does not erase a newer remounted draft",
+        "Late create response binds its note ID without duplicate creation",
+        "Deleted remote note is recovered as a new saved note"
+      ],
+      "isolated": true
+    },
+    "navigation": {
+      "passed": 2,
+      "checks": [
+        "Navigation survives delayed /api/paths",
+        "Navigation survives delayed /api/lessons/fnd-files-and-directories"
+      ],
+      "isolated": true
+    },
+    "content_layout": {
+      "passed": 6,
+      "checks": [
+        "light code fits 320px",
+        "light optional video controls fit 320px without playback",
+        "light dataset table scrolls within 320px",
+        "dark code fits 320px",
+        "dark optional video controls fit 320px without playback",
+        "dark dataset table scrolls within 320px"
+      ],
+      "isolated": true
+    }
+  },
+  "browser_assertions": 95,
+  "protected_files": 32,
+  "all_protected_hashes_match": true,
+  "curriculum_hash": "912f8d27ba0ec6c7772d2b699b06c324dff1290e76ad51c843f2608c2d6e5a2c",
+  "additional_compressed_bytes": 26347,
+  "changed_asset_compressed_bytes": 71208,
+  "asset_budget_bytes": 100000,
+  "performance": {
+    "baseline": {
+      "origin": "http://127.0.0.1:8002",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "course": "data-analytics",
+      "theme": "light",
+      "reading_size": "standard",
+      "warm_reload_count": 5,
+      "readiness": "First animation-frame observation after #app aria-busy=false and main h1 exists.",
+      "limitations": "Local warm reload observation includes automation/frame scheduling. API resource timings are sampled immediately after readiness; this is not a Core Web Vitals or Cloudflare latency measurement.",
+      "runs": [
+        {
+          "run": 1,
+          "ready_ms": 167.9,
+          "theme": "light",
+          "reading_size": "standard",
+          "selected_course": "data-analytics",
+          "api_request_count": 6,
+          "api_decoded_bytes": 85727,
+          "api_transfer_bytes": 87527,
+          "total_resource_count": 19,
+          "total_decoded_bytes": 319047,
+          "total_transfer_bytes": 324747,
+          "api_resources": [
+            {
+              "path": "/api/settings",
+              "duration_ms": 9.8,
+              "decoded_bytes": 101,
+              "transfer_bytes": 401
+            },
+            {
+              "path": "/api/settings",
+              "duration_ms": 8.3,
+              "decoded_bytes": 101,
+              "transfer_bytes": 401
+            },
+            {
+              "path": "/api/paths/data-analytics",
+              "duration_ms": 20.3,
+              "decoded_bytes": 15159,
+              "transfer_bytes": 15459
+            },
+            {
+              "path": "/api/paths",
+              "duration_ms": 40.9,
+              "decoded_bytes": 70150,
+              "transfer_bytes": 70450
+            },
+            {
+              "path": "/api/activity",
+              "duration_ms": 14.6,
+              "decoded_bytes": 80,
+              "transfer_bytes": 380
+            },
+            {
+              "path": "/api/runtime",
+              "duration_ms": 6.6,
+              "decoded_bytes": 136,
+              "transfer_bytes": 436
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "ready_ms": 167.7,
+          "theme": "light",
+          "reading_size": "standard",
+          "selected_course": "data-analytics",
+          "api_request_count": 6,
+          "api_decoded_bytes": 85727,
+          "api_transfer_bytes": 87527,
+          "total_resource_count": 19,
+          "total_decoded_bytes": 319047,
+          "total_transfer_bytes": 324747,
+          "api_resources": [
+            {
+              "path": "/api/settings",
+              "duration_ms": 13.4,
+              "decoded_bytes": 101,
+              "transfer_bytes": 401
+            },
+            {
+              "path": "/api/settings",
+              "duration_ms": 14.5,
+              "decoded_bytes": 101,
+              "transfer_bytes": 401
+            },
+            {
+              "path": "/api/paths/data-analytics",
+              "duration_ms": 19.9,
+              "decoded_bytes": 15159,
+              "transfer_bytes": 15459
+            },
+            {
+              "path": "/api/paths",
+              "duration_ms": 45.6,
+              "decoded_bytes": 70150,
+              "transfer_bytes": 70450
+            },
+            {
+              "path": "/api/activity",
+              "duration_ms": 13,
+              "decoded_bytes": 80,
+              "transfer_bytes": 380
+            },
+            {
+              "path": "/api/runtime",
+              "duration_ms": 3,
+              "decoded_bytes": 136,
+              "transfer_bytes": 436
+            }
+          ]
+        },
+        {
+          "run": 3,
+          "ready_ms": 168.4,
+          "theme": "light",
+          "reading_size": "standard",
+          "selected_course": "data-analytics",
+          "api_request_count": 6,
+          "api_decoded_bytes": 85727,
+          "api_transfer_bytes": 87527,
+          "total_resource_count": 19,
+          "total_decoded_bytes": 319047,
+          "total_transfer_bytes": 324747,
+          "api_resources": [
+            {
+              "path": "/api/settings",
+              "duration_ms": 10.6,
+              "decoded_bytes": 101,
+              "transfer_bytes": 401
+            },
+            {
+              "path": "/api/settings",
+              "duration_ms": 12.5,
+              "decoded_bytes": 101,
+              "transfer_bytes": 401
+            },
+            {
+              "path": "/api/paths/data-analytics",
+              "duration_ms": 28.2,
+              "decoded_bytes": 15159,
+              "transfer_bytes": 15459
+            },
+            {
+              "path": "/api/paths",
+              "duration_ms": 48,
+              "decoded_bytes": 70150,
+              "transfer_bytes": 70450
+            },
+            {
+              "path": "/api/activity",
+              "duration_ms": 17.1,
+              "decoded_bytes": 80,
+              "transfer_bytes": 380
+            },
+            {
+              "path": "/api/runtime",
+              "duration_ms": 2.8,
+              "decoded_bytes": 136,
+              "transfer_bytes": 436
+            }
+          ]
+        },
+        {
+          "run": 4,
+          "ready_ms": 170.1,
+          "theme": "light",
+          "reading_size": "standard",
+          "selected_course": "data-analytics",
+          "api_request_count": 6,
+          "api_decoded_bytes": 85727,
+          "api_transfer_bytes": 87527,
+          "total_resource_count": 19,
+          "total_decoded_bytes": 319047,
+          "total_transfer_bytes": 324747,
+          "api_resources": [
+            {
+              "path": "/api/settings",
+              "duration_ms": 13.6,
+              "decoded_bytes": 101,
+              "transfer_bytes": 401
+            },
+            {
+              "path": "/api/settings",
+              "duration_ms": 14.3,
+              "decoded_bytes": 101,
+              "transfer_bytes": 401
+            },
+            {
+              "path": "/api/paths/data-analytics",
+              "duration_ms": 25.6,
+              "decoded_bytes": 15159,
+              "transfer_bytes": 15459
+            },
+            {
+              "path": "/api/paths",
+              "duration_ms": 45.8,
+              "decoded_bytes": 70150,
+              "transfer_bytes": 70450
+            },
+            {
+              "path": "/api/activity",
+              "duration_ms": 15.3,
+              "decoded_bytes": 80,
+              "transfer_bytes": 380
+            },
+            {
+              "path": "/api/runtime",
+              "duration_ms": 3,
+              "decoded_bytes": 136,
+              "transfer_bytes": 436
+            }
+          ]
+        },
+        {
+          "run": 5,
+          "ready_ms": 166.5,
+          "theme": "light",
+          "reading_size": "standard",
+          "selected_course": "data-analytics",
+          "api_request_count": 6,
+          "api_decoded_bytes": 85727,
+          "api_transfer_bytes": 87527,
+          "total_resource_count": 19,
+          "total_decoded_bytes": 319047,
+          "total_transfer_bytes": 324747,
+          "api_resources": [
+            {
+              "path": "/api/settings",
+              "duration_ms": 13.7,
+              "decoded_bytes": 101,
+              "transfer_bytes": 401
+            },
+            {
+              "path": "/api/settings",
+              "duration_ms": 10.5,
+              "decoded_bytes": 101,
+              "transfer_bytes": 401
+            },
+            {
+              "path": "/api/paths/data-analytics",
+              "duration_ms": 21.1,
+              "decoded_bytes": 15159,
+              "transfer_bytes": 15459
+            },
+            {
+              "path": "/api/paths",
+              "duration_ms": 40.2,
+              "decoded_bytes": 70150,
+              "transfer_bytes": 70450
+            },
+            {
+              "path": "/api/activity",
+              "duration_ms": 18,
+              "decoded_bytes": 80,
+              "transfer_bytes": 380
+            },
+            {
+              "path": "/api/runtime",
+              "duration_ms": 2.7,
+              "decoded_bytes": 136,
+              "transfer_bytes": 436
+            }
+          ]
+        }
+      ],
+      "median": {
+        "ready_ms": 167.9,
+        "api_request_count": 6,
+        "api_decoded_bytes": 85727,
+        "api_transfer_bytes": 87527,
+        "total_decoded_bytes": 319047,
+        "total_transfer_bytes": 324747
+      }
+    },
+    "candidate": {
+      "origin": "http://127.0.0.1:8003",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "course": "data-analytics",
+      "theme": "light",
+      "reading_size": "standard",
+      "warm_reload_count": 5,
+      "readiness": "First animation-frame observation after #app aria-busy=false and main h1 exists.",
+      "limitations": "Local warm reload observation includes automation/frame scheduling. API resource timings are sampled immediately after readiness; this is not a Core Web Vitals or Cloudflare latency measurement.",
+      "runs": [
+        {
+          "run": 1,
+          "ready_ms": 220.7,
+          "theme": "light",
+          "reading_size": "standard",
+          "selected_course": "data-analytics",
+          "api_request_count": 6,
+          "api_decoded_bytes": 102095,
+          "api_transfer_bytes": 103895,
+          "total_resource_count": 27,
+          "total_decoded_bytes": 443057,
+          "total_transfer_bytes": 451157,
+          "api_resources": [
+            {
+              "path": "/api/settings",
+              "duration_ms": 8.9,
+              "decoded_bytes": 101,
+              "transfer_bytes": 401
+            },
+            {
+              "path": "/api/settings",
+              "duration_ms": 9.1,
+              "decoded_bytes": 101,
+              "transfer_bytes": 401
+            },
+            {
+              "path": "/api/paths",
+              "duration_ms": 49.2,
+              "decoded_bytes": 70150,
+              "transfer_bytes": 70450
+            },
+            {
+              "path": "/api/activity",
+              "duration_ms": 15.7,
+              "decoded_bytes": 80,
+              "transfer_bytes": 380
+            },
+            {
+              "path": "/api/lessons?path=data-analytics",
+              "duration_ms": 23.2,
+              "decoded_bytes": 31488,
+              "transfer_bytes": 31788
+            },
+            {
+              "path": "/api/runtime",
+              "duration_ms": 6.2,
+              "decoded_bytes": 175,
+              "transfer_bytes": 475
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "ready_ms": 217.8,
+          "theme": "light",
+          "reading_size": "standard",
+          "selected_course": "data-analytics",
+          "api_request_count": 6,
+          "api_decoded_bytes": 102095,
+          "api_transfer_bytes": 103895,
+          "total_resource_count": 27,
+          "total_decoded_bytes": 443057,
+          "total_transfer_bytes": 451157,
+          "api_resources": [
+            {
+              "path": "/api/settings",
+              "duration_ms": 7.5,
+              "decoded_bytes": 101,
+              "transfer_bytes": 401
+            },
+            {
+              "path": "/api/settings",
+              "duration_ms": 7.2,
+              "decoded_bytes": 101,
+              "transfer_bytes": 401
+            },
+            {
+              "path": "/api/paths",
+              "duration_ms": 40.5,
+              "decoded_bytes": 70150,
+              "transfer_bytes": 70450
+            },
+            {
+              "path": "/api/activity",
+              "duration_ms": 14.2,
+              "decoded_bytes": 80,
+              "transfer_bytes": 380
+            },
+            {
+              "path": "/api/lessons?path=data-analytics",
+              "duration_ms": 17.6,
+              "decoded_bytes": 31488,
+              "transfer_bytes": 31788
+            },
+            {
+              "path": "/api/runtime",
+              "duration_ms": 10.2,
+              "decoded_bytes": 175,
+              "transfer_bytes": 475
+            }
+          ]
+        },
+        {
+          "run": 3,
+          "ready_ms": 194.3,
+          "theme": "light",
+          "reading_size": "standard",
+          "selected_course": "data-analytics",
+          "api_request_count": 6,
+          "api_decoded_bytes": 102095,
+          "api_transfer_bytes": 103895,
+          "total_resource_count": 27,
+          "total_decoded_bytes": 443057,
+          "total_transfer_bytes": 451157,
+          "api_resources": [
+            {
+              "path": "/api/settings",
+              "duration_ms": 13.1,
+              "decoded_bytes": 101,
+              "transfer_bytes": 401
+            },
+            {
+              "path": "/api/settings",
+              "duration_ms": 9.9,
+              "decoded_bytes": 101,
+              "transfer_bytes": 401
+            },
+            {
+              "path": "/api/paths",
+              "duration_ms": 55.3,
+              "decoded_bytes": 70150,
+              "transfer_bytes": 70450
+            },
+            {
+              "path": "/api/activity",
+              "duration_ms": 14.4,
+              "decoded_bytes": 80,
+              "transfer_bytes": 380
+            },
+            {
+              "path": "/api/lessons?path=data-analytics",
+              "duration_ms": 19,
+              "decoded_bytes": 31488,
+              "transfer_bytes": 31788
+            },
+            {
+              "path": "/api/runtime",
+              "duration_ms": 6.8,
+              "decoded_bytes": 175,
+              "transfer_bytes": 475
+            }
+          ]
+        },
+        {
+          "run": 4,
+          "ready_ms": 167.9,
+          "theme": "light",
+          "reading_size": "standard",
+          "selected_course": "data-analytics",
+          "api_request_count": 6,
+          "api_decoded_bytes": 102095,
+          "api_transfer_bytes": 103895,
+          "total_resource_count": 25,
+          "total_decoded_bytes": 441188,
+          "total_transfer_bytes": 448688,
+          "api_resources": [
+            {
+              "path": "/api/settings",
+              "duration_ms": 10.3,
+              "decoded_bytes": 101,
+              "transfer_bytes": 401
+            },
+            {
+              "path": "/api/settings",
+              "duration_ms": 9.2,
+              "decoded_bytes": 101,
+              "transfer_bytes": 401
+            },
+            {
+              "path": "/api/paths",
+              "duration_ms": 38.1,
+              "decoded_bytes": 70150,
+              "transfer_bytes": 70450
+            },
+            {
+              "path": "/api/activity",
+              "duration_ms": 13.1,
+              "decoded_bytes": 80,
+              "transfer_bytes": 380
+            },
+            {
+              "path": "/api/lessons?path=data-analytics",
+              "duration_ms": 22.3,
+              "decoded_bytes": 31488,
+              "transfer_bytes": 31788
+            },
+            {
+              "path": "/api/runtime",
+              "duration_ms": 4.3,
+              "decoded_bytes": 175,
+              "transfer_bytes": 475
+            }
+          ]
+        },
+        {
+          "run": 5,
+          "ready_ms": 199,
+          "theme": "light",
+          "reading_size": "standard",
+          "selected_course": "data-analytics",
+          "api_request_count": 6,
+          "api_decoded_bytes": 102095,
+          "api_transfer_bytes": 103895,
+          "total_resource_count": 27,
+          "total_decoded_bytes": 443057,
+          "total_transfer_bytes": 451157,
+          "api_resources": [
+            {
+              "path": "/api/settings",
+              "duration_ms": 9.9,
+              "decoded_bytes": 101,
+              "transfer_bytes": 401
+            },
+            {
+              "path": "/api/settings",
+              "duration_ms": 10.5,
+              "decoded_bytes": 101,
+              "transfer_bytes": 401
+            },
+            {
+              "path": "/api/paths",
+              "duration_ms": 38.9,
+              "decoded_bytes": 70150,
+              "transfer_bytes": 70450
+            },
+            {
+              "path": "/api/activity",
+              "duration_ms": 13.5,
+              "decoded_bytes": 80,
+              "transfer_bytes": 380
+            },
+            {
+              "path": "/api/lessons?path=data-analytics",
+              "duration_ms": 20,
+              "decoded_bytes": 31488,
+              "transfer_bytes": 31788
+            },
+            {
+              "path": "/api/runtime",
+              "duration_ms": 5.3,
+              "decoded_bytes": 175,
+              "transfer_bytes": 475
+            }
+          ]
+        }
+      ],
+      "median": {
+        "ready_ms": 199,
+        "api_request_count": 6,
+        "api_decoded_bytes": 102095,
+        "api_transfer_bytes": 103895,
+        "total_decoded_bytes": 443057,
+        "total_transfer_bytes": 451157
+      }
+    }
+  },
+  "readiness_change_percent": 18.5,
+  "full_gate": "PASS: 147 regression tests plus all content, install, health, accessibility, syntax and renderer gates."
+}

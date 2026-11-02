@@ -1,0 +1,11 @@
+{
+  "asset": "MBANI_PARENT_MASTER.svg",
+  "sha256": "78b9d207ef1d5425bddf3ae41ac1c8d567c2b84827c9f9170d3e899a3e16879f",
+  "status": "LOCKED",
+  "source": "User supplied mbani-parent.svg",
+  "rule": "Preserve lettering, vector paths, gradients, colour and proportions. Any artwork change requires explicit authorization.",
+  "vector_paths": 10,
+  "raster_images": 0,
+  "font_dependencies": 0,
+  "external_dependencies": 0
+}

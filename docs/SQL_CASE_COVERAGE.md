@@ -1,0 +1,18 @@
+# SQL historical-price unit: coverage and review
+
+Built 31 October / 1 November 2026. Learners should first understand SELECT, GROUP BY and a simple key-based join. The existing toy lab remains preparation; this case explicitly uses its own external tables and local standard-library workspace.
+
+| Observable outcome | Original teaching in existing lesson | Learner evidence | Check and practical limit |
+|---|---|---|---|
+| Explain 100 source lines becoming 600 combinations | sql-join-relational-tables: four-row hand trace and six-version guided failure | Grain contract, source/join counts, flawed-query diagnosis | Exact counts checked; they do not establish a correct financial interpretation |
+| Match historical prices with justified authority | Same lesson: product, currency, half-open interval; copies vs overlaps | Saved query and line-linked history/candidate reasons | 249 line decisions and 130 price-source rows independently derived; conflicts are not selected arbitrarily |
+| Preserve unresolved rows | Same lesson and sql-ctes-and-query-stages: ON/WHERE, unsupported candidate prices and blocked intervals | All-source decision log, exceptions and source audit | Conservation and reasons checked; source/business policy still requires judgement |
+| Build reproducible named stages | sql-ctes-and-query-stages: import, canonical histories, candidates, disposition, reconciliation | Complete SELECT/WITH and external rerun command | Executed on Python 3.14.5 / SQLite 3.50.4; another installation must pass its setup probe |
+| Reconcile detail, groups and currencies | sql-window-functions: hand-calculated running values and currency partitions | Monthly totals, included-line/order counts, stable same-day convention and running view | Executed final balances and fixture identities checked; no exchange-rate or intraday authority invented |
+| Transfer and repair a failed run | All three: changed independent inputs and difficult five-row complete-claim failure | Independent analysis, brief, retained failure and rerun evidence | Structural checks and eight checkpoints are bounded; self-attested rubric review stays explicit |
+
+All old lesson IDs, H2 headings, prerequisites and starter examples remain. New H2 sections start with SQL case. This is an optional applied extension, not a silently added mandatory graduation requirement. Original course/Academy requirement fixtures still pass; immutable certificate records, artwork and QR documents remain protected. Science/Analytics share the same canonical lesson records. Existing Bro Code support remains optional; this case works offline. AI-context video suppression is unchanged.
+
+Review performed: original-case author editorial review, executed SQL derivation, separately implemented raw-only Python calculation sealed before reading candidate keys, 27 focused hand-calculated/numerical/cache tests, portable extracted reproduction, 40 connected SQL browser checks and 37 shop regression browser checks. The full gate passed 222 tests. No real learner feedback, independent human pedagogy review or third-party SQL GUI execution is claimed. A correctly matched fixture is not a general competence assessment.
+
+Review limits: the fixture uses a conservative explicit invalid-interval rule, positive canonical integer quantities/prices, only two currency codes and a fixed two-month window. Real free products, refunds, tax, discounts, exchange rates and invoice accounting need a different documented contract. Included-order count means an order has at least one supported line; it does not imply every line is priced. Broad statistical/BI/AI/Data Science quality work remains pending.

@@ -1,0 +1,6 @@
+Synthetic failure fixture, not a real outage.
+step=extract; rows_written=5; output=partial_rows.csv
+step=product_lookup; status=FAILED; issue=conflicting PX90 key
+network=unavailable
+final_status=INCOMPLETE
+Task: preserve this partial artifact, identify which work completed, rerun from bundled raw/difficult files in a fresh folder, and verify full row/action reconciliation before using a result. Do not claim the partial file is a complete dataset or resolve the conflict by taking a first match.

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "release": "cloud-preview-v1",
+  "section_limit": 2,
+  "courses": {
+    "data-science": [
+      "fnd-files-and-directories",
+      "fnd-data-formats"
+    ],
+    "data-analytics": [
+      "analytics-decision-contract",
+      "analytics-spreadsheet-cleaning"
+    ],
+    "ai-masterclass": [
+      "ai-capabilities",
+      "ai-tool-choice"
+    ]
+  },
+  "practice": {
+    "title": "Preview: check a data claim",
+    "prompt": "A source file contains two exported copies of the same transaction. What should you check before calling them two sales?",
+    "options": [
+      {
+        "id": "1",
+        "text": "Whether the business transaction key and payload are the same.",
+        "feedback": "Correct for this sample: inspect the transaction identity and payload before counting separate events."
+      },
+      {
+        "id": "2",
+        "text": "Whether the exported row numbers are different.",
+        "feedback": "Different export-row numbers can still refer to one business event."
+      },
+      {
+        "id": "3",
+        "text": "Whether adding both rows makes the report look better.",
+        "feedback": "The count must follow evidence and grain, rather than a preferred result."
+      }
+    ],
+    "correct_option": "1",
+    "boundary": "This is a temporary preview activity. It saves no progress or assessment evidence."
+  }
+}

@@ -1,0 +1,26 @@
+# Locked artwork must keep identical bytes on Windows and other checkouts.
+brand/*.svg -text -whitespace
+frontend/assets/*.svg -text -whitespace
+docs/previews/*.png binary
+output/pdf/*.pdf binary
+output/pdf/*.png binary
+
+# Retain the vendored encoder exactly as supplied upstream.
+backend/qrcodegen.py -text -whitespace
+
+# Reproducible classroom case build and verification sources.
+scripts/build_shop_case.py text eol=lf
+scripts/check_shop_case.py text eol=lf
+scripts/build_shop_workbooks.mjs text eol=lf
+
+scripts/build_sql_case.py text eol=lf
+scripts/check_sql_case.py text eol=lf
+
+scripts/build_ai_case.py text eol=lf
+scripts/check_ai_case.py text eol=lf
+
+# Keep the hash-locked private environment manifest stable across checkouts.
+desktop/requirements-science.lock text eol=lf
+
+# Xcode build phases execute these with bash on macOS.
+mobile/ios/scripts/*.sh text eol=lf

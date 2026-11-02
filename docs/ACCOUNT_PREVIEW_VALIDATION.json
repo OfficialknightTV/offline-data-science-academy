@@ -1,0 +1,173 @@
+{
+  "release": "applied-cases-1.2.0",
+  "status": "live-verified",
+  "private_account": "single existing owner identity",
+  "local_access": "full without sign-in",
+  "public_preview": {
+    "courses": 3,
+    "lesson_samples": 6,
+    "max_sections_per_sample": 2,
+    "temporary_practice": 1
+  },
+  "python_account_tests": 16,
+  "browser_accounts": 75,
+  "browser_session_edges": 9,
+  "browser_ai_case": 48,
+  "browser_roadmap": 65,
+  "protected_hashes_unchanged": 31,
+  "compressed_assets": {
+    "baseline": 61024,
+    "candidate": 97185,
+    "additional": 36161,
+    "budget": 100000
+  },
+  "live_edge": {
+    "passed": 24,
+    "guest_private_denials": "passed",
+    "forged_identity_and_tested_path_variants": "denied",
+    "public_creator_verification": "passed",
+    "owner_login_link": "reached Cloudflare Access sign-in UI; no OTP requested",
+    "private_data_exposed_in_tested_responses": false
+  },
+  "real_owner_sso": "not performed; synthetic fixture authentication is mocked; live owner link reached the actual provider UI",
+  "limits": [
+    "No new signup or additional learner accounts",
+    "No real learner trial or human pedagogical certification",
+    "No actual AI model run or income experiment"
+  ],
+  "full_gate": {
+    "tests": 263,
+    "result": "all offline gates passed",
+    "focused_final_account_tests": 16,
+    "final_ui_syntax": "passed"
+  },
+  "loading_comparison": {
+    "published": {
+      "ready_ms": 214.65999999940396,
+      "resource_bytes": 393453.2,
+      "requests": 25.8
+    },
+    "candidate": {
+      "ready_ms": 227.69999999701977,
+      "resource_bytes": 412737,
+      "requests": 27
+    },
+    "samples": [
+      {
+        "mode": "published",
+        "ready_ms": 234.70000000298023,
+        "resource_bytes": 395513,
+        "requests": 26
+      },
+      {
+        "mode": "published",
+        "ready_ms": 224.40000000596046,
+        "resource_bytes": 395513,
+        "requests": 26
+      },
+      {
+        "mode": "published",
+        "ready_ms": 198.5,
+        "resource_bytes": 385214,
+        "requests": 25
+      },
+      {
+        "mode": "published",
+        "ready_ms": 206.19999998807907,
+        "resource_bytes": 395513,
+        "requests": 26
+      },
+      {
+        "mode": "published",
+        "ready_ms": 209.5,
+        "resource_bytes": 395513,
+        "requests": 26
+      },
+      {
+        "mode": "candidate",
+        "ready_ms": 217.79999999701977,
+        "resource_bytes": 412737,
+        "requests": 27
+      },
+      {
+        "mode": "candidate",
+        "ready_ms": 226.20000000298023,
+        "resource_bytes": 412737,
+        "requests": 27
+      },
+      {
+        "mode": "candidate",
+        "ready_ms": 227.09999999403954,
+        "resource_bytes": 412737,
+        "requests": 27
+      },
+      {
+        "mode": "candidate",
+        "ready_ms": 241,
+        "resource_bytes": 412737,
+        "requests": 27
+      },
+      {
+        "mode": "candidate",
+        "ready_ms": 226.3999999910593,
+        "resource_bytes": 412737,
+        "requests": 27
+      }
+    ],
+    "boundary": "Same local browser and lesson overview; synthetic candidate progress differs. Not a Cloudflare/network benchmark.",
+    "ready_change_percent": 6.07,
+    "resource_change_percent": 4.9
+  },
+  "verified_date": "2026-11-01",
+  "deployment": {
+    "url": "https://offline-data-science-academy.muhammadokouya.workers.dev",
+    "source_commit": "774fbea",
+    "worker_version": "24fb135e-2a06-4c01-b047-042c548c5948",
+    "deployment_id": "6400309d-c4f6-4dd6-8e79-1c92045ec41a",
+    "traffic_percent": 100,
+    "bundle_sha256": "d75bcc6be22e64ef43ffaab4c124f645cea201ca8bf0744bce5c3e07d4d7b2db",
+    "content_hash": "b5f4b666d7da4bc8a7a96b6ee7b0ef283b7d97097500e49e9a977d91cded7a28",
+    "temporary_staging": "deleted; absence verified"
+  },
+  "live_browser": {
+    "passed": 14,
+    "application_runtime_errors": 0,
+    "guest_writes": 0,
+    "guest_video_requests": 0,
+    "script": "tests/browser/account_live.js",
+    "console_boundary": "Expected guest 401 and provider sign-in decorative-image CSP error occurred; no claim of zero console errors"
+  },
+  "real_owner_logout_end_to_end": "not performed; covered in synthetic fixture only",
+  "access_policy": {
+    "owner_application_scope": "canonical hostname /api",
+    "owner_identity": "existing single-email Allow policy retained",
+    "owner_session_hours": 168,
+    "sync": "existing more-specific bypass plus Worker device-bearer enforcement retained",
+    "identity_verification": "Cloudflare Access edge; no independent Worker JWT verification"
+  },
+  "learner_preservation": {
+    "paired_backups": "retained privately before upgrade",
+    "learner_tables": 17,
+    "all_rows_and_workspace_files": "match pre-upgrade backups",
+    "completed_lessons": 6,
+    "durable_object_namespace": "unchanged",
+    "cloud_revision": 18,
+    "sync_state": "synced",
+    "sync_confirmed_at": "2026-11-01T01:10:35.338437+00:00",
+    "selected_course": "original data-science preference preserved"
+  },
+  "live_transfer": {
+    "cloud_python": "passed",
+    "cloud_sql": "passed",
+    "curriculum": "matches local",
+    "progress": "matches local",
+    "stale_upload": "rejected",
+    "unauthenticated_sync": "rejected"
+  },
+  "ai_starter_download": {
+    "bytes": 38673,
+    "browser_saved": true,
+    "exact_http_payload_and_zip_crc": "passed",
+    "answers": "separate"
+  }
+}

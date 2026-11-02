@@ -1,0 +1,33 @@
+{
+  "source": "frontend/assets/mbani-icon.svg",
+  "source_sha256": "e6f49ac9f329fc8cb44db2bedb13510764f34f92ee8ac95104e9c5dc28a3dd38",
+  "source_revision": "MBANI-ARTWORK-1.0",
+  "treatment": "Original silver symbol, proportionately scaled with clear space on a neutral dark rounded square; source bytes unchanged.",
+  "sizes": [
+    16,
+    20,
+    24,
+    32,
+    40,
+    48,
+    64,
+    96,
+    128,
+    256
+  ],
+  "format": "32-bit BGRA DIB frames with alpha and AND masks",
+  "renderer": {
+    "sharp": "0.35.5",
+    "vips": "8.18.7"
+  },
+  "png": {
+    "file": "mbani-academy.png",
+    "width": 1024,
+    "height": 1024,
+    "sha256": "d7e88ac54611601f62f4ab6f2fd6119fb65161f0b83d2c2a472f005decfb896b"
+  },
+  "ico": {
+    "file": "mbani-academy.ico",
+    "sha256": "bb4741ced0266661f6b16a8a33af74769ce69590b645c0ee27217cc59182da9f"
+  }
+}

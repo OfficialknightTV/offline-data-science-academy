@@ -1,0 +1,457 @@
+{
+  "release": "course-quality-2.0.0",
+  "date": "2026-11-01",
+  "status": "live-verified",
+  "browser": {
+    "passed": 29,
+    "checks": [
+      "Isolated learner fixture",
+      "Eight Analytics modules preserved",
+      "Equivalent decimal factual answer accepted",
+      "Conditional renders as valid multiline code",
+      "Printing fixed sample fails in the UI",
+      "Variable-input function passes with bounded explanation",
+      "Function draft survives reload",
+      "Assessment uses a labelled multiline function field",
+      "Per-question explanatory review displayed",
+      "Private attempt history records Bank 2",
+      "Prior attempt visible without regrading",
+      "light dashboard measure section fits 1440",
+      "Complete measures remain in lesson",
+      "light dashboard measure section fits 1024",
+      "Complete measures remain in lesson",
+      "light dashboard measure section fits 390",
+      "Complete measures remain in lesson",
+      "light dashboard measure section fits 320",
+      "Complete measures remain in lesson",
+      "dark dashboard measure section fits 1440",
+      "Complete measures remain in lesson",
+      "dark dashboard measure section fits 1024",
+      "Complete measures remain in lesson",
+      "dark dashboard measure section fits 390",
+      "Complete measures remain in lesson",
+      "dark dashboard measure section fits 320",
+      "Complete measures remain in lesson",
+      "AI learning starts no video player",
+      "No video or external model request initiated"
+    ],
+    "isolatedLearner": true
+  },
+  "loading_comparison": {
+    "old": [
+      {
+        "readyMs": 238.19999999925494,
+        "decodedBytes": 489130
+      },
+      {
+        "readyMs": 258.30000000074506,
+        "decodedBytes": 489130
+      },
+      {
+        "readyMs": 228.5,
+        "decodedBytes": 489130
+      },
+      {
+        "readyMs": 223.60000000149012,
+        "decodedBytes": 489130
+      },
+      {
+        "readyMs": 209.5,
+        "decodedBytes": 489130
+      }
+    ],
+    "new": [
+      {
+        "readyMs": 253.60000000149012,
+        "decodedBytes": 490138
+      },
+      {
+        "readyMs": 239.79999999701977,
+        "decodedBytes": 488279
+      },
+      {
+        "readyMs": 208,
+        "decodedBytes": 490138
+      },
+      {
+        "readyMs": 223.90000000223517,
+        "decodedBytes": 490138
+      },
+      {
+        "readyMs": 229.89999999850988,
+        "decodedBytes": 490138
+      }
+    ],
+    "mean_old_ms": 231.62000000029803,
+    "mean_new_ms": 231.03999999985098,
+    "mean_ready_change_percent": -0.25041015475619766,
+    "decoded_change_percent": 0.1300676711712745,
+    "method": "One warm-up excluded, five alternating samples per version, isolated copies of the same real learner database/workspace, same local browser and system; no learner writes to real copies."
+  },
+  "compressed_assets": {
+    "frontend/app.js": {
+      "old_gzip_bytes": 15023,
+      "new_gzip_bytes": 15171
+    },
+    "frontend/styles.css": {
+      "old_gzip_bytes": 3490,
+      "new_gzip_bytes": 3490
+    }
+  },
+  "protected": {
+    "checks": [
+      {
+        "path": "backend/certificate_document.py",
+        "sha256": "f417810e4496d13bfc57e64b735bf031c9b967b6c3509ce29a979c3140924a15",
+        "basis": "frozen deployed source copy df612e2"
+      },
+      {
+        "path": "backend/certificate_verification.py",
+        "sha256": "89dcc4e4d57d5107d10fa8216a6b0c1ab7c9a122ad602bc471a922f88dfa07a3",
+        "basis": "frozen deployed source copy df612e2"
+      },
+      {
+        "path": "frontend/certificate.css",
+        "sha256": "a2547a397dfc173c7d168ccb056093fce89b8ec1ed69f2979da72a71c04bb692",
+        "basis": "frozen deployed source copy df612e2"
+      },
+      {
+        "path": "frontend/certificate.html",
+        "sha256": "54994a0f4c3a4bbdec119fc888f0dfd911e4ce860ca9dd6836a50e125f2ad600",
+        "basis": "frozen deployed source copy df612e2"
+      },
+      {
+        "path": "frontend/certificates.js",
+        "sha256": "3283034df106f2ce72793aa11db618f1cd8e14326fdffc12152f246035b2f260",
+        "basis": "frozen deployed source copy df612e2"
+      },
+      {
+        "path": "frontend/creator-certificate.css",
+        "sha256": "012ea6da2fcff42b518347c1562ae499c7f0abeecf15e9f77ee7a102bfd9f6c5",
+        "basis": "frozen deployed source copy df612e2"
+      },
+      {
+        "path": "frontend/creator-certificate.html",
+        "sha256": "770db3229eb3637141eb30a89aed8c53129984eb302a3ef5c4565ef34c7b3fa7",
+        "basis": "frozen deployed source copy df612e2"
+      },
+      {
+        "path": "frontend/assets/BRAND_LOCK.json",
+        "sha256": "d1b5f20528bd47ec552297a6e9ac2868150cac645d5b2d6a07db8d117682a249",
+        "basis": "frozen deployed source copy df612e2"
+      },
+      {
+        "path": "frontend/assets/course-ai-masterclass.svg",
+        "sha256": "a40aa39b652d15240d173f1afc310897bf44e52ec5b40a4e6c416619db1631b9",
+        "basis": "frozen deployed source copy df612e2"
+      },
+      {
+        "path": "frontend/assets/course-data-analytics.svg",
+        "sha256": "634ef39d824da4e7240ff4eb23e820e7f36600657636e9918d2e0e24b756816f",
+        "basis": "frozen deployed source copy df612e2"
+      },
+      {
+        "path": "frontend/assets/course-data-science.svg",
+        "sha256": "19d15a7d03cb6c88542c5b4b51ff56699bb13705617ee5b94ba476544948e77f",
+        "basis": "frozen deployed source copy df612e2"
+      },
+      {
+        "path": "frontend/assets/mbani-icon.svg",
+        "sha256": "e6f49ac9f329fc8cb44db2bedb13510764f34f92ee8ac95104e9c5dc28a3dd38",
+        "basis": "frozen deployed source copy df612e2"
+      },
+      {
+        "path": "frontend/assets/mbani-parent.svg",
+        "sha256": "78b9d207ef1d5425bddf3ae41ac1c8d567c2b84827c9f9170d3e899a3e16879f",
+        "basis": "frozen deployed source copy df612e2"
+      },
+      {
+        "path": "frontend/assets/studio-icons.svg",
+        "sha256": "d2271f022620e323aa0c67ada46e12a2cd0100181286d3645c5ad1a347143d30",
+        "basis": "frozen deployed source copy df612e2"
+      },
+      {
+        "path": "frontend/certificates/creator-record.json",
+        "sha256": "2c7756bfa80eeb8b04c000a4517368c5ccf75de6b55132dcc96f4fb7f606e583",
+        "basis": "frozen deployed source copy df612e2"
+      },
+      {
+        "path": "frontend/certificates/creator-verification.svg",
+        "sha256": "37243fd9cd8cd4e82b26233f61bd8a308c9ad8d99dd0b8a80e5aa29aa89f2ade",
+        "basis": "frozen deployed source copy df612e2"
+      },
+      {
+        "path": "output/pdf/Merveille_Okouya_Mbani_Certificate_of_Creation.pdf",
+        "sha256": "f54e7d4ea1e6d63ce6ad45a94d400524b600bf1eca0ab19f91966ed7ea8182ee",
+        "basis": "output/pdf/certificate-export-manifest.json"
+      },
+      {
+        "path": "output/pdf/Merveille_Okouya_Mbani_Certificate_of_Creation_600dpi.png",
+        "sha256": "cea62fc4737d063f99328194e73b8f71f9f43cb32bedbaa528a57a241ccb8582",
+        "basis": "output/pdf/certificate-export-manifest.json"
+      },
+      {
+        "path": "output/pdf/MBANI_Course_Certificate_PREVIEW.pdf",
+        "sha256": "0eec4b48d0c91c1f5d6241fd4412f4627deeaa51b9beab65b62f6d698c05c9b0",
+        "basis": "output/pdf/certificate-export-manifest.json"
+      },
+      {
+        "path": "output/pdf/MBANI_Course_Certificate_PREVIEW_600dpi.png",
+        "sha256": "5e6d3be8781e7780a35911d102c7b7baecc5184648a95e6e4f03c0cf2b765e46",
+        "basis": "output/pdf/certificate-export-manifest.json"
+      },
+      {
+        "path": "output/pdf/MBANI_Academy_Certificate_PREVIEW.pdf",
+        "sha256": "251c594305633824e2913a0ddc65cdccf2738ab306d34fa2efad8b484d808c80",
+        "basis": "output/pdf/certificate-export-manifest.json"
+      },
+      {
+        "path": "output/pdf/MBANI_Academy_Certificate_PREVIEW_600dpi.png",
+        "sha256": "ae26045783fb1d8313c536a1199329a07c7bd7004a937013d4b18bdcd964d913",
+        "basis": "output/pdf/certificate-export-manifest.json"
+      },
+      {
+        "path": "output/pdf/MBANI_data-science_Certificate_PREVIEW.pdf",
+        "sha256": "0f5dff3f9be5b1e15592b3dd4087cc738a4d11942dc1b5ec6356240442e7cdd9",
+        "basis": "output/pdf/path-certificate-export-manifest.json"
+      },
+      {
+        "path": "output/pdf/MBANI_data-science_Certificate_PREVIEW_600dpi.png",
+        "sha256": "2d8d398064c5efa43ce818ba5a96327c21ede5a14f5a05283a69b6b553c72838",
+        "basis": "output/pdf/path-certificate-export-manifest.json"
+      },
+      {
+        "path": "output/pdf/MBANI_data-analytics_Certificate_PREVIEW.pdf",
+        "sha256": "c9280f337445716a17598fd5224b847c65d39e328562c18749d7abb29cf66dd0",
+        "basis": "output/pdf/path-certificate-export-manifest.json"
+      },
+      {
+        "path": "output/pdf/MBANI_data-analytics_Certificate_PREVIEW_600dpi.png",
+        "sha256": "8670b7cd5589179463250d0be7eddc62ad18a84214657da161cbea79f08702b9",
+        "basis": "output/pdf/path-certificate-export-manifest.json"
+      },
+      {
+        "path": "output/pdf/MBANI_ai-masterclass_Certificate_PREVIEW.pdf",
+        "sha256": "59b2a55712616afb473666c30db208c746e6fb4355811e52b4b791288be4dec9",
+        "basis": "output/pdf/path-certificate-export-manifest.json"
+      },
+      {
+        "path": "output/pdf/MBANI_ai-masterclass_Certificate_PREVIEW_600dpi.png",
+        "sha256": "ebe881678a454ddef5efc05d8f2f15058d43f472c31501fc9ba1e2f92ee67a25",
+        "basis": "output/pdf/path-certificate-export-manifest.json"
+      },
+      {
+        "path": "output/pdf/MBANI_Academy_Certificate_PREVIEW.pdf",
+        "sha256": "251c594305633824e2913a0ddc65cdccf2738ab306d34fa2efad8b484d808c80",
+        "basis": "output/pdf/path-certificate-export-manifest.json"
+      },
+      {
+        "path": "output/pdf/MBANI_Academy_Certificate_PREVIEW_600dpi.png",
+        "sha256": "ae26045783fb1d8313c536a1199329a07c7bd7004a937013d4b18bdcd964d913",
+        "basis": "output/pdf/path-certificate-export-manifest.json"
+      },
+      {
+        "path": "brand/MBANI_PARENT_MASTER.svg",
+        "sha256": "78b9d207ef1d5425bddf3ae41ac1c8d567c2b84827c9f9170d3e899a3e16879f",
+        "basis": "brand/LOCK.json"
+      }
+    ],
+    "count": 31,
+    "unchanged": true
+  },
+  "limits": [
+    "No real beginner trial or independent human pedagogical certification",
+    "No full video playback; Excel chapter positions remain unverified",
+    "No actual external AI model runs, commercial experiment or income claim",
+    "Real owner SSO and logout journey remain unperformed; existing cloud access policy is retained",
+    "Earlier lesson/practice completion is preserved; new certificates require the current assessment bank at 80 percent and all existing required evidence"
+  ],
+  "curriculum_hash": "e251a933bd62fb14c1632fc37299be2821cdcdebf377883baac81941474b5973",
+  "source_bundle_sha256": "94898055f4a521c04dd3cf36ffc78f31811aa0c0772f58a554233227ed887b5e",
+  "paired_backup": {
+    "backup": ".academy-sync/before-course-quality-20261101T070653Z",
+    "local_digest": "519b2024fd63c31a786cd2730d9cb7984b222660d3f7aa4900bcc044cf375587",
+    "cloud_digest": "519b2024fd63c31a786cd2730d9cb7984b222660d3f7aa4900bcc044cf375587",
+    "cloud_revision": 18,
+    "old_content_hash": "b5f4b666d7da4bc8a7a96b6ee7b0ef283b7d97097500e49e9a977d91cded7a28",
+    "completed_lessons": 6
+  },
+  "staged_bundle_verified": true,
+  "full_gate": {
+    "status": "passed",
+    "regression_tests": 276,
+    "lesson_corpus": 93,
+    "code_blocks": 91,
+    "log_sha256": "ec51b15c3e2834530c764468b0fd3768f95df69bb12eee336381eed85e871afd",
+    "command": "python scripts/final_validation.py"
+  },
+  "contracts": {
+    "authored_current_function_tasks": 82,
+    "reference_recipes": 59,
+    "process_and_portable_runners": "passed",
+    "printed_or_constant_sample_submissions": "rejected",
+    "private_cases_in_learner_api": "removed",
+    "historical_attempt_fallback": "preserved"
+  },
+  "verified_at_utc": "2026-11-01T07:14:39.373291+00:00",
+  "live_browser": {
+    "passed": 14,
+    "checks": [
+      "live guest dashboard",
+      "live three-course preview",
+      "live Analytics outline",
+      "live fixed roadmap header",
+      "live bounded written lesson",
+      "live sample section changes",
+      "live sample starts no playback",
+      "live private workspace locked",
+      "live guest Profile",
+      "live mobile public courses fit",
+      "live guest browsing records no writes",
+      "live guest starts no video requests",
+      "no live browser runtime errors",
+      "live owner link reaches Access sign-in UI"
+    ],
+    "errors": [],
+    "owner_authentication": "not performed; no OTP requested"
+  },
+  "live_edge": {
+    "passed": 24,
+    "checks": [
+      "root public Studio document",
+      "three public course outlines",
+      "public outline contains no owner progress",
+      "bounded live sample fnd-files-and-directories",
+      "bounded live sample fnd-data-formats",
+      "bounded live sample analytics-decision-contract",
+      "bounded live sample analytics-spreadsheet-cleaning",
+      "bounded live sample ai-capabilities",
+      "bounded live sample ai-tool-choice",
+      "full lesson excluded from preview endpoint",
+      "guest private denial /api/account",
+      "guest private denial /api/notes",
+      "guest private denial /api/paths",
+      "guest private denial /api/backup",
+      "guest private denial /api/lessons/ai-services",
+      "guest private denial /api/case-packs/ai-evidence-v1/bundle",
+      "guest private denial /api/workspace/file",
+      "forged owner headers denied /api/account",
+      "forged owner headers denied /api/notes",
+      "forged owner headers denied /api/sync/../notes",
+      "forged owner headers denied /api/sync/%2e%2e/notes",
+      "public sync bypass still requires device credential",
+      "public creator verification remains accessible",
+      "owner sign-in reaches Cloudflare Access; no OTP sent"
+    ],
+    "private_data_exposed": false,
+    "real_owner_login": "not performed",
+    "base": "https://offline-data-science-academy.muhammadokouya.workers.dev",
+    "additional_private_history_guest_denial": {
+      "passed": true,
+      "http_status": 401
+    },
+    "total_assertions": 25
+  },
+  "learner_preservation": {
+    "status": "passed",
+    "content_release": "course-quality-2.0.0",
+    "curriculum_hash": "e251a933bd62fb14c1632fc37299be2821cdcdebf377883baac81941474b5973",
+    "local_cloud_learner_digest": "519b2024fd63c31a786cd2730d9cb7984b222660d3f7aa4900bcc044cf375587",
+    "cloud_revision": 19,
+    "learner_tables": 17,
+    "table_names": [
+      "assessment_attempt_question_results",
+      "assessment_attempts",
+      "capstone_submissions",
+      "certificates",
+      "exercise_attempts",
+      "human_submission_reviews",
+      "lesson_progress",
+      "mastery_evidence",
+      "note_tags",
+      "notes",
+      "project_progress",
+      "project_submissions",
+      "review_items",
+      "settings",
+      "skill_mastery",
+      "tool_proficiencies",
+      "video_progress"
+    ],
+    "all_rows_unchanged": true,
+    "workspace_files_unchanged": true,
+    "completed_lessons": 6,
+    "current_paths": [
+      {
+        "id": "data-science",
+        "status": "available",
+        "lessons": 59,
+        "modules": 19,
+        "video_enabled": true
+      },
+      {
+        "id": "data-analytics",
+        "status": "available",
+        "lessons": 36,
+        "modules": 8,
+        "video_enabled": true
+      },
+      {
+        "id": "ai-masterclass",
+        "status": "available",
+        "lessons": 56,
+        "modules": 24,
+        "video_enabled": false
+      }
+    ],
+    "cloud_python": true,
+    "cloud_sql": true,
+    "case_asset_fingerprints": [
+      {
+        "id": "shop-revenue-v1",
+        "version": "1.0.0",
+        "asset_digest": "afe0deedfe4cd5a1f0c6a51b1b75ffcdce8a64286480e0511ba54a31935e90ef"
+      },
+      {
+        "id": "sql-join-v1",
+        "version": "1.0.0",
+        "asset_digest": "fe719c4cf543a4a3d57f8a83d600a0c83a9cd74cfd277fb033bab1ad52c0266f"
+      },
+      {
+        "id": "ai-evidence-v1",
+        "version": "1.0.0",
+        "asset_digest": "3cdc32a6d7127b35ccc4b0f3e6cb3d27db9bc2e99c354c54d7571f9b0946559c"
+      }
+    ]
+  },
+  "sync": {
+    "mode": "local",
+    "configured": true,
+    "state": "synced",
+    "message": "PC and cloud progress are synced.",
+    "url": "https://offline-data-science-academy.muhammadokouya.workers.dev",
+    "last_synced": "2026-11-01T07:13:43.184150+00:00",
+    "ui_version": "mbani-studio-amber-v1",
+    "content_release": "course-quality-2.0.0"
+  },
+  "deployment": {
+    "source_commit": "93edece6c59e1fd4e712cdb6a25c091201d7d036",
+    "cloud_version": "0ec908ac-5fd7-40e9-805e-48eb518fc68c",
+    "cloud_deployment": "8af70f62-41e7-4c54-b407-c1cd8d9728a1",
+    "traffic_percent": 100,
+    "source_sha256": "94898055f4a521c04dd3cf36ffc78f31811aa0c0772f58a554233227ed887b5e",
+    "all_28_modules_read_back_equal": true,
+    "durable_object_namespace": "bb70e01f9ffb4943903a2f438f626200",
+    "existing_bindings_and_access_policies_retained": true,
+    "temporary_staging_deleted": true,
+    "staging_absence_verified": true
+  },
+  "live_transfer": {
+    "cloud_python": "passed",
+    "cloud_sql": "passed",
+    "curriculum": "matches",
+    "progress": "matches",
+    "stale_upload": "rejected",
+    "unauthenticated_sync": "rejected"
+  }
+}

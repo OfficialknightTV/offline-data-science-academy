@@ -102,7 +102,7 @@ def check() -> list[str]:
                 issues.append("Learner journey could not open the timed foundations assessment.")
             else:
                 answers = {"terminal-command": "a", "python-script": "python", "git-offline": "true",
-                           "python-independent-total": "values = [7, 11, 4]\nprint(sum(values))",
+                           "python-independent-total": "def solve(values):\n    return sum(values)",
                            "sql-independent-filter": "SELECT name FROM products WHERE category = 'Stationery' ORDER BY name"}
                 submitted = _post_json(f"{base_url}/assessments/foundations-tool-checkpoint/submit", {"attempt_id": started["attempt_id"], "answers": answers})
                 if not submitted.get("passed"):

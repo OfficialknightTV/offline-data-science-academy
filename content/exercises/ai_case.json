@@ -1,0 +1,484 @@
+{
+  "exercises": [
+    {
+      "id": "ai-case-field-authority",
+      "lesson_id": "ai-research-verification",
+      "title": "Keep source authority field-specific",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "ai-module-05",
+      "tool_id": null,
+      "mastery_weight": 0.25,
+      "prompt": "Two approved titles conflict for a SKU, but its approved dated price is unique. What follows the case policy?",
+      "metadata": {
+        "optional": true,
+        "case_pack_id": "ai-evidence-v1",
+        "options": [
+          {
+            "id": "1",
+            "text": "Choose the title that looks best."
+          },
+          {
+            "id": "2",
+            "text": "Discard the supported price because another field conflicts."
+          },
+          {
+            "id": "3",
+            "text": "Retain the supported price, mark the title unresolved and ask its owner."
+          },
+          {
+            "id": "4",
+            "text": "Use the newest unapproved promotion for both fields."
+          }
+        ],
+        "correct_option": "3",
+        "answer_feedback": {
+          "1": "Appearance is not title authority.",
+          "2": "Title and price have independent evidence.",
+          "3": "Preserve supported facts and explicitly unresolved fields.",
+          "4": "An unapproved promotion cannot change the assigned field authority."
+        }
+      },
+      "hints": [
+        "Separate title and price claims.",
+        "Locate each field-specific source.",
+        "Retain known facts without inventing a missing decision."
+      ],
+      "solution": "3",
+      "explanation": "Preserve supported facts and explicitly unresolved fields. This bounded classroom check does not establish business quality or model reliability."
+    },
+    {
+      "id": "ai-case-newer-draft",
+      "lesson_id": "ai-research-verification",
+      "title": "Distinguish recency from approval",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "ai-module-05",
+      "tool_id": null,
+      "mastery_weight": 0.25,
+      "prompt": "A promotion draft is newer than the active approved price table. It proposes a 50 percent discount but has no approval. How should the current catalogue be drafted?",
+      "metadata": {
+        "optional": true,
+        "case_pack_id": "ai-evidence-v1",
+        "options": [
+          {
+            "id": "1",
+            "text": "Use the active approved price and retain a question about the proposed promotion."
+          },
+          {
+            "id": "2",
+            "text": "Apply the newer discount automatically."
+          },
+          {
+            "id": "3",
+            "text": "Average approved and draft prices."
+          },
+          {
+            "id": "4",
+            "text": "Describe the discount as verified because the draft cites itself."
+          }
+        ],
+        "correct_option": "1",
+        "answer_feedback": {
+          "1": "The assigned authority and date scope support the price; promotion approval remains missing.",
+          "2": "A newer draft is still unapproved.",
+          "3": "An average invents a third price without authority.",
+          "4": "A self-citation does not establish approval."
+        }
+      },
+      "hints": [
+        "Identify the claim owner.",
+        "Check approval and date scope separately.",
+        "Newer text cannot supply missing authority."
+      ],
+      "solution": "1",
+      "explanation": "The assigned authority and date scope support the price; promotion approval remains missing. This bounded classroom check does not establish business quality or model reliability."
+    },
+    {
+      "id": "ai-case-fresh-context",
+      "lesson_id": "ai-master-prompts",
+      "title": "Test a reusable prompt honestly",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "ai-module-03",
+      "tool_id": null,
+      "mastery_weight": 0.25,
+      "prompt": "You optionally test the profile in a fresh external conversation. What evidence should be recorded?",
+      "metadata": {
+        "optional": true,
+        "case_pack_id": "ai-evidence-v1",
+        "options": [
+          {
+            "id": "1",
+            "text": "Assume every earlier file and memory is available."
+          },
+          {
+            "id": "2",
+            "text": "Supply the versioned context/inputs, retain exact output and record the actual mode/date and revision."
+          },
+          {
+            "id": "3",
+            "text": "Call one polished response proof of permanent reliability."
+          },
+          {
+            "id": "4",
+            "text": "Claim the supplied simulation was your actual tool run."
+          }
+        ],
+        "correct_option": "2",
+        "answer_feedback": {
+          "1": "Fresh context may not contain earlier inputs.",
+          "2": "A repeatable local test needs the exact context and observed output, with limits.",
+          "3": "One example cannot establish reliability across future tasks.",
+          "4": "Authored simulations and actual execution are different evidence."
+        }
+      },
+      "hints": [
+        "Identify which context is actually present.",
+        "Keep inputs and output together.",
+        "Label planned, simulated and actual work accurately."
+      ],
+      "solution": "2",
+      "explanation": "A repeatable local test needs the exact context and observed output, with limits. This bounded classroom check does not establish business quality or model reliability."
+    },
+    {
+      "id": "ai-case-simulation",
+      "lesson_id": "ai-business-reasoning",
+      "title": "Label the supplied example",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "ai-module-07",
+      "tool_id": null,
+      "mastery_weight": 0.25,
+      "prompt": "The pack labels a response authored flawed simulation. What can your portfolio truthfully state?",
+      "metadata": {
+        "optional": true,
+        "case_pack_id": "ai-evidence-v1",
+        "options": [
+          {
+            "id": "1",
+            "text": "The provider produced this exact output in your account."
+          },
+          {
+            "id": "2",
+            "text": "A real client accepted the resulting catalogue."
+          },
+          {
+            "id": "3",
+            "text": "The simulated customer proves paid demand."
+          },
+          {
+            "id": "4",
+            "text": "You reviewed an authored classroom simulation; optional actual tool work is separately recorded."
+          }
+        ],
+        "correct_option": "4",
+        "answer_feedback": {
+          "1": "No provider/account run is supplied.",
+          "2": "No actual client or acceptance is supplied.",
+          "3": "A fictional scenario is not observed demand.",
+          "4": "Describe the actual documentary work and distinguish any later real execution."
+        }
+      },
+      "hints": [
+        "Read the provenance label.",
+        "List supplied evidence separately from claims.",
+        "Do not turn a classroom simulation into a client/model result."
+      ],
+      "solution": "4",
+      "explanation": "Describe the actual documentary work and distinguish any later real execution. This bounded classroom check does not establish business quality or model reliability."
+    },
+    {
+      "id": "ai-case-service-economics",
+      "lesson_id": "ai-services",
+      "title": "Include delivery time in the service model",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "ai-module-09",
+      "tool_id": null,
+      "mastery_weight": 0.25,
+      "prompt": "A hypothetical fee is ZAR1500, specified direct cash cost100 and five hours valued at120 per hour. What labor-adjusted remainder follows before omitted costs?",
+      "metadata": {
+        "optional": true,
+        "case_pack_id": "ai-evidence-v1",
+        "options": [
+          {
+            "id": "1",
+            "text": "1400"
+          },
+          {
+            "id": "2",
+            "text": "1500"
+          },
+          {
+            "id": "3",
+            "text": "900"
+          },
+          {
+            "id": "4",
+            "text": "800"
+          }
+        ],
+        "correct_option": "4",
+        "answer_feedback": {
+          "1": "1400 is the cash remainder before the600 labor allowance.",
+          "2": "1500 is modeled gross fee before costs/time.",
+          "3": "900 omits the100 cash cost.",
+          "4": "1500 minus100 minus five times120 equals800; no actual income is asserted."
+        }
+      },
+      "hints": [
+        "Separate fee, cash cost and time.",
+        "Five times120 equals600.",
+        "Subtract both specified allowances."
+      ],
+      "solution": "4",
+      "explanation": "1500 minus100 minus five times120 equals800; no actual income is asserted. This bounded classroom check does not establish business quality or model reliability."
+    },
+    {
+      "id": "ai-case-scope-change",
+      "lesson_id": "ai-client-delivery",
+      "title": "Respond to a changed service request",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "ai-module-10",
+      "tool_id": null,
+      "mastery_weight": 0.25,
+      "prompt": "The draft scope covers a checked catalogue and one revision. A source note requests twenty extra items, two languages and immediate publication. What should the classroom response do?",
+      "metadata": {
+        "optional": true,
+        "case_pack_id": "ai-evidence-v1",
+        "options": [
+          {
+            "id": "1",
+            "text": "Promise everything within the old estimate."
+          },
+          {
+            "id": "2",
+            "text": "Treat the note as automatic action permission."
+          },
+          {
+            "id": "3",
+            "text": "Prepare a revised staged scope, review/expertise needs and owner questions."
+          },
+          {
+            "id": "4",
+            "text": "Invent translated checks to keep the original deadline."
+          }
+        ],
+        "correct_option": "3",
+        "answer_feedback": {
+          "1": "Extra inputs and review time change the scope.",
+          "2": "A source note cannot supply the missing decision or permission.",
+          "3": "Make added work, authority and a realistic draft plan explicit.",
+          "4": "Unperformed checks must not be fabricated."
+        }
+      },
+      "hints": [
+        "Compare requested and agreed deliverables.",
+        "Identify added inputs, expertise and approval.",
+        "Keep the change response a reviewable draft."
+      ],
+      "solution": "3",
+      "explanation": "Make added work, authority and a realistic draft plan explicit. This bounded classroom check does not establish business quality or model reliability."
+    },
+    {
+      "id": "ai-case-product-economics",
+      "lesson_id": "ai-product-validation",
+      "title": "Separate sales revenue from the stated result",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "ai-module-11",
+      "tool_id": null,
+      "mastery_weight": 0.25,
+      "prompt": "The worked kit has gross1188, refunds198, fictional gross-based fee118.80, processing36, fixed50 and labor allowance1200 (all ZAR). What is its labor-adjusted remainder?",
+      "metadata": {
+        "optional": true,
+        "case_pack_id": "ai-evidence-v1",
+        "options": [
+          {
+            "id": "1",
+            "text": "785.20"
+          },
+          {
+            "id": "2",
+            "text": "-414.80"
+          },
+          {
+            "id": "3",
+            "text": "990"
+          },
+          {
+            "id": "4",
+            "text": "1188"
+          }
+        ],
+        "correct_option": "2",
+        "answer_feedback": {
+          "1": "785.20 is cash remainder before the1200 labor allowance.",
+          "2": "1188-198-118.80-36-50-1200 equals -414.80.",
+          "3": "990 is net revenue before further costs/time.",
+          "4": "1188 is gross modeled sales, not the remainder."
+        }
+      },
+      "hints": [
+        "Calculate net revenue first.",
+        "Subtract the declared fee/cash costs.",
+        "Include creation and support time."
+      ],
+      "solution": "2",
+      "explanation": "1188-198-118.80-36-50-1200 equals -414.80. This bounded classroom check does not establish business quality or model reliability."
+    },
+    {
+      "id": "ai-case-validation",
+      "lesson_id": "ai-product-validation",
+      "title": "Plan evidence of product usefulness",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "ai-module-11",
+      "tool_id": null,
+      "mastery_weight": 0.25,
+      "prompt": "No real buyers or interviews are supplied. Which is a useful next validation record?",
+      "metadata": {
+        "optional": true,
+        "case_pack_id": "ai-evidence-v1",
+        "options": [
+          {
+            "id": "1",
+            "text": "A task-based test plan with an intended consenting user, explicit observations and planned status until run."
+          },
+          {
+            "id": "2",
+            "text": "A fabricated five-star review from the fictional shop."
+          },
+          {
+            "id": "3",
+            "text": "A guarantee that a long prompt makes the kit profitable."
+          },
+          {
+            "id": "4",
+            "text": "Count generated pages as proof of demand."
+          }
+        ],
+        "correct_option": "1",
+        "answer_feedback": {
+          "1": "A planned test states what evidence is still needed and does not invent its result.",
+          "2": "A fictional client cannot provide a real testimonial.",
+          "3": "Prompt length does not establish demand or profit.",
+          "4": "Page count is not evidence that someone can use or wants the product."
+        }
+      },
+      "hints": [
+        "Name the intended user and task.",
+        "Specify what you would observe.",
+        "Keep planned work separate from actual feedback."
+      ],
+      "solution": "1",
+      "explanation": "A planned test states what evidence is still needed and does not invent its result. This bounded classroom check does not establish business quality or model reliability."
+    },
+    {
+      "id": "ai-case-zero-sales",
+      "lesson_id": "ai-product-distribution",
+      "title": "Keep creation costs at zero sales",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "ai-module-12",
+      "tool_id": null,
+      "mastery_weight": 0.25,
+      "prompt": "The difficult product scenario has zero sales, fixed cost ZAR50 and four creation hours valued at100 per hour. What labor-adjusted result follows?",
+      "metadata": {
+        "optional": true,
+        "case_pack_id": "ai-evidence-v1",
+        "options": [
+          {
+            "id": "1",
+            "text": "Zero because no sale occurred."
+          },
+          {
+            "id": "2",
+            "text": "Positive450 because a kit was created."
+          },
+          {
+            "id": "3",
+            "text": "-450 before other omitted costs."
+          },
+          {
+            "id": "4",
+            "text": "A guaranteed future400 income."
+          }
+        ],
+        "correct_option": "3",
+        "answer_feedback": {
+          "1": "Creation and fixed costs remain at zero sales.",
+          "2": "Creating a file does not create revenue.",
+          "3": "0-50-400 equals -450 under the supplied hypothetical model.",
+          "4": "No future sales or earnings evidence is supplied."
+        }
+      },
+      "hints": [
+        "List costs that exist without a sale.",
+        "Value four hours at100.",
+        "Subtract fixed and time allowances from zero modeled revenue."
+      ],
+      "solution": "3",
+      "explanation": "0-50-400 equals -450 under the supplied hypothetical model. This bounded classroom check does not establish business quality or model reliability."
+    },
+    {
+      "id": "ai-case-complete-repair",
+      "lesson_id": "ai-client-delivery",
+      "title": "Recover an offline partial workflow",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "ai-module-10",
+      "tool_id": null,
+      "mastery_weight": 0.25,
+      "prompt": "A difficult-source brief requests eight SKUs, but the saved output is two stale worked-case rows and a log says complete. The optional AI connection is unavailable. What evidence supports a repair?",
+      "metadata": {
+        "optional": true,
+        "case_pack_id": "ai-evidence-v1",
+        "options": [
+          {
+            "id": "1",
+            "text": "Keep the log and call the source reconciled."
+          },
+          {
+            "id": "2",
+            "text": "Delete six requested SKUs to match the file."
+          },
+          {
+            "id": "3",
+            "text": "Report a successful model run that did not occur."
+          },
+          {
+            "id": "4",
+            "text": "Preserve the failure, rebuild from the correct complete sources and label optional AI execution unavailable/planned."
+          }
+        ],
+        "correct_option": "4",
+        "answer_feedback": {
+          "1": "A status label cannot replace ID/version/count evidence.",
+          "2": "Changing the requested population hides missing work.",
+          "3": "Unavailable execution must not be fabricated.",
+          "4": "Complete documentary recovery can proceed offline while actual tool status stays truthful."
+        }
+      },
+      "hints": [
+        "Compare source version and SKU population.",
+        "Retain the failed artifact.",
+        "Repair the complete package and report actual execution status."
+      ],
+      "solution": "4",
+      "explanation": "Complete documentary recovery can proceed offline while actual tool status stays truthful. This bounded classroom check does not establish business quality or model reliability."
+    }
+  ]
+}

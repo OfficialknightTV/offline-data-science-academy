@@ -1,65 +1,869 @@
 {
   "levels": [
-    {"id":"foundations","number":0,"title":"Digital & Data Foundations","description":"Set up the computer, files, tools, and data habits used throughout the academy.","status":"available"},
-    {"id":"python","number":1,"title":"Python Programming","description":"Write, test, debug, and organize dependable Python programs.","status":"available"},
-    {"id":"mathematics","number":2,"title":"Mathematics for Data Science","description":"Use mathematical ideas to describe data, models, and optimization.","status":"available"},
-    {"id":"statistics","number":3,"title":"Probability & Statistics","description":"Measure variation, uncertainty, and evidence in data.","status":"available"},
-    {"id":"analysis","number":4,"title":"Data Analysis","description":"Load, clean, explore, and communicate useful findings.","status":"available"},
-    {"id":"visualization","number":5,"title":"Data Visualization","description":"Create and interpret honest, effective visual evidence.","status":"available"},
-    {"id":"sql","number":6,"title":"SQL & Databases","description":"Query and model local relational data with SQLite.","status":"available"},
-    {"id":"machine-learning","number":7,"title":"Machine Learning Foundations","description":"Understand ML problems, data splits, and failure modes.","status":"available"},
-    {"id":"classical-machine-learning","number":8,"title":"Classical Machine Learning","description":"Build regression, classification, and clustering models.","status":"available"},
-    {"id":"machine-learning-evaluation","number":9,"title":"Machine Learning Evaluation","description":"Evaluate models honestly and learn from their errors.","status":"available"},
-    {"id":"ml-engineering","number":10,"title":"Machine Learning Engineering","description":"Build reproducible pipelines and improve models responsibly.","status":"available"},
-    {"id":"time-series","number":11,"title":"Time Series","description":"Analyze ordered data and build forecasting workflows.","status":"available"},
-    {"id":"nlp","number":12,"title":"Natural Language Processing","description":"Turn text into useful, evaluated data products.","status":"available"},
-    {"id":"deep-learning","number":13,"title":"Deep Learning","description":"Learn neural networks with hardware-conscious practice.","status":"available"},
-    {"id":"ai-modern-ml","number":14,"title":"AI & Modern ML","description":"Work responsibly with local models, embeddings, and RAG concepts.","status":"available"},
-    {"id":"engineering","number":15,"title":"Data Engineering","description":"Build reliable, validated local data pipelines.","status":"available"},
-    {"id":"mlops","number":16,"title":"MLOps","description":"Test, serve, monitor, and document machine learning systems.","status":"available"},
-    {"id":"professional","number":17,"title":"Professional Data Science","description":"Frame problems, communicate evidence, and make responsible decisions.","status":"available"},
-    {"id":"portfolio","number":18,"title":"Portfolio & Career","description":"Package demonstrated skills into professional work samples.","status":"available"}
+    {
+      "id": "foundations",
+      "number": 0,
+      "title": "Digital & Data Foundations",
+      "description": "Set up the computer, files, tools, and data habits used throughout the academy.",
+      "status": "available"
+    },
+    {
+      "id": "python",
+      "number": 1,
+      "title": "Python Programming",
+      "description": "Write, test, debug, and organize dependable Python programs.",
+      "status": "available"
+    },
+    {
+      "id": "mathematics",
+      "number": 2,
+      "title": "Mathematics for Data Science",
+      "description": "Use mathematical ideas to describe data, models, and optimization.",
+      "status": "available"
+    },
+    {
+      "id": "statistics",
+      "number": 3,
+      "title": "Probability & Statistics",
+      "description": "Measure variation, uncertainty, and evidence in data.",
+      "status": "available"
+    },
+    {
+      "id": "analysis",
+      "number": 4,
+      "title": "Data Analysis",
+      "description": "Load, clean, explore, and communicate useful findings.",
+      "status": "available"
+    },
+    {
+      "id": "visualization",
+      "number": 5,
+      "title": "Data Visualization",
+      "description": "Create and interpret honest, effective visual evidence.",
+      "status": "available"
+    },
+    {
+      "id": "sql",
+      "number": 6,
+      "title": "SQL & Databases",
+      "description": "Query and model local relational data with SQLite.",
+      "status": "available"
+    },
+    {
+      "id": "machine-learning",
+      "number": 7,
+      "title": "Machine Learning Foundations",
+      "description": "Understand ML problems, data splits, and failure modes.",
+      "status": "available"
+    },
+    {
+      "id": "classical-machine-learning",
+      "number": 8,
+      "title": "Classical Machine Learning",
+      "description": "Build regression, classification, and clustering models.",
+      "status": "available"
+    },
+    {
+      "id": "machine-learning-evaluation",
+      "number": 9,
+      "title": "Machine Learning Evaluation",
+      "description": "Evaluate models honestly and learn from their errors.",
+      "status": "available"
+    },
+    {
+      "id": "ml-engineering",
+      "number": 10,
+      "title": "Machine Learning Engineering",
+      "description": "Build reproducible pipelines and improve models responsibly.",
+      "status": "available"
+    },
+    {
+      "id": "time-series",
+      "number": 11,
+      "title": "Time Series",
+      "description": "Analyze ordered data and build forecasting workflows.",
+      "status": "available"
+    },
+    {
+      "id": "nlp",
+      "number": 12,
+      "title": "Natural Language Processing",
+      "description": "Turn text into useful, evaluated data products.",
+      "status": "available"
+    },
+    {
+      "id": "deep-learning",
+      "number": 13,
+      "title": "Deep Learning",
+      "description": "Learn neural networks with hardware-conscious practice.",
+      "status": "available"
+    },
+    {
+      "id": "ai-modern-ml",
+      "number": 14,
+      "title": "AI & Modern ML",
+      "description": "Work responsibly with local models, embeddings, and RAG concepts.",
+      "status": "available"
+    },
+    {
+      "id": "engineering",
+      "number": 15,
+      "title": "Data Engineering",
+      "description": "Build reliable, validated local data pipelines.",
+      "status": "available"
+    },
+    {
+      "id": "mlops",
+      "number": 16,
+      "title": "MLOps",
+      "description": "Test, serve, monitor, and document machine learning systems.",
+      "status": "available"
+    },
+    {
+      "id": "professional",
+      "number": 17,
+      "title": "Professional Data Science",
+      "description": "Frame problems, communicate evidence, and make responsible decisions.",
+      "status": "available"
+    },
+    {
+      "id": "portfolio",
+      "number": 18,
+      "title": "Portfolio & Career",
+      "description": "Package demonstrated skills into professional work samples.",
+      "status": "available"
+    },
+    {
+      "id": "data-analytics",
+      "number": 19,
+      "title": "Data Analytics",
+      "description": "Spreadsheets, SQL, analysis, dashboards and decision-ready communication.",
+      "status": "available"
+    },
+    {
+      "id": "ai-masterclass",
+      "number": 20,
+      "title": "AI Masterclass",
+      "description": "Practical AI, business and income, coding assistants, mathematical foundations and advanced AI.",
+      "status": "available"
+    }
   ],
   "modules": [
-    {"id":"m0-environment","level_id":"foundations","title":"Environment & Data Foundations","description":"Computer use, local tools, file formats, and safety.","sequence":1},
-    {"id":"m1-core-python","level_id":"python","title":"Core Python Practice","description":"Programming, debugging, testing, and data-ready code.","sequence":1},
-    {"id":"m2-math","level_id":"mathematics","title":"Applied Mathematical Foundations","description":"Mathematics connected directly to data work.","sequence":1},
-    {"id":"m3-statistics","level_id":"statistics","title":"Inference & Uncertainty","description":"Probability, distributions, and evidence.","sequence":1},
-    {"id":"m4-analysis","level_id":"analysis","title":"Practical Data Analysis","description":"Cleaning, EDA, KPIs, and insights.","sequence":1},
-    {"id":"m5-visualization","level_id":"visualization","title":"Visual Evidence","description":"Charts, design, and data storytelling.","sequence":1},
-    {"id":"m6-sql","level_id":"sql","title":"Local Relational Data","description":"SQLite querying, design, and analysis.","sequence":1},
-    {"id":"m7-ml-foundations","level_id":"machine-learning","title":"ML Problem Framing","description":"Features, targets, splits, and leakage.","sequence":1},
-    {"id":"m8-classical-ml","level_id":"classical-machine-learning","title":"Core ML Algorithms","description":"Regression, classification, and clustering.","sequence":1},
-    {"id":"m9-evaluation","level_id":"machine-learning-evaluation","title":"Evaluation & Error Analysis","description":"Metrics, validation, and model comparison.","sequence":1},
-    {"id":"m10-ml-engineering","level_id":"ml-engineering","title":"Reproducible ML Workflows","description":"Features, pipelines, tuning, and documentation.","sequence":1},
-    {"id":"m11-time-series","level_id":"time-series","title":"Forecasting Workflows","description":"Time-aware exploration, splits, and forecasts.","sequence":1},
-    {"id":"m12-nlp","level_id":"nlp","title":"Text Data Workflows","description":"Text preparation, features, and evaluation.","sequence":1},
-    {"id":"m13-deep-learning","level_id":"deep-learning","title":"Neural Network Practice","description":"Core architectures and responsible experimentation.","sequence":1},
-    {"id":"m14-modern-ai","level_id":"ai-modern-ml","title":"Local AI Systems","description":"LLMs, embeddings, RAG, and safety.","sequence":1},
-    {"id":"m15-data-engineering","level_id":"engineering","title":"Reliable Data Pipelines","description":"ETL, validation, modeling, and quality.","sequence":1},
-    {"id":"m16-mlops","level_id":"mlops","title":"Operational ML","description":"Serving, monitoring, versioning, and CI/CD concepts.","sequence":1},
-    {"id":"m17-professional","level_id":"professional","title":"Professional Practice","description":"Problem framing, communication, ethics, and review.","sequence":1},
-    {"id":"m18-portfolio","level_id":"portfolio","title":"Career Evidence","description":"Portfolio, documentation, interviews, and capstone work.","sequence":1}
+    {
+      "id": "m0-environment",
+      "level_id": "foundations",
+      "title": "Environment & Data Foundations",
+      "description": "Computer use, local tools, file formats, and safety.",
+      "sequence": 1
+    },
+    {
+      "id": "m1-core-python",
+      "level_id": "python",
+      "title": "Core Python Practice",
+      "description": "Programming, debugging, testing, and data-ready code.",
+      "sequence": 1
+    },
+    {
+      "id": "m2-math",
+      "level_id": "mathematics",
+      "title": "Applied Mathematical Foundations",
+      "description": "Mathematics connected directly to data work.",
+      "sequence": 1
+    },
+    {
+      "id": "m3-statistics",
+      "level_id": "statistics",
+      "title": "Inference & Uncertainty",
+      "description": "Probability, distributions, and evidence.",
+      "sequence": 1
+    },
+    {
+      "id": "m4-analysis",
+      "level_id": "analysis",
+      "title": "Practical Data Analysis",
+      "description": "Cleaning, EDA, KPIs, and insights.",
+      "sequence": 1
+    },
+    {
+      "id": "m5-visualization",
+      "level_id": "visualization",
+      "title": "Visual Evidence",
+      "description": "Charts, design, and data storytelling.",
+      "sequence": 1
+    },
+    {
+      "id": "m6-sql",
+      "level_id": "sql",
+      "title": "Local Relational Data",
+      "description": "SQLite querying, design, and analysis.",
+      "sequence": 1
+    },
+    {
+      "id": "m7-ml-foundations",
+      "level_id": "machine-learning",
+      "title": "ML Problem Framing",
+      "description": "Features, targets, splits, and leakage.",
+      "sequence": 1
+    },
+    {
+      "id": "m8-classical-ml",
+      "level_id": "classical-machine-learning",
+      "title": "Core ML Algorithms",
+      "description": "Regression, classification, and clustering.",
+      "sequence": 1
+    },
+    {
+      "id": "m9-evaluation",
+      "level_id": "machine-learning-evaluation",
+      "title": "Evaluation & Error Analysis",
+      "description": "Metrics, validation, and model comparison.",
+      "sequence": 1
+    },
+    {
+      "id": "m10-ml-engineering",
+      "level_id": "ml-engineering",
+      "title": "Reproducible ML Workflows",
+      "description": "Features, pipelines, tuning, and documentation.",
+      "sequence": 1
+    },
+    {
+      "id": "m11-time-series",
+      "level_id": "time-series",
+      "title": "Forecasting Workflows",
+      "description": "Time-aware exploration, splits, and forecasts.",
+      "sequence": 1
+    },
+    {
+      "id": "m12-nlp",
+      "level_id": "nlp",
+      "title": "Text Data Workflows",
+      "description": "Text preparation, features, and evaluation.",
+      "sequence": 1
+    },
+    {
+      "id": "m13-deep-learning",
+      "level_id": "deep-learning",
+      "title": "Neural Network Practice",
+      "description": "Core architectures and responsible experimentation.",
+      "sequence": 1
+    },
+    {
+      "id": "m14-modern-ai",
+      "level_id": "ai-modern-ml",
+      "title": "Local AI Systems",
+      "description": "LLMs, embeddings, RAG, and safety.",
+      "sequence": 1
+    },
+    {
+      "id": "m15-data-engineering",
+      "level_id": "engineering",
+      "title": "Reliable Data Pipelines",
+      "description": "ETL, validation, modeling, and quality.",
+      "sequence": 1
+    },
+    {
+      "id": "m16-mlops",
+      "level_id": "mlops",
+      "title": "Operational ML",
+      "description": "Serving, monitoring, versioning, and CI/CD concepts.",
+      "sequence": 1
+    },
+    {
+      "id": "m17-professional",
+      "level_id": "professional",
+      "title": "Professional Practice",
+      "description": "Problem framing, communication, ethics, and review.",
+      "sequence": 1
+    },
+    {
+      "id": "m18-portfolio",
+      "level_id": "portfolio",
+      "title": "Career Evidence",
+      "description": "Portfolio, documentation, interviews, and capstone work.",
+      "sequence": 1
+    },
+    {
+      "id": "analytics-questions",
+      "level_id": "data-analytics",
+      "title": "Questions and data foundations",
+      "description": "Questions and data foundations for evidence-bound analysis.",
+      "sequence": 1
+    },
+    {
+      "id": "analytics-spreadsheets",
+      "level_id": "data-analytics",
+      "title": "Spreadsheets",
+      "description": "Spreadsheets for evidence-bound analysis.",
+      "sequence": 2
+    },
+    {
+      "id": "analytics-sql",
+      "level_id": "data-analytics",
+      "title": "SQL analytics",
+      "description": "SQL analytics for evidence-bound analysis.",
+      "sequence": 3
+    },
+    {
+      "id": "analytics-cleaning",
+      "level_id": "data-analytics",
+      "title": "Cleaning and exploration",
+      "description": "Cleaning and exploration for evidence-bound analysis.",
+      "sequence": 4
+    },
+    {
+      "id": "analytics-statistics",
+      "level_id": "data-analytics",
+      "title": "Applied statistics",
+      "description": "Applied statistics for evidence-bound analysis.",
+      "sequence": 5
+    },
+    {
+      "id": "analytics-python",
+      "level_id": "data-analytics",
+      "title": "Python analytics",
+      "description": "Python analytics for evidence-bound analysis.",
+      "sequence": 6
+    },
+    {
+      "id": "analytics-dashboards",
+      "level_id": "data-analytics",
+      "title": "Visualisation and dashboards",
+      "description": "Visualisation and dashboards for evidence-bound analysis.",
+      "sequence": 7
+    },
+    {
+      "id": "analytics-brief",
+      "level_id": "data-analytics",
+      "title": "Communication and capstone",
+      "description": "Communication and capstone for evidence-bound analysis.",
+      "sequence": 8
+    },
+    {
+      "id": "ai-module-01",
+      "level_id": "ai-masterclass",
+      "title": "AI foundations: capabilities, uncertainty and human judgement",
+      "description": "Explain generation, prediction and tool use.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-02",
+      "level_id": "ai-masterclass",
+      "title": "Choose an AI tool and mode for the actual task",
+      "description": "Compare task fit, access, cost, connectivity and privacy.",
+      "sequence": 2
+    },
+    {
+      "id": "ai-module-03",
+      "level_id": "ai-masterclass",
+      "title": "Effective conversations and an editable master prompt",
+      "description": "Build a prompt from goal, context, inputs, constraints, output and checks.",
+      "sequence": 3
+    },
+    {
+      "id": "ai-module-04",
+      "level_id": "ai-masterclass",
+      "title": "Context, files, memory and reusable working instructions",
+      "description": "Separate instructions, source material and retained memory.",
+      "sequence": 4
+    },
+    {
+      "id": "ai-module-05",
+      "level_id": "ai-masterclass",
+      "title": "Research with AI: sources, uncertainty and verification",
+      "description": "Turn a question into an evidence plan.",
+      "sequence": 5
+    },
+    {
+      "id": "ai-module-06",
+      "level_id": "ai-masterclass",
+      "title": "AI for learning, career and everyday administration",
+      "description": "Use tutoring, role-play and administrative drafting with clear boundaries.",
+      "sequence": 6
+    },
+    {
+      "id": "ai-module-07",
+      "level_id": "ai-masterclass",
+      "title": "Think with AI in business: customers, assumptions and small tests",
+      "description": "Separate a customer problem from an attractive AI idea.",
+      "sequence": 7
+    },
+    {
+      "id": "ai-module-08",
+      "level_id": "ai-masterclass",
+      "title": "Documents, presentations, images and useful creative work",
+      "description": "Turn a communication goal into an inspectable creative brief.",
+      "sequence": 8
+    },
+    {
+      "id": "ai-module-09",
+      "level_id": "ai-masterclass",
+      "title": "Income through services: find a problem, scope an offer and price the work",
+      "description": "Build a service offer from a specific customer problem.",
+      "sequence": 9
+    },
+    {
+      "id": "ai-module-10",
+      "level_id": "ai-masterclass",
+      "title": "Find, deliver and retain clients through useful, accountable work",
+      "description": "Design ethical outreach and discovery without fabricated social proof.",
+      "sequence": 10
+    },
+    {
+      "id": "ai-module-11",
+      "level_id": "ai-masterclass",
+      "title": "Income through digital products: validate and package a useful product",
+      "description": "Distinguish a reusable product from a custom service.",
+      "sequence": 11
+    },
+    {
+      "id": "ai-module-12",
+      "level_id": "ai-masterclass",
+      "title": "Digital-product distribution, storefronts, support and improvement",
+      "description": "Write a factual product listing and choose a suitable distribution test.",
+      "sequence": 12
+    },
+    {
+      "id": "ai-module-13",
+      "level_id": "ai-masterclass",
+      "title": "Build and change software with Codex",
+      "description": "Give a coding assistant repository context and acceptance criteria.",
+      "sequence": 13
+    },
+    {
+      "id": "ai-module-14",
+      "level_id": "ai-masterclass",
+      "title": "Claude Code and Jarvis-style assistants: components, context and control",
+      "description": "Compare a coding assistant, a workspace assistant and a voice workflow.",
+      "sequence": 14
+    },
+    {
+      "id": "ai-module-15",
+      "level_id": "ai-masterclass",
+      "title": "APIs, connectors, MCP and bounded automation",
+      "description": "Explain request/response data, credentials and tool schemas.",
+      "sequence": 15
+    },
+    {
+      "id": "ai-module-16",
+      "level_id": "ai-masterclass",
+      "title": "Agent workflows: planning, permissions, failure handling and evaluation",
+      "description": "Choose a deterministic workflow before adding open-ended agency.",
+      "sequence": 16
+    },
+    {
+      "id": "ai-module-17",
+      "level_id": "ai-masterclass",
+      "title": "External Python and data environment: setup and reproducibility",
+      "description": "Create a separate environment for external practical work.",
+      "sequence": 17
+    },
+    {
+      "id": "ai-module-18",
+      "level_id": "ai-masterclass",
+      "title": "Linear algebra, calculus and optimisation for AI",
+      "description": "Calculate dot products and a small matrix transformation.",
+      "sequence": 18
+    },
+    {
+      "id": "ai-module-19",
+      "level_id": "ai-masterclass",
+      "title": "Probability, statistics and experimental evaluation for AI",
+      "description": "Calculate conditional rates and confusion-matrix metrics.",
+      "sequence": 19
+    },
+    {
+      "id": "ai-module-20",
+      "level_id": "ai-masterclass",
+      "title": "Supervised and unsupervised machine-learning workflows",
+      "description": "Frame targets, features, splits and baselines.",
+      "sequence": 20
+    },
+    {
+      "id": "ai-module-21",
+      "level_id": "ai-masterclass",
+      "title": "Neural networks, backpropagation and convolutional networks",
+      "description": "Trace a forward pass and chain-rule gradient.",
+      "sequence": 21
+    },
+    {
+      "id": "ai-module-22",
+      "level_id": "ai-masterclass",
+      "title": "NLP, transformers and generative-model principles",
+      "description": "Trace tokenisation, embeddings and attention.",
+      "sequence": 22
+    },
+    {
+      "id": "ai-module-23",
+      "level_id": "ai-masterclass",
+      "title": "Embeddings, retrieval-augmented generation and fine-tuning",
+      "description": "Design a retrieval pipeline with provenance and access controls.",
+      "sequence": 23
+    },
+    {
+      "id": "ai-module-24",
+      "level_id": "ai-masterclass",
+      "title": "Evaluate, deploy and monitor AI with privacy and operating costs",
+      "description": "Define a release gate and a rollback plan.",
+      "sequence": 24
+    }
   ],
   "units": [
-    {"id":"u0-tooling","module_id":"m0-environment","title":"Tool Onboarding","description":"Windows, terminal, Python, VS Code, Git, and data formats.","sequence":1},
-    {"id":"u1-python","module_id":"m1-core-python","title":"Python Fundamentals","description":"Syntax through clean, testable programs.","sequence":1},
-    {"id":"u2-applied-math","module_id":"m2-math","title":"Math in Data Work","description":"Formulas, vectors, matrices, and gradients.","sequence":1},
-    {"id":"u3-statistical-reasoning","module_id":"m3-statistics","title":"Statistical Reasoning","description":"Samples, distributions, tests, and experiments.","sequence":1},
-    {"id":"u4-eda","module_id":"m4-analysis","title":"Cleaning and EDA","description":"Messy data to defensible insight.","sequence":1},
-    {"id":"u5-charts","module_id":"m5-visualization","title":"Charts and Storytelling","description":"Choice, creation, interpretation, and communication.","sequence":1},
-    {"id":"u6-sql-querying","module_id":"m6-sql","title":"SQLite Querying","description":"Tables, joins, aggregations, and debugging.","sequence":1},
-    {"id":"u7-ml-workflow","module_id":"m7-ml-foundations","title":"ML Workflow","description":"Question to validated baseline.","sequence":1},
-    {"id":"u8-algorithms","module_id":"m8-classical-ml","title":"Algorithms in Context","description":"Model selection and use cases.","sequence":1},
-    {"id":"u9-metrics","module_id":"m9-evaluation","title":"Metrics and Validation","description":"Error-aware model judgement.","sequence":1},
-    {"id":"u10-pipelines","module_id":"m10-ml-engineering","title":"Pipelines and Improvement","description":"Repeatable model building.","sequence":1},
-    {"id":"u11-forecasting","module_id":"m11-time-series","title":"Time-aware Forecasting","description":"Trends, seasonality, and valid evaluation.","sequence":1},
-    {"id":"u12-text","module_id":"m12-nlp","title":"Text Analysis","description":"Features, classifications, and limitations.","sequence":1},
-    {"id":"u13-neural","module_id":"m13-deep-learning","title":"Neural Models","description":"Training, regularization, and architectures.","sequence":1},
-    {"id":"u14-llms","module_id":"m14-modern-ai","title":"Responsible Local AI","description":"Models, retrieval, evaluation, and safety.","sequence":1},
-    {"id":"u15-etl","module_id":"m15-data-engineering","title":"ETL and Data Quality","description":"Local pipelines and data contracts.","sequence":1},
-    {"id":"u16-serving","module_id":"m16-mlops","title":"Serving and Monitoring","description":"Local APIs, observability, and deployment concepts.","sequence":1},
-    {"id":"u17-consulting","module_id":"m17-professional","title":"Decision-ready Analysis","description":"Stakeholders, trade-offs, and ethical communication.","sequence":1},
-    {"id":"u18-capstone","module_id":"m18-portfolio","title":"Portfolio Capstone","description":"Professional evidence and interview preparation.","sequence":1}
+    {
+      "id": "u0-tooling",
+      "module_id": "m0-environment",
+      "title": "Tool Onboarding",
+      "description": "Windows, terminal, Python, VS Code, Git, and data formats.",
+      "sequence": 1
+    },
+    {
+      "id": "u1-python",
+      "module_id": "m1-core-python",
+      "title": "Python Fundamentals",
+      "description": "Syntax through clean, testable programs.",
+      "sequence": 1
+    },
+    {
+      "id": "u2-applied-math",
+      "module_id": "m2-math",
+      "title": "Math in Data Work",
+      "description": "Formulas, vectors, matrices, and gradients.",
+      "sequence": 1
+    },
+    {
+      "id": "u3-statistical-reasoning",
+      "module_id": "m3-statistics",
+      "title": "Statistical Reasoning",
+      "description": "Samples, distributions, tests, and experiments.",
+      "sequence": 1
+    },
+    {
+      "id": "u4-eda",
+      "module_id": "m4-analysis",
+      "title": "Cleaning and EDA",
+      "description": "Messy data to defensible insight.",
+      "sequence": 1
+    },
+    {
+      "id": "u5-charts",
+      "module_id": "m5-visualization",
+      "title": "Charts and Storytelling",
+      "description": "Choice, creation, interpretation, and communication.",
+      "sequence": 1
+    },
+    {
+      "id": "u6-sql-querying",
+      "module_id": "m6-sql",
+      "title": "SQLite Querying",
+      "description": "Tables, joins, aggregations, and debugging.",
+      "sequence": 1
+    },
+    {
+      "id": "u7-ml-workflow",
+      "module_id": "m7-ml-foundations",
+      "title": "ML Workflow",
+      "description": "Question to validated baseline.",
+      "sequence": 1
+    },
+    {
+      "id": "u8-algorithms",
+      "module_id": "m8-classical-ml",
+      "title": "Algorithms in Context",
+      "description": "Model selection and use cases.",
+      "sequence": 1
+    },
+    {
+      "id": "u9-metrics",
+      "module_id": "m9-evaluation",
+      "title": "Metrics and Validation",
+      "description": "Error-aware model judgement.",
+      "sequence": 1
+    },
+    {
+      "id": "u10-pipelines",
+      "module_id": "m10-ml-engineering",
+      "title": "Pipelines and Improvement",
+      "description": "Repeatable model building.",
+      "sequence": 1
+    },
+    {
+      "id": "u11-forecasting",
+      "module_id": "m11-time-series",
+      "title": "Time-aware Forecasting",
+      "description": "Trends, seasonality, and valid evaluation.",
+      "sequence": 1
+    },
+    {
+      "id": "u12-text",
+      "module_id": "m12-nlp",
+      "title": "Text Analysis",
+      "description": "Features, classifications, and limitations.",
+      "sequence": 1
+    },
+    {
+      "id": "u13-neural",
+      "module_id": "m13-deep-learning",
+      "title": "Neural Models",
+      "description": "Training, regularization, and architectures.",
+      "sequence": 1
+    },
+    {
+      "id": "u14-llms",
+      "module_id": "m14-modern-ai",
+      "title": "Responsible Local AI",
+      "description": "Models, retrieval, evaluation, and safety.",
+      "sequence": 1
+    },
+    {
+      "id": "u15-etl",
+      "module_id": "m15-data-engineering",
+      "title": "ETL and Data Quality",
+      "description": "Local pipelines and data contracts.",
+      "sequence": 1
+    },
+    {
+      "id": "u16-serving",
+      "module_id": "m16-mlops",
+      "title": "Serving and Monitoring",
+      "description": "Local APIs, observability, and deployment concepts.",
+      "sequence": 1
+    },
+    {
+      "id": "u17-consulting",
+      "module_id": "m17-professional",
+      "title": "Decision-ready Analysis",
+      "description": "Stakeholders, trade-offs, and ethical communication.",
+      "sequence": 1
+    },
+    {
+      "id": "u18-capstone",
+      "module_id": "m18-portfolio",
+      "title": "Portfolio Capstone",
+      "description": "Professional evidence and interview preparation.",
+      "sequence": 1
+    },
+    {
+      "id": "analytics-questions-unit",
+      "module_id": "analytics-questions",
+      "title": "Questions and data foundations",
+      "description": "Worked examples, external walkthroughs and lightweight checks.",
+      "sequence": 1
+    },
+    {
+      "id": "analytics-spreadsheets-unit",
+      "module_id": "analytics-spreadsheets",
+      "title": "Spreadsheets",
+      "description": "Worked examples, external walkthroughs and lightweight checks.",
+      "sequence": 1
+    },
+    {
+      "id": "analytics-sql-unit",
+      "module_id": "analytics-sql",
+      "title": "SQL analytics",
+      "description": "Worked examples, external walkthroughs and lightweight checks.",
+      "sequence": 1
+    },
+    {
+      "id": "analytics-cleaning-unit",
+      "module_id": "analytics-cleaning",
+      "title": "Cleaning and exploration",
+      "description": "Worked examples, external walkthroughs and lightweight checks.",
+      "sequence": 1
+    },
+    {
+      "id": "analytics-statistics-unit",
+      "module_id": "analytics-statistics",
+      "title": "Applied statistics",
+      "description": "Worked examples, external walkthroughs and lightweight checks.",
+      "sequence": 1
+    },
+    {
+      "id": "analytics-python-unit",
+      "module_id": "analytics-python",
+      "title": "Python analytics",
+      "description": "Worked examples, external walkthroughs and lightweight checks.",
+      "sequence": 1
+    },
+    {
+      "id": "analytics-dashboards-unit",
+      "module_id": "analytics-dashboards",
+      "title": "Visualisation and dashboards",
+      "description": "Worked examples, external walkthroughs and lightweight checks.",
+      "sequence": 1
+    },
+    {
+      "id": "analytics-brief-unit",
+      "module_id": "analytics-brief",
+      "title": "Communication and capstone",
+      "description": "Worked examples, external walkthroughs and lightweight checks.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-01-unit",
+      "module_id": "ai-module-01",
+      "title": "AI foundations: capabilities, uncertainty and human judgement",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-02-unit",
+      "module_id": "ai-module-02",
+      "title": "Choose an AI tool and mode for the actual task",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-03-unit",
+      "module_id": "ai-module-03",
+      "title": "Effective conversations and an editable master prompt",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-04-unit",
+      "module_id": "ai-module-04",
+      "title": "Context, files, memory and reusable working instructions",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-05-unit",
+      "module_id": "ai-module-05",
+      "title": "Research with AI: sources, uncertainty and verification",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-06-unit",
+      "module_id": "ai-module-06",
+      "title": "AI for learning, career and everyday administration",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-07-unit",
+      "module_id": "ai-module-07",
+      "title": "Think with AI in business: customers, assumptions and small tests",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-08-unit",
+      "module_id": "ai-module-08",
+      "title": "Documents, presentations, images and useful creative work",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-09-unit",
+      "module_id": "ai-module-09",
+      "title": "Income through services: find a problem, scope an offer and price the work",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-10-unit",
+      "module_id": "ai-module-10",
+      "title": "Find, deliver and retain clients through useful, accountable work",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-11-unit",
+      "module_id": "ai-module-11",
+      "title": "Income through digital products: validate and package a useful product",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-12-unit",
+      "module_id": "ai-module-12",
+      "title": "Digital-product distribution, storefronts, support and improvement",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-13-unit",
+      "module_id": "ai-module-13",
+      "title": "Build and change software with Codex",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-14-unit",
+      "module_id": "ai-module-14",
+      "title": "Claude Code and Jarvis-style assistants: components, context and control",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-15-unit",
+      "module_id": "ai-module-15",
+      "title": "APIs, connectors, MCP and bounded automation",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-16-unit",
+      "module_id": "ai-module-16",
+      "title": "Agent workflows: planning, permissions, failure handling and evaluation",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-17-unit",
+      "module_id": "ai-module-17",
+      "title": "External Python and data environment: setup and reproducibility",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-18-unit",
+      "module_id": "ai-module-18",
+      "title": "Linear algebra, calculus and optimisation for AI",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-19-unit",
+      "module_id": "ai-module-19",
+      "title": "Probability, statistics and experimental evaluation for AI",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-20-unit",
+      "module_id": "ai-module-20",
+      "title": "Supervised and unsupervised machine-learning workflows",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-21-unit",
+      "module_id": "ai-module-21",
+      "title": "Neural networks, backpropagation and convolutional networks",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-22-unit",
+      "module_id": "ai-module-22",
+      "title": "NLP, transformers and generative-model principles",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-23-unit",
+      "module_id": "ai-module-23",
+      "title": "Embeddings, retrieval-augmented generation and fine-tuning",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    },
+    {
+      "id": "ai-module-24-unit",
+      "module_id": "ai-module-24",
+      "title": "Evaluate, deploy and monitor AI with privacy and operating costs",
+      "description": "Original teaching, worked case, independent practice and checkpoint.",
+      "sequence": 1
+    }
   ]
 }

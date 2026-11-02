@@ -1,0 +1,69 @@
+{
+  "release": "windows-desktop-2.1.0",
+  "verified_at_utc": "2026-11-01T15:02:59.103527+00:00",
+  "status": "built; isolated Windows installation lifecycle passed",
+  "installer": {
+    "name": "MBANI-Academy-2.1.0-Windows-x64-Setup.exe",
+    "bytes": 11762775,
+    "sha256": "092eb0d4f9843488a44f9a2f8b0d39df19054b79c3f8e22e8edcca37713bc2ee",
+    "signed": false
+  },
+  "portable": {
+    "name": "MBANI-Academy-2.1.0-Windows-x64-Portable.zip",
+    "bytes": 13617168,
+    "sha256": "b7ba26f31a76a83c5ac91c989795533f32c5c72f879ef38acd2c8182e8aafef6",
+    "all_manifest_hashes_match": true
+  },
+  "bundled_python": {
+    "version": "3.14.10",
+    "url": "https://www.python.org/ftp/python/3.14.10/python-3.14.10-embed-amd64.zip",
+    "sha256": "90905e64a840557d8c1bc4f5b74db3d7ee85e3ffb217611cac1c7813acea4159"
+  },
+  "nsis": {
+    "version": "3.13",
+    "url": "https://downloads.sourceforge.net/project/nsis/NSIS%203/3.13/nsis-3.13.zip",
+    "sha256": "ba63dffc4410ee89193e1cb5a41989991bd77c61068da17e3156d136b7b0b3d8"
+  },
+  "packaged_files": 468,
+  "academy_regression_gate": {
+    "passed": true,
+    "tests": 288,
+    "log": ".desktop-build/packaging-regression.log"
+  },
+  "installation_checks": [
+    "Actual silent per-user installation without external Python on PATH",
+    "Installed payload hashes match; no learner database, workspace or device credentials",
+    "Unavailable learner folder produces a handled launcher error",
+    "Compiled Windows launcher starts and stops bundled Python with Unicode/spaced data path",
+    "Installed app serves all three courses locally without login or cloud pairing",
+    "Written lesson, guided sections, private Notes and saved reading position",
+    "Offline practice kit and applied-case downloads have valid complete ZIPs",
+    "Bundled safe Python subprocess works; prohibited import rejected; SQLite/FTS5 available",
+    "Reinstallation/update retains learner database, Notes and saved reading position",
+    "Portable progress backup restores into installed app, retaining a safety copy",
+    "Real native launcher window opens; installer refuses update while app is running",
+    "Closing the native launcher stops its own server cleanly",
+    "Actual uninstall removes app, retains learner data and preserves unknown files"
+  ],
+  "installation_check_count": 13,
+  "isolated_learner_data_only": true,
+  "protected_hashes": {
+    "checked": 31,
+    "mismatches": []
+  },
+  "existing_owner_installation": "unchanged; course-core-2.1.0 and synced confirmed separately",
+  "privacy": "No learner database, managed workspace or cloud pairing credentials in either public package. Private progress backup is separate.",
+  "test_environment": "Existing Windows PC; source-system Python removed from child PATH; disposable profiles; test-mode installer leaves real registry and shell shortcuts untouched.",
+  "limits": [
+    "Unsigned binaries",
+    "No clean-machine VM test",
+    "Real shortcut/Installed-app registration not exercised by isolated test mode",
+    "New installed profile is local-only; prior progress can be restored from backup; cloud pairing is separate",
+    "Linux, iOS and Android not built in this milestone"
+  ],
+  "platform_order": [
+    "Windows first",
+    "Linux second",
+    "iOS and Android last"
+  ]
+}

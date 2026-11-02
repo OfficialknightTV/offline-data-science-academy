@@ -1,50 +1,329 @@
 {
   "exercises": [
     {
-      "id": "ai-retrieval-coverage", "lesson_id": "ai-retrieval-evaluation-and-safety", "title": "Count relevant retrieved sources", "type": "python_code", "guidance_level": "independent", "difficulty": "intermediate", "skill_id": "retrieval-evaluation", "tool_id": "python",
-      "prompt": "Relevant IDs are ['policy-1', 'policy-3', 'policy-4']; retrieved top-two IDs are ['policy-2', 'policy-3']. Print the count of relevant retrieved IDs, then the total relevant ID count. IDs are unique and supplied for this classroom exercise.",
-      "metadata": {"starter_code": "relevant = ['policy-1', 'policy-3', 'policy-4']\nretrieved = ['policy-2', 'policy-3']\n# Print covered relevant IDs, then total relevant IDs.", "expected_output": "1\n3"},
-      "hints": ["Compare each retrieved ID with each relevant ID.", "Increase covered when the IDs match.", "Print covered and len(relevant)."],
-      "solution": "relevant = ['policy-1', 'policy-3', 'policy-4']\nretrieved = ['policy-2', 'policy-3']\ncovered = 0\nfor item in retrieved:\n    for target in relevant:\n        if item == target:\n            covered = covered + 1\nprint(covered)\nprint(len(relevant))",
-      "explanation": "Only policy-3 is retrieved, so coverage is 1 out of 3. This limited count does not prove an answer would be complete, current, permitted, or supported."
+      "id": "ai-retrieval-coverage",
+      "lesson_id": "ai-retrieval-evaluation-and-safety",
+      "title": "Count relevant retrieved sources",
+      "type": "python_code",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "retrieval-evaluation",
+      "tool_id": "python",
+      "prompt": "Implement `solve(relevant, retrieved)`. Return [relevant retrieved count, total relevant count]. Both ID lists contain unique strings. Use exact ID equality.\n\nExample: `solve(['policy-1', 'policy-3', 'policy-4'], ['policy-2', 'policy-3'])` returns `[1, 3]`. Return the value; do not print it. Several changed inputs, including boundaries, are checked.",
+      "metadata": {
+        "starter_code": "def solve(relevant, retrieved):\n    # calculate using the parameters, then return the result\n    return 0",
+        "expected_output": "[1, 3]",
+        "function_contract": {
+          "id": "ai-retrieval-coverage",
+          "version": 2,
+          "function_name": "solve",
+          "parameters": [
+            "relevant",
+            "retrieved"
+          ],
+          "return_description": "Return [relevant retrieved count, total relevant count]. Both ID lists contain unique strings. Use exact ID equality.",
+          "cases": [
+            {
+              "args": [
+                [
+                  "policy-1",
+                  "policy-3",
+                  "policy-4"
+                ],
+                [
+                  "policy-2",
+                  "policy-3"
+                ]
+              ],
+              "expected": [
+                1,
+                3
+              ]
+            },
+            {
+              "args": [
+                [
+                  "a",
+                  "b"
+                ],
+                [
+                  "b",
+                  "a"
+                ]
+              ],
+              "expected": [
+                2,
+                2
+              ]
+            },
+            {
+              "args": [
+                [
+                  "a"
+                ],
+                []
+              ],
+              "expected": [
+                0,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Use the supplied parameters rather than copying example numbers.",
+        "Trace a different input and any empty-list or equality boundary in the prompt."
+      ],
+      "solution": "def solve(relevant,retrieved):\n    found = 0\n    for wanted in relevant:\n        for item in retrieved:\n            if wanted == item:\n                found = found + 1\n    return [found,len(relevant)]",
+      "explanation": "Return [relevant retrieved count, total relevant count]. Both ID lists contain unique strings. Use exact ID equality. The supplied example follows this rule; a constant sample answer fails changed-input checks. Review parameter use, output order and the stated equality boundary."
     },
     {
-      "id": "ai-unsupported-answer-route", "lesson_id": "ai-retrieval-evaluation-and-safety", "title": "Route unsupported evidence safely", "type": "multiple_choice", "guidance_level": "independent", "difficulty": "intermediate", "skill_id": "retrieval-safety",
+      "id": "ai-unsupported-answer-route",
+      "lesson_id": "ai-retrieval-evaluation-and-safety",
+      "title": "Route unsupported evidence safely",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "retrieval-safety",
       "prompt": "A retrieved source is private and conflicts with a newer approved source. What should the system do?",
-      "metadata": {"options": [{"id":"a","text":"Use the private source because it has a high score."},{"id":"b","text":"Route the case to the documented review or no-answer path and avoid presenting the private or conflicting claim as supported."},{"id":"c","text":"Combine both sources without identifying the conflict."}],"correct_option":"b"},
-      "hints": ["Access rights and conflicts are gates outside a similarity score.", "Evidence needs an accountable review path.", "Do not hide disagreement or private information."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Use the private source because it has a high score."
+          },
+          {
+            "id": "b",
+            "text": "Route the case to the documented review or no-answer path and avoid presenting the private or conflicting claim as supported."
+          },
+          {
+            "id": "c",
+            "text": "Combine both sources without identifying the conflict."
+          }
+        ],
+        "correct_option": "b"
+      },
+      "hints": [
+        "Access rights and conflicts are gates outside a similarity score.",
+        "Evidence needs an accountable review path.",
+        "Do not hide disagreement or private information."
+      ],
       "solution": "Route the case to the documented review or no-answer path and avoid presenting the private or conflicting claim as supported.",
       "explanation": "A conflict or access problem requires a safe boundary. Retrieval does not authorize use of private material or resolve which source is correct."
     },
     {
-      "id": "ai-deterministic-retrieval-rank", "lesson_id": "ai-retrieval-pipeline-and-citations", "title": "Rank supplied candidates with a tie rule", "type": "python_code", "guidance_level": "partially_guided", "difficulty": "intermediate", "skill_id": "retrieval-ranking", "tool_id": "python",
-      "prompt": "IDs are ['guide-2', 'guide-1'] and scores are [5, 5]. Print the highest-ranked ID and score. For equal scores, choose the lower ID alphabetically. These are supplied classroom scores, not relevance proof.",
-      "metadata": {"starter_code": "ids = ['guide-2', 'guide-1']\nscores = [5, 5]\n# Select and print the top ID and score.", "expected_output": "guide-1\n5"},
-      "hints": ["Start with the first ID and score.", "Replace the current result for a higher score.", "For a tie, compare supplied IDs."],
-      "solution": "ids = ['guide-2', 'guide-1']\nscores = [5, 5]\nbest_id = ids[0]\nbest_score = scores[0]\nfor index in range(1, len(ids)):\n    if scores[index] > best_score:\n        best_id = ids[index]\n        best_score = scores[index]\n    elif scores[index] == best_score and ids[index] < best_id:\n        best_id = ids[index]\nprint(best_id)\nprint(best_score)",
-      "explanation": "The tied candidates are resolved by the documented alphabetical ID rule, producing guide-1. The tie rule supports reproducibility; source review still determines whether the candidate may be used."
+      "id": "ai-deterministic-retrieval-rank",
+      "lesson_id": "ai-retrieval-pipeline-and-citations",
+      "title": "Rank supplied candidates with a tie rule",
+      "type": "python_code",
+      "guidance_level": "partially_guided",
+      "difficulty": "intermediate",
+      "skill_id": "retrieval-ranking",
+      "tool_id": "python",
+      "prompt": "Implement `solve(ids, scores)`. Return [best ID, best score]. Choose highest score; break ties by alphabetically smallest ID. Equal-length lists are nonempty; IDs are unique.\n\nExample: `solve(['guide-2', 'guide-1'], [5, 5])` returns `['guide-1', 5]`. Return the value; do not print it. Several changed inputs, including boundaries, are checked.",
+      "metadata": {
+        "starter_code": "def solve(ids, scores):\n    # calculate using the parameters, then return the result\n    return 0",
+        "expected_output": "['guide-1', 5]",
+        "function_contract": {
+          "id": "ai-deterministic-retrieval-rank",
+          "version": 2,
+          "function_name": "solve",
+          "parameters": [
+            "ids",
+            "scores"
+          ],
+          "return_description": "Return [best ID, best score]. Choose highest score; break ties by alphabetically smallest ID. Equal-length lists are nonempty; IDs are unique.",
+          "cases": [
+            {
+              "args": [
+                [
+                  "guide-2",
+                  "guide-1"
+                ],
+                [
+                  5,
+                  5
+                ]
+              ],
+              "expected": [
+                "guide-1",
+                5
+              ]
+            },
+            {
+              "args": [
+                [
+                  "b",
+                  "a"
+                ],
+                [
+                  6,
+                  2
+                ]
+              ],
+              "expected": [
+                "b",
+                6
+              ]
+            },
+            {
+              "args": [
+                [
+                  "x"
+                ],
+                [
+                  -1
+                ]
+              ],
+              "expected": [
+                "x",
+                -1
+              ]
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Use the supplied parameters rather than copying example numbers.",
+        "Trace a different input and any empty-list or equality boundary in the prompt."
+      ],
+      "solution": "def solve(ids,scores):\n    best = 0\n    for i in range(len(ids)):\n        if scores[i] > scores[best] or (scores[i] == scores[best] and ids[i] < ids[best]):\n            best = i\n    return [ids[best],scores[best]]",
+      "explanation": "Return [best ID, best score]. Choose highest score; break ties by alphabetically smallest ID. Equal-length lists are nonempty; IDs are unique. The supplied example follows this rule; a constant sample answer fails changed-input checks. Review parameter use, output order and the stated equality boundary."
     },
     {
-      "id": "ai-no-result-boundary", "lesson_id": "ai-retrieval-pipeline-and-citations", "title": "Choose an honest no-result response", "type": "multiple_choice", "guidance_level": "independent", "difficulty": "intermediate", "skill_id": "retrieval-safety",
+      "id": "ai-no-result-boundary",
+      "lesson_id": "ai-retrieval-pipeline-and-citations",
+      "title": "Choose an honest no-result response",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "retrieval-safety",
       "prompt": "No permitted retrieved candidate is relevant enough to support a learner's question. What should the pipeline do?",
-      "metadata": {"options": [{"id":"a","text":"Return the highest-scoring weak result as though it answered the question."},{"id":"b","text":"Return a documented no-result or review-required state and avoid inventing a citation."},{"id":"c","text":"Use an unapproved source without identifying it."}],"correct_option":"b"},
-      "hints": ["Ranking does not remove source and relevance gates.", "A weak citation can create false confidence.", "The system needs an explicit low-evidence route."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Return the highest-scoring weak result as though it answered the question."
+          },
+          {
+            "id": "b",
+            "text": "Return a documented no-result or review-required state and avoid inventing a citation."
+          },
+          {
+            "id": "c",
+            "text": "Use an unapproved source without identifying it."
+          }
+        ],
+        "correct_option": "b"
+      },
+      "hints": [
+        "Ranking does not remove source and relevance gates.",
+        "A weak citation can create false confidence.",
+        "The system needs an explicit low-evidence route."
+      ],
       "solution": "Return a documented no-result or review-required state and avoid inventing a citation.",
       "explanation": "A no-result preserves the evidence boundary. It can guide the learner to refine a query or seek a reviewer without claiming unsupported information."
     },
     {
-      "id": "ai-dot-product-retrieval", "lesson_id": "ai-embeddings-and-retrieval-boundaries", "title": "Calculate a classroom retrieval score", "type": "python_code", "guidance_level": "partially_guided", "difficulty": "intermediate", "skill_id": "embedding-similarity", "tool_id": "python",
-      "prompt": "Query is [2, 0, 1] and document is [3, 4, 2]. Print their dot product. The lists have the same documented dimension; do not treat the resulting score as source verification.",
-      "metadata": {"starter_code": "query = [2, 0, 1]\ndocument = [3, 4, 2]\n# Calculate and print the dot product.", "expected_output": "8"},
-      "hints": ["Multiply matching positions.", "Add each product to a running total.", "Print after the loop."],
-      "solution": "query = [2, 0, 1]\ndocument = [3, 4, 2]\nscore = 0\nfor index in range(len(query)):\n    score = score + query[index] * document[index]\nprint(score)",
-      "explanation": "The dot product is 2 × 3 + 0 × 4 + 1 × 2 = 8. This is a controlled numerical comparison, not proof of relevance, permission, or correctness."
+      "id": "ai-dot-product-retrieval",
+      "lesson_id": "ai-embeddings-and-retrieval-boundaries",
+      "title": "Calculate a classroom retrieval score",
+      "type": "python_code",
+      "guidance_level": "partially_guided",
+      "difficulty": "intermediate",
+      "skill_id": "embedding-similarity",
+      "tool_id": "python",
+      "prompt": "Implement `solve(x, w)`. Return the dot product of equal-length numeric lists. Empty lists return zero.\n\nExample: `solve([2, 0, 1], [3, 4, 2])` returns `8`. Return the value; do not print it. Several changed inputs, including boundaries, are checked.",
+      "metadata": {
+        "starter_code": "def solve(x, w):\n    # calculate using the parameters, then return the result\n    return 0",
+        "expected_output": "8",
+        "function_contract": {
+          "id": "ai-dot-product-retrieval",
+          "version": 2,
+          "function_name": "solve",
+          "parameters": [
+            "x",
+            "w"
+          ],
+          "return_description": "Return the dot product of equal-length numeric lists. Empty lists return zero.",
+          "cases": [
+            {
+              "args": [
+                [
+                  2,
+                  0,
+                  1
+                ],
+                [
+                  3,
+                  4,
+                  2
+                ]
+              ],
+              "expected": 8
+            },
+            {
+              "args": [
+                [
+                  2,
+                  3
+                ],
+                [
+                  4,
+                  -1
+                ]
+              ],
+              "expected": 5
+            },
+            {
+              "args": [
+                [],
+                []
+              ],
+              "expected": 0
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Use the supplied parameters rather than copying example numbers.",
+        "Trace a different input and any empty-list or equality boundary in the prompt."
+      ],
+      "solution": "def solve(x,w):\n    total = 0\n    for i in range(len(x)):\n        total = total + x[i]*w[i]\n    return total",
+      "explanation": "Return the dot product of equal-length numeric lists. Empty lists return zero. The supplied example follows this rule; a constant sample answer fails changed-input checks. Review parameter use, output order and the stated equality boundary."
     },
     {
-      "id": "ai-retrieval-source-gate", "lesson_id": "ai-embeddings-and-retrieval-boundaries", "title": "Apply a retrieval source gate", "type": "multiple_choice", "guidance_level": "independent", "difficulty": "intermediate", "skill_id": "retrieval-governance",
+      "id": "ai-retrieval-source-gate",
+      "lesson_id": "ai-embeddings-and-retrieval-boundaries",
+      "title": "Apply a retrieval source gate",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "retrieval-governance",
       "prompt": "A highly ranked local result comes from a source with unknown rights and an outdated version. What should happen?",
-      "metadata": {"options": [{"id":"a","text":"Use it because similarity ranking proves it is reliable."},{"id":"b","text":"Keep it out of the answer until rights, version, and relevance are verified under the corpus policy."},{"id":"c","text":"Hide its source identity so the learner focuses on the score."}],"correct_option":"b"},
-      "hints": ["Numerical ranking does not grant access rights.", "Version and source suitability are independent checks.", "A learner or reviewer needs source context."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Use it because similarity ranking proves it is reliable."
+          },
+          {
+            "id": "b",
+            "text": "Keep it out of the answer until rights, version, and relevance are verified under the corpus policy."
+          },
+          {
+            "id": "c",
+            "text": "Hide its source identity so the learner focuses on the score."
+          }
+        ],
+        "correct_option": "b"
+      },
+      "hints": [
+        "Numerical ranking does not grant access rights.",
+        "Version and source suitability are independent checks.",
+        "A learner or reviewer needs source context."
+      ],
       "solution": "Keep it out of the answer until rights, version, and relevance are verified under the corpus policy.",
       "explanation": "Retrieval candidates must pass source and applicability gates. Ranking cannot turn an unauthorized or stale source into trustworthy evidence."
     }

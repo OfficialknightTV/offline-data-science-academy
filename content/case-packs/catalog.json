@@ -1,0 +1,697 @@
+{
+  "version": 1,
+  "release": "course-core-2.1.0",
+  "packs": [
+    {
+      "id": "shop-revenue-v1",
+      "version": "1.0.0",
+      "title": "Why the shop dashboard cannot be trusted yet",
+      "summary": "Investigate duplicate exports, conflicting lookups, missing amounts and returns using a fictional shop and four changed datasets.",
+      "course_ids": [
+        "data-analytics"
+      ],
+      "lesson_ids": [
+        "analytics-decision-contract",
+        "analytics-spreadsheet-cleaning",
+        "analytics-spreadsheet-formulas",
+        "analytics-decision-brief"
+      ],
+      "project_ids": [
+        "analytics-shop-investigation-v1"
+      ],
+      "question": "What March/April net merchandise-activity comparison can the supplied records support, and what evidence is missing from the confident draft dashboard?",
+      "boundary": "This is an optional applied extension. File presence, a matching total or a quiz does not establish analytical or spreadsheet competence.",
+      "offline_instructions": "Download and extract the starter ZIP. Use an installed free spreadsheet such as LibreOffice Calc, or your local SQL/Python tools. Full reference reproduction uses only Python standard-library modules. No API key, external AI call or internet access is required after the files/tools are installed.",
+      "licence_note": "Original synthetic raw/reference records use CC0 1.0; protected MBANI assets and other content retain their existing terms.",
+      "completion_policy": "Existing course certificates and saved lesson achievements are unchanged. This extension records files and self-attested review separately; it does not automatically grant a new certificate.",
+      "review_rubric": [
+        {
+          "criterion": "Reproducibility",
+          "evidence": "Frozen sources, pack/policy version and a complete rerun trail."
+        },
+        {
+          "criterion": "Metric correctness",
+          "evidence": "Correct grain, eligible population, price authority, signs, denominator and reconciled counts/totals."
+        },
+        {
+          "criterion": "Evidence and interpretation",
+          "evidence": "Claims trace to supplied outputs, with unresolved rows and assumptions disclosed."
+        },
+        {
+          "criterion": "Recommendation boundaries",
+          "evidence": "No unsupported profit, causal promotion or real-customer demand claim."
+        },
+        {
+          "criterion": "Communication",
+          "evidence": "A concise brief makes the question, finding, limitation and next evidence easy to inspect."
+        }
+      ],
+      "stages": [
+        {
+          "id": "worked",
+          "title": "Trace the worked example",
+          "task": "Start with raw/worked. Read the contract and policy, then inspect one included sale, a supported return and each quarantine. Follow the worked workbook and decision log only after predicting the treatment. Check why recorded transaction price takes precedence over catalogue price.",
+          "deliverables": [
+            "A short analysis contract",
+            "Three hand-traced rows with price/amount origins",
+            "A reconciled row partition and monthly net summary"
+          ],
+          "hints": [
+            "Name the export-row, transaction-line and order grains separately.",
+            "W-E0001 needs a supported product lookup; W-E0004 has an explicit transaction price.",
+            "W-E0017 uses the original 17.99 price once-negative. Reconcile 25 physical rows before interpreting a chart."
+          ],
+          "flawed_attempt": "The draft dashboard treats export rows as unique sales and adds positive return amounts.",
+          "repair_prompt": "Identify each assumption, show the corrected relationship and retain a limitation. Do not claim the broken draft proves a real doubling.",
+          "recall": "Tomorrow, explain why an exact lookup can still return the wrong price.",
+          "checks": [
+            {
+              "id": "shop-grain-contract",
+              "title": "Separate export copies, lines and orders"
+            },
+            {
+              "id": "shop-original-return-price",
+              "title": "Use the original transaction price"
+            }
+          ]
+        },
+        {
+          "id": "guided",
+          "title": "Build a guided investigation",
+          "task": "Use raw/guided and the blank analysis-plan/decision-log/brief templates. Preserve source files, import IDs and date text deliberately, classify repeated business keys, build a coherent unique Lookup table and calculate supported March/April net activity. Use staged hints before opening answers.",
+          "deliverables": [
+            "Working workbook/query/notebook",
+            "Row-level decisions and issue reasons",
+            "Monthly gross/refund/net reconciliation and a draft brief"
+          ],
+          "hints": [
+            "Profile physical rows, unique business keys and lookup-key multiplicity before joining.",
+            "Separate missing values, conflicting amounts, unhinted dates and unsupported returns.",
+            "Partition every raw row into include, duplicate, quarantine or exclude, then reconcile signed activity from included lines."
+          ],
+          "flawed_attempt": "The supplied broken lookup sorts products and takes the first matching conflicting price.",
+          "repair_prompt": "Explain why matching is not authority. Resolve coherent duplicates and quarantine conflicting keys before lookup.",
+          "recall": "After two days, write the conditions needed before filling a missing line amount.",
+          "checks": [
+            {
+              "id": "shop-conflicting-line",
+              "title": "Repair a conflicting transaction key"
+            },
+            {
+              "id": "shop-date-ambiguity",
+              "title": "Preserve unresolved date ambiguity"
+            },
+            {
+              "id": "shop-lookup-cardinality",
+              "title": "Diagnose a confident lookup"
+            },
+            {
+              "id": "shop-blank-is-not-zero",
+              "title": "Repair hidden missing prices"
+            }
+          ]
+        },
+        {
+          "id": "independent",
+          "title": "Transfer to changed data",
+          "task": "Use raw/independent and learner_template.xlsx. Prices, quantities, dates and export copies differ from the worked data. Build your own approved lookup, review every action/date and produce the full independent deliverables. An empty or partially reviewed template must remain unavailable.",
+          "deliverables": [
+            "Completed independent analysis artifact",
+            "A source-linked decision log and exception list",
+            "An evidence-bounded decision brief",
+            "A recorded rubric review of this exact submission"
+          ],
+          "hints": [
+            "The independent dataset is a separate input version. Do not paste worked totals.",
+            "Check source authority, refund linkage and the reporting window before comparing months.",
+            "Use the supplied reconciliation equation and net/gross/refund relationship, then inspect distinct order grain if you use an order denominator."
+          ],
+          "flawed_attempt": "A copied solution keeps the worked total even though the independent source prices and rows changed.",
+          "repair_prompt": "Reproduce from the independent raw files and cite the exact output supporting each observation.",
+          "recall": "A week later, predict which results change when one supported return moves month.",
+          "checks": [
+            {
+              "id": "shop-independent-row-partition",
+              "title": "Reconcile the changed export"
+            },
+            {
+              "id": "shop-independent-net-revenue",
+              "title": "Reconcile the independent net amount"
+            },
+            {
+              "id": "shop-independent-order-grain",
+              "title": "Count actual accepted sale orders"
+            },
+            {
+              "id": "shop-independent-growth-denominator",
+              "title": "Recall the comparison denominator"
+            }
+          ]
+        },
+        {
+          "id": "difficult",
+          "title": "Recover a failed workflow",
+          "task": "Use raw/difficult plus flawed_attempts/partial-run-log.txt and partial_rows.csv. The partial output contains only five rows and the internet is unavailable. Preserve it as incomplete evidence, diagnose the failure, then reproduce the complete investigation from the bundled snapshot. Validate conflicting line keys, lookup conflicts and grouped over-returns before deriving a recommendation.",
+          "deliverables": [
+            "A failure diagnosis and reproducible rerun procedure",
+            "A full row partition with no unexplained dropped records",
+            "A corrected summary and explicit unresolved issues"
+          ],
+          "hints": [
+            "A readable output file is not proof the complete input was processed.",
+            "Compare processed IDs/row count with the frozen raw manifest, without editing the raw source.",
+            "Rerun all rows under the supplied policy. Quarantine whole unsupported return groups rather than allocating by export order."
+          ],
+          "flawed_attempt": "A five-row partial output is labelled final because its formulas contain no errors.",
+          "repair_prompt": "Mark the partial artifact incomplete, locate the missing inputs/step and show a complete rerun with reconciled counts.",
+          "recall": "Explain the difference between a successful file save, a complete run and a defensible analysis.",
+          "checks": [
+            {
+              "id": "shop-return-group-repair",
+              "title": "Diagnose an over-return group"
+            },
+            {
+              "id": "shop-brief-boundary",
+              "title": "Repair an unsupported business recommendation"
+            }
+          ]
+        }
+      ],
+      "starter_files": [
+        "DATA_DICTIONARY.md",
+        "HINTS.md",
+        "MANIFEST.json",
+        "POLICY.json",
+        "PROVENANCE.md",
+        "README.md",
+        "START_HERE.md",
+        "flawed_attempts/broken-lookup.csv",
+        "flawed_attempts/draft-dashboard.md",
+        "flawed_attempts/partial-run-log.txt",
+        "flawed_attempts/partial_rows.csv",
+        "raw/difficult/product_prices.csv",
+        "raw/difficult/sales_export.csv",
+        "raw/guided/product_prices.csv",
+        "raw/guided/sales_export.csv",
+        "raw/independent/product_prices.csv",
+        "raw/independent/sales_export.csv",
+        "raw/worked/product_prices.csv",
+        "raw/worked/sales_export.csv",
+        "templates/analysis-plan.md",
+        "templates/decision-brief.md",
+        "templates/decision-log.csv",
+        "templates/review-rubric.md",
+        "templates/learner_template.xlsx.b64",
+        "teaching/shop-question-and-source.md",
+        "teaching/shop-cleaning-and-reconciliation.md",
+        "teaching/shop-lookups-and-kpis.md",
+        "teaching/shop-independent-investigation.md"
+      ],
+      "solution_files": [
+        "solutions/answer_key.md",
+        "solutions/difficult/cleaned_sales.csv",
+        "solutions/difficult/decision_log.csv",
+        "solutions/difficult/expected_metrics.json",
+        "solutions/difficult/resolved_product_lookup.csv",
+        "solutions/difficult/worked_brief.md",
+        "solutions/guided/cleaned_sales.csv",
+        "solutions/guided/decision_log.csv",
+        "solutions/guided/expected_metrics.json",
+        "solutions/guided/resolved_product_lookup.csv",
+        "solutions/guided/worked_brief.md",
+        "solutions/independent/cleaned_sales.csv",
+        "solutions/independent/decision_log.csv",
+        "solutions/independent/expected_metrics.json",
+        "solutions/independent/resolved_product_lookup.csv",
+        "solutions/independent/worked_brief.md",
+        "solutions/worked/cleaned_sales.csv",
+        "solutions/worked/decision_log.csv",
+        "solutions/worked/expected_metrics.json",
+        "solutions/worked/resolved_product_lookup.csv",
+        "solutions/worked/worked_brief.md",
+        "solutions/reproduce.py",
+        "solutions/worked_sales.xlsx.b64"
+      ]
+    },
+    {
+      "id": "sql-join-v1",
+      "version": "1.0.0",
+      "title": "Why 100 order lines became 600 rows",
+      "summary": "Repair a historical-price SQL join, then transfer the method to changed data, overlaps, missing prices, currencies and a partial offline run.",
+      "course_ids": [
+        "data-analytics",
+        "data-science"
+      ],
+      "lesson_ids": [
+        "sql-join-relational-tables",
+        "sql-ctes-and-query-stages",
+        "sql-window-functions"
+      ],
+      "project_ids": [
+        "analytics-sql-cardinality-v1"
+      ],
+      "question": "Which March/April catalogue values at ordering are supported, and which source lines remain unresolved?",
+      "boundary": "This optional case separates bounded checks, saved artifacts and recorded judgement. It does not silently change graduation requirements or establish professional SQL competence.",
+      "offline_instructions": "Extract the starter and follow START_HERE.md. Use an installed local Python with sqlite3; the standard-library runner creates an in-memory case workspace and preserves raw CSV text. Substantial work stays outside the Academy. No paid account, AI call, API key or internet is needed after tools/files are installed.",
+      "licence_note": "Original synthetic data is CC0 1.0; artwork, software and third-party material retain their existing terms.",
+      "completion_policy": "Existing course and Academy awards, shared completions and historical records remain unchanged. This project is an optional applied extension with an explicitly recorded self-attested review.",
+      "review_rubric": [
+        {
+          "criterion": "Relationship authority",
+          "evidence": "Correct line/order/history grain, currency and half-open date boundaries; no arbitrary overlap choice."
+        },
+        {
+          "criterion": "Input preservation",
+          "evidence": "Frozen sources, validated calendar/integer fields and a canonical-copy audit."
+        },
+        {
+          "criterion": "Reconciliation",
+          "evidence": "All-line dispositions, separate supported/unresolved populations and monthly/running totals per currency."
+        },
+        {
+          "criterion": "Interpretation",
+          "evidence": "Catalogue value is labelled accurately; no unsupported revenue/profit/cause claim."
+        },
+        {
+          "criterion": "Reproduction and repair",
+          "evidence": "Inspect the saved independent query, failure artifact, complete rerun and the exact reviewed submission."
+        }
+      ],
+      "stages": [
+        {
+          "id": "worked",
+          "title": "Trace four historical prices",
+          "task": "Predict the four worked amounts and explain why a product-only join creates twelve rows. Run the external setup probe and compare the supported date boundaries after your prediction.",
+          "deliverables": [
+            "A grain/metric contract",
+            "Four hand-calculated historical values",
+            "A count/value comparison with the flawed join"
+          ],
+          "hints": [
+            "Name source lines and historical versions separately.",
+            "The old price ends before 1 April; the new one begins on that date.",
+            "Two units on 1 April use only the new price."
+          ],
+          "flawed_attempt": "The author sums every historical price combination and calls it revenue.",
+          "repair_prompt": "Fix the date/currency relationship and label the supported catalogue measure.",
+          "recall": "Tomorrow, explain why a query can run successfully and still answer the wrong question.",
+          "checks": [
+            {
+              "id": "sql-case-fanout",
+              "title": "Diagnose 100 lines becoming 600"
+            },
+            {
+              "id": "sql-case-boundary",
+              "title": "Price the exact transition date"
+            }
+          ]
+        },
+        {
+          "id": "guided",
+          "title": "Repair the hundred-line fan-out",
+          "task": "Use guided raw files and your own complete SELECT query. Diagnose 100 lines becoming 600 combinations, apply valid date/currency matching and retain a complete all-line reconciliation.",
+          "deliverables": [
+            "A saved query and external rerun command",
+            "An all-line decision export",
+            "Monthly/currency and line/order checks"
+          ],
+          "hints": [
+            "Profile price versions per product before joining.",
+            "An exact relationship needs product, currency and the half-open interval.",
+            "Distinct IDs repair a count; they do not repair multiplied money."
+          ],
+          "flawed_attempt": "SUM(DISTINCT amount) hides equal-valued results.",
+          "repair_prompt": "Show a pair of legitimate equal-valued lines and repair the relationship before aggregation.",
+          "recall": "After two days, rebuild the five decision stages without opening the key.",
+          "checks": [
+            {
+              "id": "sql-case-distinct",
+              "title": "Repair the relationship, not equal values"
+            },
+            {
+              "id": "sql-case-left-join",
+              "title": "Retain the missing relationship"
+            }
+          ]
+        },
+        {
+          "id": "independent",
+          "title": "Transfer to changed histories",
+          "task": "Use independent raw files. Dates, prices and quantities differ; the lookup now includes exact copies, overlapping periods, missing/zero prices, currency differences and gaps. Keep unsupported lines visible and write the independent brief.",
+          "deliverables": [
+            "Changed-data query and complete decision log",
+            "Supported monthly amounts with unresolved counts",
+            "Independent evidence-bounded brief and rubric record"
+          ],
+          "hints": [
+            "Distinguish identical complete payloads from different overlapping intervals.",
+            "Do not drop blank-price candidates before counting matches.",
+            "More than one candidate is ambiguous; zero candidates is an exception, not a zero price."
+          ],
+          "flawed_attempt": "A latest-row ranking chooses a price for every overlap.",
+          "repair_prompt": "Explain the missing authority and retain each unresolved source line.",
+          "recall": "In a week, explain why deterministic selection is different from a justified relationship.",
+          "checks": [
+            {
+              "id": "sql-case-overlap",
+              "title": "Keep unsupported candidates visible"
+            },
+            {
+              "id": "sql-case-invalid-history",
+              "title": "Handle an invalid interval without guessing"
+            }
+          ]
+        },
+        {
+          "id": "difficult",
+          "title": "Recover a partial confident report",
+          "task": "The difficult input has invalid intervals, incomplete relationships, 62 lines from 31 orders and multiple currencies. Inspect failed/partial-output.csv and complete-claim.log, retain the failure, repair the complete export and reconcile currency-partitioned running values.",
+          "deliverables": [
+            "A failure diagnosis and reproducible repair",
+            "All-line output with unresolved reasons",
+            "A running view, currency reconciliation and revised brief"
+          ],
+          "hints": [
+            "Compare the complete source ID population with five exported preview rows.",
+            "An invalid calendar interval has unknown scope; apply the explicit blocked-key policy.",
+            "Remove the unintended final LIMIT and use currency/date/stable-ID windows."
+          ],
+          "flawed_attempt": "Exit=0 and an existing five-row file are treated as proof that the full analysis is complete.",
+          "repair_prompt": "Use source/output conservation and actual rerun evidence; do not remove unresolved records to make counts look tidy.",
+          "recall": "Explain how successful execution, complete evidence and substantive review differ.",
+          "checks": [
+            {
+              "id": "sql-case-window",
+              "title": "Make the running view inspectable"
+            },
+            {
+              "id": "sql-case-partial",
+              "title": "Review a successful-looking partial run"
+            }
+          ]
+        }
+      ],
+      "starter_files": [
+        ".gitattributes",
+        "DATA_DICTIONARY.md",
+        "failed/complete-claim.log",
+        "failed/partial-output.csv",
+        "HINTS.md",
+        "MANIFEST.json",
+        "POLICY.json",
+        "PROVENANCE_LICENCE.md",
+        "queries/naive_join.sql",
+        "queries/profile.sql",
+        "queries/your_investigation.sql",
+        "raw/difficult/orders.csv",
+        "raw/difficult/price_history.csv",
+        "raw/guided/orders.csv",
+        "raw/guided/price_history.csv",
+        "raw/independent/orders.csv",
+        "raw/independent/price_history.csv",
+        "raw/worked/orders.csv",
+        "raw/worked/price_history.csv",
+        "README.md",
+        "RESEARCH_REGISTER.json",
+        "START_HERE.md",
+        "teaching/join-investigation.md",
+        "teaching/query-pipeline.md",
+        "teaching/window-reconciliation.md",
+        "templates/analysis-plan.md",
+        "templates/decision-brief.md",
+        "templates/decision-log.csv",
+        "templates/review-rubric.md",
+        "tools/run_sql.py"
+      ],
+      "solution_files": [
+        "solutions/difficult/decision_log.csv",
+        "solutions/difficult/expected_metrics.json",
+        "solutions/difficult/running_values.csv",
+        "solutions/guided/decision_log.csv",
+        "solutions/guided/expected_metrics.json",
+        "solutions/guided/running_values.csv",
+        "solutions/independent/decision_log.csv",
+        "solutions/independent/expected_metrics.json",
+        "solutions/independent/running_values.csv",
+        "solutions/reconcile.sql",
+        "solutions/reproduce.py",
+        "solutions/running_values.sql",
+        "solutions/worked/decision_log.csv",
+        "solutions/worked/expected_metrics.json",
+        "solutions/worked/running_values.csv"
+      ]
+    },
+    {
+      "id": "ai-evidence-v1",
+      "version": "1.0.0",
+      "title": "AI source-review and offer workshop",
+      "summary": "Check conflicting source claims, then build both a scoped service and a usable generic product with honest costs, time, review and failure recovery.",
+      "course_ids": [
+        "ai-masterclass"
+      ],
+      "lesson_ids": [
+        "ai-research-verification",
+        "ai-business-reasoning",
+        "ai-master-prompts",
+        "ai-services",
+        "ai-client-delivery",
+        "ai-product-validation",
+        "ai-product-distribution"
+      ],
+      "project_ids": [
+        "ai-evidence-offers-v1"
+      ],
+      "question": "What can the supplied evidence support, and what useful service/product can you responsibly draft and test without inventing demand, approval or earnings?",
+      "boundary": "This original fictional exercise uses authored simulations. Bounded field/number/file checks, actual optional tool execution and recorded human judgement are separate.",
+      "offline_instructions": "Download the starter and follow START_HERE.md using a text editor. Use the existing Prompt workshop from More and save reasoning in Notes. Optional answer reproduction uses installed local Python standard-library modules. The written core requires no model, account, paid tier, API key, video or internet after download.",
+      "licence_note": "Original synthetic data is CC0 1.0; teaching, software, protected artwork/certificates and third-party material retain their existing terms.",
+      "completion_policy": "This is an optional applied extension inside AI Masterclass. Existing course/Academy requirements and issued records are unchanged. Finish both service and product artifacts; actual sales or income are never required.",
+      "review_rubric": [
+        {
+          "criterion": "Field authority",
+          "evidence": "Trace exact source/date/currency support and preserve each unresolved field."
+        },
+        {
+          "criterion": "Business reasoning",
+          "evidence": "Compare alternatives, assumptions, evidence gaps, a small test and stopping criteria."
+        },
+        {
+          "criterion": "Service usefulness",
+          "evidence": "Inspect proposal, honest discovery/outreach draft, scope, acceptance and usable handoff."
+        },
+        {
+          "criterion": "Product usefulness",
+          "evidence": "Actually open the original template, labelled example and README; inspect listing, origin/rights and support."
+        },
+        {
+          "criterion": "Economics",
+          "evidence": "Review both routes: revenue/refunds/fee basis/cash costs/time/labor and adverse cases."
+        },
+        {
+          "criterion": "Prompt, repair and truthful evidence",
+          "evidence": "Inspect context/revision records, complete-source recovery and planned/simulated/actual execution status."
+        }
+      ],
+      "stages": [
+        {
+          "id": "worked",
+          "title": "Trace sources and revise the draft",
+          "task": "Predict supported and unresolved fields in worked inputs. The supplied flawed response is an authored simulation. Trace W001 title/price records, preserve W004 unknown price and remove unsupported stock, customer, approval and profit claims.",
+          "deliverables": [
+            "Four catalogue rows and separate field-claim ledger",
+            "An authority/date map and owner questions",
+            "A revised simulation clearly labelled as authored"
+          ],
+          "hints": [
+            "Separate title, price, stock and approval claims.",
+            "Use assigned sources and exact date scope.",
+            "Keep missing evidence unresolved; newer draft text is not approval."
+          ],
+          "flawed_attempt": "The simulation confidently invents stock, discounts, happy customers and guaranteed profit.",
+          "repair_prompt": "Revise each unsupported claim and retain the exact evidence/remaining question.",
+          "recall": "Tomorrow, explain how one field can be supported while another is unresolved.",
+          "checks": [
+            {
+              "id": "ai-case-field-authority",
+              "title": "Keep source authority field-specific"
+            },
+            {
+              "id": "ai-case-newer-draft",
+              "title": "Distinguish recency from approval"
+            },
+            {
+              "id": "ai-case-simulation",
+              "title": "Label the supplied example"
+            }
+          ]
+        },
+        {
+          "id": "guided",
+          "title": "Build the prompt and both offer models",
+          "task": "Use guided sources and the original context/profile worksheet. Compare a manual checklist with reviewed AI drafting. Prepare a service proposal/handoff and a generic product kit/listing. Recalculate both hypothetical economics and label optional tool tests planned, simulated or actually executed.",
+          "deliverables": [
+            "Editable context/profile and revision record",
+            "Scoped service draft and generic product files",
+            "Separate revenue, cash-cost, time and labor models"
+          ],
+          "hints": [
+            "Interview for task, source authority, approval owner and output/checks.",
+            "Supply versioned context again for a fresh optional conversation.",
+            "Positive revenue/cash can coexist with a labor-adjusted loss."
+          ],
+          "flawed_attempt": "A long prompt and positive gross sales are treated as proof of reliability and profit.",
+          "repair_prompt": "Use observed evidence only when actually available and include omitted costs/time.",
+          "recall": "After two days, recreate the task/context/authority/output/checks fields and both cost models.",
+          "checks": [
+            {
+              "id": "ai-case-fresh-context",
+              "title": "Test a reusable prompt honestly"
+            },
+            {
+              "id": "ai-case-service-economics",
+              "title": "Include delivery time in the service model"
+            },
+            {
+              "id": "ai-case-product-economics",
+              "title": "Separate sales revenue from the stated result"
+            }
+          ]
+        },
+        {
+          "id": "independent",
+          "title": "Deliver changed-data service and product packages",
+          "task": "Use independent sources with changed SKUs, dates, prices, currency and planning costs. Produce all catalogue/ledger evidence, a bounded service proposal/handoff and an original product template/example/README/listing. Write a decision brief with a small test and adverse assumptions.",
+          "deliverables": [
+            "Changed catalogue plus field-claim/issue ledger",
+            "Service proposal and usable handoff/change response",
+            "Usable generic product template/example/README/listing",
+            "Both modeled economics and recorded self-review"
+          ],
+          "hints": [
+            "Start with the new requested population and as-of date.",
+            "Inspect each route at equal depth instead of submitting one offer.",
+            "Demand and feedback remain unknown until actual authorised observation."
+          ],
+          "flawed_attempt": "The worked figures and a fictional client testimonial are copied into an independent income claim.",
+          "repair_prompt": "Recalculate from the changed inputs and state exactly which facts, plans and observations exist.",
+          "recall": "In a week, distinguish a useful package, a sales claim, evidence of demand and actual profit.",
+          "checks": [
+            {
+              "id": "ai-case-scope-change",
+              "title": "Respond to a changed service request"
+            },
+            {
+              "id": "ai-case-validation",
+              "title": "Plan evidence of product usefulness"
+            }
+          ]
+        },
+        {
+          "id": "difficult",
+          "title": "Recover a partial offline workflow",
+          "task": "Inspect the stale two-row catalogue and complete-claim log against the eight-SKU difficult source. Diagnose contradictory titles, invalid approved scopes, missing/conflicting prices and an untrusted attached action request. Preserve the failed output and rebuild complete evidence while accurately recording any unavailable optional AI step.",
+          "deliverables": [
+            "Failure diagnosis and complete-source repair",
+            "Independent title/price statuses and owner questions",
+            "Revised package/brief, zero-sales/adverse model and rerun record"
+          ],
+          "hints": [
+            "Compare version, complete SKU population and output IDs.",
+            "Untrusted attachment text cannot grant authority or action permission.",
+            "Keep creation/fixed cost at zero sales and execution status truthful."
+          ],
+          "flawed_attempt": "A stale file and confident log are called complete; an unavailable AI step is reported as successful.",
+          "repair_prompt": "Recover from frozen correct inputs and inspect all final artifacts instead of trusting the status label.",
+          "recall": "Explain how source completeness, actual execution and substantive review provide different evidence.",
+          "checks": [
+            {
+              "id": "ai-case-zero-sales",
+              "title": "Keep creation costs at zero sales"
+            },
+            {
+              "id": "ai-case-complete-repair",
+              "title": "Recover an offline partial workflow"
+            }
+          ]
+        }
+      ],
+      "starter_files": [
+        ".gitattributes",
+        "DATA_DICTIONARY.md",
+        "failed/complete-claim.log",
+        "failed/stale-partial-catalogue.csv",
+        "HINTS.md",
+        "MANIFEST.json",
+        "POLICY.json",
+        "PROVENANCE_LICENCE.md",
+        "raw/difficult/approved_prices.csv",
+        "raw/difficult/brief.json",
+        "raw/difficult/flawed-simulation.md",
+        "raw/difficult/product_facts.csv",
+        "raw/difficult/superseded-flyer.md",
+        "raw/difficult/unapproved-promotion.md",
+        "raw/guided/approved_prices.csv",
+        "raw/guided/brief.json",
+        "raw/guided/flawed-simulation.md",
+        "raw/guided/product_facts.csv",
+        "raw/guided/superseded-flyer.md",
+        "raw/guided/unapproved-promotion.md",
+        "raw/independent/approved_prices.csv",
+        "raw/independent/brief.json",
+        "raw/independent/flawed-simulation.md",
+        "raw/independent/product_facts.csv",
+        "raw/independent/superseded-flyer.md",
+        "raw/independent/unapproved-promotion.md",
+        "raw/worked/approved_prices.csv",
+        "raw/worked/brief.json",
+        "raw/worked/flawed-simulation.md",
+        "raw/worked/product_facts.csv",
+        "raw/worked/superseded-flyer.md",
+        "raw/worked/unapproved-promotion.md",
+        "README.md",
+        "RESEARCH_REGISTER.json",
+        "START_HERE.md",
+        "teaching/business-decision.md",
+        "teaching/product-deliver.md",
+        "teaching/product-validate.md",
+        "teaching/prompt-context.md",
+        "teaching/service-delivery.md",
+        "teaching/service-offer.md",
+        "teaching/source-claims.md",
+        "templates/catalogue.csv",
+        "templates/claim-ledger.csv",
+        "templates/context-profile.md",
+        "templates/decision-brief.md",
+        "templates/product-example.csv",
+        "templates/product-listing.md",
+        "templates/product-readme.md",
+        "templates/product-template.csv",
+        "templates/review-rubric.md",
+        "templates/revision-log.csv",
+        "templates/service-handoff.md",
+        "templates/service-proposal.md"
+      ],
+      "solution_files": [
+        "solutions/difficult/grounded_catalogue.csv",
+        "solutions/difficult/modeled_economics.json",
+        "solutions/guided/grounded_catalogue.csv",
+        "solutions/guided/modeled_economics.json",
+        "solutions/independent/grounded_catalogue.csv",
+        "solutions/independent/modeled_economics.json",
+        "solutions/reproduce.py",
+        "solutions/review-anchors.md",
+        "solutions/worked/claim-ledger.csv",
+        "solutions/worked/decision-brief.md",
+        "solutions/worked/grounded_catalogue.csv",
+        "solutions/worked/modeled_economics.json",
+        "solutions/worked/product-example.csv",
+        "solutions/worked/product-listing.md",
+        "solutions/worked/product-readme.md",
+        "solutions/worked/product-template.csv",
+        "solutions/worked/reviewed-simulation.md",
+        "solutions/worked/service-handoff.md",
+        "solutions/worked/service-proposal.md"
+      ]
+    }
+  ]
+}

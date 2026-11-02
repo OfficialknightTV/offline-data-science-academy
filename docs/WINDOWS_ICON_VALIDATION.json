@@ -1,0 +1,136 @@
+{
+  "date": "2026-11-01T19:38:06.163311+00:00",
+  "setup": "C:\\Users\\muham\\OneDrive\\Documents\\apps\\offline-data-science-academy\\dist\\windows\\MBANI-Academy-2.3.0-Windows-x64-Setup.exe",
+  "area": "C:\\Users\\muham\\MBANI-App-Tests\\icon-t52y77a_",
+  "checks": [
+    "Existing source SVG still matches the protected brand-lock hash",
+    "Canonical ICO contains all ten square 32-bit resolutions with valid frame bounds",
+    "Actual silent TESTMODE COREONLY installation uses an isolated short directory",
+    "Setup contains all ten exact canonical icon image resources",
+    "Launcher contains all ten exact canonical icon image resources",
+    "Checker contains all ten exact canonical icon image resources",
+    "Uninstaller contains all ten exact canonical icon image resources",
+    "Actual launcher WM_GETICON/class icon renders canonical pixels; close stops its private server",
+    "Actual learning-tools WM_GETICON/class icon renders canonical pixels; settled checker cancels cleanly",
+    "Test-mode uninstall completes and preserves isolated learner files"
+  ],
+  "test_mode": true,
+  "real_learner_data_used": false,
+  "browser_opened": false,
+  "dependencies_installed": false,
+  "resource_inspection": {
+    "setup": [
+      {
+        "group": "103",
+        "matching_sizes": [
+          16,
+          20,
+          24,
+          32,
+          40,
+          48,
+          64,
+          96,
+          128,
+          256
+        ],
+        "frame_count": 10
+      }
+    ],
+    "launcher": [
+      {
+        "group": "32512",
+        "matching_sizes": [
+          16,
+          20,
+          24,
+          32,
+          40,
+          48,
+          64,
+          96,
+          128,
+          256
+        ],
+        "frame_count": 10
+      }
+    ],
+    "checker": [
+      {
+        "group": "32512",
+        "matching_sizes": [
+          16,
+          20,
+          24,
+          32,
+          40,
+          48,
+          64,
+          96,
+          128,
+          256
+        ],
+        "frame_count": 10
+      }
+    ],
+    "uninstaller": [
+      {
+        "group": "103",
+        "matching_sizes": [
+          16,
+          20,
+          24,
+          32,
+          40,
+          48,
+          64,
+          96,
+          128,
+          256
+        ],
+        "frame_count": 10
+      }
+    ]
+  },
+  "actual_window_icons": {
+    "launcher": {
+      "retrieved_via": "WM_GETICON/ICON_BIG",
+      "window_size": [
+        32,
+        32
+      ],
+      "source_frame": 32,
+      "rendered_bgra_sha256": "145153a49135f9d2264711cf73233939ef7cdb12b7314f6f4f8581d71b645fba"
+    },
+    "checker": {
+      "retrieved_via": "WM_GETICON/ICON_BIG",
+      "window_size": [
+        32,
+        32
+      ],
+      "source_frame": 32,
+      "rendered_bgra_sha256": "145153a49135f9d2264711cf73233939ef7cdb12b7314f6f4f8581d71b645fba"
+    }
+  },
+  "limits": [
+    "Tested on this Windows PC; no clean-machine or alternate-DPI test.",
+    "Shortcut registration is skipped in TESTMODE; target executable resources are checked.",
+    "No assertion about the Windows shell icon cache or the separate browser app window."
+  ],
+  "locked_source_sha256": "e6f49ac9f329fc8cb44db2bedb13510764f34f92ee8ac95104e9c5dc28a3dd38",
+  "ico_sha256": "bb4741ced0266661f6b16a8a33af74769ce69590b645c0ee27217cc59182da9f",
+  "canonical_frames": {
+    "16": "7b14d7ef789bafe4ae1e21436be8de50cdd7f5d4166968f10c8a40d0f9eddaa3",
+    "20": "2266d72d95e1e973f9332274208ee33dcccdf6b37de6a2ec1ed5b1a8341afafd",
+    "24": "1de475a4f94f5b9e5ebded3df50dca3fcb4b6f07e19bfa0ce7d8da5545476bf2",
+    "32": "27728b2465918181bb62bfa24c7ea76d8f0560219a785e77394c433c32f69bcb",
+    "40": "da7e86154000fa717bd111c3eeff5ca05d8bdd1ce7e3614dd25f45dcbf41e29e",
+    "48": "f2ccc005f21da7f21ea944d68f17a77af58cbafb2bfe0ee5fa70d1aad0f68a91",
+    "64": "1d0a1def9fd0d8350e039fabb195b0ace82c7799c25c90de87e302df510e15dc",
+    "96": "dd382ead0074ca6fc8222325a06decaa6a6ad4207463d45fed9c26cbc30a6e5d",
+    "128": "a1ed117abf9df5d6c15e43ceb40ab7fd49e0b37f8e90eeacb9e22b1ca35cd93c",
+    "256": "16f9ad16d1921d04c65a150c71fd5669aa80f2a7f7c14e32819917dbf2e480d0"
+  },
+  "passed": true,
+  "cleanup_errors": []
+}

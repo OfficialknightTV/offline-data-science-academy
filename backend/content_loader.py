@@ -2,6 +2,7 @@ import json
 import sqlite3
 import csv
 import math
+from backend.grading import validate_contract
 from pathlib import Path
 
 
@@ -180,6 +181,8 @@ def validate_exercises(content_dir: Path) -> list[dict]:
         if not isinstance(exercise["title"], str) or not exercise["title"].strip() or not isinstance(exercise["prompt"], str) or not exercise["prompt"].strip() or not isinstance(exercise["skill_id"], str) or not exercise["skill_id"].strip() or not isinstance(exercise["solution"], str) or not exercise["solution"].strip() or not isinstance(exercise["explanation"], str) or not exercise["explanation"].strip() or not isinstance(exercise["metadata"], dict) or not isinstance(exercise["hints"], list) or not exercise["hints"] or not all(isinstance(hint, str) and hint.strip() for hint in exercise["hints"]):
             raise ContentValidationError(f"Exercise {exercise['id']} has invalid metadata or hints.")
         lesson_id = exercise.get("lesson_id")
+        if "optional" in exercise["metadata"] and not isinstance(exercise["metadata"]["optional"], bool):
+            raise ContentValidationError(f"Exercise {exercise['id']} has an invalid optional-practice flag.")
         if lesson_id is None:
             if exercise.get("standalone") is not True:
                 raise ContentValidationError(f"Standalone exercise {exercise['id']} must explicitly set standalone to true.")
@@ -203,6 +206,11 @@ def validate_exercises(content_dir: Path) -> list[dict]:
                 raise ContentValidationError(f"Exercise {exercise['id']} is missing accepted answers.")
         if exercise["type"] == "python_code" and not isinstance(exercise["metadata"].get("expected_output"), str):
             raise ContentValidationError(f"Python exercise {exercise['id']} is missing expected output.")
+        if exercise["type"] == "python_code" and "function_contract" in exercise["metadata"]:
+            try:
+                validate_contract(exercise["metadata"]["function_contract"])
+            except ValueError as error:
+                raise ContentValidationError(f"Exercise {exercise['id']}: {error}") from error
         if exercise["type"] == "sql":
             columns = exercise["metadata"].get("expected_columns"); rows = exercise["metadata"].get("expected_rows")
             if not isinstance(columns, list) or not all(isinstance(column, str) and column.strip() for column in columns) or len(columns) != len(set(columns)) or not isinstance(rows, list) or not all(isinstance(row, list) and len(row) == len(columns) for row in rows):
@@ -213,7 +221,7 @@ def validate_exercises(content_dir: Path) -> list[dict]:
 def seed_assessments(connection: sqlite3.Connection, content_dir: Path) -> None:
     assessments = validate_assessments(content_dir)
     for assessment in assessments:
-        metadata = {"prerequisite_lesson_ids": assessment["prerequisite_lesson_ids"], "required_question_ids": assessment["required_question_ids"], "duration_minutes": assessment["duration_minutes"]}
+        metadata = {"prerequisite_lesson_ids": assessment["prerequisite_lesson_ids"], "required_question_ids": assessment["required_question_ids"], "duration_minutes": assessment["duration_minutes"], "bank_version": assessment.get("bank_version", 1)}
         connection.execute("""INSERT INTO assessments(id, title, scope, passing_score, questions_json, instructions, metadata_json)
             VALUES (?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(id) DO UPDATE SET title=excluded.title, scope=excluded.scope,
@@ -229,22 +237,27 @@ def validate_assessments(content_dir: Path) -> list[dict]:
     if not isinstance(assessments, list):
         raise ContentValidationError("Assessment content has a missing or invalid assessments collection.")
     _unique_ids(assessments, "assessment")
+    curriculum, _ = validate_content(content_dir)
+    lesson_ids = {lesson["id"] for lesson in curriculum["lessons"]}
     for assessment in assessments:
         required = ("title", "scope", "passing_score", "duration_minutes", "instructions", "questions", "prerequisite_lesson_ids", "required_question_ids")
         if any(field not in assessment for field in required) or not isinstance(assessment["questions"], list) or not assessment["questions"]:
             raise ContentValidationError(f"Assessment {assessment['id']} has invalid metadata or no questions.")
+        if type(assessment.get("bank_version", 1)) is not int or assessment.get("bank_version", 1) < 1:
+            raise ContentValidationError("Invalid assessment bank version.")
         if not isinstance(assessment["passing_score"], int) or not 0 <= assessment["passing_score"] <= 100:
             raise ContentValidationError(f"Assessment {assessment['id']} has an invalid passing score.")
         if not isinstance(assessment["duration_minutes"], int) or not 1 <= assessment["duration_minutes"] <= 180:
             raise ContentValidationError(f"Assessment {assessment['id']} has an invalid duration.")
-        curriculum, _ = validate_content(content_dir)
-        lesson_ids = {lesson["id"] for lesson in curriculum["lessons"]}
         if not isinstance(assessment["prerequisite_lesson_ids"], list) or not set(assessment["prerequisite_lesson_ids"]) <= lesson_ids:
             raise ContentValidationError(f"Assessment {assessment['id']} has invalid prerequisite lessons.")
         _unique_ids(assessment["questions"], f"question in {assessment['id']}")
         question_ids = {question["id"] for question in assessment["questions"]}
+        if "knowledge_only" in assessment and type(assessment["knowledge_only"]) is not bool:
+            raise ContentValidationError("knowledge_only must be a boolean")
         required_question_ids = assessment["required_question_ids"]
-        if not isinstance(required_question_ids, list) or not required_question_ids or not set(required_question_ids) <= question_ids:
+        if (not isinstance(required_question_ids, list) or not set(required_question_ids) <= question_ids
+                or (not required_question_ids and not assessment.get("knowledge_only", False))):
             raise ContentValidationError(f"Assessment {assessment['id']} has invalid required practical questions.")
         practical_question_ids = {
             question["id"] for question in assessment["questions"]
@@ -266,6 +279,11 @@ def validate_assessments(content_dir: Path) -> list[dict]:
                     raise ContentValidationError(f"Assessment {assessment['id']} has invalid multiple-choice answers.")
             if question["type"] == "python_code" and (not isinstance(question.get("metadata"), dict) or not isinstance(question["metadata"].get("expected_output"), str)):
                 raise ContentValidationError(f"Assessment {assessment['id']} has invalid Python assessment metadata.")
+            if question["type"] == "python_code" and "function_contract" in question.get("metadata", {}):
+                try:
+                    validate_contract(question["metadata"]["function_contract"])
+                except ValueError as error:
+                    raise ContentValidationError(f"Question {question['id']}: {error}") from error
             if question["type"] == "sql_query" and (not isinstance(question.get("metadata"), dict) or not isinstance(question["metadata"].get("expected_columns"), list) or not isinstance(question["metadata"].get("expected_rows"), list)):
                 raise ContentValidationError(f"Assessment {assessment['id']} has invalid SQL assessment metadata.")
     return assessments
@@ -335,15 +353,16 @@ def validate_projects(content_dir: Path) -> list[dict]:
     level_ids = {item["id"] for item in catalog["levels"]}
     dataset_ids = {item["id"] for item in validate_datasets(content_dir)}
     for project in projects:
-        # The same authored rubric applies to every project in this catalog.  Copy
-        # it into the validated item so downstream consumers cannot accidentally
-        # omit the human-review standard for a particular project.
-        project["human_review_rubric"] = human_review_rubric
+        # Use the catalog rubric by default; validate an authored per-project
+        # override against the same five human-only criteria and anchors.
+        project["human_review_rubric"] = _validate_human_review_rubric(project.get("human_review_rubric", human_review_rubric), "Project " + project["id"])
         required = ("title", "level_id", "guidance_level", "estimated_hours", "skill_ids", "difficulty", "prerequisite_project_ids", "business_problem", "dataset_ids", "requirements", "deliverables", "required_artifacts", "rubric", "checklist")
         if any(field not in project for field in required):
             raise ContentValidationError(f"Project {project['id']} is missing required metadata.")
         if project["level_id"] not in level_ids or project["guidance_level"] not in {"guided", "partially_guided", "independent", "professional"} or project["difficulty"] not in {"beginner", "intermediate", "advanced"}:
             raise ContentValidationError(f"Project {project['id']} has invalid level or guidance.")
+        if "optional_extension" in project and type(project["optional_extension"]) is not bool:
+            raise ContentValidationError(f"Project {project['id']} has an invalid optional-extension flag.")
         if not isinstance(project["estimated_hours"], int) or project["estimated_hours"] <= 0:
             raise ContentValidationError(f"Project {project['id']} has invalid estimated hours.")
         if not set(project["dataset_ids"]) <= dataset_ids or not all(isinstance(project[key], list) and project[key] for key in ("skill_ids", "requirements", "deliverables", "required_artifacts", "rubric", "checklist")):
@@ -385,7 +404,7 @@ def validate_capstones(content_dir: Path) -> list[dict]:
     required = ("title", "scope", "estimated_hours", "prerequisite_project_ids", "prerequisite_assessment_ids",
                 "skill_ids", "requirements", "evidence_requirements")
     for capstone in capstones:
-        capstone["human_review_rubric"] = human_review_rubric
+        capstone["human_review_rubric"] = _validate_human_review_rubric(capstone.get("human_review_rubric", human_review_rubric), "Capstone " + capstone["id"])
         if any(field not in capstone for field in required):
             raise ContentValidationError(f"Capstone {capstone['id']} is missing required metadata.")
         if not isinstance(capstone["title"], str) or not capstone["title"].strip() or not isinstance(capstone["scope"], str) or not capstone["scope"].strip() or not isinstance(capstone["estimated_hours"], int) or capstone["estimated_hours"] <= 0:

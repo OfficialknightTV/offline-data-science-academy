@@ -1,0 +1,41 @@
+{
+  "reviewed_at": "2026-11-01",
+  "scope": "Independent creator workflow ideas and source limitations; no imported templates/transcripts or actual product-account testing.",
+  "sources": [
+    {
+      "url": "https://www.danmartell.com/master-prompts-system-prompts-and-custom-gpts/",
+      "creator": "Dan Martell",
+      "topics": [
+        "context interview",
+        "reusable role context",
+        "fresh-conversation revision"
+      ],
+      "accessible_supporting_material": "Creator article opened/read on 1 November 2026 local time.",
+      "limitations": "Commercial workflow opinion. Product entitlement, guaranteed consistency, revenue and reliability claims are not adopted or measured here."
+    },
+    {
+      "url": "https://www.jeffsu.org/claude-cowork-build-your-own-jarvis/",
+      "creator": "Jeff Su",
+      "topics": [
+        "separate instructions/context files",
+        "maintained working context"
+      ],
+      "accessible_supporting_material": "Creator article and file-workspace explanation read.",
+      "limitations": "Article links a video, templates and commercial offers; no template/transcript imported, learner player added or claim of perfect memory adopted. Actual Cowork access/behaviour is not tested by this case."
+    },
+    {
+      "url": "https://github.com/coleam00/context-engineering-intro",
+      "creator": "Cole Medin",
+      "topics": [
+        "project context",
+        "examples and documentation",
+        "validation loops"
+      ],
+      "accessible_supporting_material": "Repository README and workflow inspected.",
+      "limitations": "Demonstrated project organisation inspires the case; broad consistency/self-correction claims are not empirical evidence for this Academy. Custom commands/templates are not imported or required."
+    }
+  ],
+  "originality": "All case documents, prompts, economics, simulations, data, tasks and worked answers are original MBANI classroom material.",
+  "claim_boundary": "Supplied simulation != actual model result; modeled amounts != observed income; checks != substantive human review. No paid subscription/API/model is required.",
+  "video_policy": "Written teaching only for AI; no player or playback introduced."
+}

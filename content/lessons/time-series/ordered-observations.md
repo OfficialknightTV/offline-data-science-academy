@@ -23,3 +23,10 @@ Write the grain of one row in the supplied dataset and name one check you would 
 ## Your turn
 
 Complete the time-grain exercise, then state an order-aware train and evaluation split in Notes.
+
+## Calculate a chronological baseline
+Use the kit's model-observations.csv, ordered M1–M12. At M9 the latest observed elapsed time is M8's 17. A rolling one-step baseline predicts M9–M12 as [17,19,20,22], assuming each actual arrives before the next prediction. Against [19,20,22,25], absolute errors [2,1,2,3] give MAE 2 hours.
+
+If all four predictions are issued before M9's outcome arrives, the fixed-origin forecast stays [17,17,17,17]. Errors [2,3,5,8] average 4.5. Updating with unavailable actuals leaks information. Write issue time, horizon, update policy and label availability beside every score.
+
+Independent: produce the prediction/error table before executing model_lab.py. For a delayed-label case, M9's actual arrives after M10's prediction: identify the latest available value then and revise that forecast. Explain why shuffling rows or reporting a low average alone cannot justify an operational forecast.

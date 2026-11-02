@@ -1,0 +1,249 @@
+{
+  "bro-python": {
+    "status": "metadata_confirmed",
+    "title": "Python Full Course for free 🐍",
+    "creator": "Bro Code",
+    "author_url": "https://www.youtube.com/@BroCodez",
+    "checked_at": "2026-10-30T19:56:29.594160+00:00"
+  },
+  "bro-sql": {
+    "status": "metadata_confirmed",
+    "title": "SQL Full Course for free 🐬",
+    "creator": "Bro Code",
+    "author_url": "https://www.youtube.com/@BroCodez",
+    "checked_at": "2026-10-30T19:56:29.719582+00:00"
+  },
+  "bro-numpy": {
+    "status": "metadata_confirmed",
+    "title": "Learn NumPy in 1 hour! 🔢",
+    "creator": "Bro Code",
+    "author_url": "https://www.youtube.com/@BroCodez",
+    "checked_at": "2026-10-30T19:56:29.461049+00:00"
+  },
+  "bro-pandas": {
+    "status": "metadata_confirmed",
+    "title": "Learn Pandas in 1 hour! 🐼",
+    "creator": "Bro Code",
+    "author_url": "https://www.youtube.com/@BroCodez",
+    "checked_at": "2026-10-30T19:56:29.239612+00:00"
+  },
+  "bro-matplotlib": {
+    "status": "metadata_confirmed",
+    "title": "Learn Matplotlib in 1 hour! 📊",
+    "creator": "Bro Code",
+    "author_url": "https://www.youtube.com/@BroCodez",
+    "checked_at": "2026-10-30T19:56:30.481540+00:00"
+  },
+  "powershell-paths": {
+    "status": "metadata_confirmed",
+    "title": "Navigating Folders (Directories) with PowerShell",
+    "creator": "Carl Hill IT",
+    "author_url": "https://www.youtube.com/@CarlHillIT",
+    "checked_at": "2026-10-30T19:56:30.857782+00:00"
+  },
+  "vscode-python": {
+    "status": "metadata_confirmed",
+    "title": "Getting Started with Python in VS Code (Official Video)",
+    "creator": "Visual Studio Code",
+    "author_url": "https://www.youtube.com/@code",
+    "checked_at": "2026-10-30T19:56:30.832724+00:00"
+  },
+  "git-basics": {
+    "status": "metadata_confirmed",
+    "title": "Git and GitHub for Beginners - Crash Course",
+    "creator": "freeCodeCamp.org",
+    "author_url": "https://www.youtube.com/@freecodecamp",
+    "checked_at": "2026-10-30T19:56:31.803749+00:00"
+  },
+  "sql-cte": {
+    "status": "metadata_confirmed",
+    "title": "Advanced SQL Tutorial | CTE (Common Table Expression)",
+    "creator": "Alex The Analyst",
+    "author_url": "https://www.youtube.com/@AlexTheAnalyst",
+    "checked_at": "2026-10-30T19:56:32.705391+00:00"
+  },
+  "sqlite-window": {
+    "status": "metadata_confirmed",
+    "title": "SQL window functions in SQLite and Colab",
+    "creator": "Gleb Mikhaylov",
+    "author_url": "https://www.youtube.com/@gleb_mikhaylov",
+    "checked_at": "2026-10-30T19:56:32.905101+00:00"
+  },
+  "stats-mean": {
+    "status": "metadata_confirmed",
+    "title": "Calculating the Mean, Variance and Standard Deviation, Clearly Explained!!!",
+    "creator": "StatQuest with Josh Starmer",
+    "author_url": "https://www.youtube.com/@statquest",
+    "checked_at": "2026-10-30T19:56:32.276074+00:00"
+  },
+  "stats-population": {
+    "status": "metadata_confirmed",
+    "title": "Population and Estimated Parameters, Clearly Explained!!!",
+    "creator": "StatQuest with Josh Starmer",
+    "author_url": "https://www.youtube.com/@statquest",
+    "checked_at": "2026-10-30T19:56:34.482267+00:00"
+  },
+  "stats-distributions": {
+    "status": "metadata_confirmed",
+    "title": "The Main Ideas behind Probability Distributions",
+    "creator": "StatQuest with Josh Starmer",
+    "author_url": "https://www.youtube.com/@statquest",
+    "checked_at": "2026-10-30T19:56:33.706594+00:00"
+  },
+  "stats-interval": {
+    "status": "metadata_confirmed",
+    "title": "Confidence Intervals, Clearly Explained!!!",
+    "creator": "StatQuest with Josh Starmer",
+    "author_url": "https://www.youtube.com/@statquest",
+    "checked_at": "2026-10-30T19:56:34.054363+00:00"
+  },
+  "stats-pvalues": {
+    "status": "metadata_confirmed",
+    "title": "p-values: What they are and how to interpret them",
+    "creator": "StatQuest with Josh Starmer",
+    "author_url": "https://www.youtube.com/@statquest",
+    "checked_at": "2026-10-30T19:56:34.074496+00:00"
+  },
+  "ml-intro": {
+    "status": "metadata_confirmed",
+    "title": "A Gentle Introduction to Machine Learning",
+    "creator": "StatQuest with Josh Starmer",
+    "author_url": "https://www.youtube.com/@statquest",
+    "checked_at": "2026-10-30T19:56:34.518497+00:00"
+  },
+  "ml-validation": {
+    "status": "metadata_confirmed",
+    "title": "Machine Learning Fundamentals: Cross Validation",
+    "creator": "StatQuest with Josh Starmer",
+    "author_url": "https://www.youtube.com/@statquest",
+    "checked_at": "2026-10-30T19:56:34.894360+00:00"
+  },
+  "ml-confusion": {
+    "status": "metadata_confirmed",
+    "title": "Machine Learning Fundamentals: The Confusion Matrix",
+    "creator": "StatQuest with Josh Starmer",
+    "author_url": "https://www.youtube.com/@statquest",
+    "checked_at": "2026-10-30T19:56:34.894956+00:00"
+  },
+  "ml-bias": {
+    "status": "metadata_confirmed",
+    "title": "Machine Learning Fundamentals: Bias and Variance",
+    "creator": "StatQuest with Josh Starmer",
+    "author_url": "https://www.youtube.com/@statquest",
+    "checked_at": "2026-10-30T19:56:35.496360+00:00"
+  },
+  "nlp-bayes": {
+    "status": "metadata_confirmed",
+    "title": "Naive Bayes, Clearly Explained!!!",
+    "creator": "StatQuest with Josh Starmer",
+    "author_url": "https://www.youtube.com/@statquest",
+    "checked_at": "2026-10-30T19:56:35.490055+00:00"
+  },
+  "dl-neurons": {
+    "status": "metadata_confirmed",
+    "title": "The Essential Main Ideas of Neural Networks",
+    "creator": "StatQuest with Josh Starmer",
+    "author_url": "https://www.youtube.com/@statquest",
+    "checked_at": "2026-10-30T19:56:36.838173+00:00"
+  },
+  "dl-relu": {
+    "status": "metadata_confirmed",
+    "title": "Neural Networks Pt. 3: ReLU In Action!!!",
+    "creator": "StatQuest with Josh Starmer",
+    "author_url": "https://www.youtube.com/@statquest",
+    "checked_at": "2026-10-30T19:56:36.284018+00:00"
+  },
+  "word-embeddings": {
+    "status": "metadata_confirmed",
+    "title": "Word Embedding and Word2Vec, Clearly Explained!!!",
+    "creator": "StatQuest with Josh Starmer",
+    "author_url": "https://www.youtube.com/@statquest",
+    "checked_at": "2026-10-30T19:56:36.830118+00:00"
+  },
+  "time-series": {
+    "status": "metadata_confirmed",
+    "title": "Time Series Forecasting with Machine Learning",
+    "creator": "CodeEmporium",
+    "author_url": "https://www.youtube.com/@CodeEmporium",
+    "checked_at": "2026-10-30T19:56:37.654801+00:00"
+  },
+  "naive-forecast": {
+    "status": "metadata_confirmed",
+    "title": "Naïve forecasting method: Full Tutorial with solved problems",
+    "creator": "AlJazari",
+    "author_url": "https://www.youtube.com/@AlJazariedu",
+    "checked_at": "2026-10-30T19:56:37.093957+00:00"
+  },
+  "rag-intro": {
+    "status": "metadata_confirmed",
+    "title": "What is Retrieval-Augmented Generation (RAG)?",
+    "creator": "IBM Technology",
+    "author_url": "https://www.youtube.com/@IBMTechnology",
+    "checked_at": "2026-10-30T19:56:38.053929+00:00"
+  },
+  "data-integration": {
+    "status": "metadata_confirmed",
+    "title": "What is Data Integration? Unlocking AI with ETL, Streaming & Observability",
+    "creator": "IBM Technology",
+    "author_url": "https://www.youtube.com/@IBMTechnology",
+    "checked_at": "2026-10-30T19:56:37.750220+00:00"
+  },
+  "etl-elt": {
+    "status": "metadata_confirmed",
+    "title": "ETL vs ELT: Powering Data Pipelines for AI & Analytics",
+    "creator": "IBM Technology",
+    "author_url": "https://www.youtube.com/@IBMTechnology",
+    "checked_at": "2026-10-30T19:56:38.107224+00:00"
+  },
+  "mlops-intro": {
+    "status": "metadata_confirmed",
+    "title": "What is MLOps?",
+    "creator": "IBM Technology",
+    "author_url": "https://www.youtube.com/@IBMTechnology",
+    "checked_at": "2026-10-30T19:56:38.945631+00:00"
+  },
+  "responsible-ai": {
+    "status": "metadata_confirmed",
+    "title": "Introduction to Responsible AI",
+    "creator": "Google Cloud",
+    "author_url": "https://www.youtube.com/@googlecloud",
+    "checked_at": "2026-10-30T19:56:39.146734+00:00"
+  },
+  "data-questions": {
+    "status": "metadata_confirmed",
+    "title": "The Difference Between Data Science & Data Analytics | Google Data Analytics Certificate",
+    "creator": "Grow with Google",
+    "author_url": "https://www.youtube.com/@growwithgoogle",
+    "checked_at": "2026-10-30T19:59:13.256814+00:00"
+  },
+  "portfolio-site": {
+    "status": "metadata_confirmed",
+    "title": "How to Create a Portfolio Website for FREE",
+    "creator": "Alex The Analyst",
+    "author_url": "https://www.youtube.com/@AlexTheAnalyst",
+    "checked_at": "2026-10-30T19:56:39.379349+00:00"
+  },
+  "portfolio-project": {
+    "status": "metadata_confirmed",
+    "title": "Data Analyst Portfolio Project | SQL Data Exploration | Project 1/4",
+    "creator": "Alex The Analyst",
+    "author_url": "https://www.youtube.com/@AlexTheAnalyst",
+    "checked_at": "2026-10-30T19:56:39.977751+00:00"
+  },
+  "analytics-excel": {
+    "status": "metadata_confirmed",
+    "title": "Full Project in Excel | Excel Tutorials for Beginners",
+    "creator": "Alex The Analyst",
+    "author_url": "https://www.youtube.com/@AlexTheAnalyst",
+    "checked_at": "2026-10-31T02:06:57.858928+00:00",
+    "limits": "Metadata review; full playback and chapter coverage not independently reviewed."
+  },
+  "analytics-powerbi": {
+    "status": "metadata_confirmed",
+    "title": "Power BI Tutorial for Beginners",
+    "creator": "Kevin Stratvert",
+    "author_url": "https://www.youtube.com/@KevinStratvert",
+    "checked_at": "2026-10-31T02:06:57.861978+00:00",
+    "limits": "Metadata review; full playback and chapter coverage not independently reviewed."
+  }
+}

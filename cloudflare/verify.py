@@ -38,6 +38,8 @@ if __name__ == "__main__":
     assert code == 200, (code, health)
     assert health["python_ok"] and health["python_output"] == "22", health
     assert health["sql_ok"], health
+    videos = json.loads((CONTENT_DIR/"videos/catalog.json").read_text(encoding="utf-8"))
+    assert health["video_support"]["lessons"] == len(videos["lessons"]) and health["video_support"]["sources"] == len(videos["resources"]), health["video_support"]
     assert health["content_hash"] == curriculum_digest(CONTENT_DIR), "Curriculum versions differ."
     code, remote = request("/api/sync/snapshot")
     assert code == 200, (code, remote)
@@ -46,10 +48,13 @@ if __name__ == "__main__":
     assert remote["snapshot"]["digest"] == local["digest"], "Local and cloud progress differ."
     recovered, _ = inspect(remote["snapshot"], local["content_hash"])
     recovered.close()
-    code, _ = request("/api/sync/snapshot", {"expected_revision": -1, "snapshot": remote["snapshot"]})
+    # Revision is rejected before reading a snapshot. Keep this probe small so
+    # a slow connection does not upload a complete learner database needlessly.
+    code, _ = request("/api/sync/snapshot", {"expected_revision": -1})
     assert code == 409, "A stale upload was not rejected."
     code, _ = request("/api/sync/snapshot", authenticated=False)
     assert code == 401, "An unauthenticated snapshot request was not rejected."
     print(json.dumps({"url": config["url"], "cloud_python": "passed", "cloud_sql": "passed",
         "curriculum": "matches", "progress": "matches", "completed_lessons": health["dashboard"]["completed_lessons"],
-        "cloud_revision": remote["revision"], "stale_upload": "rejected", "unauthenticated_sync": "rejected"}, indent=2))
+        "cloud_revision": remote["revision"], "video_support": health["video_support"],
+        "stale_upload": "rejected", "unauthenticated_sync": "rejected"}, indent=2))

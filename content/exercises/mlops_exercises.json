@@ -1,34 +1,194 @@
 {
   "exercises": [
     {
-      "id": "mlops-rollback-record-check", "lesson_id": "mlops-rollback-and-incident-records", "title": "Check a classroom rollback record", "type": "python_code", "guidance_level": "partially_guided", "difficulty": "intermediate", "skill_id": "ml-incident-response", "tool_id": "python",
-      "prompt": "Current release, prior release, and approval flags are 1, 1, and 0. Print rollback-record-ready only when all flags equal 1; otherwise print rollback-record-incomplete. This does not perform a rollback.",
-      "metadata": {"starter_code": "current_release_recorded = 1\nprior_release_recorded = 1\napproval_recorded = 0\n# Print rollback record status.", "expected_output": "rollback-record-incomplete"},
-      "hints": ["All required record fields must be present.", "Use and between each flag comparison.", "Approval is missing in this example."],
-      "solution": "current_release_recorded = 1\nprior_release_recorded = 1\napproval_recorded = 0\nif current_release_recorded == 1 and prior_release_recorded == 1 and approval_recorded == 1:\n    print('rollback-record-ready')\nelse:\n    print('rollback-record-incomplete')",
-      "explanation": "The approval record is missing, so the classroom rollback record is incomplete. A ready record still does not change any real environment."
+      "id": "mlops-rollback-record-check",
+      "lesson_id": "mlops-rollback-and-incident-records",
+      "title": "Check a classroom rollback record",
+      "type": "python_code",
+      "guidance_level": "partially_guided",
+      "difficulty": "intermediate",
+      "skill_id": "ml-incident-response",
+      "tool_id": "python",
+      "prompt": "Implement `solve(flags)`. Return 'rollback-record-ready' only when every supplied flag equals 1, otherwise 'rollback-record-incomplete'. The flag list has exactly 3 items. This checks recorded flags, not substantive review.\n\nExample: `solve([1, 1, 1])` returns `'rollback-record-ready'`. Return the value; do not print it. Several changed inputs, including boundaries, are checked.",
+      "metadata": {
+        "starter_code": "def solve(flags):\n    # calculate using the parameters, then return the result\n    return 0",
+        "expected_output": "rollback-record-ready",
+        "function_contract": {
+          "id": "mlops-rollback-record-check",
+          "version": 2,
+          "function_name": "solve",
+          "parameters": [
+            "flags"
+          ],
+          "return_description": "Return 'rollback-record-ready' only when every supplied flag equals 1, otherwise 'rollback-record-incomplete'. The flag list has exactly 3 items. This checks recorded flags, not substantive review.",
+          "cases": [
+            {
+              "args": [
+                [
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "expected": "rollback-record-ready"
+            },
+            {
+              "args": [
+                [
+                  1,
+                  1,
+                  0
+                ]
+              ],
+              "expected": "rollback-record-incomplete"
+            },
+            {
+              "args": [
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "expected": "rollback-record-incomplete"
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Use the supplied parameters rather than copying example numbers.",
+        "Trace a different input and any empty-list or equality boundary in the prompt."
+      ],
+      "solution": "def solve(flags):\n    ready = 1\n    for flag in flags:\n        if flag != 1:\n            ready = 0\n    return 'rollback-record-ready' if ready == 1 else 'rollback-record-incomplete'",
+      "explanation": "Return 'rollback-record-ready' only when every supplied flag equals 1, otherwise 'rollback-record-incomplete'. The flag list has exactly 3 items. This checks recorded flags, not substantive review. The supplied example follows this rule; a constant sample answer fails changed-input checks. Review parameter use, output order and the stated equality boundary."
     },
     {
-      "id": "mlops-incident-observation", "lesson_id": "mlops-rollback-and-incident-records", "title": "Separate an observation from a cause", "type": "multiple_choice", "guidance_level": "independent", "difficulty": "intermediate", "skill_id": "ml-incident-response",
+      "id": "mlops-incident-observation",
+      "lesson_id": "mlops-rollback-and-incident-records",
+      "title": "Separate an observation from a cause",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "ml-incident-response",
       "prompt": "Which incident note best separates observation from an unverified cause?",
-      "metadata": {"options": [{"id":"a","text":"The source team broke the model, so roll back immediately."},{"id":"b","text":"Missing-feature rate rose from 1% to 14% after the new run; investigate source, pipeline, and population changes before assigning cause."},{"id":"c","text":"The alert is annoying, so disable it."}],"correct_option":"b"},
-      "hints": ["A metric change is evidence; cause needs investigation.", "Record the measured change and time boundary.", "Avoid unsupported blame or hidden suppression."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "The source team broke the model, so roll back immediately."
+          },
+          {
+            "id": "b",
+            "text": "Missing-feature rate rose from 1% to 14% after the new run; investigate source, pipeline, and population changes before assigning cause."
+          },
+          {
+            "id": "c",
+            "text": "The alert is annoying, so disable it."
+          }
+        ],
+        "correct_option": "b"
+      },
+      "hints": [
+        "A metric change is evidence; cause needs investigation.",
+        "Record the measured change and time boundary.",
+        "Avoid unsupported blame or hidden suppression."
+      ],
       "solution": "Missing-feature rate rose from 1% to 14% after the new run; investigate source, pipeline, and population changes before assigning cause.",
       "explanation": "The note records a measurable observation and names investigation paths without claiming a cause too early."
     },
     {
-      "id": "mlops-release-record-check", "lesson_id": "mlops-release-contracts-and-monitoring", "title": "Check a classroom release record", "type": "python_code", "guidance_level": "partially_guided", "difficulty": "intermediate", "skill_id": "ml-release-contracts", "tool_id": "python",
-      "prompt": "Model version, feature contract, and evaluation record flags are 1, 0, and 1. Print release-record-complete only when all flags equal 1; otherwise print release-record-incomplete.",
-      "metadata": {"starter_code": "model_version_recorded = 1\nfeature_contract_recorded = 0\nevaluation_recorded = 1\n# Print release-record status.", "expected_output": "release-record-incomplete"},
-      "hints": ["Each required field must be recorded.", "Use and to require all three comparisons.", "The feature contract flag is missing in this example."],
-      "solution": "model_version_recorded = 1\nfeature_contract_recorded = 0\nevaluation_recorded = 1\nif model_version_recorded == 1 and feature_contract_recorded == 1 and evaluation_recorded == 1:\n    print('release-record-complete')\nelse:\n    print('release-record-incomplete')",
-      "explanation": "The feature-contract record is absent, so this classroom release record is incomplete. A complete record still does not authorize a real deployment."
+      "id": "mlops-release-record-check",
+      "lesson_id": "mlops-release-contracts-and-monitoring",
+      "title": "Check a classroom release record",
+      "type": "python_code",
+      "guidance_level": "partially_guided",
+      "difficulty": "intermediate",
+      "skill_id": "ml-release-contracts",
+      "tool_id": "python",
+      "prompt": "Implement `solve(flags)`. Return 'release-record-complete' only when every supplied flag equals 1, otherwise 'release-record-incomplete'. The flag list has exactly 3 items. This checks recorded flags, not substantive review.\n\nExample: `solve([1, 1, 1])` returns `'release-record-complete'`. Return the value; do not print it. Several changed inputs, including boundaries, are checked.",
+      "metadata": {
+        "starter_code": "def solve(flags):\n    # calculate using the parameters, then return the result\n    return 0",
+        "expected_output": "release-record-complete",
+        "function_contract": {
+          "id": "mlops-release-record-check",
+          "version": 2,
+          "function_name": "solve",
+          "parameters": [
+            "flags"
+          ],
+          "return_description": "Return 'release-record-complete' only when every supplied flag equals 1, otherwise 'release-record-incomplete'. The flag list has exactly 3 items. This checks recorded flags, not substantive review.",
+          "cases": [
+            {
+              "args": [
+                [
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "expected": "release-record-complete"
+            },
+            {
+              "args": [
+                [
+                  1,
+                  1,
+                  0
+                ]
+              ],
+              "expected": "release-record-incomplete"
+            },
+            {
+              "args": [
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "expected": "release-record-incomplete"
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Use the supplied parameters rather than copying example numbers.",
+        "Trace a different input and any empty-list or equality boundary in the prompt."
+      ],
+      "solution": "def solve(flags):\n    ready = 1\n    for flag in flags:\n        if flag != 1:\n            ready = 0\n    return 'release-record-complete' if ready == 1 else 'release-record-incomplete'",
+      "explanation": "Return 'release-record-complete' only when every supplied flag equals 1, otherwise 'release-record-incomplete'. The flag list has exactly 3 items. This checks recorded flags, not substantive review. The supplied example follows this rule; a constant sample answer fails changed-input checks. Review parameter use, output order and the stated equality boundary."
     },
     {
-      "id": "mlops-monitoring-signal-boundary", "lesson_id": "mlops-release-contracts-and-monitoring", "title": "Respond to a monitoring signal", "type": "multiple_choice", "guidance_level": "independent", "difficulty": "intermediate", "skill_id": "ml-monitoring",
+      "id": "mlops-monitoring-signal-boundary",
+      "lesson_id": "mlops-release-contracts-and-monitoring",
+      "title": "Respond to a monitoring signal",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "ml-monitoring",
       "prompt": "A missing-feature-rate alert crosses its documented boundary. What should happen first?",
-      "metadata": {"options": [{"id":"a","text":"Assume the model is biased and change it immediately."},{"id":"b","text":"Follow the response rule, contain effects if needed, and investigate data, pipeline, and population causes."},{"id":"c","text":"Raise the threshold silently so the alert disappears."}],"correct_option":"b"},
-      "hints": ["An alert is evidence to investigate, not a diagnosis.", "The release contract should define an owner and response.", "Unrecorded threshold changes hide information."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Assume the model is biased and change it immediately."
+          },
+          {
+            "id": "b",
+            "text": "Follow the response rule, contain effects if needed, and investigate data, pipeline, and population causes."
+          },
+          {
+            "id": "c",
+            "text": "Raise the threshold silently so the alert disappears."
+          }
+        ],
+        "correct_option": "b"
+      },
+      "hints": [
+        "An alert is evidence to investigate, not a diagnosis.",
+        "The release contract should define an owner and response.",
+        "Unrecorded threshold changes hide information."
+      ],
       "solution": "Follow the response rule, contain effects if needed, and investigate data, pipeline, and population causes.",
       "explanation": "A monitoring signal needs accountable investigation. It may reveal a source, pipeline, population, or operational change; the alert alone does not prove which one."
     }

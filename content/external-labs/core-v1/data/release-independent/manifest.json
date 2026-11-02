@@ -1,0 +1,10 @@
+{
+  "source_sha256": "e15c12e7346f904f98c85f24f431721b8fbd628400f3c038aca96aa79e4ba3c0",
+  "source_unit": "m",
+  "model_unit": "km",
+  "contract_version": "distance-v1",
+  "candidate": "classroom-candidate-2",
+  "previous_version": "classroom-candidate-1",
+  "review": "not performed",
+  "actual_deployment": false
+}

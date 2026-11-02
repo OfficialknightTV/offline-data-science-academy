@@ -176,3 +176,23 @@ python scripts\academy_health.py
 It verifies required local content, validates curriculum, exercise, assessment, dataset, and project JSON, creates a temporary database, starts a temporary local server, and confirms the dashboard API responds. It does not alter your learner progress database.
 
 For a deeper developer-level verification, run `python -m unittest discover -s tests -v` from the Academy root.
+
+## Learning paths and written AI tools
+
+Choose a learning path above the dashboard, then open Courses for its roadmap.
+Data Analytics starts from its own foundations and does not require unrelated
+Data Science or engineering work. Shared lessons keep one completion record.
+AI Masterclass is released with 24 modules, practical written tools and technical foundations.
+
+Prompt workshop builds text locally. Complete goal, context, inputs, constraints,
+output and checks; use the interview/profile/fresh-test/revision fields for a master
+prompt. Copy or download the worksheet, or Save to Notes. Saved Notes use existing
+learner sync. Failed requests retain a browser draft; retry when connected or
+download before leaving. Load a saved workshop record to continue on another copy
+after sync. The AI library provides tool choices, supplied scenarios, setup guides
+and source review limits. External links need internet and external products have
+their own account/access requirements. Core learning needs no paid AI key.
+
+If Cloud sync says upgrade paused, both copies are retained while their curriculum
+versions are being updated. The release operator resumes sync only after matching
+versions and learner records have been verified.

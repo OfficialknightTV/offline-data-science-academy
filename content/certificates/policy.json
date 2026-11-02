@@ -1,0 +1,64 @@
+{
+  "version": 3,
+  "issuer": "MBANI Data Academy",
+  "course_assessments": {
+    "foundations": [
+      "foundations-tool-checkpoint"
+    ],
+    "python": [
+      "foundations-tool-checkpoint"
+    ],
+    "sql": [
+      "foundations-tool-checkpoint"
+    ],
+    "mathematics": [],
+    "statistics": [
+      "advanced-statistical-reasoning-checkpoint"
+    ],
+    "analysis": [],
+    "visualization": [],
+    "machine-learning": [],
+    "classical-machine-learning": [],
+    "machine-learning-evaluation": [
+      "ml-evaluation-practical-checkpoint"
+    ],
+    "ml-engineering": [
+      "ml-engineering-checkpoint"
+    ],
+    "time-series": [
+      "time-series-baseline-checkpoint"
+    ],
+    "nlp": [
+      "nlp-foundations-checkpoint"
+    ],
+    "deep-learning": [
+      "deep-learning-foundations-checkpoint"
+    ],
+    "ai-modern-ml": [
+      "ai-modern-ml-retrieval-checkpoint"
+    ],
+    "engineering": [
+      "data-engineering-foundations-checkpoint"
+    ],
+    "mlops": [
+      "mlops-foundations-checkpoint"
+    ],
+    "professional": [
+      "professional-practice-checkpoint"
+    ],
+    "portfolio": [
+      "portfolio-career-evidence-checkpoint"
+    ],
+    "data-analytics": [
+      "analytics-final"
+    ],
+    "ai-masterclass": [
+      "ai-masterclass-final"
+    ]
+  },
+  "academy_projects": "all",
+  "academy_capstones": "all_with_recorded_rubric_review",
+  "applied_extension_boundary": "Optional applied case projects and practice are excluded from existing award requirements. They record evidence and self-attested review separately.",
+  "assessment_bank_version": 2,
+  "transition": "Issued certificates keep their frozen evidence and design. Earlier assessment attempts remain in history; new awards require current-bank assessments at 80% with all required practicals correct. Completed lessons and saved practice records are retained."
+}

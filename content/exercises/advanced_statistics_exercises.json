@@ -10,8 +10,28 @@
       "skill_id": "distribution-reasoning",
       "tool_id": "python",
       "prompt": "Two synthetic channels both have a mean weekly conversion rate of 10%. Channel A ranges from 9% to 11%; Channel B ranges from 1% to 19%. What is the most defensible next statement?",
-      "metadata": {"options": [{"id": "a", "text": "The channels are equivalent because their means match."}, {"id": "b", "text": "The channels have the same centre in this summary but different spread, so inspect the distributions and decision context."}, {"id": "c", "text": "Channel B is proven worse in every future week."}], "correct_option": "b"},
-      "hints": ["A mean describes centre, not all observed values.", "Compare the ranges before making a recommendation.", "Choose the answer that describes only what the synthetic summary supports."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "The channels are equivalent because their means match."
+          },
+          {
+            "id": "b",
+            "text": "The channels have the same centre in this summary but different spread, so inspect the distributions and decision context."
+          },
+          {
+            "id": "c",
+            "text": "Channel B is proven worse in every future week."
+          }
+        ],
+        "correct_option": "b"
+      },
+      "hints": [
+        "A mean describes centre, not all observed values.",
+        "Compare the ranges before making a recommendation.",
+        "Choose the answer that describes only what the synthetic summary supports."
+      ],
       "solution": "The channels have the same centre in this summary but different spread, so inspect the distributions and decision context.",
       "explanation": "Equal averages can conceal different variability. The summary supports a scoped comparison, not a guarantee about future weeks or a causal conclusion."
     },
@@ -19,16 +39,22 @@
       "id": "stats-interval-from-standard-error",
       "lesson_id": "stats-confidence-intervals",
       "title": "Calculate an approximate confidence interval",
-      "type": "python_code",
+      "type": "fill_blank",
       "guidance_level": "partially_guided",
       "difficulty": "intermediate",
       "skill_id": "interval-estimation",
       "tool_id": "python",
-      "prompt": "For a classroom estimate of 72 with standard error 4, write Python that calculates the approximate 95% lower and upper bounds using `estimate ± 1.96 * standard_error`. Print the lower bound, then the upper bound, each rounded to two decimals.",
-      "metadata": {"starter_code": "estimate = 72\nstandard_error = 4\n# calculate margin, lower, and upper\n# print each bound rounded to two decimals", "expected_output": "64.16\n79.84"},
-      "hints": ["The approximate margin is 1.96 times the standard error.", "Lower is estimate minus margin; upper is estimate plus margin.", "Use round(value, 2) when printing each result."],
-      "solution": "estimate = 72\nstandard_error = 4\nmargin = 1.96 * standard_error\nlower = estimate - margin\nupper = estimate + margin\nprint(round(lower, 2))\nprint(round(upper, 2))",
-      "explanation": "The approximate interval is 64.16 to 79.84. It expresses uncertainty from the stated estimate and standard error; it does not prove a causal effect or repair biased data."
+      "prompt": "An estimate is 72 and its standard error is 4. Using estimate ± 1.96 × standard error, enter only the lower approximate 95% bound, rounded to two decimals.",
+      "metadata": {
+        "accepted_answers": [
+          "64.16"
+        ]
+      },
+      "hints": [
+        "Use the definitions and arithmetic in the prompt. No software installation is needed."
+      ],
+      "solution": "64.16",
+      "explanation": "The margin is 7.84; lower=72−7.84=64.16 and upper=79.84. The interval needs the sampling assumptions stated in the lesson."
     },
     {
       "id": "stats-interval-interpretation",
@@ -40,8 +66,28 @@
       "skill_id": "interval-estimation",
       "tool_id": "python",
       "prompt": "A synthetic sample estimates a conversion-rate difference of 3 percentage points, with an approximate interval from -1 to 7 points. Which statement is most careful?",
-      "metadata": {"options": [{"id": "a", "text": "The channels are exactly equal."}, {"id": "b", "text": "This sample does not provide a precise directional estimate; values near no difference and positive differences remain compatible with the stated method and assumptions."}, {"id": "c", "text": "There is a 95% chance every future customer will convert within this interval."}], "correct_option": "b"},
-      "hints": ["Check whether the interval includes zero difference.", "An interval describes uncertainty about an estimate, not every person.", "Avoid turning uncertainty into proof of equality."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "The channels are exactly equal."
+          },
+          {
+            "id": "b",
+            "text": "This sample does not provide a precise directional estimate; values near no difference and positive differences remain compatible with the stated method and assumptions."
+          },
+          {
+            "id": "c",
+            "text": "There is a 95% chance every future customer will convert within this interval."
+          }
+        ],
+        "correct_option": "b"
+      },
+      "hints": [
+        "Check whether the interval includes zero difference.",
+        "An interval describes uncertainty about an estimate, not every person.",
+        "Avoid turning uncertainty into proof of equality."
+      ],
       "solution": "This sample does not provide a precise directional estimate; values near no difference and positive differences remain compatible with the stated method and assumptions.",
       "explanation": "Because the approximate interval includes zero, the estimate is imprecise for deciding its direction. That is not proof that the true difference is exactly zero."
     },
@@ -55,8 +101,28 @@
       "skill_id": "hypothesis-testing",
       "tool_id": "python",
       "prompt": "Before a randomized comparison of two email subject lines, which is a suitable null hypothesis for conversion rate?",
-      "metadata": {"options": [{"id": "a", "text": "The new subject line will definitely increase conversion."}, {"id": "b", "text": "In the defined eligible population, the conversion-rate difference between the assigned subject lines is zero."}, {"id": "c", "text": "Every individual will react identically to either subject line."}], "correct_option": "b"},
-      "hints": ["A null hypothesis is commonly a no-difference reference model.", "Name the outcome and the defined study population.", "Avoid guarantees about individuals or a desired result."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "The new subject line will definitely increase conversion."
+          },
+          {
+            "id": "b",
+            "text": "In the defined eligible population, the conversion-rate difference between the assigned subject lines is zero."
+          },
+          {
+            "id": "c",
+            "text": "Every individual will react identically to either subject line."
+          }
+        ],
+        "correct_option": "b"
+      },
+      "hints": [
+        "A null hypothesis is commonly a no-difference reference model.",
+        "Name the outcome and the defined study population.",
+        "Avoid guarantees about individuals or a desired result."
+      ],
       "solution": "In the defined eligible population, the conversion-rate difference between the assigned subject lines is zero.",
       "explanation": "The null gives a precise no-difference comparison. A test assesses how compatible the observed data are with that model and its assumptions; it does not prove either hypothesis true."
     },
@@ -64,16 +130,22 @@
       "id": "stats-independent-channel-rates",
       "lesson_id": "stats-hypothesis-tests-and-experiments",
       "title": "No-Tutorial Challenge: calculate two descriptive rates",
-      "type": "python_code",
+      "type": "fill_blank",
       "guidance_level": "independent",
       "difficulty": "intermediate",
       "skill_id": "descriptive-rate-calculation",
       "tool_id": "python",
-      "prompt": "Without a solution template, write Python that prints the conversion rate for synthetic Group A (12 conversions from 100 visits) and Group B (9 conversions from 100 visits), each as a decimal. Print Group A first, then Group B. This calculation is descriptive only: do not claim the groups were randomly assigned.",
-      "metadata": {"starter_code": "# Write your independent solution here", "expected_output": "0.12\n0.09"},
-      "hints": ["A conversion rate is conversions divided by visits.", "Store the counts clearly so another learner can check them.", "Print the two calculated rates in the requested order."],
-      "solution": "group_a_conversions = 12\ngroup_a_visits = 100\ngroup_b_conversions = 9\ngroup_b_visits = 100\nprint(group_a_conversions / group_a_visits)\nprint(group_b_conversions / group_b_visits)",
-      "explanation": "The displayed rates are 0.12 and 0.09 for the supplied classroom counts. A difference in observational groups is not, by itself, evidence that a channel caused the difference."
+      "prompt": "A has 12 conversions from 100 visits; B has 9 from 100. Enter A minus B in percentage points (a number, without the % symbol).",
+      "metadata": {
+        "accepted_answers": [
+          "3"
+        ]
+      },
+      "hints": [
+        "Use the definitions and arithmetic in the prompt. No software installation is needed."
+      ],
+      "solution": "3",
+      "explanation": "A=12%, B=9%, difference=3 percentage points. Relative lift would be 33.33%, a different quantity. These counts alone do not establish causation."
     }
   ]
 }

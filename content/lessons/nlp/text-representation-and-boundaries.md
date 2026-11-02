@@ -40,3 +40,10 @@ If a label such as `refund` is frequent, it may reflect a campaign, a duplicated
 Use supplied tokens ['late', 'late', 'thanks', 'refund', 'late'] and count each of `late`, `thanks`, and `refund`. Predict 3, 1, and 1 before running code. Then write a short note naming one meaning that this count representation loses and one privacy boundary for a hypothetical support dataset.
 
 Finally, explain why a token count cannot justify automatically rejecting, prioritizing, or profiling a person. Any real action needs a defined purpose, appropriate review, error analysis, and accountable human oversight.
+
+## Build a representation from raw permitted text
+The kit's text_retrieval_lab.py starts with fictional strings in messages.json, builds a training-only vocabulary and tests a transparent trigger rule on four held-out messages. Inspect raw text, tokens, unknowns, prediction and authored label together.
+
+“It is not broken thanks” produces a false positive; “delivery never arrived” is missed. With one TP, FP, FN and TN, accuracy is 50%. Counts lose meaning, and an unknown word may carry decisive information. These are classroom labels, not established truth about real people.
+
+Independent: write six synthetic messages and reasoned labels before testing. Include negation, ambiguity and an unfamiliar language. Compare the same frozen test set before/after one repair, reporting exact errors and an ambiguity. Fixing one string can break another. Use permitted synthetic text and retain accountable human review before any real support action.

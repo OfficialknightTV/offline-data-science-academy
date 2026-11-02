@@ -1,0 +1,19 @@
+{
+  "provider": "BeeWare Python-Apple-support",
+  "release": "3.13-b18",
+  "python_version": "3.13.18",
+  "python_series": "3.13",
+  "platform": "iOS",
+  "asset": "Python-3.13-iOS-support.b18.tar.gz",
+  "url": "https://github.com/beeware/Python-Apple-support/releases/download/3.13-b18/Python-3.13-iOS-support.b18.tar.gz",
+  "sha256": "d06acf2a9c7964a8689566353a0e707402eff822037de5e29ba0e16040f7047d",
+  "bytes": 34524958,
+  "build_helper": {
+    "path": "Python.xcframework/build/utils.sh",
+    "sha256": "f62be20f4a17ba3a7ff1b1765b5ad0edca203ddc0f26a607e634d5f588b5e15d",
+    "local_build_fix": "Quote the single .fwork redirection destination in a temporary copy; preserve the verified vendor artifact."
+  },
+  "source": "https://github.com/beeware/Python-Apple-support/releases/tag/3.13-b18",
+  "verified_metadata_utc": "2026-11-02",
+  "download_scope": "Developer build preparation only; the installed app bundles its runtime and never downloads Python or desktop tools."
+}

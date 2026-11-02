@@ -1,50 +1,266 @@
 {
   "exercises": [
     {
-      "id": "portfolio-evidence-count", "lesson_id": "portfolio-evidence-inventory", "title": "Check a portfolio evidence inventory", "type": "python_code", "guidance_level": "partially_guided", "difficulty": "intermediate", "skill_id": "portfolio-evidence", "tool_id": "python",
-      "prompt": "Required portfolio evidence fields are 6 and documented fields are 5. Print portfolio-ready when they match; otherwise print evidence-gap. This checks supplied counts only, not project quality or permission.",
-      "metadata": {"starter_code": "required_fields = 6\ndocumented_fields = 5\n# Print inventory status.", "expected_output": "evidence-gap"},
-      "hints": ["Compare documented_fields with required_fields.", "Use an if/else statement.", "The supplied inventory is missing one field."],
-      "solution": "required_fields = 6\ndocumented_fields = 5\nif documented_fields == required_fields:\n    print('portfolio-ready')\nelse:\n    print('evidence-gap')",
-      "explanation": "Five documented fields do not satisfy the six-field classroom inventory. A ready inventory still needs rights checks and substantive review."
+      "id": "portfolio-evidence-count",
+      "lesson_id": "portfolio-evidence-inventory",
+      "title": "Check a portfolio evidence inventory",
+      "type": "python_code",
+      "guidance_level": "partially_guided",
+      "difficulty": "intermediate",
+      "skill_id": "portfolio-evidence",
+      "tool_id": "python",
+      "prompt": "Implement `solve(required, documented)`. Return 'portfolio-ready' when the nonnegative counts match; otherwise 'evidence-gap'. This is a count check, not a quality judgment.\n\nExample: `solve(6, 5)` returns `'evidence-gap'`. Return the value; do not print it. Several changed inputs, including boundaries, are checked.",
+      "metadata": {
+        "starter_code": "def solve(required, documented):\n    # calculate using the parameters, then return the result\n    return 0",
+        "expected_output": "evidence-gap",
+        "function_contract": {
+          "id": "portfolio-evidence-count",
+          "version": 2,
+          "function_name": "solve",
+          "parameters": [
+            "required",
+            "documented"
+          ],
+          "return_description": "Return 'portfolio-ready' when the nonnegative counts match; otherwise 'evidence-gap'. This is a count check, not a quality judgment.",
+          "cases": [
+            {
+              "args": [
+                6,
+                5
+              ],
+              "expected": "evidence-gap"
+            },
+            {
+              "args": [
+                6,
+                6
+              ],
+              "expected": "portfolio-ready"
+            },
+            {
+              "args": [
+                3,
+                4
+              ],
+              "expected": "evidence-gap"
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Use the supplied parameters rather than copying example numbers.",
+        "Trace a different input and any empty-list or equality boundary in the prompt."
+      ],
+      "solution": "def solve(required,documented):\n    return 'portfolio-ready' if required == documented else 'evidence-gap'",
+      "explanation": "Return 'portfolio-ready' when the nonnegative counts match; otherwise 'evidence-gap'. This is a count check, not a quality judgment. The supplied example follows this rule; a constant sample answer fails changed-input checks. Review parameter use, output order and the stated equality boundary."
     },
     {
-      "id": "portfolio-honest-claim", "lesson_id": "portfolio-evidence-inventory", "title": "Make an honest portfolio claim", "type": "multiple_choice", "guidance_level": "independent", "difficulty": "intermediate", "skill_id": "portfolio-communication",
+      "id": "portfolio-honest-claim",
+      "lesson_id": "portfolio-evidence-inventory",
+      "title": "Make an honest portfolio claim",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "portfolio-communication",
       "prompt": "Which claim is appropriate for a local Academy project using synthetic data?",
-      "metadata": {"options": [{"id":"a","text":"I delivered this client system in production."},{"id":"b","text":"I completed a local learning project using synthetic data; the README documents its question, method, result, and limitation."},{"id":"c","text":"This project certifies my professional expertise."}],"correct_option":"b"},
-      "hints": ["State scope and data status clearly.", "Do not claim work, approval, or credentials not evidenced by artifacts.", "A README can make a local learning project inspectable."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "I delivered this client system in production."
+          },
+          {
+            "id": "b",
+            "text": "I completed a local learning project using synthetic data; the README documents its question, method, result, and limitation."
+          },
+          {
+            "id": "c",
+            "text": "This project certifies my professional expertise."
+          }
+        ],
+        "correct_option": "b"
+      },
+      "hints": [
+        "State scope and data status clearly.",
+        "Do not claim work, approval, or credentials not evidenced by artifacts.",
+        "A README can make a local learning project inspectable."
+      ],
       "solution": "I completed a local learning project using synthetic data; the README documents its question, method, result, and limitation.",
       "explanation": "This claim accurately identifies the work as a local learning project and points to inspectable evidence without inflating client, production, or credential claims."
     },
     {
-      "id": "portfolio-readme-checklist", "lesson_id": "portfolio-case-study-and-readme", "title": "Check a README evidence bundle", "type": "python_code", "guidance_level": "partially_guided", "difficulty": "intermediate", "skill_id": "portfolio-documentation", "tool_id": "python",
-      "prompt": "There are 7 required documentation sections and 6 are complete. Print readme-ready when the counts match; otherwise print readme-gap. This checks supplied counts only.",
-      "metadata": {"starter_code": "required_sections = 7\ndocumented_sections = 6\n# Print the bundle status.", "expected_output": "readme-gap"},
-      "hints": ["Compare the two counts.", "Use if and else.", "A missing sharing boundary or limitation leaves the bundle incomplete."],
-      "solution": "required_sections = 7\ndocumented_sections = 6\nif documented_sections == required_sections:\n    print('readme-ready')\nelse:\n    print('readme-gap')",
-      "explanation": "A six-section bundle does not meet this seven-section classroom checklist. The count alone does not confirm the quality, truthfulness, or shareability of its statements."
+      "id": "portfolio-readme-checklist",
+      "lesson_id": "portfolio-case-study-and-readme",
+      "title": "Check a README evidence bundle",
+      "type": "python_code",
+      "guidance_level": "partially_guided",
+      "difficulty": "intermediate",
+      "skill_id": "portfolio-documentation",
+      "tool_id": "python",
+      "prompt": "Implement `solve(required, documented)`. Return 'readme-ready' when the nonnegative counts match; otherwise 'readme-gap'. This is a count check, not a quality judgment.\n\nExample: `solve(6, 5)` returns `'readme-gap'`. Return the value; do not print it. Several changed inputs, including boundaries, are checked.",
+      "metadata": {
+        "starter_code": "def solve(required, documented):\n    # calculate using the parameters, then return the result\n    return 0",
+        "expected_output": "readme-gap",
+        "function_contract": {
+          "id": "portfolio-readme-checklist",
+          "version": 2,
+          "function_name": "solve",
+          "parameters": [
+            "required",
+            "documented"
+          ],
+          "return_description": "Return 'readme-ready' when the nonnegative counts match; otherwise 'readme-gap'. This is a count check, not a quality judgment.",
+          "cases": [
+            {
+              "args": [
+                6,
+                5
+              ],
+              "expected": "readme-gap"
+            },
+            {
+              "args": [
+                6,
+                6
+              ],
+              "expected": "readme-ready"
+            },
+            {
+              "args": [
+                3,
+                4
+              ],
+              "expected": "readme-gap"
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Use the supplied parameters rather than copying example numbers.",
+        "Trace a different input and any empty-list or equality boundary in the prompt."
+      ],
+      "solution": "def solve(required,documented):\n    return 'readme-ready' if required == documented else 'readme-gap'",
+      "explanation": "Return 'readme-ready' when the nonnegative counts match; otherwise 'readme-gap'. This is a count check, not a quality judgment. The supplied example follows this rule; a constant sample answer fails changed-input checks. Review parameter use, output order and the stated equality boundary."
     },
     {
-      "id": "portfolio-sharing-boundary", "lesson_id": "portfolio-case-study-and-readme", "title": "Check a sharing boundary", "type": "multiple_choice", "guidance_level": "independent", "difficulty": "intermediate", "skill_id": "portfolio-sharing",
+      "id": "portfolio-sharing-boundary",
+      "lesson_id": "portfolio-case-study-and-readme",
+      "title": "Check a sharing boundary",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "portfolio-sharing",
       "prompt": "What should happen before a learner-controlled public repository is created from a local Academy project?",
-      "metadata": {"options": [{"id":"a","text":"Publish first, then remove secrets or private data if someone notices."},{"id":"b","text":"Check permission, source restrictions, private data, identifying details, secrets, and the accuracy of every claim."},{"id":"c","text":"Assume synthetic data means every included file can be shared."}],"correct_option":"b"},
-      "hints": ["Local learning work is not automatically public material.", "Synthetic status does not resolve every rights or privacy question.", "Accuracy and permissions both matter."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Publish first, then remove secrets or private data if someone notices."
+          },
+          {
+            "id": "b",
+            "text": "Check permission, source restrictions, private data, identifying details, secrets, and the accuracy of every claim."
+          },
+          {
+            "id": "c",
+            "text": "Assume synthetic data means every included file can be shared."
+          }
+        ],
+        "correct_option": "b"
+      },
+      "hints": [
+        "Local learning work is not automatically public material.",
+        "Synthetic status does not resolve every rights or privacy question.",
+        "Accuracy and permissions both matter."
+      ],
       "solution": "Check permission, source restrictions, private data, identifying details, secrets, and the accuracy of every claim.",
       "explanation": "A sharing review comes before learner-controlled publication. It considers rights, privacy, security, and whether the description matches actual evidence."
     },
     {
-      "id": "portfolio-explanation-coverage", "lesson_id": "portfolio-review-and-interview-evidence", "title": "Check an evidence explanation", "type": "python_code", "guidance_level": "partially_guided", "difficulty": "intermediate", "skill_id": "portfolio-interview-evidence", "tool_id": "python",
-      "prompt": "An evidence walkthrough needs 5 points and covers 5. Print explanation-complete when they match; otherwise print explanation-gap. This checks counts, not communication quality.",
-      "metadata": {"starter_code": "evidence_points = 5\ncovered_points = 5\n# Print explanation status.", "expected_output": "explanation-complete"},
-      "hints": ["Compare covered_points with evidence_points.", "Use a conditional.", "The exercise does not establish interview readiness."],
-      "solution": "evidence_points = 5\ncovered_points = 5\nif covered_points == evidence_points:\n    print('explanation-complete')\nelse:\n    print('explanation-gap')",
-      "explanation": "All five supplied evidence points are present. A real explanation still needs specific artifacts, honest limits, and appropriate review."
+      "id": "portfolio-explanation-coverage",
+      "lesson_id": "portfolio-review-and-interview-evidence",
+      "title": "Check an evidence explanation",
+      "type": "python_code",
+      "guidance_level": "partially_guided",
+      "difficulty": "intermediate",
+      "skill_id": "portfolio-interview-evidence",
+      "tool_id": "python",
+      "prompt": "Implement `solve(required, documented)`. Return 'explanation-complete' when the nonnegative counts match; otherwise 'explanation-gap'. This is a count check, not a quality judgment.\n\nExample: `solve(6, 5)` returns `'explanation-gap'`. Return the value; do not print it. Several changed inputs, including boundaries, are checked.",
+      "metadata": {
+        "starter_code": "def solve(required, documented):\n    # calculate using the parameters, then return the result\n    return 0",
+        "expected_output": "explanation-gap",
+        "function_contract": {
+          "id": "portfolio-explanation-coverage",
+          "version": 2,
+          "function_name": "solve",
+          "parameters": [
+            "required",
+            "documented"
+          ],
+          "return_description": "Return 'explanation-complete' when the nonnegative counts match; otherwise 'explanation-gap'. This is a count check, not a quality judgment.",
+          "cases": [
+            {
+              "args": [
+                6,
+                5
+              ],
+              "expected": "explanation-gap"
+            },
+            {
+              "args": [
+                6,
+                6
+              ],
+              "expected": "explanation-complete"
+            },
+            {
+              "args": [
+                3,
+                4
+              ],
+              "expected": "explanation-gap"
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Use the supplied parameters rather than copying example numbers.",
+        "Trace a different input and any empty-list or equality boundary in the prompt."
+      ],
+      "solution": "def solve(required,documented):\n    return 'explanation-complete' if required == documented else 'explanation-gap'",
+      "explanation": "Return 'explanation-complete' when the nonnegative counts match; otherwise 'explanation-gap'. This is a count check, not a quality judgment. The supplied example follows this rule; a constant sample answer fails changed-input checks. Review parameter use, output order and the stated equality boundary."
     },
     {
-      "id": "portfolio-verification-boundary", "lesson_id": "portfolio-review-and-interview-evidence", "title": "State an external verification boundary", "type": "multiple_choice", "guidance_level": "independent", "difficulty": "intermediate", "skill_id": "portfolio-communication",
+      "id": "portfolio-verification-boundary",
+      "lesson_id": "portfolio-review-and-interview-evidence",
+      "title": "State an external verification boundary",
+      "type": "multiple_choice",
+      "guidance_level": "independent",
+      "difficulty": "intermediate",
+      "skill_id": "portfolio-communication",
       "prompt": "Which statement correctly describes a local Academy completion record?",
-      "metadata": {"options": [{"id":"a","text":"It is a professional certification and proof of employment readiness."},{"id":"b","text":"It records local learning activity in its documented scope; it does not independently verify external work, approval, or professional credentials."},{"id":"c","text":"It proves every portfolio claim is correct."}],"correct_option":"b"},
-      "hints": ["Keep the recorded scope specific.", "External history and approval require external verification.", "Completion and professional credentials are different claims."],
+      "metadata": {
+        "options": [
+          {
+            "id": "a",
+            "text": "It is a professional certification and proof of employment readiness."
+          },
+          {
+            "id": "b",
+            "text": "It records local learning activity in its documented scope; it does not independently verify external work, approval, or professional credentials."
+          },
+          {
+            "id": "c",
+            "text": "It proves every portfolio claim is correct."
+          }
+        ],
+        "correct_option": "b"
+      },
+      "hints": [
+        "Keep the recorded scope specific.",
+        "External history and approval require external verification.",
+        "Completion and professional credentials are different claims."
+      ],
       "solution": "It records local learning activity in its documented scope; it does not independently verify external work, approval, or professional credentials.",
       "explanation": "Local learning records can support an honest account of local activity, but cannot certify external outcomes or replace a reviewer’s assessment."
     }

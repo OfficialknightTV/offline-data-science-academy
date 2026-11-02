@@ -1,0 +1,66 @@
+{
+  "certificate": {
+    "format": "mbani-creator-record-v1",
+    "id": "MBANI-CR-20261030-FD2E0CCFEE56",
+    "kind": "creator",
+    "issuer": "MBANI",
+    "learner_name": "Merveille Okouya Mbani",
+    "email": "muhammadokouya@gmail.com",
+    "issued_at": "2026-10-30T18:24:22.450217+00:00",
+    "title": "Certificate of Creation",
+    "contribution": "Creation and development of MBANI Data Academy with assistance from OpenAI Codex",
+    "basis": "Creator declaration and inspected project artifacts",
+    "creations": [
+      {
+        "name": "MBANI Data Academy",
+        "description": "Offline and cloud learning platform"
+      },
+      {
+        "name": "MBANI Umbrella Website",
+        "description": "Parent ecosystem website"
+      },
+      {
+        "name": "MBANI Systems Website",
+        "description": "Division website project"
+      },
+      {
+        "name": "MBANI Nexus",
+        "description": "State, lineage and operating platform"
+      },
+      {
+        "name": "MBANI Agent Core",
+        "description": "Bounded agent runtime / Labs research"
+      },
+      {
+        "name": "MWCI Cultural Evidence",
+        "description": "Tourism and cultural intelligence prototype"
+      },
+      {
+        "name": "MBANI Geometry Lab",
+        "description": "Squares-in-squares research and solver"
+      },
+      {
+        "name": "Income Pilot",
+        "description": "Owner-only income preparation agent"
+      },
+      {
+        "name": "Merveille OS",
+        "description": "Local-first desktop workflow prototype"
+      },
+      {
+        "name": "Python Practice Vault",
+        "description": "Offline learning and repository tools"
+      },
+      {
+        "name": "Kaggle MCP Connector",
+        "description": "Independent data-tool integration"
+      },
+      {
+        "name": "MBANI Agent Reliability Benchmark",
+        "description": "Pre-experiment research protocol"
+      }
+    ],
+    "verification_url": "https://offline-data-science-academy.muhammadokouya.workers.dev/verify/MBANI-CR-20261030-FD2E0CCFEE56"
+  },
+  "digest": "baa61163b7d68df803dbdc6e78ff898f7f3a3d2a01e9699de1517f0fe35f01df"
+}
