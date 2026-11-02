@@ -1,5 +1,5 @@
 {
-  "revision": "academy-setup-brand-3",
+  "revision": "academy-setup-brand-4",
   "sources": [
     {
       "file": "frontend/assets/mbani-parent.svg",
@@ -12,7 +12,7 @@
       "source_revision": "MBANI-ARTWORK-1.0"
     }
   ],
-  "treatment": "Original silver wordmark and existing Academy icon scaled proportionately with clear space on neutral dark native setup surfaces. Source vector paths, gradients, proportions and colours unchanged. Amber is a separate Academy interface accent.",
+  "treatment": "Original silver wordmark and existing Academy icon scaled proportionately with clear space on neutral dark native setup surfaces. Source vector paths, gradients, proportions and colours unchanged. Silver is used for the setup interface accent.",
   "native_sizes": "Measured NSIS SegoeUI10 sidebar194x411 and visible header176x74 controls; BMP exports388x822 and352x148 are rendered at2x and must use AspectFitHeight. PNG helper wordmark300x72.",
   "renderer": {
     "sharp": "0.35.5",
@@ -24,14 +24,14 @@
       "width": 388,
       "height": 822,
       "bytes": 956862,
-      "sha256": "15d40da969573aa356cc32d8ccfa9a73f404ff22348cc4b591ba4c5e29d98a75"
+      "sha256": "ca16eff261382335f6acad6a9438a8b7cde1200b82462d2979cd403d43269229"
     },
     {
       "file": "setup-header.bmp",
       "width": 352,
       "height": 148,
       "bytes": 156342,
-      "sha256": "5f65167e2f51cc0ac8d68669d13c6e7d37dbfecd41c4e8ff0a1aa9e54c169d60"
+      "sha256": "948a49a798fca585ce527c25f134849b5a0e74ac23884b4d64c16bdc6543a715"
     },
     {
       "file": "setup-wordmark.png",

@@ -1,37 +1,29 @@
-# MBANI Academy — Windows app 2.3.0
+# MBANI Academy — Windows app 2.4.0
 
-Run `MBANI-Academy-2.3.0-Windows-x64-Setup.exe` on 64-bit Windows 10/11. Setup uses the original silver MBANI wordmark and app icon. It installs for the current user and retains learner progress across updates and uninstall.
+Run `MBANI-Academy-2.4.0-Windows-x64-Setup.exe` on 64-bit Windows 10/11. The first app-owned window and subsequent setup pages use MBANI dark and silver, including its original wordmark. Windows-controlled security prompts such as SmartScreen and UAC retain Windows' appearance.
 
-## Prepare a private learning environment
+## Detect and connect existing tools first
 
-Choose the application folder, then review Learning tools. **Download private tools** downloads and configures a full Python runtime, an isolated scientific environment, Jupyter, pandas, NumPy, Matplotlib, scikit-learn, CPU-only PyTorch, portable VS Code, MinGit and LibreOffice Calc. These live in the selected application's `Tools` folder, with their own settings and caches. The Academy's core Python remains separate.
+Choose an installation folder and select **Find tools**. Setup checks PATH, registered installations, Python/Conda environments and common tool/project folders on fixed drives. It probes the selected Python's actual packages and shows the detected executable paths. The search is bounded; **Tool locations → Scan another folder** covers custom locations. Choose another Python from the environment dropdown or locate an executable manually.
 
-The progress window shows the exact destination and configuration results. Downloads need internet and several GB of free space. Publisher archive hashes and 113 pinned scientific wheel hashes are checked. Cancel keeps cached downloads for retry. Setup rechecks the actual imports and tools before a full-practical installation can continue. It does not install packages into a system Python or change global PATH/Git settings.
+Compatible existing Python, Jupyter/scientific packages, VS Code, Git, Calc or Excel are reused. The chosen paths are saved for the Academy. All scientific packages stay associated with one selected interpreter; unrelated environments are not combined. Existing external Python keeps its normal user-package behavior when that was checked. Private Python stays isolated.
 
-Windows, .NET Framework 4.8+ and a browser are system prerequisites; missing prerequisites have official links. Power BI is optional and is not automatically installed. Paid Excel, a GPU, CUDA, model downloads and paid API keys are unnecessary for the supplied route.
+The Academy writes only its own configuration/profile folders. Reused VS Code uses an Academy profile and a terminal without a user startup profile that might activate a different Python. Existing app settings, Python packages and global PATH are not changed. The Git prompt and Jupyter kernels use the selected locations.
 
-For an offline core installation, explicitly choose **Install the core only; leave the listed advanced learning tools pending**. The pending list stays visible. Silent `/S /DOWNLOADTOOLS` prepares private dependencies; `/S /COREONLY` installs the core without downloading them. Bare `/S` refuses incomplete practical readiness.
+## Prepare what is missing
 
-## Open the Academy and tools
+Choose **Prepare missing tools** only when needed. Existing compatible tools are skipped. If a scientific environment is incomplete, packages are installed in an Academy-owned environment rather than modifying the detected one. A compatible Python 3.13 can supply the base; another Python ABI uses the pinned private runtime fallback. Missing editor/Git/spreadsheet tools can be downloaded privately.
 
-Open MBANI Academy from the desktop or Start menu. Keep its small launcher open while learning; closing it stops the local core server. Edge opens a local app window when available, otherwise the default browser opens. Core lessons, included datasets, safe Python/SQL exercises, notes and assessments work locally.
+The window shows a byte-based progress bar while downloading archives and an activity bar during configuration. Core installation uses a file-copy progress bar. Details are optional; repeated percentage lines are not used as the progress display. Downloads require internet and disk space. Hash-checked caches support retry; cancelling stops owned download/configuration processes.
 
-Open **Learning tools** from the launcher or Start menu to retry downloads or recheck. **Open private tool** opens VS Code, Calc or a private Git command prompt. Jupyter uses the exact scientific Python and private matching kernels. Reopen the Academy after changing its selected environment. Explicitly choosing an existing interpreter is an advanced alternative; the default uses the private environment.
+For offline core learning, explicitly choose **Install the core only**. Missing tools remain listed. Silent `/S /COREONLY` discovers/configures existing tools without downloading; `/S /DOWNLOADTOOLS` can prepare missing tools. Bare `/S` refuses missing full-practical requirements. .NET Framework 4.8+ and a browser remain system prerequisites, with official links when missing.
 
-VS Code has its own portable data/settings. Calc opens through its portable wrapper. Git, Jupyter, IPython and Matplotlib receive private configuration paths only in their child processes. Other installed apps retain their existing configurations.
+## Use and preserve your work
 
-## Learner records, updates and uninstall
+Open MBANI Academy from the desktop or Start menu and keep its launcher open while learning. **Learning tools** rechecks paths and opens the chosen editor, spreadsheet application or Git prompt. Reopen the Academy after changing interpreters.
 
-Learner records live separately in `%LOCALAPPDATA%\MBANI Academy\Learner`; the default application folder is `%LOCALAPPDATA%\Programs\MBANI Academy`. Updating reuses downloaded tools. Close the launcher before installing or uninstalling.
+Learner records live in `%LOCALAPPDATA%\MBANI Academy\Learner`. The default app folder is `%LOCALAPPDATA%\Programs\MBANI Academy`. Updates preserve progress. Restore an exported Settings backup from the launcher; replacement retains a safety copy. No learner database or cloud credentials are shipped in distributable packages.
 
-To continue an older Academy profile, export a backup from its Settings, then choose **Restore a progress backup** in the installed launcher. Existing installed progress receives a safety copy before replacement. No learner data, device credentials or cloud pairing are bundled in the installer. Pair cloud access separately if required.
+Uninstall removes known app files and shortcuts, while retaining learner data, unknown files and the private `Tools` tree. Portable users must extract the whole ZIP before opening the launcher. Build with `python scripts/build_windows_app.py`.
 
-Uninstall removes known Academy program files and shortcuts while retaining learner data, unknown files and the downloaded `Tools` tree. The large private dependencies are not included in learner backups.
-
-## Portable alternative and build
-
-Extract `MBANI-Academy-2.3.0-Windows-x64-Portable.zip` completely before opening `MBANI Academy.exe`. Its first launch offers the same dependency preparation. The portable core also requires .NET Framework and a browser.
-
-Build with `python scripts/build_windows_app.py`. Committed icon/setup exports are used directly; regenerating them is an optional development step. Build caches, private data and distributable archives are ignored by Git. The installer is unsigned. Validation on this PC does not establish a complete online dependency installation on a clean machine. Linux is next; iOS and Android remain later milestones.
-
-See `WINDOWS_PRIVATE_TOOLS.md`, `WINDOWS_APP_VALIDATION.json` and `PRIVATE_TOOLS_ARCHIVE_VALIDATION.json` for the exact isolation behavior, verification and limits.
+The installer remains unsigned. Validation records distinguish actual reuse/installation checks from full large-download and clean-machine testing. Linux and mobile releases remain separate work.

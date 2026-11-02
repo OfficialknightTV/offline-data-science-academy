@@ -9,6 +9,17 @@ from backend import jupyter
 
 
 class PrivateToolEnvironmentTests(unittest.TestCase):
+    def test_explicit_existing_environment_can_keep_its_user_packages_without_changing_parent(self):
+        original={"ACADEMY_REUSE_USER_SITE":"1","PYTHONNOUSERSITE":"1"}
+        with mock.patch.dict(os.environ,original,clear=True):
+            environment=jupyter._python_environment()
+            self.assertEqual(environment["PYTHONNOUSERSITE"],"0")
+            self.assertEqual(dict(os.environ),original)
+
+    def test_private_environment_stays_isolated_by_default(self):
+        with mock.patch.dict(os.environ,{},clear=True):
+            self.assertEqual(jupyter._python_environment()["PYTHONNOUSERSITE"],"1")
+
     def test_private_notebook_process_ignores_foreign_profiles_without_changing_parent(self):
         root = Path(tempfile.gettempdir()) / "Academy private tools"
         original = {jupyter.PRIVATE_TOOLS_ENV: str(root), "PYTHONHOME": "foreign-python",

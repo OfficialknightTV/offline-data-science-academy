@@ -49,7 +49,7 @@ async function main() {
     files.push({ file: name, width, height, bytes: bytes.length, sha256: hash(bytes) });
   };
   const mark = async (width) => sharp(wordmark, { density: 300 }).resize({ width }).png().toBuffer();
-  const sideBackground = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="194" height="411"><defs><linearGradient id="background" x2="0" y2="1"><stop stop-color="#171a1d"/><stop offset="1" stop-color="#24292e"/></linearGradient></defs><rect width="194" height="411" fill="url(#background)"/><path d="M24 373 H170" stroke="#b6833e" stroke-width="2"/></svg>');
+  const sideBackground = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="194" height="411"><defs><linearGradient id="background" x2="0" y2="1"><stop stop-color="#171a1d"/><stop offset="1" stop-color="#24292e"/></linearGradient></defs><rect width="194" height="411" fill="url(#background)"/><path d="M24 373 H170" stroke="#9ca3af" stroke-width="2"/></svg>');
   // Render the vector canvas and wordmark at twice the nominal control size.
   // NSIS AspectFitHeight then preserves the original artwork proportions at
   // custom installer fonts and display scaling without enlarging a tiny BMP.
@@ -59,19 +59,19 @@ async function main() {
   ]).png().toBuffer();
   write("setup-sidebar.bmp", bmp(await sharp(sidePng).removeAlpha().raw().toBuffer(), 388, 822), 388, 822);
 
-  const headerBackground = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="176" height="74"><rect width="176" height="74" fill="#171a1d"/><path d="M13 64 H163" stroke="#b6833e"/></svg>');
+  const headerBackground = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="176" height="74"><rect width="176" height="74" fill="#171a1d"/><path d="M13 64 H163" stroke="#9ca3af"/></svg>');
   const headerPng = await sharp(headerBackground, { density: 144 }).composite([{ input: await mark(300), left: 26, top: 48 }]).png().toBuffer();
   write("setup-header.bmp", bmp(await sharp(headerPng).removeAlpha().raw().toBuffer(), 352, 148), 352, 148);
 
   const helperPng = await sharp({ create: { width: 300, height: 72, channels: 4, background: { r: 23, g: 26, b: 29, alpha: 0 } } }).composite([{ input: await mark(264), left: 18, top: 14 }]).png().toBuffer();
   write("setup-wordmark.png", helperPng, 300, 72);
   const manifest = {
-    revision: "academy-setup-brand-3",
+    revision: "academy-setup-brand-4",
     sources: [
       { file: wordmarkPath, sha256: hash(wordmark), source_revision: lock.revision },
       { file: iconPath, sha256: hash(icon), source_revision: iconManifest.source_revision },
     ],
-    treatment: "Original silver wordmark and existing Academy icon scaled proportionately with clear space on neutral dark native setup surfaces. Source vector paths, gradients, proportions and colours unchanged. Amber is a separate Academy interface accent.",
+    treatment: "Original silver wordmark and existing Academy icon scaled proportionately with clear space on neutral dark native setup surfaces. Source vector paths, gradients, proportions and colours unchanged. Silver is used for the setup interface accent.",
     native_sizes: "Measured NSIS SegoeUI10 sidebar194x411 and visible header176x74 controls; BMP exports388x822 and352x148 are rendered at2x and must use AspectFitHeight. PNG helper wordmark300x72.",
     renderer: { sharp: sharp.versions.sharp, vips: sharp.versions.vips },
     files,

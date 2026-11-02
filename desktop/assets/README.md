@@ -10,4 +10,4 @@ To recreate the exports, use Node and Sharp 0.35.5. For example, install Sharp i
 
 The launcher and learning-tools checker embed the ICO and use it for their window icons. NSIS embeds the same icon for setup and uninstall. Desktop/Start menu shortcuts and the Installed apps entry inherit their target executable's icon. The browser retains its existing locked SVG favicon.
 
-Setup artwork is exported by scripts/build_setup_brand.cjs. The 2x sidebar/header BMPs and transparent helper wordmark preserve the original locked wordmark. NSIS uses AspectFitHeight to preserve proportions. setup-brand-manifest.json records source/export hashes; the assets share the Academy neutral dark, warm light and amber interface colours.
+Setup artwork is exported by scripts/build_setup_brand.cjs. The 2x sidebar/header BMPs and transparent helper wordmark preserve the original locked wordmark. NSIS uses AspectFitHeight to preserve proportions. setup-brand-manifest.json records source/export hashes; the assets share the Academy charcoal and silver setup colours.

@@ -35,8 +35,8 @@
     },
     {
       "id": "python",
-      "title": "Private Python 3.13 (64-bit)",
-      "purpose": "Academy scientific environment with pip and venv",
+      "title": "Python 3.11+ (64-bit)",
+      "purpose": "Selected scientific Python environment",
       "url": "https://www.python.org/downloads/windows/",
       "kind": "python",
       "advanced": true
@@ -97,15 +97,15 @@
     },
     {
       "id": "spreadsheet",
-      "title": "Private LibreOffice Calc",
-      "purpose": "Spreadsheet practicals in a separate portable profile",
+      "title": "Calc or Excel",
+      "purpose": "Spreadsheet practicals; existing or private tool",
       "url": "https://www.libreoffice.org/download/",
       "kind": "spreadsheet",
       "advanced": true
     },
     {
       "id": "vscode",
-      "title": "Private Visual Studio Code",
+      "title": "Visual Studio Code",
       "purpose": "The editor-specific setup practical",
       "url": "https://code.visualstudio.com/download",
       "kind": "vscode",
@@ -113,7 +113,7 @@
     },
     {
       "id": "git",
-      "title": "Private Git",
+      "title": "Git",
       "purpose": "The local version-control practical",
       "url": "https://git-scm.com/install/windows",
       "kind": "git",

@@ -14,7 +14,7 @@ import urllib.request
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "2.3.0"
+VERSION = "2.4.0"
 PYTHON_VERSION = "3.14.10"
 PYTHON_SHA256 = "90905e64a840557d8c1bc4f5b74db3d7ee85e3ffb217611cac1c7813acea4159"
 PYTHON_URL = f"https://www.python.org/ftp/python/{PYTHON_VERSION}/python-{PYTHON_VERSION}-embed-amd64.zip"
@@ -114,16 +114,27 @@ def build(output: Path) -> Path:
                     "/reference:System.Windows.Forms.dll", "/reference:System.Drawing.dll", "/reference:System.Web.Extensions.dll",
                     "/out:" + str(payload / "MBANI Academy.exe"), str(ROOT / "desktop/Launcher.cs"), str(ROOT / "desktop/ToolEnvironment.cs")], check=True)
     subprocess.run([str(csc), "/nologo", "/target:winexe", "/platform:anycpu", "/optimize+", "/codepage:65001",
+                    "/main:LearningTools",
                     "/win32icon:" + str(icon),
                     "/reference:System.Windows.Forms.dll", "/reference:System.Drawing.dll", "/reference:System.Web.Extensions.dll", "/reference:System.Core.dll",
                     "/reference:System.IO.Compression.dll", "/reference:System.IO.Compression.FileSystem.dll",
                     "/out:" + str(payload / "MBANI Setup Check.exe"), str(ROOT / "desktop/DependencyCheck.cs"),
                     str(ROOT / "desktop/ManagedTools.cs"), str(ROOT / "desktop/ToolEnvironment.cs"),
-                    str(ROOT / "desktop/SetupBrand.cs")], check=True)
+                    str(ROOT / "desktop/SetupBrand.cs"), str(ROOT / "desktop/SetupDialogs.cs"),
+                    str(ROOT / "desktop/ToolDiscovery.cs"), str(ROOT / "desktop/ToolSelection.cs"),
+                    str(ROOT / "desktop/ToolLocations.cs")], check=True)
+    bootstrap = stage / "MBANI Setup Host.exe"
+    common = ["DependencyCheck.cs", "ManagedTools.cs", "ToolEnvironment.cs", "SetupBrand.cs", "SetupDialogs.cs", "ToolDiscovery.cs", "ToolSelection.cs", "ToolLocations.cs", "SetupHost.cs"]
+    subprocess.run([str(csc), "/nologo", "/target:winexe", "/main:WindowsSetupProgram", "/platform:anycpu", "/optimize+", "/codepage:65001",
+                    "/win32icon:" + str(icon), "/reference:System.Windows.Forms.dll", "/reference:System.Drawing.dll",
+                    "/reference:System.Web.Extensions.dll", "/reference:System.Core.dll", "/reference:System.IO.Compression.dll",
+                    "/reference:System.IO.Compression.FileSystem.dll", "/out:" + str(bootstrap),
+                    *[str(ROOT / "desktop" / name) for name in common]], check=True)
     for executable in ("MBANI Academy.exe", "MBANI Setup Check.exe"):
         (payload / (executable + ".config")).write_text(
             '<?xml version="1.0"?><configuration><startup><supportedRuntime version="v4.0" sku=".NETFramework,Version=v4.8"/></startup>'
             '<runtime><AppContextSwitchOverrides value="Switch.System.IO.UseLegacyPathHandling=false;Switch.System.IO.BlockLongPaths=false"/></runtime></configuration>', encoding="utf-8")
+    shutil.copyfile(payload / "MBANI Setup Check.exe.config", bootstrap.with_suffix(".exe.config"))
     files = {p.relative_to(payload).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
              for p in sorted(payload.rglob("*")) if p.is_file()}
     manifest = {"product": "MBANI Academy", "version": VERSION, "platform": "windows-x64",
@@ -163,6 +174,7 @@ def build(output: Path) -> Path:
     subprocess.run([str(compiler), "/V2", f"/DVERSION={VERSION}", f"/DPAYLOAD={payload}",
                     f"/DAPP_ICON={icon}",
                     f"/DBRAND_ASSETS={icon.parent}",
+                    f"/DBOOTSTRAP={bootstrap}", f"/DPAYLOAD_COUNT={len(all_files)}",
                     f"/DOUTPUT={candidate_setup}", f"/DDELETE_LIST={uninstall}", f"/DINSTALL_LIST={install_list}", str(ROOT / "desktop/installer.nsi")], check=True)
     shutil.copyfile(candidate_setup, output / (setup.name + ".new"))
     (output / (setup.name + ".new")).replace(setup)

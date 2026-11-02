@@ -50,6 +50,7 @@ internal static class AcademyDesktop {
         info.EnvironmentVariables.Remove("ACADEMY_LAB_PYTHON");
         info.EnvironmentVariables["ACADEMY_LAB_PYTHON"]=Path.Combine(Root,@"Tools\science\Scripts\python.exe");
         info.EnvironmentVariables.Remove("ACADEMY_TOOLS_ROOT");
+        info.EnvironmentVariables["ACADEMY_REUSE_USER_SITE"]="0";
         string tools = Path.Combine(Data, "dependencies.json");
         if (File.Exists(tools)) {
             try {
@@ -57,18 +58,18 @@ internal static class AcademyDesktop {
                 string selected = report.ContainsKey("selected_python") ? Convert.ToString(report["selected_python"]) : null;
                 string selection=report.ContainsKey("python_selection")?Convert.ToString(report["python_selection"]):"";
                 bool inPrivate=!String.IsNullOrEmpty(selected)&&Path.GetFullPath(selected).StartsWith(Path.Combine(Root,"Tools")+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase);
-                if(!inPrivate && selection!="external-explicit")selected=null;
+                if(!inPrivate && selection!="external-explicit" && selection!="detected")selected=null;
                 if (!String.IsNullOrEmpty(selected) && Path.IsPathRooted(selected) && File.Exists(selected)) {
                     info.EnvironmentVariables["ACADEMY_LAB_PYTHON"] = selected;
                     string toolsRoot=Path.Combine(Root,"Tools");
-                    if (Path.GetFullPath(selected).StartsWith(toolsRoot+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase)) {
-                        string git=null;
-                        string state=Path.Combine(toolsRoot,"private-tools-state.json");
-                        if(File.Exists(state))try{Dictionary<string,object> saved=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(state));if(saved.ContainsKey("git"))git=Convert.ToString(saved["git"]);}catch{}
-                        AcademyToolEnvironment.Apply(info,toolsRoot,selected,git);
-                        info.EnvironmentVariables["ACADEMY_TOOLS_ROOT"]=toolsRoot;
-                        info.EnvironmentVariables["PYTHONIOENCODING"]="utf-8";
-                    }
+                    string git=null;
+                    if(report.ContainsKey("selected_tools")){Dictionary<string,object> chosen=Json.Deserialize<Dictionary<string,object>>(Json.Serialize(report["selected_tools"]));if(chosen.ContainsKey("git"))git=Convert.ToString(chosen["git"]);}
+                    AcademyToolEnvironment.Apply(info,toolsRoot,selected,git);
+                    info.EnvironmentVariables["ACADEMY_TOOLS_ROOT"]=toolsRoot;
+                    bool userSite=report.ContainsKey("python_user_site")&&Convert.ToBoolean(report["python_user_site"]);
+                    info.EnvironmentVariables["ACADEMY_REUSE_USER_SITE"]=userSite?"1":"0";
+                    info.EnvironmentVariables["PYTHONNOUSERSITE"]=userSite?"0":"1";
+                    info.EnvironmentVariables["PYTHONIOENCODING"]="utf-8";
                 }
             } catch (Exception error) { WriteLog("Learning tools report could not be read: " + error.Message); }
         }

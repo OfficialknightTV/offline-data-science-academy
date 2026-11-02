@@ -18,6 +18,7 @@ internal static class ManagedTools {
     private const string Product = "MBANI Academy private learning tools";
     private static readonly JavaScriptSerializer Json = new JavaScriptSerializer();
     private static readonly string Root = AppDomain.CurrentDomain.BaseDirectory;
+    internal static Action<string,long,long> TransferProgress=delegate{};
 
     private sealed class Archive {
         public string id {get;set;} public string version {get;set;} public string url {get;set;}
@@ -86,6 +87,24 @@ internal static class ManagedTools {
         File.WriteAllText(temp,Json.Serialize(value),new UTF8Encoding(false));
         if(File.Exists(path))File.Replace(temp,path,null);else File.Move(temp,path);
     }
+    private static bool InTree(string root,string path) {
+        return !String.IsNullOrEmpty(path)&&Path.IsPathRooted(path)&&Path.GetFullPath(path).StartsWith(root.TrimEnd('\\')+"\\",StringComparison.OrdinalIgnoreCase);
+    }
+    private static string ReusePath(string id,string value) {
+        try {
+            if(String.IsNullOrWhiteSpace(value)||!Path.IsPathRooted(value)||!File.Exists(value)||new FileInfo(value).Length==0)return null;
+            string path=Path.GetFullPath(value),name=Path.GetFileName(path).ToLowerInvariant();bool allowed=false;
+            if(id=="python")allowed=System.Text.RegularExpressions.Regex.IsMatch(name,@"^python(?:3(?:\.\d+)?)?\.exe$")&&path.IndexOf(@"\Microsoft\WindowsApps\",StringComparison.OrdinalIgnoreCase)<0;
+            else if(id=="git")allowed=name=="git.exe";
+            else if(id=="vscode")allowed=name=="code.exe"||name=="vscodium.exe";
+            else if(id=="spreadsheet")allowed=new string[]{"excel.exe","scalc.exe","soffice.exe","libreofficecalcportable.exe","libreofficeportable.exe"}.Contains(name);
+            return allowed?path:null;
+        } catch {return null;}
+    }
+    private static bool SavedReuse(Dictionary<string,string> saved,string id,string value) {
+        string source,verified;
+        return saved.TryGetValue("source_"+id,out source)&&source=="reused"&&saved.TryGetValue("verified_"+id,out verified)&&verified=="executable-check"&&ReusePath(id,value)!=null;
+    }
     internal static Dictionary<string,string> Paths(string toolsRoot) {
         string path=NormalizeRoot(toolsRoot);Dictionary<string,string> result=new Dictionary<string,string>{{"tools_root",path},{"python",null},{"vscode",null},{"git",null},{"spreadsheet",null}};
         string state=Path.Combine(path,"private-tools-state.json");NoLinks(state);
@@ -93,9 +112,9 @@ internal static class ManagedTools {
             Dictionary<string,string> saved=Json.Deserialize<Dictionary<string,string>>(File.ReadAllText(state));
             if(saved.ContainsKey("tools_root")&&Same(saved["tools_root"],path))foreach(string key in new string[]{"python","vscode","git","spreadsheet"}) {
                 string value;
-                if(saved.TryGetValue(key,out value)&&!String.IsNullOrEmpty(value)&&Path.IsPathRooted(value)&&
-                    Path.GetFullPath(value).StartsWith(path+"\\",StringComparison.OrdinalIgnoreCase)&&File.Exists(value)) {
-                    NoLinks(value);result[key]=value;
+                if(saved.TryGetValue(key,out value)&&!String.IsNullOrEmpty(value)&&Path.IsPathRooted(value)&&File.Exists(value)) {
+                    bool own=InTree(path,value);
+                    if(own||SavedReuse(saved,key,value)){if(own)NoLinks(value);result[key]=Path.GetFullPath(value);result["source_"+key]=own?"private":"reused";}
                 }
             }
         }
@@ -103,10 +122,14 @@ internal static class ManagedTools {
         foreach(Archive item in Definitions().archives)if(item.id!="python"&&(!result.ContainsKey(item.id)||String.IsNullOrEmpty(result[item.id]))) {
             string executable=Inside(Inside(path,item.folder),item.executable);if(File.Exists(executable))result[item.id]=executable;
         }
+        foreach(string key in new string[]{"python","vscode","git","spreadsheet"})if(!String.IsNullOrEmpty(result[key])&&!result.ContainsKey("source_"+key))result["source_"+key]=InTree(path,result[key])?"private":"reused";
         return result;
     }
     private static string Digest(string path) { using(SHA256 hash=SHA256.Create())using(FileStream input=File.OpenRead(path))return BitConverter.ToString(hash.ComputeHash(input)).Replace("-","").ToLowerInvariant(); }
     private static bool Verified(string path,Archive item) { return File.Exists(path)&&new FileInfo(path).Length==item.bytes&&Same(Digest(path),item.sha256); }
+    private static void ReportTransfer(string label,long transferred,long total) {
+        Action<string,long,long> callback=TransferProgress;if(callback!=null)callback(label,transferred,total);
+    }
 
     private sealed class OwnedResponse : IDisposable {
         internal HttpWebResponse Value;private CancellationTokenRegistration registration;
@@ -129,7 +152,7 @@ internal static class ManagedTools {
     }
     private static string Download(Archive item,string cache,Action<string> progress,CancellationToken token) {
         string file=Inside(cache,item.id+"-"+item.sha256.Substring(0,16)+(item.kind=="zip"?".zip":".paf.exe"));
-        if(Verified(file,item)){Log(progress,item.id+": verified cached download.");return file;}
+        if(Verified(file,item)){Log(progress,item.id+": verified cached download.");ReportTransfer(item.id,item.bytes,item.bytes);return file;}
         string part=file+".part";NoLinks(part);
         if(File.Exists(file))File.Delete(file);
         Exception last=null;
@@ -137,7 +160,7 @@ internal static class ManagedTools {
             token.ThrowIfCancellationRequested();
             try {
                 if(File.Exists(part)&&new FileInfo(part).Length>=item.bytes) {
-                    if(Verified(part,item)){File.Move(part,file);return file;}File.Delete(part);
+                    if(Verified(part,item)){File.Move(part,file);ReportTransfer(item.id,item.bytes,item.bytes);return file;}File.Delete(part);
                 }
                 long start=File.Exists(part)?new FileInfo(part).Length:0;
                 Log(progress,item.id+": downloading "+item.version+(start>0?" (resuming)":"")+"…");
@@ -159,15 +182,18 @@ internal static class ManagedTools {
         throw new IOException("Download could not finish for "+item.id+". Retry to resume the saved download.",last);
     }
     private static void CopyDownload(Stream input,string part,long start,long expected,Action<string> progress,CancellationToken token,string label) {
-        NoLinks(part);long total=start,lastShown=start;DateTime nextUpdate=DateTime.UtcNow.AddSeconds(3);
+        NoLinks(part);long total=start;
+        if(start<0||expected<0||start>expected)throw new IOException("The cached download bounds are invalid.");
         if(start>0&&(!File.Exists(part)||new FileInfo(part).Length!=start))throw new IOException("The cached partial download changed before resuming.");
+        Stopwatch updates=Stopwatch.StartNew();ReportTransfer(label,total,expected);
         using(FileStream output=new FileStream(part,start>0?FileMode.Append:FileMode.Create,FileAccess.Write,FileShare.None)) {
             byte[] buffer=new byte[131072];int count;
             while((count=input.Read(buffer,0,buffer.Length))>0) {
                 token.ThrowIfCancellationRequested();total+=count;if(total>expected)throw new IOException("The package is larger than its pinned download size.");output.Write(buffer,0,count);
-                if(total-lastShown>=4*1024*1024||DateTime.UtcNow>=nextUpdate){Log(progress,label+": "+(total*100/expected)+"% ("+(total/1024)+" KB of "+(expected/1024)+" KB)");lastShown=total;nextUpdate=DateTime.UtcNow.AddSeconds(3);}
+                if(updates.ElapsedMilliseconds>=100||total==expected){ReportTransfer(label,total,expected);updates.Restart();}
             }
         }
+        ReportTransfer(label,total,expected);
     }
     private static void Extract(string archive,string stage,CancellationToken token) {
         long total=0;using(FileStream file=File.OpenRead(archive))using(ZipArchive zip=new ZipArchive(file,ZipArchiveMode.Read)) {
@@ -212,6 +238,52 @@ internal static class ManagedTools {
             } finally {job.Dispose();if(!process.HasExited)process.WaitForExit(10000);}
         }
     }
+    private static string Capture(string executable,string arguments,string toolsRoot,CancellationToken token) {
+        StringBuilder output=new StringBuilder(),error=new StringBuilder();
+        using(OwnedJob job=new OwnedJob())using(Process process=new Process()) {
+            process.StartInfo=StartInfo(executable,arguments,toolsRoot);
+            process.OutputDataReceived+=delegate(object sender,DataReceivedEventArgs e){if(e.Data!=null)lock(output){if(output.Length<65536)output.AppendLine(e.Data);}};
+            process.ErrorDataReceived+=delegate(object sender,DataReceivedEventArgs e){if(e.Data!=null)lock(error){if(error.Length<4096)error.AppendLine(e.Data);}};
+            token.ThrowIfCancellationRequested();process.Start();
+            try {job.Assign(process);}catch {try{process.Kill();}catch{}throw;}
+            try {
+                process.BeginOutputReadLine();process.BeginErrorReadLine();DateTime end=DateTime.UtcNow.AddSeconds(60);
+                while(!process.WaitForExit(100)){token.ThrowIfCancellationRequested();if(DateTime.UtcNow>end)throw new TimeoutException("Existing Python verification timed out; choose another environment or use the private fallback.");}
+                process.WaitForExit();token.ThrowIfCancellationRequested();
+                if(process.ExitCode!=0)throw new IOException("Existing Python verification failed: "+error.ToString());
+                return output.ToString();
+            } finally {job.Dispose();if(!process.HasExited)process.WaitForExit(10000);}
+        }
+    }
+    private sealed class PythonIdentity {
+        public int major {get;set;} public int minor {get;set;} public int bits {get;set;}
+        public string implementation {get;set;} public string base_prefix {get;set;}
+        public bool full {get;set;} public bool science {get;set;} public bool user_site {get;set;}
+    }
+    private static bool CompatibleBase(PythonIdentity value) {
+        return value!=null&&value.full&&value.implementation=="cpython"&&value.major==3&&value.minor==13&&value.bits==64;
+    }
+    private enum PythonMode { ReuseComplete,PrivateFromDetected,PinnedFallback }
+    private static PythonMode ChoosePythonMode(PythonIdentity value) {
+        if(value!=null&&value.full&&value.science&&value.major==3&&value.minor>=11&&value.bits==64)return PythonMode.ReuseComplete;
+        return CompatibleBase(value)?PythonMode.PrivateFromDetected:PythonMode.PinnedFallback;
+    }
+    private static string PythonInspectionArguments(string executable,string toolsRoot,string code) {
+        return (InTree(toolsRoot,executable)?"-I":"-E")+" -B -c "+Quote(code);
+    }
+    private static PythonIdentity InspectPython(string executable,string toolsRoot,bool checkScience,CancellationToken token) {
+        string code="import sys,struct,json,site\nr={'major':sys.version_info[0],'minor':sys.version_info[1],'bits':struct.calcsize('P')*8,'implementation':sys.implementation.name,'base_prefix':sys.base_prefix,'full':False,'science':False,'user_site':bool(site.ENABLE_USER_SITE)}\ntry:\n import pip,venv\n r['full']=True\nexcept Exception:\n pass\n";
+        if(checkScience)code+="try:\n import notebook,ipykernel,ipykernel_launcher,pandas,numpy,matplotlib,sklearn,torch\n assert int(pandas.DataFrame({'x':[1,2]}).x.sum())==3\n assert int(numpy.array([1,2]).sum())==3\n assert float(torch.tensor([1.,2.]).sum().item())==3.\n r['science']=True\nexcept Exception:\n pass\n";
+        code+="print('MBANI_REUSE:'+json.dumps(r))";
+        string output=Capture(executable,PythonInspectionArguments(executable,toolsRoot,code),toolsRoot,token);
+        string line=output.Split(new char[]{'\r','\n'},StringSplitOptions.RemoveEmptyEntries).LastOrDefault(x=>x.StartsWith("MBANI_REUSE:"));
+        if(line==null)throw new IOException("Existing Python returned an invalid verification response.");
+        return Json.Deserialize<PythonIdentity>(line.Substring("MBANI_REUSE:".Length));
+    }
+    private static void SelectPath(Dictionary<string,string> paths,string toolsRoot,string id,string value) {
+        paths[id]=value;paths["source_"+id]=InTree(toolsRoot,value)?"private":"reused";
+        paths["verified_"+id]="executable-check";
+    }
     private static string Quote(string value) { return LearningTools.Quote(value); }
     private static Dictionary<string,string> ScienceReceipt(string toolsRoot,string science,string receipt) {
         NoLinks(receipt);if(!File.Exists(receipt))return null;
@@ -224,7 +296,7 @@ internal static class ManagedTools {
         return receipt!=null&&(receipt["phase"]!="verified"||!receipt.ContainsKey("requirements_sha256")||!Same(receipt["requirements_sha256"],requirementsHash));
     }
     private static string PipArguments(string cache,string requirements,bool repair) {
-        return "-I -m pip --isolated --disable-pip-version-check --require-virtualenv install --no-user --no-input --no-warn-script-location --only-binary=:all: --require-hashes "+(repair?"--force-reinstall ":"")+"--index-url https://pypi.org/simple --cache-dir "+Quote(cache)+" -r "+Quote(requirements);
+        return "-I -m pip --isolated --disable-pip-version-check --require-virtualenv install --progress-bar off --no-user --no-input --no-warn-script-location --only-binary=:all: --require-hashes "+(repair?"--force-reinstall ":"")+"--index-url https://pypi.org/simple --cache-dir "+Quote(cache)+" -r "+Quote(requirements);
     }
     private static void RecoverScience(string toolsRoot,string science,Dictionary<string,string> previous,Action<string> progress) {
         if(!Directory.Exists(science))return;
@@ -259,41 +331,86 @@ internal static class ManagedTools {
         }
         Directory.Move(stage,folder);return executable;
     }
+    private static void PrepareRoot(string toolsRoot) {
+        Directory.CreateDirectory(toolsRoot);
+        string marker=Path.Combine(toolsRoot,Marker);
+        if(!File.Exists(marker))AtomicJson(marker,new Dictionary<string,string>{{"product",Product},{"tools_root",toolsRoot}});
+    }
+    internal static Dictionary<string,string> ConfigureReuse(string toolsRoot,Dictionary<string,string> reuse) {
+        toolsRoot=NormalizeRoot(toolsRoot);PrepareRoot(toolsRoot);NoLinks(Path.Combine(toolsRoot,".install.lock"));
+        using(FileStream installationLock=new FileStream(Path.Combine(toolsRoot,".install.lock"),FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None)) {
+            Dictionary<string,string> paths=new Dictionary<string,string>{{"tools_root",toolsRoot},{"python",null},{"vscode",null},{"git",null},{"spreadsheet",null}};
+            foreach(string id in new string[]{"python","vscode","git","spreadsheet"}) {
+                string value;if(reuse!=null&&reuse.TryGetValue(id,out value)) {
+                    string accepted=ReusePath(id,value);if(accepted!=null)SelectPath(paths,toolsRoot,id,accepted);
+                }
+            }
+            ConfigureCode(paths,null);AtomicJson(Path.Combine(toolsRoot,"private-tools-state.json"),paths);return paths;
+        }
+    }
     internal static string Install(string toolsRoot,Action<string> progress,CancellationToken token) {
-        toolsRoot=NormalizeRoot(toolsRoot);Manifest manifest=Definitions();
-        string requirements=Path.Combine(Root,"requirements-science.lock");if(!File.Exists(requirements))throw new FileNotFoundException("The scientific dependency lock is missing.",requirements);
-        token.ThrowIfCancellationRequested();Directory.CreateDirectory(toolsRoot);
-        string marker=Path.Combine(toolsRoot,Marker);if(!File.Exists(marker))AtomicJson(marker,new Dictionary<string,string>{{"product",Product},{"tools_root",toolsRoot}});
+        return Install(toolsRoot,progress,token,new Dictionary<string,string>(),false);
+    }
+    internal static string Install(string toolsRoot,Action<string> progress,CancellationToken token,Dictionary<string,string> reuse) {
+        return Install(toolsRoot,progress,token,reuse,true);
+    }
+    internal static string Install(string toolsRoot,Action<string> progress,CancellationToken token,Dictionary<string,string> reuse,bool pythonReady) {
+        toolsRoot=NormalizeRoot(toolsRoot);Manifest manifest=Definitions();token.ThrowIfCancellationRequested();PrepareRoot(toolsRoot);
         NoLinks(Path.Combine(toolsRoot,".install.lock"));
         using(FileStream installationLock=new FileStream(Path.Combine(toolsRoot,".install.lock"),FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None)) {
             ServicePointManager.SecurityProtocol|=SecurityProtocolType.Tls12;
-            Dictionary<string,string> paths=new Dictionary<string,string>{{"tools_root",toolsRoot}};string basePython=null;
+            Dictionary<string,string> paths=new Dictionary<string,string>{{"tools_root",toolsRoot},{"python",null},{"vscode",null},{"git",null},{"spreadsheet",null}};
+            string existing=null,candidate;PythonIdentity identity=null;
+            if(reuse!=null&&reuse.TryGetValue("python",out candidate))existing=ReusePath("python",candidate);
+            if(existing!=null)try {identity=InspectPython(existing,toolsRoot,pythonReady,token);}
+                catch(OperationCanceledException){throw;}
+                catch(Exception error){Log(progress,"The existing Python could not be verified and will not be modified: "+error.Message);existing=null;}
+            PythonMode mode=ChoosePythonMode(identity);
+            bool scienceReady=existing!=null&&mode==PythonMode.ReuseComplete;
+            bool existingBase=existing!=null&&mode==PythonMode.PrivateFromDetected;string basePython=null,basePrefix=null;
             foreach(Archive item in manifest.archives) {
-                token.ThrowIfCancellationRequested();string executable=InstallArchive(item,toolsRoot,progress,token);
-                if(item.id=="python")basePython=executable;else paths[item.id]=executable;
+                token.ThrowIfCancellationRequested();
+                if(item.id=="python"&&scienceReady){SelectPath(paths,toolsRoot,"python",existing);Log(progress,"Reusing the checked scientific Python without installing or changing packages: "+existing);continue;}
+                if(item.id=="python"&&existingBase){basePython=existing;basePrefix=identity.base_prefix;Log(progress,"Using the detected Python 3.13 to create an Academy-only environment: "+existing);continue;}
+                string found=null;
+                if(item.id!="python"&&reuse!=null&&reuse.TryGetValue(item.id,out candidate))found=ReusePath(item.id,candidate);
+                if(found!=null){SelectPath(paths,toolsRoot,item.id,found);Log(progress,"Reusing existing "+item.id+" without changing its installation: "+found);continue;}
+                if(item.id=="python"&&existing!=null)Log(progress,"The detected Python is not compatible with the pinned Windows scientific wheels; keeping it unchanged and using the private Python fallback.");
+                string executable=InstallArchive(item,toolsRoot,progress,token);
+                if(item.id=="python"){basePython=executable;basePrefix=Path.GetDirectoryName(executable);}else SelectPath(paths,toolsRoot,item.id,executable);
             }
-            if(basePython==null)throw new InvalidDataException("The private Python package is missing from the catalogue.");
-            string science=Inside(toolsRoot,"science"),python=Inside(science,@"Scripts\python.exe"),scienceReceipt=Inside(toolsRoot,".science-install.json");
-            string requirementsHash=Digest(requirements);Dictionary<string,string> previous=ScienceReceipt(toolsRoot,science,scienceReceipt);
-            bool repair=NeedsScienceRepair(previous,requirementsHash);
-            RecoverScience(toolsRoot,science,previous,progress);
-            Dictionary<string,string> receipt=new Dictionary<string,string>{{"product",Product},{"tools_root",toolsRoot},{"science",science},{"phase","creating"},{"requirements_sha256",requirementsHash}};
-            if(!File.Exists(python)){AtomicJson(scienceReceipt,receipt);Log(progress,"Creating the Academy-only scientific environment…");Run(basePython,"-I -m venv "+Quote(science),toolsRoot,progress,token);}
-            NoLinks(Path.Combine(science,"pyvenv.cfg"));
-            string config=File.ReadAllText(Path.Combine(science,"pyvenv.cfg"));
-            if(config.IndexOf("include-system-site-packages = false",StringComparison.OrdinalIgnoreCase)<0)throw new IOException("The scientific environment is not isolated from system packages.");
-            string baseCheck="import os,sys,site; assert not site.ENABLE_USER_SITE; assert os.path.normcase(os.path.realpath(sys.base_prefix)) == os.path.normcase(os.path.realpath("+Json.Serialize(Path.GetDirectoryName(basePython))+")); assert os.path.normcase(os.path.realpath(sys.prefix)) == os.path.normcase(os.path.realpath("+Json.Serialize(science)+")); print('Private Python ownership verified.')";
-            Run(python,"-I -c "+Quote(baseCheck),toolsRoot,progress,token);
-            string cache=Inside(toolsRoot,@"cache\pip");Directory.CreateDirectory(cache);
-            receipt["phase"]="installing";AtomicJson(scienceReceipt,receipt);
-            Log(progress,"Downloading and installing the pinned scientific packages into the private environment…");
-            if(repair)Log(progress,"Repairing an interrupted or changed scientific installation from verified cached packages…");
-            Run(python,PipArguments(cache,requirements,repair),toolsRoot,progress,token);
-            Run(python,"-I -m pip --isolated --disable-pip-version-check check",toolsRoot,progress,token);
-            string verification="import sys,site,notebook,ipykernel,ipykernel_launcher,pandas,numpy,matplotlib,sklearn,torch; assert not site.ENABLE_USER_SITE; assert sys.prefix != sys.base_prefix; assert int(pandas.DataFrame({'x':[1,2]}).x.sum())==3; assert int(numpy.array([1,2]).sum())==3; assert float(torch.tensor([1.,2.]).sum().item())==3.; print('Private scientific imports and CPU tensor check passed.')";
-            Log(progress,"Verifying imports in the private Python environment…");Run(python,"-I -c "+Quote(verification),toolsRoot,progress,token);
-            paths["python"]=python;ConfigureCode(paths,progress);token.ThrowIfCancellationRequested();receipt["phase"]="verified";AtomicJson(scienceReceipt,receipt);AtomicJson(Path.Combine(toolsRoot,"private-tools-state.json"),paths);
-            Log(progress,"Private learning tools installed and verified. Existing system tools were not changed.");return python;
+            if(!scienceReady) {
+                if(basePython==null)throw new InvalidDataException("The private Python package is missing from the catalogue.");
+                string requirements=Path.Combine(Root,"requirements-science.lock");if(!File.Exists(requirements))throw new FileNotFoundException("The scientific dependency lock is missing.",requirements);
+                string science=Inside(toolsRoot,"science"),python=Inside(science,@"Scripts\python.exe"),scienceReceipt=Inside(toolsRoot,".science-install.json");
+                string requirementsHash=Digest(requirements);Dictionary<string,string> previous=ScienceReceipt(toolsRoot,science,scienceReceipt);
+                bool repair=NeedsScienceRepair(previous,requirementsHash);
+                if(File.Exists(python)&&previous!=null) {
+                    bool sameBase=false;
+                    try {PythonIdentity current=InspectPython(python,toolsRoot,false,token);sameBase=Same(Path.GetFullPath(current.base_prefix),Path.GetFullPath(basePrefix));}
+                    catch(OperationCanceledException){throw;}catch{}
+                    if(!sameBase){previous["phase"]="creating";repair=true;}
+                }
+                RecoverScience(toolsRoot,science,previous,progress);
+                Dictionary<string,string> receipt=new Dictionary<string,string>{{"product",Product},{"tools_root",toolsRoot},{"science",science},{"phase","creating"},{"requirements_sha256",requirementsHash},{"base_prefix",basePrefix}};
+                if(!File.Exists(python)){AtomicJson(scienceReceipt,receipt);Log(progress,"Creating the Academy-only scientific environment…");Run(basePython,"-I -m venv "+Quote(science),toolsRoot,progress,token);}
+                NoLinks(Path.Combine(science,"pyvenv.cfg"));
+                string config=File.ReadAllText(Path.Combine(science,"pyvenv.cfg"));
+                if(config.IndexOf("include-system-site-packages = false",StringComparison.OrdinalIgnoreCase)<0)throw new IOException("The scientific environment is not isolated from system packages.");
+                string baseCheck="import os,sys,site; assert not site.ENABLE_USER_SITE; assert os.path.normcase(os.path.realpath(sys.base_prefix)) == os.path.normcase(os.path.realpath("+Json.Serialize(basePrefix)+")); assert os.path.normcase(os.path.realpath(sys.prefix)) == os.path.normcase(os.path.realpath("+Json.Serialize(science)+")); print('Private Python ownership verified.')";
+                Run(python,"-I -c "+Quote(baseCheck),toolsRoot,progress,token);
+                string cache=Inside(toolsRoot,@"cache\pip");Directory.CreateDirectory(cache);
+                receipt["phase"]="installing";AtomicJson(scienceReceipt,receipt);
+                Log(progress,"Installing the pinned scientific packages into the Academy-only environment; the detected Python is unchanged…");
+                if(repair)Log(progress,"Repairing an interrupted or changed scientific installation from verified cached packages…");
+                Run(python,PipArguments(cache,requirements,repair),toolsRoot,progress,token);
+                Run(python,"-I -m pip --isolated --disable-pip-version-check check",toolsRoot,progress,token);
+                string verification="import sys,site,notebook,ipykernel,ipykernel_launcher,pandas,numpy,matplotlib,sklearn,torch; assert not site.ENABLE_USER_SITE; assert sys.prefix != sys.base_prefix; assert int(pandas.DataFrame({'x':[1,2]}).x.sum())==3; assert int(numpy.array([1,2]).sum())==3; assert float(torch.tensor([1.,2.]).sum().item())==3.; print('Private scientific imports and CPU tensor check passed.')";
+                Log(progress,"Verifying imports in the Academy Python environment…");Run(python,"-I -c "+Quote(verification),toolsRoot,progress,token);
+                SelectPath(paths,toolsRoot,"python",python);token.ThrowIfCancellationRequested();receipt["phase"]="verified";AtomicJson(scienceReceipt,receipt);
+            }
+            ConfigureCode(paths,progress);token.ThrowIfCancellationRequested();AtomicJson(Path.Combine(toolsRoot,"private-tools-state.json"),paths);
+            Log(progress,"Academy tool paths configured. Existing installations and their settings were retained.");return paths["python"];
         }
     }
 
@@ -310,24 +427,40 @@ internal static class ManagedTools {
         }
         return result.ToString();
     }
+    internal static string CodeProfileArguments(string toolsRoot,string code) {
+        toolsRoot=NormalizeRoot(toolsRoot);
+        if(String.IsNullOrEmpty(code)||InTree(toolsRoot,code))return "";
+        return "--user-data-dir "+Quote(Inside(toolsRoot,@"config\vscode\user-data"))+" --extensions-dir "+Quote(Inside(toolsRoot,@"config\vscode\extensions"));
+    }
     private static void ConfigureCode(Dictionary<string,string> paths,Action<string> progress) {
         string code;if(!paths.TryGetValue("vscode",out code)||String.IsNullOrEmpty(code))return;
-        string folder=Path.GetDirectoryName(code),user=Inside(folder,@"data\user-data\User");Directory.CreateDirectory(user);
+        string root=paths["tools_root"],data;
+        if(InTree(root,code))data=Inside(Path.GetDirectoryName(code),"data");
+        else data=Inside(root,@"config\vscode");
+        string userData=Inside(data,"user-data"),extensions=Inside(data,"extensions"),user=Inside(userData,"User");
+        Directory.CreateDirectory(user);Directory.CreateDirectory(extensions);Directory.CreateDirectory(Inside(data,"tmp"));
+        paths["vscode_user_data"]=userData;paths["vscode_extensions"]=extensions;
         string settings=Inside(user,"settings.json");Dictionary<string,object> values=new Dictionary<string,object>();
         if(File.Exists(settings)) {
             try{values=Json.Deserialize<Dictionary<string,object>>(StripJsonComments(File.ReadAllText(settings)))??values;}
             catch{Log(progress,"Existing Code settings could not be parsed and were preserved; select the private Python manually: "+paths["python"]);return;}
             string backup=settings+".before-academy";NoLinks(backup);if(!File.Exists(backup))File.Copy(settings,backup);
         }
-        values["python.defaultInterpreterPath"]=paths["python"];
+        string python;if(paths.TryGetValue("python",out python)&&!String.IsNullOrEmpty(python))values["python.defaultInterpreterPath"]=python;
         string git;if(paths.TryGetValue("git",out git)&&!String.IsNullOrEmpty(git))values["git.path"]=git;
         object existing;Dictionary<string,object> terminal=values.TryGetValue("terminal.integrated.env.windows",out existing)?existing as Dictionary<string,object>:null;
         if(terminal==null)terminal=new Dictionary<string,object>();
-        terminal["PATH"]=Path.GetDirectoryName(paths["python"])+";"+(String.IsNullOrEmpty(git)?"":Path.GetDirectoryName(git)+";")+"${env:PATH}";
-        terminal["PYTHONNOUSERSITE"]="1";terminal["PIP_CONFIG_FILE"]="NUL";terminal["GIT_CONFIG_NOSYSTEM"]="1";
+        terminal["PATH"]=(String.IsNullOrEmpty(python)?"":Path.GetDirectoryName(python)+";")+(String.IsNullOrEmpty(git)?"":Path.GetDirectoryName(git)+";")+"${env:PATH}";
+        foreach(string key in new string[]{"GIT_DIR","GIT_WORK_TREE","GIT_INDEX_FILE","GIT_OBJECT_DIRECTORY","GIT_ALTERNATE_OBJECT_DIRECTORIES","GIT_EXEC_PATH","GIT_CONFIG_PARAMETERS","GIT_CONFIG_COUNT","PYTHONHOME","PYTHONPATH","VIRTUAL_ENV","CONDA_PREFIX"})terminal[key]=null;
+        terminal["PYTHONNOUSERSITE"]=!String.IsNullOrEmpty(python)&&!InTree(root,python)?"0":"1";terminal["PIP_CONFIG_FILE"]="NUL";terminal["GIT_CONFIG_NOSYSTEM"]="1";
         terminal["GIT_CONFIG_GLOBAL"]=Inside(paths["tools_root"],@"config\gitconfig");
-        values["terminal.integrated.env.windows"]=terminal;AtomicJson(settings,values);
-        Log(progress,"Portable Code configured with the Academy Python, Git and private terminal settings.");
+        values["terminal.integrated.env.windows"]=terminal;
+        Dictionary<string,object> profiles=values.TryGetValue("terminal.integrated.profiles.windows",out existing)?existing as Dictionary<string,object>:null;
+        if(profiles==null)profiles=new Dictionary<string,object>();
+        profiles["MBANI Academy"]=new Dictionary<string,object>{{"path",Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System),@"WindowsPowerShell\v1.0\powershell.exe")},{"args",new string[]{"-NoLogo","-NoProfile"}}};
+        values["terminal.integrated.profiles.windows"]=profiles;values["terminal.integrated.defaultProfile.windows"]="MBANI Academy";
+        AtomicJson(settings,values);
+        Log(progress,"Academy Code profile configured with the selected Python, Git and private terminal settings; other Code profiles were retained.");
     }
 
     internal static int SelfTest(string report) {
@@ -350,10 +483,28 @@ internal static class ManagedTools {
         rejects(delegate{Extract(badZip,stage,CancellationToken.None);},"Traversal ZIP rejected");require(!File.Exists(Inside(area,"escaped.txt")),"Traversal ZIP did not write outside stage");
         string linkZip=Inside(area,"link.zip");using(FileStream file=File.Create(linkZip))using(ZipArchive zip=new ZipArchive(file,ZipArchiveMode.Create)){ZipArchiveEntry entry=zip.CreateEntry("link");entry.ExternalAttributes=unchecked((int)0xA1FF0000);}
         rejects(delegate{Extract(linkZip,stage,CancellationToken.None);},"Symlink ZIP entry rejected");
-        string partial=Inside(area,"fixture.part");using(MemoryStream input=new MemoryStream(new byte[]{1,2}))CopyDownload(input,partial,0,4,null,CancellationToken.None,"fixture");
-        using(MemoryStream input=new MemoryStream(new byte[]{3,4}))CopyDownload(input,partial,2,4,null,CancellationToken.None,"fixture");
+        string partial=Inside(area,"fixture.part");List<long> received=new List<long>(),totals=new List<long>();List<string> labels=new List<string>(),downloadLog=new List<string>();
+        Action<string,long,long> originalTransfer=TransferProgress;
+        try {
+            TransferProgress=delegate(string label,long count,long total){labels.Add(label);received.Add(count);totals.Add(total);};
+            using(MemoryStream input=new MemoryStream(new byte[]{1,2}))CopyDownload(input,partial,0,4,downloadLog.Add,CancellationToken.None,"fixture");
+            using(MemoryStream input=new MemoryStream(new byte[]{3,4}))CopyDownload(input,partial,2,4,downloadLog.Add,CancellationToken.None,"fixture");
+        } finally {TransferProgress=originalTransfer;}
         require(File.ReadAllBytes(partial).SequenceEqual(new byte[]{1,2,3,4}),"Partial download resumes without duplicating bytes");
-        Archive fixture=new Archive{bytes=4,sha256=Digest(partial)};require(Verified(partial,fixture),"Exact archive length and hash accepted");
+        require(labels.All(x=>x=="fixture"),"Transfer events identify the active file");
+        require(received.Count>0&&received[0]==0&&received[received.Count-1]==4&&totals.All(x=>x==4),"Progress reports actual byte counts and the exact final file total");
+        require(received.Zip(received.Skip(1),(a,b)=>b>=a).All(x=>x),"Progress byte counts remain nondecreasing while a file resumes");
+        require(downloadLog.Count==0,"Byte progress is delivered to the progress bar without percentage log spam");
+        string emptyDownload=Inside(area,"empty.part");using(MemoryStream input=new MemoryStream(new byte[0]))CopyDownload(input,emptyDownload,0,0,null,CancellationToken.None,"empty");
+        require(new FileInfo(emptyDownload).Length==0,"An empty stream reports zero bytes without percentage division");
+        Archive fixture=new Archive{id="fixture",kind="zip",bytes=4,sha256=Digest(partial)};require(Verified(partial,fixture),"Exact archive length and hash accepted");
+        string fixtureCache=Inside(area,"verified-cache");Directory.CreateDirectory(fixtureCache);
+        string cachedFixture=Inside(fixtureCache,"fixture-"+fixture.sha256.Substring(0,16)+".zip");File.Copy(partial,cachedFixture);
+        long cachedCount=-1,cachedTotal=-1;
+        try {
+            TransferProgress=delegate(string label,long count,long total){cachedCount=count;cachedTotal=total;};
+            require(Download(fixture,fixtureCache,null,CancellationToken.None)==cachedFixture&&cachedCount==4&&cachedTotal==4,"A verified cached file reports its completed byte count without downloading");
+        } finally {TransferProgress=originalTransfer;}
         File.WriteAllBytes(partial,new byte[]{4,3,2,1});require(!Verified(partial,fixture),"Corrupt cached download rejected by SHA-256");
         rejects(delegate{using(MemoryStream input=new MemoryStream(new byte[]{1,2,3,4,5}))CopyDownload(input,partial,0,4,null,CancellationToken.None,"fixture");},"Oversized stream rejected before installing any archive");
         string before=Environment.GetEnvironmentVariable("PATH");ProcessStartInfo info=StartInfo(Path.Combine(home,"fixture.exe"),"",owned);
@@ -367,12 +518,50 @@ internal static class ManagedTools {
         require(NeedsScienceRepair(unfinished,"same"),"Interrupted scientific package installation requires repair");
         string pipRepair=PipArguments(Inside(owned,"cache"),Inside(owned,"requirements.lock"),true);
         require(pipRepair.Contains("--force-reinstall")&&pipRepair.Contains("--require-hashes")&&pipRepair.Contains("--only-binary=:all:")&&pipRepair.Contains("--no-user"),"Repair reinstalls complete pinned wheels into the private environment");
+        require(pipRepair.Contains("--progress-bar off"),"Pip percentage animations are disabled while configuration phase messages remain available");
         unfinished["phase"]="verified";require(!NeedsScienceRepair(unfinished,"same")&&NeedsScienceRepair(unfinished,"changed"),"Only a verified unchanged scientific lock avoids forced repair");
         string interrupted=Inside(owned,"science");Directory.CreateDirectory(interrupted);File.WriteAllText(Inside(interrupted,"preserve.txt"),"retained");
         rejects(delegate{RecoverScience(owned,interrupted,null,null);},"Unowned partial science folder remains untouched");
         unfinished["phase"]="creating";RecoverScience(owned,interrupted,unfinished,null);
         string retired=Inside(owned,".retired");string preserved=Directory.GetDirectories(retired).Single();
         require(!Directory.Exists(interrupted)&&File.ReadAllText(Inside(preserved,"preserve.txt"))=="retained","Interrupted owned venv is retained before recreation at its original final path");
+        PythonIdentity py=new PythonIdentity{major=3,minor=13,bits=64,implementation="cpython",full=true};
+        require(ChoosePythonMode(py)==PythonMode.PrivateFromDetected,"Incomplete compatible Python supplies only the base for an Academy-owned venv");
+        py.minor=14;require(ChoosePythonMode(py)==PythonMode.PinnedFallback,"Incomplete Python with incompatible wheel ABI uses the pinned fallback");
+        py.science=true;require(ChoosePythonMode(py)==PythonMode.ReuseComplete,"Complete checked scientific Python is reused without a pip installation");
+        py.minor=11;require(ChoosePythonMode(py)==PythonMode.ReuseComplete,"A complete supported older environment does not force the pinned Python download");
+        py.bits=32;require(ChoosePythonMode(py)==PythonMode.PinnedFallback,"A 32-bit environment cannot satisfy the Windows x64 scientific route");
+        require(PythonInspectionArguments(Path.Combine(home,"python.exe"),owned,"print(1)").StartsWith("-E -B -c "),"External Python verification retains its normal user-site packages");
+        require(PythonInspectionArguments(Inside(owned,"python.exe"),owned,"print(1)").StartsWith("-I -B -c "),"Private Python verification remains isolated from user-site packages");
+        string reused=Inside(area,"existing-tools");Directory.CreateDirectory(reused);
+        string externalCode=Inside(reused,"Code.exe"),externalGit=Inside(reused,"git.exe"),externalPython=Inside(reused,"python.exe"),externalExcel=Inside(reused,"EXCEL.EXE");
+        foreach(string file in new string[]{externalCode,externalGit,externalPython,externalExcel})File.WriteAllText(file,"existing executable fixture; do not launch");
+        string originalSettings=Inside(reused,@"data\user-data\User\settings.json");Directory.CreateDirectory(Path.GetDirectoryName(originalSettings));File.WriteAllText(originalSettings,"{\"existing\":\"retain exactly\"}");
+        string oldSettings=File.ReadAllText(originalSettings),oldCode=Digest(externalCode),oldPython=Digest(externalPython);
+        string academySettings=Inside(owned,@"config\vscode\user-data\User\settings.json");Directory.CreateDirectory(Path.GetDirectoryName(academySettings));
+        AtomicJson(academySettings,new Dictionary<string,object>{{"terminal.integrated.profiles.windows",new Dictionary<string,object>{{"Existing profile",new Dictionary<string,object>{{"path",@"C:\existing\shell.exe"}}}}}});
+        Dictionary<string,string> selections=new Dictionary<string,string>{{"python",externalPython},{"vscode",externalCode},{"git",externalGit},{"spreadsheet",externalExcel}};
+        Dictionary<string,string> configured=ConfigureReuse(owned,selections),again=Paths(owned);
+        require(again["python"]==externalPython&&again["vscode"]==externalCode&&again["git"]==externalGit&&again["spreadsheet"]==externalExcel,"Saved checked external tool selections reopen from their original locations");
+        require(again["source_python"]=="reused"&&again["source_vscode"]=="reused","External tool selections retain explicit reuse provenance");
+        require(File.ReadAllText(originalSettings)==oldSettings&&Digest(externalCode)==oldCode&&Digest(externalPython)==oldPython,"Configuring reused tools leaves their executables and existing Code settings unchanged");
+        require(File.Exists(Inside(owned,@"config\vscode\user-data\User\settings.json")),"Reused Code receives its settings only in the Academy-owned profile");
+        Dictionary<string,object> academy=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(academySettings));
+        Dictionary<string,object> academyTerminal=(Dictionary<string,object>)academy["terminal.integrated.env.windows"],academyProfiles=(Dictionary<string,object>)academy["terminal.integrated.profiles.windows"];
+        Dictionary<string,object> academyProfile=(Dictionary<string,object>)academyProfiles["MBANI Academy"];
+        System.Collections.IList shellArgs=(System.Collections.IList)academyProfile["args"];
+        require(Convert.ToString(academyTerminal["PYTHONNOUSERSITE"])=="0","The Academy terminal allows user-site packages for reused external Python");
+        require(academyProfiles.ContainsKey("Existing profile")&&Convert.ToString(academy["terminal.integrated.defaultProfile.windows"])=="MBANI Academy"&&shellArgs.Cast<object>().Any(x=>Convert.ToString(x)=="-NoProfile"),"The Academy terminal bypasses user PowerShell startup profiles while preserving other named terminal profiles");
+        string codeArguments=CodeProfileArguments(owned,externalCode);
+        require(codeArguments.Contains("--user-data-dir")&&codeArguments.Contains("--extensions-dir")&&codeArguments.Contains(owned),"Reused Code launch arguments select only the Academy-owned profile and extension paths");
+        string ownCode=Inside(owned,"Code.exe");File.WriteAllText(ownCode,"private fixture");require(CodeProfileArguments(owned,ownCode)=="","Private portable Code retains its own portable data route");
+        Dictionary<string,string> privateSelection=new Dictionary<string,string>(configured);privateSelection["vscode"]=ownCode;privateSelection["python"]=Inside(owned,"python.exe");
+        ConfigureCode(privateSelection,null);
+        Dictionary<string,object> privateSettings=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(Inside(owned,@"data\user-data\User\settings.json")));
+        require(Convert.ToString(((Dictionary<string,object>)privateSettings["terminal.integrated.env.windows"])["PYTHONNOUSERSITE"])=="1","The private portable terminal continues to exclude unrelated user-site packages");
+        AtomicJson(state,new Dictionary<string,string>{{"tools_root",owned},{"python",Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System),"cmd.exe")},{"source_python","reused"},{"verified_python","executable-check"}});
+        require(Paths(owned)["python"]==null,"A reuse marker cannot turn an unrelated executable into a Python selection");
+        require(Environment.GetEnvironmentVariable("PATH")==before,"Reusing tools does not edit the parent PATH");
         using(Process process=new Process()) {
             process.StartInfo=new ProcessStartInfo(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System),@"WindowsPowerShell\v1.0\powershell.exe"),"-NoLogo -NoProfile -NonInteractive -Command Start-Sleep -Seconds 30"){UseShellExecute=false,CreateNoWindow=true};
             using(OwnedJob job=new OwnedJob()){process.Start();job.Assign(process);job.Dispose();require(process.WaitForExit(10000),"Closing owned process job terminates its child");}

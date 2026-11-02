@@ -30,7 +30,11 @@ internal static class AcademyToolEnvironment {
         info.EnvironmentVariables["GIT_CONFIG_GLOBAL"]=Path.Combine(root,@"config\gitconfig");
         info.EnvironmentVariables["GIT_TERMINAL_PROMPT"]="0";
         string prefix="";
-        if (!String.IsNullOrEmpty(python)) prefix=Path.GetDirectoryName(python)+";";
+        if (!String.IsNullOrEmpty(python)) {
+            string directory=Path.GetDirectoryName(python);prefix=directory+";";
+            string environment=String.Equals(Path.GetFileName(directory),"Scripts",StringComparison.OrdinalIgnoreCase)?Path.GetDirectoryName(directory):directory;
+            foreach(string relative in new string[]{@"Library\bin","Scripts","DLLs"}){string candidate=Path.Combine(environment,relative);if(Directory.Exists(candidate))prefix+=candidate+";";}
+        }
         if (!String.IsNullOrEmpty(git)) prefix+=Path.GetDirectoryName(git)+";";
         info.EnvironmentVariables["PATH"]=prefix+(info.EnvironmentVariables["PATH"]??"");
     }

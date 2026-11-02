@@ -62,7 +62,7 @@ def _python_environment() -> dict:
     environment = os.environ.copy()
     environment.pop("PYTHONHOME", None)
     environment.pop("PYTHONPATH", None)
-    environment["PYTHONNOUSERSITE"] = "1"
+    environment["PYTHONNOUSERSITE"] = "0" if environment.get("ACADEMY_REUSE_USER_SITE") == "1" else "1"
     tools = environment.get(PRIVATE_TOOLS_ENV)
     if tools and Path(tools).is_absolute():
         root = Path(tools)
@@ -88,7 +88,7 @@ def _selected_python_status(selected: str) -> dict:
         return {**result, "message": "The selected learning Python could not be found. Recheck the selected environment in setup; another Python will not be used automatically."}
     try:
         probe = subprocess.run(
-            [selected, "-c", _NOTEBOOK_PROBE], capture_output=True, text=True,
+            [selected, "-c", _NOTEBOOK_PROBE], stdin=subprocess.DEVNULL, capture_output=True, text=True,
             timeout=PROBE_TIMEOUT_SECONDS, cwd=str(executable.parent), env=_python_environment(),
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )

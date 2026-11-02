@@ -52,6 +52,7 @@ class InstalledJupyterTests(unittest.TestCase):
         self.assertIn("import notebook", probe.call_args.args[0][2])
         self.assertIn("import ipykernel", probe.call_args.args[0][2])
         self.assertEqual(probe.call_args.kwargs["timeout"], jupyter.PROBE_TIMEOUT_SECONDS)
+        self.assertEqual(probe.call_args.kwargs["stdin"], subprocess.DEVNULL)
         self.assertEqual(probe.call_args.kwargs["cwd"], str(self.python.parent))
         path_lookup.assert_not_called()
         self.assertFalse((self.data_root / ".jupyter").exists())

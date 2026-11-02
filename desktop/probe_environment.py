@@ -4,6 +4,7 @@ import importlib
 import importlib.util
 import json
 import struct
+import site
 import sys
 
 MODULES = ('pip', 'venv', 'ensurepip', 'notebook', 'ipykernel', 'ipykernel_launcher', 'pandas', 'numpy', 'matplotlib', 'sklearn', 'torch')
@@ -33,7 +34,8 @@ def probe_module(name, light=False):
 def probe(light=False):
     results = {name: probe_module(name, light) for name in MODULES}
     return {'executable': sys.executable, 'version': list(sys.version_info[:3]),
-            'bits': struct.calcsize('P') * 8, 'modules': results, 'light_probe': light}
+            'bits': struct.calcsize('P') * 8, 'modules': results, 'light_probe': light,
+            'user_site': bool(site.ENABLE_USER_SITE)}
 
 
 if __name__ == '__main__':

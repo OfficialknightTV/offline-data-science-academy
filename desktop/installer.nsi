@@ -27,6 +27,7 @@ Var DependencyDialog
 Var DependencyButton
 Var CoreOnly
 Var DownloadTools
+Var BootstrapProblem
 
 !define MUI_ICON "${APP_ICON}"
 !define MUI_UNICON "${APP_ICON}"
@@ -40,11 +41,12 @@ Var DownloadTools
 !define MUI_HEADERIMAGE_UNBITMAP "${BRAND_ASSETS}\setup-header.bmp"
 !define MUI_HEADERIMAGE_BITMAP_STRETCH AspectFitHeight
 !define MUI_HEADERIMAGE_UNBITMAP_STRETCH AspectFitHeight
-!define MUI_BGCOLOR "F7F7F5"
-!define MUI_TEXTCOLOR "171A1D"
+!define MUI_BGCOLOR "101215"
+!define MUI_TEXTCOLOR "F3F4F6"
 !define MUI_HEADER_TRANSPARENT_TEXT
 !define MUI_WELCOMEPAGE_TITLE "Install MBANI Academy"
 !define MUI_WELCOMEPAGE_TEXT "Learn on your Windows PC, including offline.$\r$\n$\r$\nThe Academy runtime is included. You do not need to install Python.$\r$\n$\r$\nYour learning progress is kept separately from the app. Updates and uninstalling retain that progress."
+Page custom BootstrapPrerequisitePage BootstrapPrerequisiteLeave
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_DIRECTORY
 Page custom DependencyPage DependencyLeave
@@ -68,20 +70,11 @@ Page custom DependencyPage DependencyLeave
 !macroend
 
 Function .onInit
-  ${IfNot} ${RunningX64}
-    MessageBox MB_OK|MB_ICONSTOP "This package needs 64-bit Windows 10 or Windows 11."
-    Abort
-  ${EndIf}
-  ${IfNot} ${AtLeastWin10}
-    MessageBox MB_OK|MB_ICONSTOP "MBANI Academy needs Windows 10 or newer."
-    SetErrorLevel 5
-    Abort
-  ${EndIf}
-  !insertmacro CheckClosed
   SetShellVarContext current
   StrCpy $TestMode "0"
   StrCpy $CoreOnly "0"
   StrCpy $DownloadTools "0"
+  StrCpy $DependencyReport ""
   ${GetParameters} $R0
   ClearErrors
   ${GetOptions} $R0 "/TESTMODE" $R1
@@ -98,6 +91,82 @@ Function .onInit
   ${IfNot} ${Errors}
     StrCpy $DownloadTools "1"
   ${EndIf}
+  Call ReadFramework
+  IfSilent engine_only
+  ${IfNot} ${RunningX64}
+    StrCpy $BootstrapProblem "MBANI Academy needs 64-bit Windows 10 or newer."
+    Return
+  ${EndIf}
+  ${IfNot} ${AtLeastWin10}
+    StrCpy $BootstrapProblem "MBANI Academy needs Windows 10 or newer."
+    Return
+  ${EndIf}
+  ${If} $FrameworkRelease < 528040
+    StrCpy $BootstrapProblem "Install .NET Framework 4.8 or newer from Microsoft, then choose Check again. Your existing apps and saved progress will be retained."
+    Return
+  ${EndIf}
+  Call RunDarkBootstrap
+  Quit
+  engine_only:
+  ${IfNot} ${RunningX64}
+    SetErrorLevel 5
+    Abort
+  ${EndIf}
+  ${IfNot} ${AtLeastWin10}
+    SetErrorLevel 5
+    Abort
+  ${EndIf}
+  !insertmacro CheckClosed
+  ReadEnvStr $DependencyReport "ACADEMY_SETUP_REPORT"
+  ${If} $DependencyReport != ""
+    IfFileExists "$DependencyReport" +2
+      StrCpy $DependencyReport ""
+  ${EndIf}
+FunctionEnd
+
+Function RunDarkBootstrap
+  Call PrepareDependencyCheck
+  File "/oname=MBANI Setup Host.exe" "${BOOTSTRAP}"
+  File "/oname=MBANI Setup Host.exe.config" "${BOOTSTRAP}.config"
+  StrCpy $R2 ""
+  ${If} $TestMode == "1"
+    StrCpy $R2 " --test-mode"
+  ${EndIf}
+  ExecWait '$\"$PLUGINSDIR\MBANI Setup Host.exe$\" --engine $\"$EXEPATH$\" --default-dir $\"$INSTDIR$\" --file-count ${PAYLOAD_COUNT} --report $\"$DependencyReport$\"$R2' $0
+  SetErrorLevel $0
+FunctionEnd
+
+Function BootstrapPrerequisitePage
+  SetCtlColors $HWNDPARENT "F3F4F6" "101215"
+  System::Call 'dwmapi::DwmSetWindowAttribute(p $HWNDPARENT, i 20, *i 1, i 4)'
+  nsDialogs::Create 1018
+  Pop $DependencyDialog
+  SetCtlColors $DependencyDialog "F3F4F6" "101215"
+  ${NSD_CreateLabel} 0 0 100% 80u "$BootstrapProblem"
+  Pop $0
+  SetCtlColors $0 "F3F4F6" "101215"
+  ${NSD_CreateButton} 0 100u 100% 25u "Open Microsoft .NET Framework download"
+  Pop $DependencyButton
+  SetCtlColors $DependencyButton "101215" "D8DADD"
+  ${NSD_OnClick} $DependencyButton OpenFrameworkDownload
+  GetDlgItem $0 $HWNDPARENT 1
+  SendMessage $0 ${WM_SETTEXT} 0 "STR:Check again"
+  nsDialogs::Show
+FunctionEnd
+
+Function BootstrapPrerequisiteLeave
+  ${IfNot} ${RunningX64}
+    Abort
+  ${EndIf}
+  ${IfNot} ${AtLeastWin10}
+    Abort
+  ${EndIf}
+  Call ReadFramework
+  ${If} $FrameworkRelease < 528040
+    Abort
+  ${EndIf}
+  Call RunDarkBootstrap
+  Quit
 FunctionEnd
 
 Function ReadFramework
@@ -183,7 +252,7 @@ Section "MBANI Academy" Main
     ${If} $DownloadTools == "1"
       ExecWait '$\"$PLUGINSDIR\MBANI Setup Check.exe$\" --install-private --tools-root $\"$INSTDIR\Tools$\" --report $\"$DependencyReport$\"' $0
     ${Else}
-      ExecWait '$\"$PLUGINSDIR\MBANI Setup Check.exe$\" --check --tools-root $\"$INSTDIR\Tools$\" --report $\"$DependencyReport$\"' $0
+      ExecWait '$\"$PLUGINSDIR\MBANI Setup Check.exe$\" --configure --tools-root $\"$INSTDIR\Tools$\" --report $\"$DependencyReport$\"' $0
     ${EndIf}
     ${If} $0 != 0
       SetErrorLevel $0
@@ -213,10 +282,10 @@ Section "MBANI Academy" Main
   CopyFiles /SILENT "$DependencyReport.ini" "$INSTDIR\dependency-report.json.ini"
   ReadINIStr $0 "$DependencyReport.ini" "Readiness" "advanced_ready"
   ${If} $0 == "1"
-    StrCpy $DependencySummary "Academy installed. All listed learning tools were detected. Private tools and configuration are in the Academy Tools folder."
+    StrCpy $DependencySummary "Academy installed. All listed learning tools were detected. Detected tools have been connected; Academy configuration is kept separately."
   ${Else}
     ReadINIStr $1 "$DependencyReport.ini" "Readiness" "pending"
-    StrCpy $DependencySummary "Academy installed. Advanced learning tools are still pending: $1. Open Learning tools and choose Download private tools to prepare them."
+    StrCpy $DependencySummary "Academy installed. Advanced learning tools are still pending: $1. Open Learning tools and choose Prepare missing tools to prepare them."
   ${EndIf}
   ${If} $TestMode != "1"
     CreateDirectory "$LOCALAPPDATA\MBANI Academy\Learner"
