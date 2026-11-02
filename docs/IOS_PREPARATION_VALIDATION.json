@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-02",
+  "platform": "iOS/iPadOS 16+",
+  "version": "2.4.1",
+  "build": "1",
+  "status": "source and staged build kit prepared; native build and signing pending",
+  "portable_tests": {
+    "runtime": 18,
+    "bridge": 20,
+    "packaging": 8,
+    "passed": 46
+  },
+  "selected_desktop_regression_tests": 50,
+  "isolated_mobile_browser": {
+    "passed": 8,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "engine": "Chromium desktop with phone-size viewport",
+    "native_webkit_tested": false,
+    "checks": [
+      "Invalid backup reports retained progress",
+      "Invalid restore retains learner progress",
+      "Portable backup has usable filename",
+      "Transfer page describes mobile sync boundary",
+      "No desktop Jupyter launch offered",
+      "Notebook generation offers Files export",
+      "Resources fit phone width",
+      "Settings fit phone width"
+    ]
+  },
+  "protected_artwork_and_certificate_hashes": {
+    "checked": 31,
+    "changed": 0
+  },
+  "runtime": {
+    "provider": "BeeWare Python-Apple-support",
+    "release": "3.13-b18",
+    "python": "3.13.18",
+    "archive_sha256": "d06acf2a9c7964a8689566353a0e707402eff822037de5e29ba0e16040f7047d",
+    "download_verified": true,
+    "device_and_simulator_slices_inspected": true,
+    "installed_app_downloads_runtime": false
+  },
+  "privacy": {
+    "learner_database_bundled": false,
+    "owner_credentials_bundled": false,
+    "provisioning_or_signing_credentials_bundled": false
+  },
+  "pending": [
+    "Xcode project generation and native compilation on a Mac",
+    "Native simulator UI smoke",
+    "Physical iPhone installation and offline restart",
+    "Native Files/share sheets and complete certificate PDF rendering",
+    "Device accessibility, keyboard and rotation",
+    "Apple signing and distribution review"
+  ],
+  "hosted_macos_workflow": "manual only; not dispatched; default branch registration required",
+  "artifact": "outputs/ios/MBANI-Academy-2.4.1-iOS-Build-Kit.zip",
+  "artifact_kind": "source and runtime build kit, not an installable IPA"
+}

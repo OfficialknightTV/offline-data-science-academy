@@ -21,3 +21,6 @@ scripts/check_ai_case.py text eol=lf
 
 # Keep the hash-locked private environment manifest stable across checkouts.
 desktop/requirements-science.lock text eol=lf
+
+# Xcode build phases execute these with bash on macOS.
+mobile/ios/scripts/*.sh text eol=lf

@@ -1,12 +1,22 @@
 # Build status
 
-Last updated: 2026-10-30
+Last updated: 2026-11-02
 
 The Academy is being delivered incrementally. A phase marked complete has been tested; a planned curriculum title is not presented as completed lesson content.
 
 Agent reviews are optional quality checks. Direct implementation and verification continue even when no agent capacity is available.
 
 ## Latest verified increment
+
+2026-11-02 iOS preparation: native iPhone/iPad project, bundled Python runtime,
+socket-free shared backend, mobile Files/share support, backup restore/recovery,
+and MBANI app assets are prepared under `mobile/ios`. Portable runtime,
+bridge and packaging tests passed, along with selected desktop regressions and
+isolated phone-size web checks. The saved build kit contains no learner records
+or signing credentials. Native Xcode compilation, simulator/device tests,
+certificate PDF fidelity and signed installation remain pending; this is not a
+released IPA. See `mobile/ios/README.md` and
+`docs/IOS_PREPARATION_VALIDATION.json` for the validation boundary.
 
 2026-10-30 video support: all 59 lessons now have focused video cards backed by
 33 source videos, with Bro Code preferred for matching programming/data topics.

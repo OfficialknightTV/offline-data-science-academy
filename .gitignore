@@ -36,3 +36,14 @@ outputs/
 # Reproducible desktop packaging caches and private installation tests.
 .desktop-build/
 dist/
+
+# iOS generated resources, downloaded runtime and Xcode build products.
+mobile/ios/Generated/
+mobile/ios/Generated.previous/
+mobile/ios/MBANIAcademy.xcodeproj/
+mobile/ios/build/
+mobile/ios/DerivedData/
+mobile/ios/ios-stage-*/
+mobile/ios/*.zip
+*.xcuserstate
+xcuserdata/
