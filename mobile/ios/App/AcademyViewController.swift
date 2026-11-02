@@ -422,8 +422,12 @@ private final class AcademyCertificateRenderer: UIPrintPageRenderer {
 
     // Preserve each locked template's A4 paper orientation.
     override var paperRect: CGRect {
-        portrait ? CGRect(x: 0, y: 0, width: 595.28, height: 841.89) :
-            CGRect(x: 0, y: 0, width: 841.89, height: 595.28)
+        // WebKit rounds millimetre sheet sizes up to whole CSS pixels. Match
+        // that grid (96 CSS px / 72 PDF pt) to avoid a blank overflow page.
+        let shortEdge = (CGFloat(210) / 25.4 * 96).rounded(.up) * 72 / 96
+        let longEdge = (CGFloat(297) / 25.4 * 96).rounded(.up) * 72 / 96
+        return portrait ? CGRect(x: 0, y: 0, width: shortEdge, height: longEdge) :
+            CGRect(x: 0, y: 0, width: longEdge, height: shortEdge)
     }
     override var printableRect: CGRect { paperRect }
 }
