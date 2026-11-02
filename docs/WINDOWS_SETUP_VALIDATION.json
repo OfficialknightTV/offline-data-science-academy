@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-01T19:37:37.996794+00:00",
+  "setup": "C:\\Users\\muham\\OneDrive\\Documents\\apps\\offline-data-science-academy\\dist\\windows\\MBANI-Academy-2.3.0-Windows-x64-Setup.exe",
+  "area": "C:\\Users\\muham\\MBANI-App-Tests\\dependency-ui-f8fe17c4",
+  "checks": [
+    "Readiness decision self-tests passed",
+    "Private embedded runtime cannot satisfy external Python readiness",
+    "Removed saved custom environment stays unverified instead of silently switching",
+    "Saved valid interpreter is rechecked and retained on reopening",
+    "Silent full setup stops before installation when advanced tools are missing",
+    "MBANI wordmark header and private download action appear in actual setup windows",
+    "Interactive dependency review appears before app files are installed",
+    "Interactive full setup blocks continuation until external tools are ready",
+    "Continuation explicitly states pending learning tools",
+    "Check again performs a fresh scan without opening downloads",
+    "Finish page and saved readiness report preserve actual pending-tool state",
+    "Readiness report covers all 15 bundled/core/external/optional tool entries",
+    "Interactive test-mode installation uninstalls without touching real registration"
+  ],
+  "official_links_opened": false,
+  "dependencies_installed": false,
+  "actual_owner_data_used": false,
+  "test_mode": true,
+  "checker_self_tests": [
+    "Full supported environment accepted",
+    "32-bit external environment rejected",
+    "Missing pip is not full environment",
+    "Older external Python is not marked ready",
+    "Malformed probe remains unverified",
+    "Private embedded runtime excluded from learning environment",
+    "Store alias excluded",
+    "PowerShell literal quoting preserves apostrophes",
+    "Repair commands reuse an existing learning environment",
+    "Missing Python has official guidance",
+    "Unique dependency IDs",
+    "Official download actions use HTTPS",
+    "PyTorch tied to actual external example",
+    "Unneeded services not forced into setup"
+  ],
+  "welcome_brand_bounds": {
+    "sidebar_width": 193,
+    "sidebar_height": 410,
+    "title_gap_pixels": 17,
+    "artwork_overlaps_title": false
+  },
+  "screenshots": [
+    {
+      "file": "docs\\previews\\windows-setup-2.3.0.png",
+      "width": 585,
+      "height": 501,
+      "method": "PrintWindow: owned process only"
+    },
+    {
+      "file": "docs\\previews\\windows-directory-2.3.0.png",
+      "width": 585,
+      "height": 501,
+      "method": "PrintWindow: owned process only"
+    },
+    {
+      "file": "docs\\previews\\windows-tools-2.3.0.png",
+      "width": 1016,
+      "height": 773,
+      "method": "PrintWindow: owned process only"
+    }
+  ],
+  "directory_brand_bounds": {
+    "header_width": 176,
+    "header_height": 74,
+    "title_gap_pixels": 10,
+    "right_margin_pixels": 2,
+    "artwork_overlaps_title": false,
+    "artwork_clipped": false
+  },
+  "recheck_requested_at_utc": "2026-11-01T19:37:49.731519+00:00",
+  "report_checked_at_utc": "2026-11-01T19:37:49.7365467Z",
+  "passed": true
+}

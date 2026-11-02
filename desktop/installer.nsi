@@ -11,6 +11,7 @@ InstallDir "$LOCALAPPDATA\Programs\MBANI Academy"
 InstallDirRegKey HKCU "Software\MBANI\Academy" "InstallDir"
 RequestExecutionLevel user
 SetCompressor lzma
+SetFont "Segoe UI" 10
 ShowInstDetails show
 ShowUninstDetails show
 VIProductVersion "${VERSION}.0"
@@ -25,14 +26,28 @@ Var FrameworkRelease
 Var DependencyDialog
 Var DependencyButton
 Var CoreOnly
+Var DownloadTools
 
 !define MUI_ICON "${APP_ICON}"
 !define MUI_UNICON "${APP_ICON}"
+!define MUI_WELCOMEFINISHPAGE_BITMAP "${BRAND_ASSETS}\setup-sidebar.bmp"
+!define MUI_UNWELCOMEFINISHPAGE_BITMAP "${BRAND_ASSETS}\setup-sidebar.bmp"
+!define MUI_WELCOMEFINISHPAGE_BITMAP_STRETCH AspectFitHeight
+!define MUI_UNWELCOMEFINISHPAGE_BITMAP_STRETCH AspectFitHeight
+!define MUI_HEADERIMAGE
+!define MUI_HEADERIMAGE_RIGHT
+!define MUI_HEADERIMAGE_BITMAP "${BRAND_ASSETS}\setup-header.bmp"
+!define MUI_HEADERIMAGE_UNBITMAP "${BRAND_ASSETS}\setup-header.bmp"
+!define MUI_HEADERIMAGE_BITMAP_STRETCH AspectFitHeight
+!define MUI_HEADERIMAGE_UNBITMAP_STRETCH AspectFitHeight
+!define MUI_BGCOLOR "F7F7F5"
+!define MUI_TEXTCOLOR "171A1D"
+!define MUI_HEADER_TRANSPARENT_TEXT
 !define MUI_WELCOMEPAGE_TITLE "Install MBANI Academy"
 !define MUI_WELCOMEPAGE_TEXT "Learn on your Windows PC, including offline.$\r$\n$\r$\nThe Academy runtime is included. You do not need to install Python.$\r$\n$\r$\nYour learning progress is kept separately from the app. Updates and uninstalling retain that progress."
 !insertmacro MUI_PAGE_WELCOME
-Page custom DependencyPage DependencyLeave
 !insertmacro MUI_PAGE_DIRECTORY
+Page custom DependencyPage DependencyLeave
 !insertmacro MUI_PAGE_INSTFILES
 !define MUI_FINISHPAGE_TITLE "MBANI Academy is installed"
 !define MUI_FINISHPAGE_TEXT "$DependencySummary$\r$\n$\r$\nOpen MBANI Academy from your desktop or Start menu. Reopen Learning tools to review official links and recheck installations."
@@ -66,6 +81,7 @@ Function .onInit
   SetShellVarContext current
   StrCpy $TestMode "0"
   StrCpy $CoreOnly "0"
+  StrCpy $DownloadTools "0"
   ${GetParameters} $R0
   ClearErrors
   ${GetOptions} $R0 "/TESTMODE" $R1
@@ -76,6 +92,11 @@ Function .onInit
   ${GetOptions} $R0 "/COREONLY" $R1
   ${IfNot} ${Errors}
     StrCpy $CoreOnly "1"
+  ${EndIf}
+  ClearErrors
+  ${GetOptions} $R0 "/DOWNLOADTOOLS" $R1
+  ${IfNot} ${Errors}
+    StrCpy $DownloadTools "1"
   ${EndIf}
 FunctionEnd
 
@@ -93,8 +114,12 @@ Function PrepareDependencyCheck
   InitPluginsDir
   SetOutPath "$PLUGINSDIR"
   File "/oname=MBANI Setup Check.exe" "${PAYLOAD}\MBANI Setup Check.exe"
+  File "/oname=MBANI Setup Check.exe.config" "${PAYLOAD}\MBANI Setup Check.exe.config"
   File "/oname=dependencies.json" "${PAYLOAD}\dependencies.json"
   File "/oname=probe_environment.py" "${PAYLOAD}\probe_environment.py"
+  File "/oname=private-tools.json" "${PAYLOAD}\private-tools.json"
+  File "/oname=requirements-science.lock" "${PAYLOAD}\requirements-science.lock"
+  File "/oname=setup-wordmark.png" "${PAYLOAD}\setup-wordmark.png"
   StrCpy $DependencyReport "$PLUGINSDIR\dependency-report.json"
 FunctionEnd
 
@@ -104,7 +129,7 @@ FunctionEnd
 
 Function RunInteractiveDependencyCheck
   Call PrepareDependencyCheck
-  ExecWait '$\"$PLUGINSDIR\MBANI Setup Check.exe$\" --setup --owner $HWNDPARENT --report $\"$DependencyReport$\"' $0
+  ExecWait '$\"$PLUGINSDIR\MBANI Setup Check.exe$\" --setup --owner $HWNDPARENT --tools-root $\"$INSTDIR\Tools$\" --report $\"$DependencyReport$\"' $0
   ${If} $0 != 0
     ${If} $0 != 2
       MessageBox MB_OK|MB_ICONSTOP "The learning-tools check could not finish. Setup has not installed the Academy. Run setup again after checking its prerequisites."
@@ -155,7 +180,11 @@ Section "MBANI Academy" Main
       Abort
     ${EndIf}
     Call PrepareDependencyCheck
-    ExecWait '$\"$PLUGINSDIR\MBANI Setup Check.exe$\" --check --report $\"$DependencyReport$\"' $0
+    ${If} $DownloadTools == "1"
+      ExecWait '$\"$PLUGINSDIR\MBANI Setup Check.exe$\" --install-private --tools-root $\"$INSTDIR\Tools$\" --report $\"$DependencyReport$\"' $0
+    ${Else}
+      ExecWait '$\"$PLUGINSDIR\MBANI Setup Check.exe$\" --check --tools-root $\"$INSTDIR\Tools$\" --report $\"$DependencyReport$\"' $0
+    ${EndIf}
     ${If} $0 != 0
       SetErrorLevel $0
       Abort
@@ -184,10 +213,10 @@ Section "MBANI Academy" Main
   CopyFiles /SILENT "$DependencyReport.ini" "$INSTDIR\dependency-report.json.ini"
   ReadINIStr $0 "$DependencyReport.ini" "Readiness" "advanced_ready"
   ${If} $0 == "1"
-    StrCpy $DependencySummary "Academy installed. All listed learning tools were detected in setup."
+    StrCpy $DependencySummary "Academy installed. All listed learning tools were detected. Private tools and configuration are in the Academy Tools folder."
   ${Else}
     ReadINIStr $1 "$DependencyReport.ini" "Readiness" "pending"
-    StrCpy $DependencySummary "Academy installed. Advanced learning tools are still pending: $1. Official install links are available in Learning tools."
+    StrCpy $DependencySummary "Academy installed. Advanced learning tools are still pending: $1. Open Learning tools and choose Download private tools to prepare them."
   ${EndIf}
   ${If} $TestMode != "1"
     CreateDirectory "$LOCALAPPDATA\MBANI Academy\Learner"
@@ -195,7 +224,7 @@ Section "MBANI Academy" Main
     CreateDirectory "$SMPROGRAMS\MBANI Academy"
     CreateShortcut "$SMPROGRAMS\MBANI Academy\MBANI Academy.lnk" "$INSTDIR\MBANI Academy.exe"
     CreateShortcut "$SMPROGRAMS\MBANI Academy\Uninstall.lnk" "$INSTDIR\Uninstall.exe"
-    CreateShortcut "$SMPROGRAMS\MBANI Academy\Learning tools.lnk" "$INSTDIR\MBANI Setup Check.exe" '--setup --report $\"$LOCALAPPDATA\MBANI Academy\Learner\dependencies.json$\"'
+    CreateShortcut "$SMPROGRAMS\MBANI Academy\Learning tools.lnk" "$INSTDIR\MBANI Setup Check.exe" '--setup --tools-root $\"$INSTDIR\Tools$\" --report $\"$LOCALAPPDATA\MBANI Academy\Learner\dependencies.json$\"'
     CreateShortcut "$DESKTOP\MBANI Academy.lnk" "$INSTDIR\MBANI Academy.exe"
     WriteRegStr HKCU "Software\MBANI\Academy" "InstallDir" "$INSTDIR"
     WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\MBANI Academy" "DisplayName" "MBANI Academy"

@@ -18,3 +18,6 @@ scripts/check_sql_case.py text eol=lf
 
 scripts/build_ai_case.py text eol=lf
 scripts/check_ai_case.py text eol=lf
+
+# Keep the hash-locked private environment manifest stable across checkouts.
+desktop/requirements-science.lock text eol=lf

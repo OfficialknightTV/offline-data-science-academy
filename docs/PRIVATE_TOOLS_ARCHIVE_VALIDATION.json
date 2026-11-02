@@ -1,0 +1,79 @@
+{
+  "checked_at_utc": "2026-11-01T19:12:08.843061+00:00",
+  "scope": "Official archive metadata and private-configuration research; large download attempts bounded because the connection was too slow.",
+  "archives": [
+    {
+      "id": "vscode",
+      "version": "1.144.0",
+      "url": "https://vscode.download.prss.microsoft.com/dbazure/download/stable/2c33b50b16c472efe58357d1d2a8a5414bc23fbf/VSCode-win32-x64-1.144.0.zip",
+      "expected_bytes": 363999322,
+      "expected_sha256": "055722269e3c9531af0c50a8b757c14e8062a0d02fc973b038863d9732c567ea",
+      "metadata_verified": true,
+      "full_download_verified": false,
+      "extraction_test_performed": false,
+      "authenticode_signature_checked": false
+    },
+    {
+      "id": "git",
+      "version": "2.56.0.4",
+      "url": "https://github.com/git-for-windows/git/releases/download/v2.56.0.windows.4/MinGit-2.56.0.4-64-bit.zip",
+      "expected_bytes": 39846926,
+      "expected_sha256": "e3bf78351fe777fba47ddee5950082f8a98bb0f02604fdc7ba3ee2cb68ffa877",
+      "metadata_verified": true,
+      "full_download_verified": false,
+      "extraction_test_performed": false,
+      "authenticode_signature_checked": false
+    },
+    {
+      "id": "spreadsheet",
+      "version": "26.2.4",
+      "url": "https://download.documentfoundation.org/libreoffice/portable/26.2.4/LibreOfficePortable_26.2.4_MultilingualStandard.paf.exe",
+      "expected_bytes": 223657592,
+      "expected_sha256": "4bde93374aef4409243505b20d16561a4628ac7591457dd01fc6e1ccf571ba65",
+      "metadata_verified": true,
+      "full_download_verified": false,
+      "extraction_test_performed": false,
+      "authenticode_signature_checked": false
+    }
+  ],
+  "partial_download_bytes": {
+    "LibreOfficePortable_26.2.4_MultilingualStandard.paf.exe.part": 0,
+    "MinGit-2.56.0.4-64-bit.zip.part": 19922944,
+    "VSCode-win32-x64-1.144.0.zip.part": 4194304
+  },
+  "download_outcome": "Research downloader stopped after large transfers were too slow; no incomplete file was promoted to a trusted archive. Calc first full chunk timed out; a separate20second range probe delivered114394bytes at5717bytes/second.",
+  "private_profile_mutations_performed": false,
+  "global_software_installations_performed": false,
+  "checks": [
+    "Microsoft official VS Code update API published pinned1.144.0 URL and SHA256; official HEAD confirmed363999322bytes.",
+    "Git for Windows official GitHub release metadata published MinGit2.56.0.4 ZIP URL,SHA256 digest and39846926byte length.",
+    "PortableApps publisher page published LibreOfficePortable26.2.4 standard download and SHA256; official download mirror HEAD confirmed223657592bytes.",
+    "LibreOffice official download-other page endorses PortableApps build with permission and assistance from The Document Foundation.",
+    "VS Code official portable documentation confirms ZIP+localdata directory for settings,state,extensions and optionaldata/tmp.",
+    "Git official documentation confirms GIT_CONFIG_GLOBAL and GIT_CONFIG_NOSYSTEM for private child process configuration.",
+    "PortableApps official support documents standardNSIS /S and finalunquoted/D=destination extraction flags.",
+    "Academy Git lesson uses only init,status,add,commit,log,diff; MinGit coreCLI scope satisfies supplied lesson.",
+    "PortableApps official AppConfigs LibreOffice appinfo declares LibreOfficeCalcPortable.exe as its Calc entry point; source snapshot PackageVersion5.4.1.0 establishes naming, not current26.2.4 extracted bytes."
+  ],
+  "sources": [
+    "https://update.code.visualstudio.com/api/update/win32-x64-archive/stable/latest",
+    "https://code.visualstudio.com/docs/setup/portable",
+    "https://code.visualstudio.com/license",
+    "https://api.github.com/repos/git-for-windows/git/releases/tags/v2.56.0.windows.4",
+    "https://gitforwindows.org/mingit.html",
+    "https://git-scm.com/docs/git",
+    "https://www.libreoffice.org/download-other/",
+    "https://portableapps.com/apps/office/libreoffice_portable",
+    "https://portableapps.com/node/68685",
+    "https://portableapps.com/node/26471",
+    "https://help.libreoffice.org/latest/en-US/text/shared/guide/start_parameters.html",
+    "https://github.com/PortableApps/AppConfigs/blob/master/L/LibreOffice/appinfo.ini"
+  ],
+  "limits": [
+    "No downloaded archive was fully retrieved or independently hash-verified in this research run.",
+    "No tools were extracted or launched; declared executable paths require actual completed-download smoke verification.",
+    "No Windows Authenticode verification was performed; pinned hashes were obtained over officialHTTPS metadata.",
+    "The endorsed LibreOffice portable page currently offers26.2.4 dated2026-07-09, older than the current standard installedLibreOffice release.",
+    ".NET Framework and browser remainWindows-provided platform prerequisites; these portable tool downloads do not isolate the operating system."
+  ]
+}

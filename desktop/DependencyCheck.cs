@@ -9,6 +9,7 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Threading;
 using System.Web.Script.Serialization;
 using System.Windows.Forms;
 using Microsoft.Win32;
@@ -24,7 +25,7 @@ internal sealed class ToolResult {
 }
 internal sealed class SetupReport {
     public int format = 1;
-    public string checked_at_utc, selected_python;
+    public string checked_at_utc, selected_python, tools_root, python_selection;
     public bool core_ready, advanced_ready, can_create_venv;
     public List<ToolResult> tools = new List<ToolResult>();
     public string user_choice = "not completed";
@@ -35,6 +36,7 @@ internal static class LearningTools {
     internal static readonly string Root = AppDomain.CurrentDomain.BaseDirectory;
     internal static readonly JavaScriptSerializer Json = new JavaScriptSerializer();
     internal static List<string> LastCandidates = new List<string>();
+    internal static string ManagedRoot = Path.Combine(Root,"Tools");
     private static readonly List<Process> OwnedProcesses=new List<Process>();private static bool stopping;
     internal static void StopProbes(){lock(OwnedProcesses){stopping=true;foreach(Process process in OwnedProcesses)try{if(!process.HasExited)process.Kill();}catch{}OwnedProcesses.Clear();}}
 
@@ -54,6 +56,7 @@ internal static class LearningTools {
                 p.StartInfo = new ProcessStartInfo(executable, arguments) {
                     UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true,
                     RedirectStandardError = true, WorkingDirectory = Root };
+                if (Directory.Exists(ManagedRoot)) AcademyToolEnvironment.Apply(p.StartInfo,ManagedRoot,executable,null);
                 p.OutputDataReceived += delegate(object s, DataReceivedEventArgs e) { if (e.Data != null) lock(output) output.AppendLine(e.Data); };
                 p.ErrorDataReceived += delegate(object s, DataReceivedEventArgs e) { if (e.Data != null) lock(error) error.AppendLine(e.Data); };
                 lock(OwnedProcesses){if(stopping){r.timed_out=true;r.code=-1;return r;}p.Start();}p.BeginOutputReadLine();p.BeginErrorReadLine();
@@ -103,25 +106,12 @@ internal static class LearningTools {
         List<string> paths = new List<string>(); Action<string> add = delegate(string p) {
             if (!String.IsNullOrEmpty(p) && !ExcludedPython(p) && !paths.Any(x => String.Equals(x,p,StringComparison.OrdinalIgnoreCase))) paths.Add(Path.GetFullPath(p)); };
         add(preferred);
-        string home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-        add(Path.Combine(local,@"MBANI Academy\Tools\science\Scripts\python.exe"));
-        add(FromPath("python.exe"));
-        foreach(string root in new string[] {Environment.GetEnvironmentVariable("VIRTUAL_ENV"),Environment.GetEnvironmentVariable("CONDA_PREFIX"),
-            Path.Combine(home,"miniconda3"),Path.Combine(home,"anaconda3"),Path.Combine(home,"miniforge3")}) if (!String.IsNullOrEmpty(root)) add(Path.Combine(root,"python.exe"));
-        foreach (RegistryHive hive in new RegistryHive[] {RegistryHive.CurrentUser,RegistryHive.LocalMachine})
-            foreach (RegistryView view in new RegistryView[] {RegistryView.Registry64,RegistryView.Registry32})
-                try { using (RegistryKey root = RegistryKey.OpenBaseKey(hive,view)) using (RegistryKey python = root.OpenSubKey(@"Software\Python\PythonCore")) {
-                    if (python != null) foreach (string version in python.GetSubKeyNames().Take(15)) using (RegistryKey key = python.OpenSubKey(version + @"\InstallPath")) {
-                        if (key != null) { add(Convert.ToString(key.GetValue("ExecutablePath"))); string folder = Convert.ToString(key.GetValue(null)); if (!String.IsNullOrEmpty(folder)) add(Path.Combine(folder,"python.exe")); }
-                    }
-                } } catch { }
-        foreach (string folder in new string[] {Path.GetPathRoot(home),Path.Combine(local,@"Programs\Python"),Path.Combine(local,"Python")})
-            try { if(Directory.Exists(folder)) foreach(string p in Directory.GetDirectories(folder,"Python*").Take(12)) add(Path.Combine(p,"python.exe")); } catch { }
-        return paths.Take(12).ToList();
+        add(Path.Combine(ManagedRoot,@"science\Scripts\python.exe"));
+        return paths;
     }
     internal static Dictionary<string, object> Probe(string python, bool light) {
         if (ExcludedPython(python)) return new Dictionary<string,object> {{"error","Choose a full external Python; Store aliases and the bundled runtime are excluded."}};
-        CommandResult r = Run(python, "-E -B " + Quote(Path.Combine(Root,"probe_environment.py")) + (light ? " --light" : ""), light ? 5 : 50);
+        CommandResult r = Run(python, "-I -B " + Quote(Path.Combine(Root,"probe_environment.py")) + (light ? " --light" : ""), light ? 5 : 50);
         if (r.timed_out) return new Dictionary<string,object> {{"error","Check timed out; this environment remains unverified."}};
         string marker = "MBANI_DEPENDENCIES:";
         string line = r.output.Split(new char[]{'\r','\n'},StringSplitOptions.RemoveEmptyEntries).LastOrDefault(x=>x.StartsWith(marker));
@@ -146,7 +136,8 @@ internal static class LearningTools {
         return null;
     }
     internal static SetupReport CheckDefinitions(List<ToolDefinition> definitions,string preferred) {
-        SetupReport report=new SetupReport {checked_at_utc=DateTime.UtcNow.ToString("o")};
+        SetupReport report=new SetupReport {checked_at_utc=DateTime.UtcNow.ToString("o"),tools_root=ManagedRoot};
+        Dictionary<string,string> privatePaths=ManagedTools.Paths(ManagedRoot);
         bool invalidPreferred=!String.IsNullOrEmpty(preferred) && ExcludedPython(preferred);
         LastCandidates=Candidates(preferred); string selected=null;int best=-1;
         foreach(string path in invalidPreferred ? new List<string>() : LastCandidates) {
@@ -155,11 +146,12 @@ internal static class LearningTools {
             if(score>best){best=score;selected=path;}
         }
         report.selected_python=selected;
+        report.python_selection=selected==null?"private-pending":Path.GetFullPath(selected).StartsWith(ManagedRoot.TrimEnd('\\')+"\\",StringComparison.OrdinalIgnoreCase)?"private":"external-explicit";
         Dictionary<string,object> probe=invalidPreferred ? new Dictionary<string,object>{{"error","The selected Python is missing, an alias, or an embedded runtime. Choose a full learning interpreter."}} : selected==null ? new Dictionary<string,object>() : Probe(selected,false);
         report.can_create_venv=ModuleState(probe,"ensurepip")=="ready";
         string local=Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),pf=Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),pf86=Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86);
         foreach(ToolDefinition d in definitions) {
-            ToolResult r=new ToolResult {id=d.id,title=d.title,purpose=d.purpose,url=d.url,advanced=d.advanced,state="missing",detail="Use the official link, then check again."};
+            ToolResult r=new ToolResult {id=d.id,title=d.title,purpose=d.purpose,url=d.url,advanced=d.advanced,state="missing",detail="Use Download private tools to prepare this in the Academy folder."};
             string path=null;
             if(d.kind=="windows"){if(SupportedWindows()){r.state="ready";r.detail="Supported 64-bit Windows detected.";}}
             else if(d.kind=="bundled"){r.state="bundled";r.detail="Included in the Academy package; separate from the external learning environment.";}
@@ -168,21 +160,21 @@ internal static class LearningTools {
             else if(d.kind=="python") {
                 if(FullPython(probe)){r.state="ready";r.detail=selected;}
                 else if(probe.ContainsKey("error")){r.state="unverified";r.detail=Text(probe,"error");}
-                else r.detail="Needs full 64-bit Python 3.11+, with pip and venv. The bundled runtime is for the Academy core.";
+                else r.detail="Download private tools to prepare the separate scientific Python environment.";
             } else if(d.kind=="module") {
                 if(FullPython(probe)) {
                     Dictionary<string,object> module=Child(Child(probe,"modules"),d.module);r.state=Text(module,"state");
                     if(String.IsNullOrEmpty(r.state))r.state="unverified";
                     r.detail=Text(module,"version");if(r.detail=="")r.detail=Text(module,"detail");
                     if(d.id=="notebook" && r.state=="ready" && (ModuleState(probe,"ipykernel")!="ready" || ModuleState(probe,"ipykernel_launcher")!="ready")){r.state="missing";r.detail="Notebook found; its Python kernel/launcher is missing or broken in this environment.";}
-                } else {r.state="unverified";r.detail="Select a working full Python first. Packages will be checked in that same interpreter.";}
-            } else if(d.kind=="spreadsheet")path=FirstFile(AppPath("EXCEL.EXE"),AppPath("soffice.exe"),Path.Combine(pf,@"LibreOffice\program\scalc.exe"),Path.Combine(pf86,@"LibreOffice\program\scalc.exe"));
-            else if(d.kind=="vscode")path=FirstFile(AppPath("Code.exe"),Path.Combine(local,@"Programs\Microsoft VS Code\Code.exe"),Path.Combine(pf,@"Microsoft VS Code\Code.exe"));
+                } else {r.state="unverified";r.detail="Download private tools to prepare Python and these packages together.";}
+            } else if(d.kind=="spreadsheet")path=FirstFile(privatePaths["spreadsheet"]);
+            else if(d.kind=="vscode")path=FirstFile(privatePaths["vscode"]);
             else if(d.kind=="git") {
-                path=FirstFile(FromPath("git.exe"),Path.Combine(pf,@"Git\cmd\git.exe"),Path.Combine(pf86,@"Git\cmd\git.exe"));
+                path=FirstFile(privatePaths["git"]);
                 if(path!=null && Run(path,"--version",5).code!=0){r.state="broken";r.detail="Git executable was found but --version failed.";path=null;}
             } else if(d.kind=="powerbi")path=FirstFile(AppPath("PBIDesktop.exe"),Path.Combine(pf,@"Microsoft Power BI Desktop\bin\PBIDesktop.exe"));
-            if(path!=null){r.state="ready";r.detail=path+" (GUI use/licence not tested)";}
+            if(path!=null){r.state="ready";r.detail=path;}
             if(d.id=="powerbi" && r.state=="missing"){r.state="optional";r.detail="Not detected. The supplied spreadsheet/specification route remains available.";}
             report.tools.Add(r);
         }
@@ -223,6 +215,19 @@ internal static class LearningTools {
         Uri uri=new Uri(url);if(uri.Scheme!="https")throw new ArgumentException("Only official HTTPS links are supported.");
         Process.Start(new ProcessStartInfo(uri.AbsoluteUri){UseShellExecute=true});
     }
+    internal static void OpenPrivateTool(string id) {
+        Dictionary<string,string> paths=ManagedTools.Paths(ManagedRoot);
+        if(!new string[]{"vscode","spreadsheet","git"}.Contains(id) || !paths.ContainsKey(id) || !File.Exists(paths[id]))
+            throw new Exception("Download private tools first. Python packages are used from the Academy's Jupyter practicals.");
+        ProcessStartInfo info;
+        if(id=="git") {
+            info=new ProcessStartInfo(Path.Combine(Environment.GetEnvironmentVariable("WINDIR"),@"System32\cmd.exe"),"/D /K");
+            info.WorkingDirectory=ManagedRoot;
+        } else info=new ProcessStartInfo(paths[id]);
+        info.UseShellExecute=false;
+        AcademyToolEnvironment.Apply(info,ManagedRoot,paths["python"],paths["git"]);
+        Process.Start(info);
+    }
     internal static int SelfTest(string report) {
         List<string> checks=new List<string>();
         Action<bool,string> require=delegate(bool ok,string label){if(!ok)throw new Exception(label);checks.Add(label);};
@@ -243,16 +248,22 @@ internal static class LearningTools {
         File.WriteAllText(report,Json.Serialize(new {passed=true,checks=checks}),new UTF8Encoding(false));return 0;
     }
     [STAThread] private static int Main(string[] args) {
-        string report=null,python=null;bool check=false,self=false;long owner=0;
+        string report=null,python=null,toolsRoot=null;bool check=false,self=false,managedSelf=false,installPrivate=false;long owner=0;
         try {
             for(int i=0;i<args.Length;i++) {
                 if(args[i]=="--report")report=args[++i];else if(args[i]=="--python")python=args[++i];
                 else if(args[i]=="--check")check=true;else if(args[i]=="--self-test")self=true;
+                else if(args[i]=="--managed-self-test"){managedSelf=true;check=true;}
+                else if(args[i]=="--tools-root")toolsRoot=args[++i];else if(args[i]=="--install-private"){installPrivate=true;check=true;}
                 else if(args[i]=="--owner")owner=Int64.Parse(args[++i]);else if(args[i]!="--setup")throw new ArgumentException("Unknown checker option.");
             }
             if(report==null)throw new ArgumentException("Choose a dependency report path.");
             if(self)return SelfTest(report);
-            if(python==null && File.Exists(report))try{Dictionary<string,object> prior=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(report));string saved=Text(prior,"selected_python");if(!String.IsNullOrEmpty(saved))python=saved;}catch{}
+            if(managedSelf)return ManagedTools.SelfTest(report);
+            if(toolsRoot==null && File.Exists(report))try{Dictionary<string,object> old=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(report));toolsRoot=Text(old,"tools_root");}catch{}
+            if(!String.IsNullOrEmpty(toolsRoot))ManagedRoot=ManagedTools.NormalizeRoot(toolsRoot);
+            if(python==null && File.Exists(report))try{Dictionary<string,object> prior=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(report));string saved=Text(prior,"selected_python");string savedRoot=Text(prior,"tools_root");bool sameRoot=!String.IsNullOrEmpty(savedRoot)&&String.Equals(Path.GetFullPath(savedRoot).TrimEnd('\\'),ManagedRoot.TrimEnd('\\'),StringComparison.OrdinalIgnoreCase);if(sameRoot&&!String.IsNullOrEmpty(saved)&&(Text(prior,"python_selection")=="external-explicit"||Path.GetFullPath(saved).StartsWith(ManagedRoot.TrimEnd('\\')+"\\",StringComparison.OrdinalIgnoreCase)))python=saved;}catch{}
+            if(installPrivate)python=ManagedTools.Install(ManagedRoot,Console.WriteLine,CancellationToken.None);
             if(check){SetupReport r=CheckDefinitions(Definitions(),python);r.user_choice="unattended: advanced tools may remain pending";Save(r,report);return r.core_ready?0:3;}
             Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);
             using(DependencyWindow window=new DependencyWindow(report,python)) {
@@ -264,6 +275,32 @@ internal static class LearningTools {
     }
 }
 internal sealed class SetupOwner:IWin32Window {private IntPtr value;internal SetupOwner(IntPtr handle){value=handle;}public IntPtr Handle{get{return value;}}}
+internal sealed class ManagedInstallWindow:Form {
+    private readonly CancellationTokenSource cancel=new CancellationTokenSource();
+    private readonly TextBox log=new TextBox();private readonly Button stop=new Button();private bool running=true;
+    internal string SelectedPython;
+    internal ManagedInstallWindow() {
+        Text="Prepare private Academy tools";ClientSize=new Size(800,460);StartPosition=FormStartPosition.CenterParent;
+        Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);Font=new Font("Segoe UI",10);
+        Label intro=new Label{Text="Downloads and configuration stay in this Academy folder:\n"+LearningTools.ManagedRoot+"\nScientific packages and free desktop tools may need several GB. Interrupted downloads can be retried.",Location=new Point(18,15),Size=new Size(765,85)};Controls.Add(intro);
+        log.Multiline=true;log.ReadOnly=true;log.ScrollBars=ScrollBars.Vertical;log.Location=new Point(18,105);log.Size=new Size(765,285);Controls.Add(log);
+        stop.Text="Cancel download";stop.Location=new Point(565,405);stop.Size=new Size(215,38);Controls.Add(stop);
+        stop.Click+=delegate{if(running){cancel.Cancel();stop.Enabled=false;log.AppendText("\r\nCancelling; keeping downloaded files for retry…\r\n");}else Close();};
+        FormClosing+=delegate(object sender,FormClosingEventArgs e){if(running){e.Cancel=true;cancel.Cancel();stop.Enabled=false;}};
+        SetupBrand.Apply(this);SetupBrand.Primary(stop);
+        Shown+=delegate{
+            BackgroundWorker work=new BackgroundWorker();work.WorkerReportsProgress=true;
+            work.ProgressChanged+=delegate(object sender,ProgressChangedEventArgs e){log.AppendText(Convert.ToString(e.UserState)+"\r\n");};
+            work.DoWork+=delegate(object sender,DoWorkEventArgs e){e.Result=ManagedTools.Install(LearningTools.ManagedRoot,message=>work.ReportProgress(0,message),cancel.Token);};
+            work.RunWorkerCompleted+=delegate(object sender,RunWorkerCompletedEventArgs e){
+                running=false;stop.Enabled=true;stop.Text="Close";
+                if(e.Error!=null){log.AppendText("\r\n"+e.Error.Message+"\r\nExisting applications and learner files were not replaced. Download private tools can resume this setup.\r\n");return;}
+                SelectedPython=Convert.ToString(e.Result);DialogResult=DialogResult.OK;Close();
+            };work.RunWorkerAsync();
+        };
+    }
+    protected override void Dispose(bool disposing){if(disposing)cancel.Dispose();base.Dispose(disposing);}
+}
 internal sealed class DependencyWindow:Form {
     private readonly string reportPath;private string preferred;private SetupReport current;
     private readonly DataGridView grid=new DataGridView();private readonly Label status=new Label();
@@ -273,7 +310,7 @@ internal sealed class DependencyWindow:Form {
         Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         StartPosition=FormStartPosition.CenterParent;Font=new Font("Segoe UI",10);BackColor=Color.FromArgb(247,247,245);
         Label title=new Label{Text="Prepare your learning tools",Font=new Font("Segoe UI",20,FontStyle.Bold),AutoSize=true,Location=new Point(18,15)};Controls.Add(title);
-        Label intro=new Label{Text="The core runtime is included. Review external tools now, open their official installers, then Check again.\nAdvanced downloads need internet and may be large. This checker never installs packages or changes PATH.",Location=new Point(20,60),Size=new Size(960,48),Anchor=AnchorStyles.Top|AnchorStyles.Left|AnchorStyles.Right};Controls.Add(intro);
+        Label intro=new Label{Text="Download private tools to prepare Python, scientific packages, VS Code, Git and Calc inside the Academy folder.\nDownloads need internet and may be large. Your system Python, PATH and other apps keep their existing settings.",Location=new Point(20,60),Size=new Size(960,48),Anchor=AnchorStyles.Top|AnchorStyles.Left|AnchorStyles.Right};Controls.Add(intro);
         python.Location=new Point(20,113);python.Size=new Size(690,29);python.Anchor=AnchorStyles.Top|AnchorStyles.Left|AnchorStyles.Right;python.DropDownStyle=ComboBoxStyle.DropDownList;Controls.Add(python);
         browse=Button("Choose Python…",725,110,250);browse.Anchor=AnchorStyles.Top|AnchorStyles.Right;
         browse.Click+=delegate{using(OpenFileDialog file=new OpenFileDialog{Filter="Python interpreter (python.exe)|python.exe",Title="Choose the full learning Python, not Academy runtime"})if(file.ShowDialog(this)==DialogResult.OK){preferred=file.FileName;RefreshTools();}};
@@ -282,15 +319,18 @@ internal sealed class DependencyWindow:Form {
         grid.AllowUserToAddRows=false;grid.AllowUserToDeleteRows=false;grid.ReadOnly=true;grid.RowHeadersVisible=false;grid.AutoSizeColumnsMode=DataGridViewAutoSizeColumnsMode.Fill;grid.SelectionMode=DataGridViewSelectionMode.FullRowSelect;
         grid.Columns.Add("tool","Tool");grid.Columns.Add("state","Status");grid.Columns.Add("purpose","Used for");grid.Columns.Add("detail","Detected / next step");
         grid.Columns.Add(new DataGridViewButtonColumn{Name="official",HeaderText="Official source",Text="Open website",UseColumnTextForButtonValue=true});
+        grid.Columns.Add(new DataGridViewButtonColumn{Name="open",HeaderText="Open private tool",UseColumnTextForButtonValue=false});
         grid.Columns[0].FillWeight=105;grid.Columns[1].FillWeight=60;grid.Columns[2].FillWeight=150;grid.Columns[3].FillWeight=190;grid.Columns[4].FillWeight=80;
-        grid.CellContentClick+=delegate(object sender,DataGridViewCellEventArgs e){if(e.RowIndex>=0 && e.ColumnIndex==4 && current!=null)try{LearningTools.Official(((ToolResult)grid.Rows[e.RowIndex].Tag).url);}catch(Exception x){MessageBox.Show(this,x.Message,"Official download");}};Controls.Add(grid);
+        grid.CellContentClick+=delegate(object sender,DataGridViewCellEventArgs e){if(e.RowIndex>=0 && e.ColumnIndex>=4 && current!=null)try{ToolResult item=(ToolResult)grid.Rows[e.RowIndex].Tag;if(e.ColumnIndex==4)LearningTools.Official(item.url);else if(new string[]{"git","vscode","spreadsheet"}.Contains(item.id))LearningTools.OpenPrivateTool(item.id);}catch(Exception x){MessageBox.Show(this,x.Message,"Learning tool");}};Controls.Add(grid);
         status.Location=new Point(20,534);status.Size=new Size(955,48);status.Anchor=AnchorStyles.Bottom|AnchorStyles.Left|AnchorStyles.Right;Controls.Add(status);
         coreOnly.Text="Install the core only; leave the listed advanced learning tools pending";coreOnly.Location=new Point(20,584);coreOnly.Size=new Size(955,22);coreOnly.Anchor=AnchorStyles.Bottom|AnchorStyles.Left|AnchorStyles.Right;coreOnly.Checked=false;coreOnly.CheckedChanged+=delegate{UpdateContinuation();};Controls.Add(coreOnly);
         again.Text="Check again";again.Location=new Point(20,610);again.Size=new Size(145,40);again.Anchor=AnchorStyles.Bottom|AnchorStyles.Left;again.Click+=delegate{RefreshTools();};Controls.Add(again);
-        Button commands=Button("Copy setup commands",175,610,205);commands.Anchor=AnchorStyles.Bottom|AnchorStyles.Left;commands.Click+=delegate{string selected=current==null?preferred:current.selected_python;if(current!=null && selected!=null && !current.can_create_venv){MessageBox.Show(this,"This Python lacks ensurepip for creating the suggested environment. Install a full Python from its official site, or prepare an environment with your existing environment manager, then choose that Python and Check again.","Learning environment");return;}Clipboard.SetText(LearningTools.Commands(selected));MessageBox.Show(this,"Setup commands copied. Run them in PowerShell, then return here and Check again. PyTorch uses its official CPU installation selector.","Learning environment");};
-        Button cancel=Button("Cancel setup",390,610,140);cancel.Anchor=AnchorStyles.Bottom|AnchorStyles.Left;cancel.Click+=delegate{DialogResult=DialogResult.Cancel;Close();};
+        Button download=Button("Download private tools",175,610,240);download.Anchor=AnchorStyles.Bottom|AnchorStyles.Left;
+        download.Click+=delegate{if(!again.Enabled)return;using(ManagedInstallWindow install=new ManagedInstallWindow()){if(install.ShowDialog(this)==DialogResult.OK)preferred=install.SelectedPython;}RefreshTools();};
+        Button cancel=Button("Cancel setup",425,610,115);cancel.Anchor=AnchorStyles.Bottom|AnchorStyles.Left;cancel.Click+=delegate{DialogResult=DialogResult.Cancel;Close();};
         next.Text="Checking…";next.Location=new Point(550,610);next.Size=new Size(425,40);next.Anchor=AnchorStyles.Bottom|AnchorStyles.Right;next.Enabled=false;
         next.Click+=delegate{if(current==null || !current.core_ready || (!current.advanced_ready && !coreOnly.Checked))return;current.user_choice=current.advanced_ready?"continue: all listed learning tools detected":"continue: core only; external learning tools explicitly pending";try{LearningTools.Save(current,reportPath);}catch(Exception error){MessageBox.Show(this,"The readiness report could not be saved: "+error.Message,"Learning tools",MessageBoxButtons.OK,MessageBoxIcon.Error);return;}DialogResult=DialogResult.OK;Close();};Controls.Add(next);
+        SetupBrand.Apply(this);SetupBrand.Primary(download);SetupBrand.Primary(next);
         Shown+=delegate{RefreshTools();};
     }
     private Button Button(string text,int x,int y,int width){Button b=new Button{Text=text,Location=new Point(x,y),Size=new Size(width,40)};Controls.Add(b);return b;}
@@ -301,12 +341,12 @@ internal sealed class DependencyWindow:Form {
         work.RunWorkerCompleted+=delegate(object sender,RunWorkerCompletedEventArgs e){
             if(IsDisposed)return;again.Enabled=true;browse.Enabled=true;python.Enabled=true;
             if(e.Error!=null){status.Text="Check could not finish: "+e.Error.Message;return;}
-            current=(SetupReport)e.Result;grid.Rows.Clear();foreach(ToolResult item in current.tools){int row=grid.Rows.Add(item.title,item.state,item.purpose,item.detail,"Open website");grid.Rows[row].Tag=item;}
+            current=(SetupReport)e.Result;grid.Rows.Clear();foreach(ToolResult item in current.tools){int row=grid.Rows.Add(item.title,item.state,item.purpose,item.detail,"Open website",new string[]{"git","vscode","spreadsheet"}.Contains(item.id)?"Open":"");grid.Rows[row].Tag=item;}
             python.Items.Clear();foreach(string path in LearningTools.LastCandidates)python.Items.Add(path);
             if(current.selected_python!=null)python.SelectedItem=current.selected_python;
             int pending=current.tools.Count(x=>x.advanced && x.state!="ready");
             status.Text=(current.core_ready?"Academy core prerequisites detected. ":"A core prerequisite is missing; use its official link and recheck. ")+
-                (pending==0?"All listed learning tools detected.":pending+" advanced learning tools remain pending. Open the links now to prepare them before continuing.")+"\nPackages above belong to the selected Python only. Executable detection does not establish licence or GUI proficiency.";
+                (pending==0?"All listed learning tools detected.":pending+" advanced learning tools remain pending. Choose Download private tools to prepare them here.")+"\nPython packages are checked in the selected environment. Other apps retain their own settings.";
             UpdateContinuation();
         };work.RunWorkerAsync();
     }

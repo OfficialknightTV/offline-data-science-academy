@@ -48,13 +48,28 @@ internal static class AcademyDesktop {
         info.EnvironmentVariables.Remove("ACADEMY_DATA_ROOT");
         info.EnvironmentVariables["PYTHONIOENCODING"] = "utf-8";
         info.EnvironmentVariables.Remove("ACADEMY_LAB_PYTHON");
+        info.EnvironmentVariables["ACADEMY_LAB_PYTHON"]=Path.Combine(Root,@"Tools\science\Scripts\python.exe");
+        info.EnvironmentVariables.Remove("ACADEMY_TOOLS_ROOT");
         string tools = Path.Combine(Data, "dependencies.json");
         if (File.Exists(tools)) {
             try {
                 Dictionary<string, object> report = Json.Deserialize<Dictionary<string, object>>(File.ReadAllText(tools));
                 string selected = report.ContainsKey("selected_python") ? Convert.ToString(report["selected_python"]) : null;
-                if (!String.IsNullOrEmpty(selected) && Path.IsPathRooted(selected) && File.Exists(selected))
+                string selection=report.ContainsKey("python_selection")?Convert.ToString(report["python_selection"]):"";
+                bool inPrivate=!String.IsNullOrEmpty(selected)&&Path.GetFullPath(selected).StartsWith(Path.Combine(Root,"Tools")+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase);
+                if(!inPrivate && selection!="external-explicit")selected=null;
+                if (!String.IsNullOrEmpty(selected) && Path.IsPathRooted(selected) && File.Exists(selected)) {
                     info.EnvironmentVariables["ACADEMY_LAB_PYTHON"] = selected;
+                    string toolsRoot=Path.Combine(Root,"Tools");
+                    if (Path.GetFullPath(selected).StartsWith(toolsRoot+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase)) {
+                        string git=null;
+                        string state=Path.Combine(toolsRoot,"private-tools-state.json");
+                        if(File.Exists(state))try{Dictionary<string,object> saved=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(state));if(saved.ContainsKey("git"))git=Convert.ToString(saved["git"]);}catch{}
+                        AcademyToolEnvironment.Apply(info,toolsRoot,selected,git);
+                        info.EnvironmentVariables["ACADEMY_TOOLS_ROOT"]=toolsRoot;
+                        info.EnvironmentVariables["PYTHONIOENCODING"]="utf-8";
+                    }
+                }
             } catch (Exception error) { WriteLog("Learning tools report could not be read: " + error.Message); }
         }
         return info;
@@ -155,7 +170,7 @@ internal static class AcademyDesktop {
                 string toolsReport = Path.Combine(Data, "dependencies.json");
                 string checker = Path.Combine(Root, "MBANI Setup Check.exe");
                 if (!smoke && OpenOnStart && !File.Exists(toolsReport) && File.Exists(checker)) {
-                    using (Process tools = Process.Start(new ProcessStartInfo(checker, "--setup --report " + Quote(toolsReport)) {UseShellExecute=false})) {
+                    using (Process tools = Process.Start(new ProcessStartInfo(checker, "--setup --tools-root " + Quote(Path.Combine(Root,"Tools")) + " --report " + Quote(toolsReport)) {UseShellExecute=false})) {
                         tools.WaitForExit(); if (tools.ExitCode != 0) return tools.ExitCode;
                     }
                 }
@@ -189,7 +204,7 @@ internal sealed class AcademyWindow : Form {
         Button restore = ButtonAt("Restore a progress backup…", 26, 208, 280);
         restore.Click += delegate { RestoreProgress(); };
         Button tools = ButtonAt("Learning tools…", 322, 208, 162);
-        tools.Click += delegate { Process.Start(new ProcessStartInfo(Path.Combine(AcademyDesktop.Root, "MBANI Setup Check.exe"), "--setup --report " + AcademyDesktop.Quote(Path.Combine(AcademyDesktop.Data, "dependencies.json"))) {UseShellExecute=false}); };
+        tools.Click += delegate { Process.Start(new ProcessStartInfo(Path.Combine(AcademyDesktop.Root, "MBANI Setup Check.exe"), "--setup --tools-root " + AcademyDesktop.Quote(Path.Combine(AcademyDesktop.Root,"Tools")) + " --report " + AcademyDesktop.Quote(Path.Combine(AcademyDesktop.Data, "dependencies.json"))) {UseShellExecute=false}); };
         Shown += delegate { if (AcademyDesktop.OpenOnStart) AcademyDesktop.OpenAcademy(); };
     }
     private Button ButtonAt(string text, int x, int y, int width) {

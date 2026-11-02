@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "archives": [
+    {
+      "id": "python",
+      "version": "3.13.17",
+      "url": "https://api.nuget.org/v3-flatcontainer/python/3.13.17/python.3.13.17.nupkg",
+      "sha256": "dce409744b088f94c6e37ba41f8100c384c27e029e843237364c602d30d475e5",
+      "bytes": 14826465,
+      "kind": "zip",
+      "folder": "python-3.13.17",
+      "executable": "tools/python.exe",
+      "license_url": "https://docs.python.org/3/license.html",
+      "source_url": "https://docs.python.org/3/using/windows.html#the-nuget-org-packages"
+    },
+    {
+      "id": "vscode",
+      "version": "1.144.0",
+      "url": "https://vscode.download.prss.microsoft.com/dbazure/download/stable/2c33b50b16c472efe58357d1d2a8a5414bc23fbf/VSCode-win32-x64-1.144.0.zip",
+      "sha256": "055722269e3c9531af0c50a8b757c14e8062a0d02fc973b038863d9732c567ea",
+      "bytes": 363999322,
+      "kind": "zip",
+      "folder": "vscode-1.144.0",
+      "executable": "Code.exe",
+      "source_url": "https://update.code.visualstudio.com/api/update/win32-x64-archive/stable/latest",
+      "license_url": "https://code.visualstudio.com/license"
+    },
+    {
+      "id": "git",
+      "version": "2.56.0.4",
+      "url": "https://github.com/git-for-windows/git/releases/download/v2.56.0.windows.4/MinGit-2.56.0.4-64-bit.zip",
+      "sha256": "e3bf78351fe777fba47ddee5950082f8a98bb0f02604fdc7ba3ee2cb68ffa877",
+      "bytes": 39846926,
+      "kind": "zip",
+      "folder": "git-2.56.0.4",
+      "executable": "cmd/git.exe",
+      "source_url": "https://api.github.com/repos/git-for-windows/git/releases/tags/v2.56.0.windows.4",
+      "license_url": "https://github.com/git-for-windows/git/blob/main/COPYING"
+    },
+    {
+      "id": "spreadsheet",
+      "version": "26.2.4",
+      "url": "https://download.documentfoundation.org/libreoffice/portable/26.2.4/LibreOfficePortable_26.2.4_MultilingualStandard.paf.exe",
+      "sha256": "4bde93374aef4409243505b20d16561a4628ac7591457dd01fc6e1ccf571ba65",
+      "bytes": 223657592,
+      "kind": "portableapps",
+      "folder": "calc-26.2.4",
+      "executable": "LibreOfficeCalcPortable.exe",
+      "source_url": "https://portableapps.com/apps/office/libreoffice_portable",
+      "license_url": "https://www.libreoffice.org/about-us/licenses"
+    }
+  ]
+}

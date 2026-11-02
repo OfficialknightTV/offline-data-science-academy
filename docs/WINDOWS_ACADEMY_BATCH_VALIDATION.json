@@ -1,0 +1,126 @@
+{
+  "passed": true,
+  "files": [
+    {
+      "file": "test_accounts_preview.py",
+      "exit_code": 0,
+      "seconds": 8.0
+    },
+    {
+      "file": "test_ai_calculations.py",
+      "exit_code": 0,
+      "seconds": 0.3
+    },
+    {
+      "file": "test_ai_evidence_case.py",
+      "exit_code": 0,
+      "seconds": 0.46
+    },
+    {
+      "file": "test_ai_masterclass.py",
+      "exit_code": 0,
+      "seconds": 14.79
+    },
+    {
+      "file": "test_case_pack_delivery.py",
+      "exit_code": 0,
+      "seconds": 0.83
+    },
+    {
+      "file": "test_certificate_verification.py",
+      "exit_code": 0,
+      "seconds": 10.04
+    },
+    {
+      "file": "test_certificates.py",
+      "exit_code": 0,
+      "seconds": 17.94
+    },
+    {
+      "file": "test_cloud_sync.py",
+      "exit_code": 0,
+      "seconds": 44.95
+    },
+    {
+      "file": "test_core_workflows.py",
+      "exit_code": 0,
+      "seconds": 3.63
+    },
+    {
+      "file": "test_course_quality.py",
+      "exit_code": 0,
+      "seconds": 25.36
+    },
+    {
+      "file": "test_creator_record.py",
+      "exit_code": 0,
+      "seconds": 0.41
+    },
+    {
+      "file": "test_dependency_probe.py",
+      "exit_code": 0,
+      "seconds": 0.58
+    },
+    {
+      "file": "test_installed_jupyter.py",
+      "exit_code": 0,
+      "seconds": 0.92
+    },
+    {
+      "file": "test_learning_paths.py",
+      "exit_code": 0,
+      "seconds": 15.92
+    },
+    {
+      "file": "test_lesson_videos.py",
+      "exit_code": 0,
+      "seconds": 13.23
+    },
+    {
+      "file": "test_phase1.py",
+      "exit_code": 0,
+      "seconds": 124.58
+    },
+    {
+      "file": "test_private_tool_environment.py",
+      "exit_code": 0,
+      "seconds": 0.96
+    },
+    {
+      "file": "test_reading_positions.py",
+      "exit_code": 0,
+      "seconds": 18.33
+    },
+    {
+      "file": "test_review_integrity.py",
+      "exit_code": 0,
+      "seconds": 3.6
+    },
+    {
+      "file": "test_shop_case_data.py",
+      "exit_code": 0,
+      "seconds": 0.63
+    },
+    {
+      "file": "test_shop_case_reconciliation.py",
+      "exit_code": 0,
+      "seconds": 0.58
+    },
+    {
+      "file": "test_shop_migration.py",
+      "exit_code": 0,
+      "seconds": 5.12
+    },
+    {
+      "file": "test_sql_cardinality_case.py",
+      "exit_code": 0,
+      "seconds": 0.53
+    },
+    {
+      "file": "test_sql_intermediate_content.py",
+      "exit_code": 0,
+      "seconds": 1.03
+    }
+  ],
+  "reason": "Single-process run encountered a host low-memory error; modules run sequentially in fresh processes."
+}

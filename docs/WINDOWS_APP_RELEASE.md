@@ -1,20 +1,15 @@
-# MBANI Academy Windows app — 2.2.1
+# MBANI Academy Windows app — 2.3.0
 
-Windows previously showed generic executable and setup icons. The launcher, learning-tools checker, installer and uninstaller now embed the same MBANI app icon. Native windows also set their window icon explicitly. Shortcuts and the Installed apps entry inherit the icon from their target executable.
+Setup now downloads and configures private learning dependencies instead of requiring users to install scientific packages and desktop tools into their existing environments. Folder selection comes before preparation. **Download private tools** installs a full official NuGet Python, an isolated scientific environment, Jupyter and the supplied scientific packages, plus portable VS Code, MinGit and LibreOffice Calc under the selected application's `Tools` directory.
 
-The icon uses the existing locked silver MBANI symbol, proportionately rendered with clear space on a neutral dark rounded square. The source SVG and all 31 protected artwork/certificate files remain unchanged. Ten 32-bit ICO resolutions cover 16–256 pixels, and a 1024-pixel PNG plus a provenance/hash manifest are included in `desktop/assets/`. Normal builds use these committed exports without installing graphics tools. `scripts/build_windows_icon.cjs` is the optional development-only export step.
+Archives use publisher-pinned SHA-256 hashes and resumable downloads. The scientific lock pins all 113 Windows CPython 3.13 wheels, including CPU-only PyTorch. Separate configuration/cache paths, portable profiles, exact interpreter/kernel selection and child-only Git/Python settings keep these tools separate from existing installations. Cancelling stops owned setup subprocesses; retries reuse downloads and repair interrupted package installation. Windows/.NET/browser checks and the explicit offline core-only route remain available.
 
-The upfront dependency review from 2.2.0 remains in place: 15 tool entries, official links, a selected external Python, rechecking, default full-practical blocking and an explicit core-only choice. Private learner storage, backup/restore and uninstall preservation also remain unchanged. This revision does not change the Academy backend or curriculum.
+The setup design now uses the unchanged silver MBANI wordmark and app symbol, a neutral dark banner/sidebar, warm light content and the Academy amber accent. High-resolution native bitmaps use aspect-preserving scaling. The learning-tools and download-progress windows use the same wordmark header. The original vectors and all 31 protected artwork/certificate files remain unchanged.
 
-## Verification
+## Verification and limits
 
-- All 10 icon checks passed: all ten exact image resources in each executable, matching live native window icons, protected source, isolated installation and learner data preservation.
-- All 15 installer/lifecycle checks passed again against the 2.2.1 executable, including actual install, native startup/close, update persistence, backup/restore and uninstall preservation.
-- Portable ZIP CRC and all 472 payload-file hashes passed.
-- All 31 protected artwork/certificate hashes passed; the original SVG also matches `BRAND_LOCK.json`.
-- The 313-test offline gate, 12 wizard checks and 14 checker decision cases passed for 2.2.0. They were not repeated for this icon-only revision; their exact evidence is retained in `WINDOWS_APP_VALIDATION-2.2.0.json`.
-- The separate native icon check records actual executable resources and live window icons in `WINDOWS_ICON_VALIDATION.json`.
+The validation record separates actual installation/lifecycle tests, native window/icon checks, managed-installer local fixtures, scientific dependency resolution and real Python runtime/venv execution. A single-process Academy test run encountered one host MemoryError; the full suite was rerun sequentially in fresh module processes. The exact outcome is recorded in `WINDOWS_APP_VALIDATION.json`.
 
-Checks use disposable local profiles. They do not install external dependencies, open the browser, alter the owner profile or change Windows security settings. This remains an unsigned build tested on the existing PC. A clean VM, alternate display scaling, real shortcut registration/shell cache and actual Jupyter GUI startup remain outside this run. Linux, iOS and Android are not included.
+The large desktop/scientific downloads were not completed on this connection. Official metadata, hashes and a complete compatible dependency graph were checked, and the actual private Python runtime and venv ran successfully; those checks do not prove successful installation or GUI use of every downloaded tool. Full online dependency installation on a clean Windows machine remains outstanding. The binaries remain unsigned, and no cloud deployment, global software installation or owner learner-data modification was performed.
 
-See `WINDOWS_INSTALL.md`, `WINDOWS_APP_VALIDATION.json` and `desktop/assets/README.md`. Build with `python scripts/build_windows_app.py`; validate with `scripts/verify_windows_app.py` and `scripts/verify_windows_icon.py --setup <installer>`.
+See `WINDOWS_INSTALL.md`, `WINDOWS_PRIVATE_TOOLS.md`, `PRIVATE_TOOLS_ARCHIVE_VALIDATION.json` and the validation JSON records. Build with `python scripts/build_windows_app.py`. Setup, icon and lifecycle checks use disposable local profiles. Linux, iOS and Android remain later milestones.

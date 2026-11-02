@@ -12,6 +12,7 @@ from backend.config import CONTENT_DIR, DATA_ROOT, LEARNER_WORKSPACE
 
 TEMPLATES = {"starter-sales-analysis": CONTENT_DIR / "notebooks" / "starter_sales_analysis.ipynb"}
 SELECTED_PYTHON_ENV = "ACADEMY_LAB_PYTHON"
+PRIVATE_TOOLS_ENV = "ACADEMY_TOOLS_ROOT"
 PROBE_TIMEOUT_SECONDS = 10
 _NOTEBOOK_PROBE = """import json, sys
 import notebook
@@ -61,6 +62,21 @@ def _python_environment() -> dict:
     environment = os.environ.copy()
     environment.pop("PYTHONHOME", None)
     environment.pop("PYTHONPATH", None)
+    environment["PYTHONNOUSERSITE"] = "1"
+    tools = environment.get(PRIVATE_TOOLS_ENV)
+    if tools and Path(tools).is_absolute():
+        root = Path(tools)
+        for key in list(environment):
+            if key.startswith(("JUPYTER", "IPYTHON")) or key == "MPLCONFIGDIR":
+                environment.pop(key)
+        environment.update({
+            "JUPYTER_CONFIG_DIR": str(root / "config" / "jupyter"),
+            "JUPYTER_DATA_DIR": str(root / "data" / "jupyter"),
+            "JUPYTER_RUNTIME_DIR": str(root / "runtime" / "jupyter"),
+            "JUPYTER_PREFER_ENV_PATH": "1",
+            "IPYTHONDIR": str(root / "config" / "ipython"),
+            "MPLCONFIGDIR": str(root / "config" / "matplotlib"),
+        })
     return environment
 
 

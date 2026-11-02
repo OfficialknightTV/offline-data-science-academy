@@ -1,7 +1,7 @@
 {
-  "date": "2026-11-01T18:55:34.142541+00:00",
-  "setup": "C:\\Users\\muham\\OneDrive\\Documents\\apps\\offline-data-science-academy\\dist\\windows\\MBANI-Academy-2.2.1-Windows-x64-Setup.exe",
-  "area": "C:\\Users\\muham\\MBANI-App-Tests\\icon-2gjlq0s0",
+  "date": "2026-11-01T19:38:06.163311+00:00",
+  "setup": "C:\\Users\\muham\\OneDrive\\Documents\\apps\\offline-data-science-academy\\dist\\windows\\MBANI-Academy-2.3.0-Windows-x64-Setup.exe",
+  "area": "C:\\Users\\muham\\MBANI-App-Tests\\icon-t52y77a_",
   "checks": [
     "Existing source SVG still matches the protected brand-lock hash",
     "Canonical ICO contains all ten square 32-bit resolutions with valid frame bounds",

@@ -9,3 +9,5 @@ The committed exports are used directly by `python scripts/build_windows_app.py`
 To recreate the exports, use Node and Sharp 0.35.5. For example, install Sharp in the ignored packaging tools folder with `npm install --prefix .desktop-build/icon-tools --no-save sharp@0.35.5`, set `NODE_PATH` to that folder's `node_modules`, then run `node scripts/build_windows_icon.cjs`. This checks the source against `BRAND_LOCK.json` before writing exports. Review the result and any changed renderer/output hashes before committing.
 
 The launcher and learning-tools checker embed the ICO and use it for their window icons. NSIS embeds the same icon for setup and uninstall. Desktop/Start menu shortcuts and the Installed apps entry inherit their target executable's icon. The browser retains its existing locked SVG favicon.
+
+Setup artwork is exported by scripts/build_setup_brand.cjs. The 2x sidebar/header BMPs and transparent helper wordmark preserve the original locked wordmark. NSIS uses AspectFitHeight to preserve proportions. setup-brand-manifest.json records source/export hashes; the assets share the Academy neutral dark, warm light and amber interface colours.

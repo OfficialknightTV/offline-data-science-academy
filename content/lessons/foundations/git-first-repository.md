@@ -6,7 +6,7 @@ Git is version-control software. It records snapshots (commits) of a project so 
 
 ## Setup and first workflow
 
-1. In PowerShell, verify installation: `git --version`.
+1. In the installed Windows Academy, open **Learning tools**, choose **Download private tools**, then use **Open private tool** on the Git row to open the Academy's private command prompt. Run `git --version` there. For source copies or other operating systems, use your own Git installation in a terminal.
 2. Enter your project folder.
 3. Initialize a local repository: `git init`.
 4. Inspect changes: `git status`.
@@ -20,8 +20,8 @@ Data projects evolve. A clear history lets you distinguish a code change from a 
 
 ## Troubleshooting
 
-- **git is not recognized**: install Git for Windows when connected, reopen PowerShell, and retry.
-- **Author identity unknown**: configure it once with `git config --global user.name "Your Name"` and `git config --global user.email "you@example.com"`.
+- **git is not recognized**: in the installed Windows Academy, download the private tools and open Git through **Learning tools**. Its PATH applies to that command prompt only. For a source copy, install Git for your operating system when connected, reopen your terminal and retry.
+- **Author identity unknown**: inside this practice repository, run `git config user.name "Your Name"` and `git config user.email "you@example.com"`. These repository-specific settings avoid changing your identity for other projects.
 - **Nothing to commit**: save your file, then use `git status` to see what Git can detect.
 
 ## Guided practice
