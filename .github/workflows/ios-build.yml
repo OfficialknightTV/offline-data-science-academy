@@ -3,6 +3,12 @@ name: Prepare iOS simulator build
 # Explicit only: this private repository does not spend macOS runner minutes on pushes.
 on:
   workflow_dispatch:
+    inputs:
+      source_ref:
+        description: Academy source branch, tag or commit to build
+        required: true
+        default: academy/mbani-learning-experience
+        type: string
 
 permissions:
   contents: read
@@ -13,6 +19,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
@@ -28,7 +36,7 @@ jobs:
         run: >-
           xcodebuild -project MBANIAcademy.xcodeproj -scheme MBANIAcademy
           -sdk iphonesimulator -configuration Debug -destination 'generic/platform=iOS Simulator'
-          -derivedDataPath build CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES build
+          -derivedDataPath build CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES ARCHS="$(uname -m)" build
       - name: Choose an available iPhone simulator
         working-directory: mobile/ios
         run: |
@@ -49,7 +57,7 @@ jobs:
           xcodebuild -project MBANIAcademy.xcodeproj -scheme MBANIAcademy
           -configuration Debug -destination "platform=iOS Simulator,id=$IOS_SIMULATOR"
           -derivedDataPath build -resultBundlePath build/iOS-Smoke.xcresult
-          CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES test
+          CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES ARCHS="$(uname -m)" test
       - name: Package simulator app and resource manifest
         working-directory: mobile/ios
         run: |
