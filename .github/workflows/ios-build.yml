@@ -136,3 +136,9 @@ jobs:
             mobile/ios/build/iOS-Smoke.xcresult
             mobile/ios/build/export-evidence
           retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: MBANI-Academy-iOS-Export-Evidence
+          path: mobile/ios/build/export-evidence
+          retention-days: 14

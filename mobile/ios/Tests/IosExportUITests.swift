@@ -3,12 +3,33 @@ import XCTest
 /// Exercise the learner's certificate navigation and the native PDF share sheet.
 /// The workflow reads the resulting app-container file after this test finishes.
 final class IosExportUITests: XCTestCase {
+    private var application: XCUIApplication?
+
     override func setUpWithError() throws {
         continueAfterFailure = false
     }
 
+    override func tearDownWithError() throws {
+        if let app = application, (testRun?.failureCount ?? 0) > 0 {
+            let description = app.debugDescription
+            print("MBANI PDF export failure accessibility tree:\n\(description)")
+            let tree = XCTAttachment(string: description)
+            tree.name = "MBANI PDF export failure accessibility tree"
+            tree.lifetime = .keepAlways
+            add(tree)
+            if app.state == .runningForeground {
+                let screenshot = XCTAttachment(screenshot: app.screenshot())
+                screenshot.name = "MBANI PDF export failure screen"
+                screenshot.lifetime = .keepAlways
+                add(screenshot)
+            }
+        }
+        application = nil
+    }
+
     func testCreatorCertificateExportsThroughNativeShareSheet() throws {
         let app = XCUIApplication()
+        application = app
         app.launch()
         XCTAssertTrue(app.staticTexts["A little further, every day."].waitForExistence(timeout: 45),
                       "The Academy dashboard did not load.")
@@ -16,8 +37,17 @@ final class IosExportUITests: XCTestCase {
         if let certificates = visibleLink("Certificates", in: app) {
             certificates.tap()
         } else {
-            let more = app.buttons.matching(identifier: "More Academy pages")
-                .allElementsBoundByIndex.first(where: { $0.isHittable })
+            // WebKit may expose aria-haspopup controls as pop-up controls, and
+            // report either their aria-label or visible text. Search all roles
+            // by label/identifier, then tap only a visible, hittable control.
+            let moreLabels = ["More Academy pages", "More"]
+            let moreQuery = app.descendants(matching: .any).matching(NSPredicate(
+                format: "label IN %@ OR identifier IN %@", moreLabels, moreLabels))
+            let menuReady = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+                moreQuery.allElementsBoundByIndex.contains(where: { $0.isHittable })
+            }, object: app)
+            _ = XCTWaiter.wait(for: [menuReady], timeout: 10)
+            let more = moreQuery.allElementsBoundByIndex.first(where: { $0.isHittable })
             guard let more = more else {
                 XCTFail("The Academy navigation menu was unavailable.")
                 return
