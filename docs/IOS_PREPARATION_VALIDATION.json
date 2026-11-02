@@ -3,7 +3,7 @@
   "platform": "iOS/iPadOS 16+",
   "version": "2.4.1",
   "build": "1",
-  "status": "source and staged build kit prepared; native build and signing pending",
+  "status": "native Mac build and iPhone simulator smoke passed; physical-device signing pending",
   "portable_tests": {
     "runtime": 18,
     "bridge": 20,
@@ -49,14 +49,52 @@
     "provisioning_or_signing_credentials_bundled": false
   },
   "pending": [
-    "Xcode project generation and native compilation on a Mac",
-    "Native simulator UI smoke",
     "Physical iPhone installation and offline restart",
     "Native Files/share sheets and complete certificate PDF rendering",
     "Device accessibility, keyboard and rotation",
-    "Apple signing and distribution review"
+    "Apple signing and distribution review",
+    "Creator-certificate portrait PDF layout needs native review; the current document renderer uses landscape by default"
   ],
-  "hosted_macos_workflow": "manual only; not dispatched; default branch registration required",
+  "hosted_macos_workflow": "enabled and manually dispatched with user approval; passed run 41384287520",
   "artifact": "outputs/ios/MBANI-Academy-2.4.1-iOS-Build-Kit.zip",
-  "artifact_kind": "source and runtime build kit, not an installable IPA"
+  "artifact_kind": "source and runtime build kit, not an installable IPA",
+  "hosted_build": {
+    "run_id": 41384287520,
+    "url": "https://github.com/OfficialknightTV/offline-data-science-academy/actions/runs/41384287520",
+    "source_commit": "7c96610a4cbd4f772bbc76e316b75a366ba73f6e",
+    "runner": "macos-15-arm64",
+    "xcode": "16.4",
+    "sdk": "iPhoneSimulator18.5",
+    "conclusion": "success",
+    "native_smoke_tests": 1,
+    "native_smoke_checks": [
+      "Bundled dashboard opened through embedded Python and WebKit bridge",
+      "Course catalogue opened",
+      "Practice catalogue opened",
+      "App terminated and reopened successfully"
+    ],
+    "artifact_id": 13115070465,
+    "artifact_sha256": "7e7f41f6d9df48e6895a5e9d7e9b1c7b4121e9c09939a7329e7773acb170ceeb",
+    "native_source_sha256": {
+      "mobile/ios/App/Academy-Bridging-Header.h": "67a22726685ecaa42a00f85d3bae3fdc4678f15469047fdb0f8cc9db39c24392",
+      "mobile/ios/App/academy-ios.js": "309274f6a1a49af8b0b86d0ac32622261e3507bc9f509d9e0bf595a5ce17eee9",
+      "mobile/ios/App/AcademyApp.swift": "7fc1b0f195c2f60f3b6b30927017c702ca9c55683994e43ada1358eb886d24af",
+      "mobile/ios/App/AcademyPythonEngine.h": "e36aba39dbced89d9e4abca112e224baef735576f2eb74b5dac591e0abfbcc0c",
+      "mobile/ios/App/AcademyPythonEngine.m": "b24cac2a0adb9fb019c47779ade17e369430da58bf56a23fef5ffa5a639a4cd1",
+      "mobile/ios/App/AcademyViewController.swift": "aad6c3d9a042a38101a45bcc69d14e3b658a01ead10707566c436edf17dff033",
+      "mobile/ios/App/Info.plist": "555945ad83e88e3d2010bf5df391e376e17a05d38972c2d2c9c96978e7bf14d7",
+      "mobile/ios/App/PrivacyInfo.xcprivacy": "ec03c2e170e913f2710d62ff46239312907a127ed4633950013a845e86f89839",
+      "mobile/ios/project.yml": "5cc29ecd6acad376fee798d15ecb08847204fe286f32af38137a06659e8c6a1a",
+      "mobile/ios/python/academy_ios.py": "843471f70978dca534f1a2c1efd45efaa372537246fcf7797657a7857c584393",
+      "mobile/ios/scripts/embed-python.sh": "659a041871557328c0960c3a204071c136b9bdc235e333801022614091af1068",
+      "mobile/ios/scripts/prepare.py": "2da5680f988499c996bc19327890bda70d7512ece8b974665511a22e220b059b",
+      "mobile/ios/scripts/vendor_helper.py": "1816da7449a6ce717b22be2bd3b8e8d705b7d17991885f4b26a3974a023df357"
+    },
+    "fingerprint_basis": "LF-normalized native/adapter/build source; source workflow inputs and documentation subsequently updated; app code unchanged",
+    "failed_first_attempt": {
+      "run_id": 41384113151,
+      "cause": "Generic simulator build selected both arm64 and x86_64, incompatible with the slice-specific Python standard library helper",
+      "fixed_by": "Explicit host-native ARCHS; isolated Python app path also corrected before successful rerun"
+    }
+  }
 }

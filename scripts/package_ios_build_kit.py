@@ -38,10 +38,18 @@ def package():
     with zipfile.ZipFile(archive) as bundle:
         if bundle.testzip() is not None:
             raise ValueError("The build kit failed archive integrity verification.")
+    validation = json.loads((ROOT / "docs/IOS_PREPARATION_VALIDATION.json").read_text(encoding="utf-8"))
+    hosted = validation.get("hosted_build", {})
+    fingerprints = hosted.get("native_source_sha256", {})
+    native_verified = hosted.get("conclusion") == "success" and bool(fingerprints) and all(
+        hashlib.sha256((ROOT / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest() == checksum
+        for name, checksum in fingerprints.items())
     result = {"artifact": archive.name, "bytes": archive.stat().st_size,
               "sha256": hashlib.sha256(archive.read_bytes()).hexdigest(), "files": len(files) + 1,
               "kind": "staged iOS source and runtime build kit; not an installable IPA",
-              "native_build_verified": False, "signing_included": False, "learner_data_included": False}
+              "native_build_verified": native_verified,
+              "hosted_tested_source_commit": hosted.get("source_commit") if native_verified else None,
+              "signing_included": False, "learner_data_included": False}
     (output / "build-kit.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
 

@@ -13,9 +13,10 @@ socket-free shared backend, mobile Files/share support, backup restore/recovery,
 and MBANI app assets are prepared under `mobile/ios`. Portable runtime,
 bridge and packaging tests passed, along with selected desktop regressions and
 isolated phone-size web checks. The saved build kit contains no learner records
-or signing credentials. Native Xcode compilation, simulator/device tests,
-certificate PDF fidelity and signed installation remain pending; this is not a
-released IPA. See `mobile/ios/README.md` and
+or signing credentials. Hosted Mac run `41384287520` passed native compilation
+and the iPhone simulator dashboard/course/practice/reopen smoke on source
+`7c96610`. Physical-device tests, certificate PDF fidelity and device signing
+remain pending; this is not a released IPA. See `mobile/ios/README.md` and
 `docs/IOS_PREPARATION_VALIDATION.json` for the validation boundary.
 
 2026-10-30 video support: all 59 lessons now have focused video cards backed by

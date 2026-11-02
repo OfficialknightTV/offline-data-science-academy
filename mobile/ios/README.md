@@ -2,7 +2,7 @@
 
 This is the native iOS project for Academy 2.4.1, build 1, targeting iOS/iPadOS 16 or later. It embeds the existing Academy backend and learning interface. It does not require a web server, account, separate Python installation or a desktop dependency download on the learner's phone.
 
-Current status: source prepared and portable components tested on Windows. **Native compilation, simulator tests, iPhone installation and PDF/share-sheet checks have not run. There is no signed IPA or TestFlight release yet.**
+Current status: native Mac compilation and the iPhone simulator smoke passed in [hosted run 41384287520](https://github.com/OfficialknightTV/offline-data-science-academy/actions/runs/41384287520), using source commit `7c96610a4cbd4f772bbc76e316b75a366ba73f6e`. The test opened the dashboard, courses and practice, then reopened the app. **Physical iPhone installation and PDF/share-sheet fidelity have not been verified. There is no device-signed IPA or TestFlight release yet.**
 
 ## Included behaviour
 
@@ -49,7 +49,7 @@ The ZIP build kit already contains `mobile/ios/Generated/app`, assets and the ve
 
 ## Hosted Mac build
 
-`.github/workflows/ios-build.yml` is a manual workflow. It generates the project, builds an unsigned simulator app, runs the native UI smoke, and uploads the simulator ZIP, resource manifest and test result. It has not been dispatched. GitHub requires the dispatch workflow to be available on the repository's default branch; review/merge it before running it there. A private repository's macOS runners consume Actions minutes and may incur charges according to its billing settings. The simulator ZIP cannot be installed on an iPhone and does not replace device signing.
+`.github/workflows/ios-build.yml` is enabled as a manual workflow on the default branch. It generates the project, builds a simulator app, runs the native UI smoke, and uploads the simulator ZIP, resource manifest and test result. The default `source_ref` is `academy/mbani-learning-experience`; choose a different known branch, tag or commit when required. The hosted build was explicitly approved and run. A private repository's macOS runners consume Actions minutes and may incur charges according to its billing settings. The simulator ZIP cannot be installed on an iPhone and does not replace device signing.
 
 ## Runtime boundary
 
