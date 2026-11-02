@@ -6,6 +6,7 @@ desktop test suite. It rejects subprocess and socket use during requests.
 import base64
 from contextlib import closing
 import io
+import hashlib
 import json
 from pathlib import Path
 import random
@@ -187,14 +188,48 @@ class IOSRuntimeTests(unittest.TestCase):
         self.assertFalse(status["available"])
         self.assertTrue(status["can_export"])
         template = self.request("/api/notebook-template")
-        self.assertEqual(json.loads(template["bytes"])["nbformat"], 4)
+        self.assertEqual(template["headers"]["Content-Type"], "application/zip")
+        self.assertIn("mbani-starter-notebook.zip", template["headers"]["Content-Disposition"])
+        with zipfile.ZipFile(io.BytesIO(template["bytes"])) as archive:
+            self.assertIsNone(archive.testzip())
+            document = json.loads(archive.read("starter_sales_analysis.ipynb"))
+            self.assertEqual(document["nbformat"], 4)
+            self.assertEqual(archive.read("content/datasets/sales/starter_sales.csv"),
+                (ROOT / "content/datasets/sales/starter_sales.csv").read_bytes())
+            self.assertIn("content/datasets/sales/README.md", archive.namelist())
+            self.assertIn("START_HERE.md", archive.namelist())
+            extracted = self.data_root / "bundle-execution-check"
+            archive.extractall(extracted)
+        execution = subprocess.run([sys.executable, "-B", "-c", (
+            "import json\n"
+            "document=json.load(open('starter_sales_analysis.ipynb',encoding='utf-8'))\n"
+            "namespace={}\n"
+            "for cell in document['cells']:\n"
+            "    if cell['cell_type']=='code':exec(''.join(cell['source']),namespace)\n"
+            "assert len(namespace['sales'])>0\n"
+            "assert len(namespace['revenue_by_region'])>0\n")],
+            cwd=extracted, capture_output=True, text=True, timeout=15)
+        self.assertEqual(execution.returncode, 0, execution.stderr)
         created = self.request("/api/jupyter/notebooks/starter-sales-analysis", "POST", {})
         self.assertEqual(created["status"], 200)
+        self.assertEqual(created["json"]["download_filename"], "mbani-starter-notebook.zip")
         saved = self.request(created["json"]["download_url"])
         self.assertEqual(saved["bytes"], template["bytes"])
+        raw = self.request(created["json"]["notebook_url"])
+        self.assertEqual(json.loads(raw["bytes"]), document)
+        edited = json.loads(raw["bytes"])
+        edited["cells"][0]["source"].append("My preserved learner annotation.\n")
+        (self.data_root / "workspace/notebooks/starter-sales-analysis.ipynb").write_text(json.dumps(edited), encoding="utf-8")
+        saved = self.request(created["json"]["download_url"])
+        with zipfile.ZipFile(io.BytesIO(saved["bytes"])) as archive:
+            self.assertEqual(json.loads(archive.read("starter_sales_analysis.ipynb")), edited)
         duplicate = self.request("/api/jupyter/notebooks/starter-sales-analysis", "POST", {})
         self.assertEqual(duplicate["status"], 409)
         self.assertTrue(duplicate["json"]["recoverable"])
+        self.assertEqual(duplicate["json"]["download_url"], created["json"]["download_url"])
+        previous = self.request(duplicate["json"]["download_url"])
+        with zipfile.ZipFile(io.BytesIO(previous["bytes"])) as archive:
+            self.assertEqual(json.loads(archive.read("starter_sales_analysis.ipynb")), edited)
 
     def test_mobile_evidence_upload_preserves_existing_file(self):
         name = "projects/beginner-sales-analysis/mobile-report.txt"
@@ -236,6 +271,89 @@ class IOSRuntimeTests(unittest.TestCase):
     def test_mobile_evidence_size_limit(self):
         large = base64.b64encode(b"x" * 1_000_001).decode()
         self.assertEqual(self.request("/api/workspace", "POST", {"path": "projects/demo/report.txt", "data": large})["status"], 413)
+
+    def test_aggregate_evidence_limit_rejects_new_files_and_keeps_backup_working(self):
+        payload = base64.b64encode(b"e" * 1_000_000).decode("ascii")
+        for number in range(8):
+            result = self.request("/api/workspace", "POST", {"path": f"projects/quota/file-{number}.txt", "data": payload})
+            self.assertEqual(result["status"], 201)
+        rejected = self.request("/api/workspace", "POST", {"path": "projects/quota/excess.txt", "data": "YQ=="})
+        self.assertEqual(rejected["status"], 413)
+        self.assertIn("8 MB", rejected["json"]["error"])
+        self.assertFalse((self.data_root / "workspace/projects/quota/excess.txt").exists())
+        self.assertEqual(self.request("/api/jupyter/notebooks/starter-sales-analysis", "POST", {})["status"], 413)
+        self.assertFalse((self.data_root / "workspace/notebooks").exists())
+        backup = self.request("/api/backup")
+        self.assertEqual(backup["status"], 200)
+        with zipfile.ZipFile(io.BytesIO(backup["bytes"])) as archive:
+            files = [name for name in archive.namelist() if name.startswith("workspace/")]
+            self.assertEqual(len(files), 8)
+            self.assertEqual(archive.read("workspace/projects/quota/file-0.txt"), b"e" * 1_000_000)
+
+    def test_workspace_file_count_limit_preserves_current_files_and_backup(self):
+        folder = self.data_root / "workspace/projects/count"
+        folder.mkdir(parents=True)
+        for number in range(2046):
+            (folder / f"evidence-{number}.txt").write_bytes(b"")
+        result = self.request("/api/workspace", "POST", {"path": "projects/count/excess.txt", "data": "YQ=="})
+        self.assertEqual(result["status"], 413)
+        self.assertIn("2,046", result["json"]["error"])
+        self.assertEqual(len(list(folder.iterdir())), 2046)
+        backup = self.request("/api/backup")
+        self.assertEqual(backup["status"], 200)
+        with zipfile.ZipFile(io.BytesIO(backup["bytes"])) as archive:
+            self.assertEqual(len(archive.namelist()), 2048)
+
+    def test_notebook_quota_preflight_keeps_existing_data_and_creates_no_partial_files(self):
+        root = self.data_root / "workspace"
+        csv = (ROOT / "content/datasets/sales/starter_sales.csv").read_bytes()
+        csv_target = root / "notebooks/content/datasets/sales/starter_sales.csv"
+        csv_target.parent.mkdir(parents=True)
+        csv_target.write_bytes(csv)
+        remaining = 8_000_000 - len(csv) - 10
+        filler = root / "projects/quota"
+        filler.mkdir(parents=True)
+        number = 0
+        while remaining:
+            size = min(1_000_000, remaining)
+            (filler / f"file-{number}.txt").write_bytes(b"e" * size)
+            remaining -= size
+            number += 1
+        result = self.request("/api/jupyter/notebooks/starter-sales-analysis", "POST", {})
+        self.assertEqual(result["status"], 413)
+        self.assertEqual(csv_target.read_bytes(), csv)
+        self.assertFalse((root / "notebooks/starter-sales-analysis.ipynb").exists())
+        self.assertFalse(csv_target.with_name("README.md").exists())
+        self.assertEqual(self.request("/api/backup")["status"], 200)
+
+    def test_backup_restore_rejects_oversized_workspace_members_before_replacement(self):
+        self.request("/api/notes", "POST", {"title": "Keep", "body": "Original device work"})
+        valid = self.request("/api/backup")["bytes"]
+        with zipfile.ZipFile(io.BytesIO(valid)) as archive:
+            database = archive.read("academy.db")
+            manifest = json.loads(archive.read("manifest.json"))
+        # Aggregate, per-file and file-count limits all apply to imported backups.
+        examples = [
+            {"projects/oversize/report.txt": b"e" * 1_000_001},
+            {**{f"projects/aggregate/{i}.txt": b"e" * 1_000_000 for i in range(8)}, "projects/aggregate/excess.txt": b"e"},
+            {f"projects/count/{i}.txt": b"" for i in range(2047)},
+        ]
+        for files in examples:
+            with self.subTest(files=len(files)):
+                image = io.BytesIO()
+                record = {**manifest, "workspace_files": [{"path": name, "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest()}
+                    for name, body in files.items()]}
+                with zipfile.ZipFile(image, "w", zipfile.ZIP_DEFLATED) as archive:
+                    archive.writestr("academy.db", database)
+                    archive.writestr("manifest.json", json.dumps(record))
+                    for name, body in files.items():
+                        archive.writestr("workspace/" + name, body)
+                result = self.request("/api/backup/restore", "POST", {"confirm": True,
+                    "data": base64.b64encode(image.getvalue()).decode("ascii")})
+                self.assertEqual(result["status"], 413, result["json"])
+                self.assertEqual(self.request("/api/notes")["json"][0]["body"], "Original device work")
+                self.assertFalse((self.data_root / "recovery/academy-before-restore.zip").exists())
+        self.assertEqual(self.request("/api/backup")["status"], 200)
 
     def test_confirmed_backup_restore_recovers_snapshot_and_keeps_safety_copy(self):
         self.request("/api/notes", "POST", {"title": "Original", "body": "Snapshot note"})

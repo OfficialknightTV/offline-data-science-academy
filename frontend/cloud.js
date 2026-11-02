@@ -36,13 +36,13 @@ async function enhanceCloudPage() {
   const routeParts = location.hash.slice(1).split('?')[0].split('/');
   if (routeParts[0] === 'resources') {
     const section = document.createElement('section'); section.className = 'card'; section.style.marginTop = '20px';
-    section.innerHTML = '<h2>Notebook download</h2><p>Export this notebook and run it with Jupyter on a computer. Python and SQL practice inside the Academy work here.</p><a class="button" href="/api/notebook-template" download="starter_sales_analysis.ipynb">Download starter notebook</a>';
+    section.innerHTML = '<h2>Notebook download</h2><p>Export this notebook and run it with Jupyter on a computer. Python and SQL practice inside the Academy work here.</p><a class="button" href="/api/notebook-template" download="' + (info.mode === 'ios' ? 'mbani-starter-notebook.zip' : 'starter_sales_analysis.ipynb') + '">' + (info.mode === 'ios' ? 'Download notebook and data' : 'Download starter notebook') + '</a>';
     app.append(section);
   }
   if (!['project', 'capstone'].includes(routeParts[0]) || !routeParts[1]) return;
   const folder = (routeParts[0] === 'project' ? 'projects/' : 'capstones/') + routeParts[1] + '/';
   const section = document.createElement('section'); section.className = 'card'; section.style.marginTop = '20px';
-  section.innerHTML = '<h2>' + (info.mode === 'ios' ? 'Import evidence from Files' : 'Upload evidence') + '</h2><p>Choose your analysis, report, or notebook files, up to 1 MB each. Existing files are preserved; rename a revised file before importing it.</p><label>Evidence files <input id="cloud-evidence" type="file" multiple></label><div id="cloud-upload-results" role="status" aria-live="polite"></div>';
+  section.innerHTML = '<h2>' + (info.mode === 'ios' ? 'Import evidence from Files' : 'Upload evidence') + '</h2><p>Choose your analysis, report, or notebook files, up to 1 MB each.' + (info.mode === 'ios' ? ' Total evidence storage is 8 MB.' : '') + ' Existing files are preserved; rename a revised file before importing it.</p><label>Evidence files <input id="cloud-evidence" type="file" multiple></label><div id="cloud-upload-results" role="status" aria-live="polite"></div>';
   app.append(section);
   section.querySelector('#cloud-evidence').onchange = async event => {
     const output = section.querySelector('#cloud-upload-results');

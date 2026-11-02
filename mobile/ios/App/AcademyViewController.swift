@@ -348,6 +348,7 @@ private final class AcademyDocumentController: UIViewController, WKNavigationDel
     override func viewDidLoad() {
         super.viewDidLoad()
         title = "MBANI document"
+        overrideUserInterfaceStyle = .dark
         let config = WKWebViewConfiguration()
         config.setURLSchemeHandler(schemeHandler, forURLScheme: "academy")
         webView = WKWebView(frame: view.bounds, configuration: config)
@@ -355,7 +356,10 @@ private final class AcademyDocumentController: UIViewController, WKNavigationDel
         webView.navigationDelegate = self
         view.addSubview(webView)
         navigationItem.leftBarButtonItem = UIBarButtonItem(barButtonSystemItem: .done, target: self, action: #selector(close))
+        navigationItem.leftBarButtonItem?.accessibilityIdentifier = "academy.document.done"
         navigationItem.rightBarButtonItem = UIBarButtonItem(barButtonSystemItem: .action, target: self, action: #selector(exportPDF))
+        navigationItem.rightBarButtonItem?.accessibilityIdentifier = "academy.exportPDF"
+        navigationItem.rightBarButtonItem?.accessibilityLabel = "Export PDF"
         navigationItem.rightBarButtonItem?.isEnabled = false
         webView.load(URLRequest(url: url))
     }
@@ -379,7 +383,7 @@ private final class AcademyDocumentController: UIViewController, WKNavigationDel
         guard presentedViewController == nil else { return }
         // Use print media and pagination rather than photographing the phone
         // viewport. The certificate template already supplies its print styles.
-        let renderer = AcademyCertificateRenderer()
+        let renderer = AcademyCertificateRenderer(portrait: url.path == "/api/creator-certificate")
         renderer.addPrintFormatter(webView.viewPrintFormatter(), startingAtPageAt: 0)
         let pages = renderer.numberOfPages
         guard pages > 0, pages <= 20 else { exportFailed(); return }
@@ -395,6 +399,7 @@ private final class AcademyDocumentController: UIViewController, WKNavigationDel
         do {
             try data.write(to: file, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
             let sheet = UIActivityViewController(activityItems: [file], applicationActivities: nil)
+            sheet.view.accessibilityIdentifier = "academy.exportShareSheet"
             sheet.popoverPresentationController?.barButtonItem = navigationItem.rightBarButtonItem
             sheet.completionWithItemsHandler = { _, _, _, _ in try? FileManager.default.removeItem(at: file) }
             present(sheet, animated: true)
@@ -408,7 +413,17 @@ private final class AcademyDocumentController: UIViewController, WKNavigationDel
 }
 
 private final class AcademyCertificateRenderer: UIPrintPageRenderer {
-    // A4 landscape in PDF points, matching the existing certificate artwork.
-    override var paperRect: CGRect { CGRect(x: 0, y: 0, width: 841.89, height: 595.28) }
+    private let portrait: Bool
+
+    init(portrait: Bool) {
+        self.portrait = portrait
+        super.init()
+    }
+
+    // Preserve each locked template's A4 paper orientation.
+    override var paperRect: CGRect {
+        portrait ? CGRect(x: 0, y: 0, width: 595.28, height: 841.89) :
+            CGRect(x: 0, y: 0, width: 841.89, height: 595.28)
+    }
     override var printableRect: CGRect { paperRect }
 }
