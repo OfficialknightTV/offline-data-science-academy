@@ -1,4 +1,6 @@
-# MBANI Academy Windows setup — 2.4.0
+# MBANI Academy Windows setup — 2.4.1
+
+Version 2.4.1 adds a one-click C:\MBANI Academy destination and a write-access check before dependency discovery. Bare drive destinations are converted to a dedicated app folder, while custom subfolders and per-user learner storage are preserved.
 
 The previous setup checked only private locations and displayed light/amber installation pages. Version 2.4.0 discovers existing Python environments and applications first, records selected executable paths and configures the Academy to use them. Downloads are a fallback for missing tools. The first normal setup window, folder selection, dependency review, notifications and custom path browsers now share a charcoal/silver MBANI theme with the unchanged wordmark.
 

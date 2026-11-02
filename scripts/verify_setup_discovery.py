@@ -209,9 +209,9 @@ def known_existing_apps():
     return result
 
 
-def verify(setup):
+def verify(setup, custom_root=None):
     require(os.name == "nt" and setup.is_file(), "A built Windows setup executable is required")
-    test_root = Path.home() / "MBANI-App-Tests"; test_root.mkdir(exist_ok=True)
+    test_root = (custom_root or (Path.home() / "MBANI-App-Tests")).resolve(); test_root.mkdir(parents=True,exist_ok=True)
     area = Path(tempfile.mkdtemp(prefix="discovery-setup-", dir=test_root)).resolve()
     require(test_root.resolve() in area.parents, "Test area leaves its dedicated root")
     target = area / "installed"
@@ -231,7 +231,7 @@ def verify(setup):
 
     def capture(handle, pid, name):
         ui.offscreen(handle)
-        destination = ROOT / "docs/previews" / ("windows-" + name + "-2.4.0.png")
+        destination = ROOT / "docs/previews" / ("windows-" + name + "-" + setup.name.removeprefix("MBANI-Academy-").split("-Windows-x64")[0] + ".png")
         result = ui.capture_owned_window(handle, pid, destination)
         result["dark_fraction"] = png_dark_fraction(destination)
         require(result["dark_fraction"] > .70, "The " + name + " surface is not predominantly dark")
@@ -261,6 +261,12 @@ def verify(setup):
         require(any(t == "Install MBANI Academy" for _, t in ui.child_texts(host)), "Welcome title is missing")
         ui.click(wait(lambda: child(host, exact="Next")))
         location = wait(lambda: next((h for h, t in editable(host) if t == str(target)), None), label="installation path field")
+        use_c=child(host,exact="Use C:\\MBANI Academy")
+        require(use_c,"C drive shortcut is missing")
+        ui.click(use_c)
+        require(read_edit(location)==r"C:\MBANI Academy","C drive shortcut did not select its dedicated folder")
+        write_edit(location,str(target))
+        checks.append("C drive shortcut selects C:\\MBANI Academy; a custom C drive folder is retained")
         capture(host, host_pid, "setup-folder")
         checks.append("Folder selection uses the same dark MBANI setup surface")
 
@@ -423,6 +429,7 @@ def verify(setup):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("setup", type=Path, nargs="?", default=ROOT / "dist/windows/MBANI-Academy-2.4.0-Windows-x64-Setup.exe")
+    parser.add_argument("setup", type=Path, nargs="?", default=ROOT / "dist/windows/MBANI-Academy-2.4.1-Windows-x64-Setup.exe")
+    parser.add_argument("--test-root",type=Path)
     args = parser.parse_args()
-    print(json.dumps(verify(args.setup.resolve()), indent=2))
+    print(json.dumps(verify(args.setup.resolve(),args.test_root), indent=2))

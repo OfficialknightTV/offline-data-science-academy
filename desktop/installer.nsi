@@ -249,6 +249,12 @@ Section "MBANI Academy" Main
       Abort
     ${EndIf}
     Call PrepareDependencyCheck
+    ExecWait '$\"$PLUGINSDIR\MBANI Setup Check.exe$\" --check-location $\"$INSTDIR$\" --report $\"$PLUGINSDIR\location.ini$\"' $0
+    ${If} $0 != 0
+      SetErrorLevel $0
+      Abort
+    ${EndIf}
+    ReadINIStr $INSTDIR "$PLUGINSDIR\location.ini" "Install" "path"
     ${If} $DownloadTools == "1"
       ExecWait '$\"$PLUGINSDIR\MBANI Setup Check.exe$\" --install-private --tools-root $\"$INSTDIR\Tools$\" --report $\"$DependencyReport$\"' $0
     ${Else}

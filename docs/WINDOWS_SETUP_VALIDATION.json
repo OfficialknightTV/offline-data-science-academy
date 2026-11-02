@@ -1,12 +1,13 @@
 {
-  "date": "2026-11-02T01:15:39.131771+00:00",
-  "setup": "C:\\Users\\muham\\OneDrive\\Documents\\apps\\offline-data-science-academy\\dist\\windows\\MBANI-Academy-2.4.0-Windows-x64-Setup.exe",
-  "setup_sha256": "b084f1749bd090653865c00437a5b3ed580104fdc1cf04fd5812bb08437c307d",
-  "area": "C:\\Users\\muham\\MBANI-App-Tests\\discovery-setup-6ftcugx_",
+  "date": "2026-11-02T02:11:18.294029+00:00",
+  "setup": "C:\\Users\\muham\\OneDrive\\Documents\\apps\\offline-data-science-academy\\dist\\windows\\MBANI-Academy-2.4.1-Windows-x64-Setup.exe",
+  "setup_sha256": "09227f148af968a5f670e5a374546700d65b6fca1386c28a2d0b111cc33e04ad",
+  "area": "C:\\MBANI-Install-Tests\\discovery-setup-m361oway",
   "checks": [
     "Discovery local checks pass without downloads or global changes",
     "Theme local checks pass without downloads or global changes",
     "First visible setup uses the dark MBANI host without a visible gray NSIS wizard",
+    "C drive shortcut selects C:\\MBANI Academy; a custom C drive folder is retained",
     "Folder selection uses the same dark MBANI setup surface",
     "Pre-installation validation opens a custom dark message dialog",
     "Folder browser stays dark and cancellation preserves the chosen path",
@@ -25,70 +26,70 @@
   ],
   "screenshots": [
     {
-      "file": "docs\\previews\\windows-setup-welcome-2.4.0.png",
+      "file": "docs\\previews\\windows-setup-welcome-2.4.1.png",
       "width": 916,
       "height": 599,
       "method": "PrintWindow: owned process only",
       "dark_fraction": 0.9514
     },
     {
-      "file": "docs\\previews\\windows-setup-folder-2.4.0.png",
+      "file": "docs\\previews\\windows-setup-folder-2.4.1.png",
       "width": 916,
       "height": 599,
       "method": "PrintWindow: owned process only",
-      "dark_fraction": 0.9493
+      "dark_fraction": 0.9485
     },
     {
-      "file": "docs\\previews\\windows-setup-message-2.4.0.png",
+      "file": "docs\\previews\\windows-setup-message-2.4.1.png",
       "width": 646,
       "height": 275,
       "method": "PrintWindow: owned process only",
       "dark_fraction": 0.9559
     },
     {
-      "file": "docs\\previews\\windows-setup-browser-2.4.0.png",
+      "file": "docs\\previews\\windows-setup-browser-2.4.1.png",
       "width": 776,
       "height": 588,
       "method": "PrintWindow: owned process only",
-      "dark_fraction": 0.958
+      "dark_fraction": 0.9587
     },
     {
-      "file": "docs\\previews\\windows-setup-tools-2.4.0.png",
+      "file": "docs\\previews\\windows-setup-tools-2.4.1.png",
       "width": 1016,
       "height": 723,
       "method": "PrintWindow: owned process only",
       "dark_fraction": 0.847
     },
     {
-      "file": "docs\\previews\\windows-setup-locations-2.4.0.png",
+      "file": "docs\\previews\\windows-setup-locations-2.4.1.png",
       "width": 826,
       "height": 508,
       "method": "PrintWindow: owned process only",
       "dark_fraction": 0.9199
     },
     {
-      "file": "docs\\previews\\windows-setup-python-browser-2.4.0.png",
+      "file": "docs\\previews\\windows-setup-python-browser-2.4.1.png",
       "width": 776,
       "height": 588,
       "method": "PrintWindow: owned process only",
       "dark_fraction": 0.9498
     },
     {
-      "file": "docs\\previews\\windows-setup-prepare-progress-2.4.0.png",
+      "file": "docs\\previews\\windows-setup-prepare-progress-2.4.1.png",
       "width": 816,
       "height": 563,
       "method": "PrintWindow: owned process only",
-      "dark_fraction": 0.9548
+      "dark_fraction": 0.9555
     },
     {
-      "file": "docs\\previews\\windows-setup-progress-2.4.0.png",
+      "file": "docs\\previews\\windows-setup-progress-2.4.1.png",
       "width": 916,
       "height": 599,
       "method": "PrintWindow: owned process only",
       "dark_fraction": 0.9739
     },
     {
-      "file": "docs\\previews\\windows-setup-finish-2.4.0.png",
+      "file": "docs\\previews\\windows-setup-finish-2.4.1.png",
       "width": 916,
       "height": 599,
       "method": "PrintWindow: owned process only",
@@ -152,9 +153,9 @@
   },
   "saved_selection": {
     "format": 1,
-    "checked_at_utc": "2026-11-02T01:16:23.3624445Z",
+    "checked_at_utc": "2026-11-02T02:12:04.7433900Z",
     "selected_python": "C:\\Users\\muham\\miniconda3\\envs\\alx_env\\python.exe",
-    "tools_root": "C:\\Users\\muham\\MBANI-App-Tests\\discovery-setup-6ftcugx_\\installed\\Tools",
+    "tools_root": "C:\\MBANI-Install-Tests\\discovery-setup-m361oway\\installed\\Tools",
     "python_selection": "detected",
     "core_ready": true,
     "advanced_ready": true,

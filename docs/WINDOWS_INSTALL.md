@@ -1,6 +1,10 @@
-# MBANI Academy — Windows app 2.4.0
+# MBANI Academy — Windows app 2.4.1
 
-Run `MBANI-Academy-2.4.0-Windows-x64-Setup.exe` on 64-bit Windows 10/11. The first app-owned window and subsequent setup pages use MBANI dark and silver, including its original wordmark. Windows-controlled security prompts such as SmartScreen and UAC retain Windows' appearance.
+Run `MBANI-Academy-2.4.1-Windows-x64-Setup.exe` on 64-bit Windows 10/11. The first app-owned window and subsequent setup pages use MBANI dark and silver, including its original wordmark. Windows-controlled security prompts such as SmartScreen and UAC retain Windows' appearance.
+
+## Install on C:
+
+On the folder page, choose **Use C:\MBANI Academy**, or type another full path such as `C:\Apps\MBANI Academy`. Bare `C:\`, `C://` and `C:` choices become `C:\MBANI Academy`; files are not placed directly in the drive root. Setup checks write access before scanning dependencies. If Windows denies access, select a folder writable by your current Windows user or ask its owner for access. Setup does not change folder permissions or elevate the whole installer automatically. Learner storage and registration remain per user.
 
 ## Detect and connect existing tools first
 

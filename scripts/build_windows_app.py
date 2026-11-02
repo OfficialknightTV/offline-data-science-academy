@@ -14,7 +14,7 @@ import urllib.request
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "2.4.0"
+VERSION = "2.4.1"
 PYTHON_VERSION = "3.14.10"
 PYTHON_SHA256 = "90905e64a840557d8c1bc4f5b74db3d7ee85e3ffb217611cac1c7813acea4159"
 PYTHON_URL = f"https://www.python.org/ftp/python/{PYTHON_VERSION}/python-{PYTHON_VERSION}-embed-amd64.zip"
@@ -122,9 +122,9 @@ def build(output: Path) -> Path:
                     str(ROOT / "desktop/ManagedTools.cs"), str(ROOT / "desktop/ToolEnvironment.cs"),
                     str(ROOT / "desktop/SetupBrand.cs"), str(ROOT / "desktop/SetupDialogs.cs"),
                     str(ROOT / "desktop/ToolDiscovery.cs"), str(ROOT / "desktop/ToolSelection.cs"),
-                    str(ROOT / "desktop/ToolLocations.cs")], check=True)
+                    str(ROOT / "desktop/ToolLocations.cs"), str(ROOT / "desktop/InstallLocation.cs")], check=True)
     bootstrap = stage / "MBANI Setup Host.exe"
-    common = ["DependencyCheck.cs", "ManagedTools.cs", "ToolEnvironment.cs", "SetupBrand.cs", "SetupDialogs.cs", "ToolDiscovery.cs", "ToolSelection.cs", "ToolLocations.cs", "SetupHost.cs"]
+    common = ["DependencyCheck.cs", "ManagedTools.cs", "ToolEnvironment.cs", "SetupBrand.cs", "SetupDialogs.cs", "ToolDiscovery.cs", "ToolSelection.cs", "ToolLocations.cs", "SetupHost.cs", "InstallLocation.cs"]
     subprocess.run([str(csc), "/nologo", "/target:winexe", "/main:WindowsSetupProgram", "/platform:anycpu", "/optimize+", "/codepage:65001",
                     "/win32icon:" + str(icon), "/reference:System.Windows.Forms.dll", "/reference:System.Drawing.dll",
                     "/reference:System.Web.Extensions.dll", "/reference:System.Core.dll", "/reference:System.IO.Compression.dll",

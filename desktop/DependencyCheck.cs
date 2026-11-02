@@ -214,21 +214,22 @@ internal static class LearningTools {
         File.WriteAllText(report,Json.Serialize(new {passed=true,checks=checks}),new UTF8Encoding(false));return 0;
     }
     [STAThread] private static int Main(string[] args) {
-        string report=null,python=null,toolsRoot=null;bool check=false,self=false,managedSelf=false,installPrivate=false,discoverySelf=false,themeSelf=false,configure=false;long owner=0;
+        string report=null,python=null,toolsRoot=null,checkLocation=null;bool check=false,self=false,managedSelf=false,installPrivate=false,discoverySelf=false,themeSelf=false,locationSelf=false,configure=false;long owner=0;
         try {
             for(int i=0;i<args.Length;i++) {
-                if(args[i]=="--report")report=args[++i];else if(args[i]=="--python")python=args[++i];
+                if(args[i]=="--report")report=args[++i];else if(args[i]=="--python")python=args[++i];else if(args[i]=="--check-location"){checkLocation=args[++i];check=true;}
                 else if(args[i]=="--check")check=true;else if(args[i]=="--self-test")self=true;
                 else if(args[i]=="--configure"){configure=true;check=true;}
                 else if(args[i]=="--managed-self-test"){managedSelf=true;check=true;}
-                else if(args[i]=="--discovery-self-test"){discoverySelf=true;check=true;}else if(args[i]=="--theme-self-test"){themeSelf=true;check=true;}
+                else if(args[i]=="--discovery-self-test"){discoverySelf=true;check=true;}else if(args[i]=="--theme-self-test"){themeSelf=true;check=true;}else if(args[i]=="--location-self-test"){locationSelf=true;check=true;}
                 else if(args[i]=="--tools-root")toolsRoot=args[++i];else if(args[i]=="--install-private"){installPrivate=true;check=true;}
                 else if(args[i]=="--owner")owner=Int64.Parse(args[++i]);else if(args[i]!="--setup")throw new ArgumentException("Unknown checker option.");
             }
             if(report==null)throw new ArgumentException("Choose a dependency report path.");
+            if(checkLocation!=null){string target=InstallLocation.Normalize(checkLocation);ManagedTools.NormalizeRoot(Path.Combine(target,"Tools"));InstallLocation.CheckWritable(target);File.WriteAllText(report,"[Install]\r\npath="+target+"\r\n",Encoding.Unicode);return 0;}
             if(self)return SelfTest(report);
             if(managedSelf)return ManagedTools.SelfTest(report);
-            if(discoverySelf)return ToolDiscovery.SelfTest(report);if(themeSelf)return SetupDialogs.SelfTest(report);
+            if(discoverySelf)return ToolDiscovery.SelfTest(report);if(themeSelf)return SetupDialogs.SelfTest(report);if(locationSelf)return InstallLocation.SelfTest(report);
             if(toolsRoot==null && File.Exists(report))try{Dictionary<string,object> old=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(report));toolsRoot=Text(old,"tools_root");}catch{}
             if(!String.IsNullOrEmpty(toolsRoot))ManagedRoot=ManagedTools.NormalizeRoot(toolsRoot);
             if(python==null && File.Exists(report))try{Dictionary<string,object> prior=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(report));string saved=Text(prior,"selected_python");string savedRoot=Text(prior,"tools_root");bool sameRoot=!String.IsNullOrEmpty(savedRoot)&&String.Equals(Path.GetFullPath(savedRoot).TrimEnd('\\'),ManagedRoot.TrimEnd('\\'),StringComparison.OrdinalIgnoreCase);if(sameRoot&&!String.IsNullOrEmpty(saved)&&((Text(prior,"python_selection")=="external-explicit"||Text(prior,"python_selection")=="detected")||Path.GetFullPath(saved).StartsWith(ManagedRoot.TrimEnd('\\')+"\\",StringComparison.OrdinalIgnoreCase)))python=saved;}catch{}
