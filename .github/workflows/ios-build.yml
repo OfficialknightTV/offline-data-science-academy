@@ -32,6 +32,7 @@ jobs:
         working-directory: mobile/ios
         run: xcodegen generate
       - name: Build simulator app without distribution credentials
+        id: build_simulator
         working-directory: mobile/ios
         run: >-
           xcodebuild -project MBANIAcademy.xcodeproj -scheme MBANIAcademy
@@ -63,6 +64,12 @@ jobs:
         working-directory: mobile/ios
         run: |
           mkdir -p build/export-evidence
+          # xcodebuild may shut its destination down after the UI test session.
+          STATE="$(xcrun simctl list devices --json | python3 -c 'import json,os,sys; print(next(d["state"] for group in json.load(sys.stdin)["devices"].values() for d in group if d["udid"] == os.environ["IOS_SIMULATOR"]))')"
+          if [[ "$STATE" != "Booted" ]]; then
+            xcrun simctl boot "$IOS_SIMULATOR"
+          fi
+          xcrun simctl bootstatus "$IOS_SIMULATOR" -b
           APP_CONTAINER="$(xcrun simctl get_app_container "$IOS_SIMULATOR" com.mbani.academy data)"
           python3 - "$APP_CONTAINER" <<'PY'
           from pathlib import Path
@@ -122,6 +129,7 @@ jobs:
           SWIFT
           swift build/export-evidence/verify-export.swift build/export-evidence/MBANI-creator-certificate.pdf
       - name: Package simulator app and resource manifest
+        if: always() && steps.build_simulator.outcome == 'success'
         working-directory: mobile/ios
         run: |
           ditto -c -k --sequesterRsrc --keepParent 'build/Build/Products/Debug-iphonesimulator/MBANIAcademy.app' MBANI-Academy-iOS-Simulator.zip
