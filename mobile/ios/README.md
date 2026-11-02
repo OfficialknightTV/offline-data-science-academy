@@ -2,7 +2,7 @@
 
 This is the native iOS project for Academy 2.4.1, build 1, targeting iOS/iPadOS 16 or later. It embeds the existing Academy backend and learning interface. It does not require a web server, account, separate Python installation or a desktop dependency download on the learner's phone.
 
-Current status: native Mac compilation and the iPhone simulator smoke passed in [hosted run 41384287520](https://github.com/OfficialknightTV/offline-data-science-academy/actions/runs/41384287520), using source commit `7c96610a4cbd4f772bbc76e316b75a366ba73f6e`. The test opened the dashboard, courses and practice, then reopened the app. **Physical iPhone installation and PDF/share-sheet fidelity have not been verified. There is no device-signed IPA or TestFlight release yet.**
+Current status: native Mac compilation and both iPhone simulator smoke tests passed in [hosted run 41408857434](https://github.com/OfficialknightTV/offline-data-science-academy/actions/runs/41408857434), using source commit `ad3b524d1dd3e2e51de045086d080c9e768da785`. Tests opened the dashboard, courses and practice, reopened the app, then navigated to the creator certificate and opened its native PDF share sheet. PDFKit and local visual review confirmed one complete upright portrait page with the expected text. **Physical iPhone installation and device export checks remain unverified. No Apple signing credentials are configured; there is no device-signed IPA or TestFlight release yet.**
 
 ## Included behaviour
 
@@ -10,7 +10,8 @@ Current status: native Mac compilation and the iPhone simulator smoke passed in 
 - Learner records live in the app's private Application Support directory. Reopening or replacing the app with an update retains that directory; deleting the app removes it.
 - Native Files/share exports support backups, case bundles, evidence and notebook templates. Certificate pages have a separate document viewer and PDF export.
 - Settings can restore an Academy backup up to 12 MiB compressed. The adapter validates it against temporary data first, saves a complete previous backup, then applies the existing restore tool. Settings can export that recovery copy.
-- Project/capstone evidence imports accept files up to 1 MB each and preserve existing filenames.
+- Project/capstone evidence imports accept files up to 1 MB each and preserve existing filenames. Uploads, notebook creation and backup imports enforce an 8 MB total workspace and 2,046-file limit before changing learner files, keeping accepted work within the backup limits.
+- Notebook exports are ZIP bundles containing the saved notebook, its CSV, provenance note and extraction instructions. Reopening an existing notebook keeps its saved copy and export link.
 - Advanced desktop labs remain available as instructions and exports. VS Code, Git, Jupyter and desktop scientific packages are not installed on iOS. The built-in Python practice remains the Academy's bounded beginner subset.
 - Automatic cloud sync is not configured. Transfer records through portable backups; the app does not silently merge separate device records.
 - Optional web/video references need internet. External pages open separately from the privileged learning view.
@@ -57,6 +58,6 @@ The main WKWebView loads only bundled `academy://localhost` pages. GET assets us
 
 The vendor's slice-aware `build/utils.sh` converts Python extension modules to signed frameworks with `.fwork` and `.origin` markers at build time. No runtime package manager or executable downloader is shipped as an app feature.
 
-Before distribution, run on a real device: airplane-mode launch, practice, assessment submission, Notes and restart persistence, Files import/share, backup restore/recovery, complete certificate PDF rendering, external video navigation, VoiceOver, keyboard and rotation. Review privacy disclosures and Apple educational-code requirements against the built binary. Passing host tests does not imply App Store approval.
+Before distribution, run on a real device: airplane-mode launch, practice, assessment submission, Notes and restart persistence, Files import/share, backup restore/recovery, complete certificate PDF rendering, external video navigation, VoiceOver, keyboard and rotation. The hosted export check navigates to the creator certificate, opens the native share sheet and inspects the resulting PDF with PDFKit; this does not replace a physical-device check. Review privacy disclosures and Apple educational-code requirements against the built binary. Passing tests does not imply App Store approval.
 
 References: [CPython on iOS](https://docs.python.org/3.13/using/ios.html), [BeeWare support usage](https://github.com/beeware/Python-Apple-support/blob/3.13/USAGE.md), [Apple memberships](https://developer.apple.com/support/compare-memberships/), [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/).

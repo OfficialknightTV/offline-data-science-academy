@@ -9,15 +9,18 @@ Agent reviews are optional quality checks. Direct implementation and verificatio
 ## Latest verified increment
 
 2026-11-02 iOS preparation: native iPhone/iPad project, bundled Python runtime,
-socket-free shared backend, mobile Files/share support, backup restore/recovery,
-and MBANI app assets are prepared under `mobile/ios`. Portable runtime,
-bridge and packaging tests passed, along with selected desktop regressions and
-isolated phone-size web checks. The saved build kit contains no learner records
-or signing credentials. Hosted Mac run `41384287520` passed native compilation
-and the iPhone simulator dashboard/course/practice/reopen smoke on source
-`7c96610`. Physical-device tests, certificate PDF fidelity and device signing
-remain pending; this is not a released IPA. See `mobile/ios/README.md` and
-`docs/IOS_PREPARATION_VALIDATION.json` for the validation boundary.
+socket-free shared backend, mobile file exports, backup restore/recovery and
+MBANI app assets are saved under `mobile/ios`. All 50portable component checks,
+seven additional isolated phone-size browser checks and both native simulator
+smokes passed. Hosted Mac run `41408857434` compiled source `ad3b524`, tested
+navigation/reopen and native PDF sharing, and verified/rendered the exported
+one-page portrait creator certificate. Notebook bundles now include their CSV
+and provenance; import/generation/restore quotas keep accepted evidence within
+backup limits. The original simulator artifact finished downloading and its
+SHA256 matches GitHub. All 31locked artwork/certificate source hashes remain
+unchanged. Physical-device signing and checks remain pending; no installable
+signed IPA is claimed. See `mobile/ios/README.md` and
+`docs/IOS_PREPARATION_VALIDATION.json` for evidence and limits.
 
 2026-10-30 video support: all 59 lessons now have focused video cards backed by
 33 source videos, with Bro Code preferred for matching programming/data topics.
