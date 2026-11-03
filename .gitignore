@@ -42,6 +42,8 @@ mobile/ios/Generated/
 mobile/ios/Generated.previous/
 mobile/ios/MBANIAcademy.xcodeproj/
 mobile/ios/build/
+mobile/ios/build-device/
+mobile/ios/*.ipa
 mobile/ios/DerivedData/
 mobile/ios/ios-stage-*/
 mobile/ios/*.zip

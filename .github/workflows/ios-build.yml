@@ -1,4 +1,4 @@
-name: Prepare iOS simulator build
+name: Prepare iOS build
 
 # Explicit only: this private repository does not spend macOS runner minutes on pushes.
 on:
@@ -9,12 +9,21 @@ on:
         required: true
         default: academy/mbani-learning-experience
         type: string
+      artifact_type:
+        description: Build a simulator app or an unsigned iPhone IPA for later Apple signing
+        required: true
+        default: simulator
+        type: choice
+        options:
+          - simulator
+          - device-unsigned
 
 permissions:
   contents: read
 
 jobs:
   simulator:
+    if: inputs.artifact_type != 'device-unsigned'
     runs-on: macos-15
     timeout-minutes: 30
     steps:
@@ -149,4 +158,61 @@ jobs:
         with:
           name: MBANI-Academy-iOS-Export-Evidence
           path: mobile/ios/build/export-evidence
+          retention-days: 14
+  device_unsigned:
+    if: inputs.artifact_type == 'device-unsigned'
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install project generator
+        run: brew install xcodegen
+      - name: Verify IPA packaging and runtime staging
+        run: python3 -m unittest discover -s tests -p 'test_ios*packaging.py' -v
+      - name: Stage app and verify pinned Python runtime
+        run: python3 mobile/ios/scripts/prepare.py --download-runtime
+      - name: Generate Xcode project
+        working-directory: mobile/ios
+        run: xcodegen generate
+      - name: Build iPhone arm64 app for later Apple signing
+        working-directory: mobile/ios
+        env:
+          ACADEMY_UNSIGNED_DEVICE_BUILD: 'YES'
+        run: >-
+          xcodebuild -project MBANIAcademy.xcodeproj -scheme MBANIAcademy
+          -sdk iphoneos -configuration Release -destination 'generic/platform=iOS'
+          -derivedDataPath build-device CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
+          ONLY_ACTIVE_ARCH=NO ARCHS=arm64 build
+      - name: Package and validate device IPA
+        working-directory: mobile/ios
+        run: |
+          mkdir -p build-device/ipa
+          python3 scripts/package_ipa.py \
+            --app build-device/Build/Products/Release-iphoneos/MBANIAcademy.app \
+            --output build-device/ipa/MBANI-Academy-2.4.1-iOS-arm64-unsigned.ipa \
+            --report build-device/ipa/ipa-validation.json \
+            --source-commit "$(git rev-parse HEAD)"
+          xcodebuild -version > build-device/ipa/xcode-version.txt
+          git rev-parse HEAD > build-device/ipa/source-commit.txt
+          cp Generated/resources-manifest.json build-device/ipa/resources-manifest.json
+          cat > build-device/ipa/README.txt <<'TXT'
+          MBANI Academy 2.4.1 - unsigned iPhone/iPad arm64 build
+
+          The IPA contains a compiled iPhoneOS app, not a simulator app.
+          It has no Apple development/distribution signature or provisioning profile.
+          Python extension frameworks carry local ad-hoc signatures required by the
+          runtime build tooling. They still require Apple signing before installation.
+          Sign and provision the app and its nested frameworks for your device or
+          distribution method. A physical iPhone installation has not been tested.
+          Never replace this file with a renamed simulator ZIP or source build kit.
+          TXT
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MBANI-Academy-iOS-Device-Unsigned
+          path: mobile/ios/build-device/ipa/
           retention-days: 14

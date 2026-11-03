@@ -24,3 +24,6 @@ desktop/requirements-science.lock text eol=lf
 
 # Xcode build phases execute these with bash on macOS.
 mobile/ios/scripts/*.sh text eol=lf
+.github/workflows/ios-build.yml text eol=lf
+mobile/ios/scripts/package_ipa.py text eol=lf
+tests/test_ios_ipa_packaging.py text eol=lf

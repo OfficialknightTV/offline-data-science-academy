@@ -18,11 +18,16 @@ if [[ ! -f "$PROJECT_DIR/$FRAMEWORK/build/utils.sh" ]]; then
   exit 1
 fi
 
-# An unsigned simulator build still requires ad-hoc signatures on loaded extension
-# frameworks. Device/archive builds use the identity selected by Xcode.
+# Loaded Python extension frameworks require signatures even for a build that
+# has no Apple provisioning. Device builds use Xcode's identity unless the
+# caller explicitly requests a device IPA for later signing.
 if [[ "${PLATFORM_NAME}" == "iphonesimulator" && -z "${EXPANDED_CODE_SIGN_IDENTITY:-}" ]]; then
   export EXPANDED_CODE_SIGN_IDENTITY="-"
   export EXPANDED_CODE_SIGN_IDENTITY_NAME="Ad-hoc simulator"
+elif [[ "${PLATFORM_NAME}" == "iphoneos" && "${ACADEMY_UNSIGNED_DEVICE_BUILD:-}" == "YES" && "${CODE_SIGNING_ALLOWED:-}" == "NO" && -z "${EXPANDED_CODE_SIGN_IDENTITY:-}" ]]; then
+  export EXPANDED_CODE_SIGN_IDENTITY="-"
+  export EXPANDED_CODE_SIGN_IDENTITY_NAME="Ad-hoc device frameworks; Apple signing required"
+  echo "Preparing an unsigned device IPA. Apple signing and provisioning are still required for installation."
 elif [[ -z "${EXPANDED_CODE_SIGN_IDENTITY:-}" ]]; then
   echo "Choose an Apple development/distribution signing team for the device build." >&2
   exit 1
