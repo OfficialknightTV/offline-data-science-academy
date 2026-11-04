@@ -14,9 +14,15 @@ enum AcademyNativeSelection {
 final class AcademyNativeRootController: UITabBarController {
     override func viewDidLoad() {
         super.viewDidLoad()
+        AcademyTheme.install()
+        let preferences = UserDefaults.standard
+        if preferences.integer(forKey: "nativeBrandThemeVersion") < 1 {
+            preferences.set("dark", forKey: "nativeAppearance")
+            preferences.set(1, forKey: "nativeBrandThemeVersion")
+        }
         view.accessibilityIdentifier = "academy.native.tabs"
-        view.tintColor = .label
-        tabBar.tintColor = .label
+        view.tintColor = AcademyTheme.accent
+        tabBar.tintColor = AcademyTheme.accent
         let screens: [(UIViewController, String, String)] = [
             (AcademyNativeHomeController(), "Home", "house"),
             (AcademyNativeCoursesController(), "Courses", "books.vertical"),
@@ -26,7 +32,7 @@ final class AcademyNativeRootController: UITabBarController {
         viewControllers = screens.enumerated().map { index, item in
             let navigation = UINavigationController(rootViewController: item.0)
             navigation.navigationBar.prefersLargeTitles = true
-            navigation.navigationBar.tintColor = .label
+            navigation.navigationBar.tintColor = AcademyTheme.accent
             navigation.tabBarItem = UITabBarItem(title: item.1, image: UIImage(systemName: item.2), tag: index)
             navigation.tabBarItem.accessibilityIdentifier = "academy.native.tab.\(item.1.lowercased())"
             return navigation
@@ -107,15 +113,17 @@ private class NativeListController: UITableViewController {
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let row = sections[indexPath.section].rows[indexPath.row]
         let cell = UITableViewCell(style: .subtitle, reuseIdentifier: nil)
+        cell.backgroundConfiguration = AcademyTheme.cardBackground()
         var content = cell.defaultContentConfiguration()
         content.text = row.title; content.secondaryText = row.detail.isEmpty ? nil : row.detail
         content.textProperties.numberOfLines = 0; content.secondaryTextProperties.numberOfLines = 0
         content.textProperties.font = .preferredFont(forTextStyle: .headline)
         content.secondaryTextProperties.font = .preferredFont(forTextStyle: .subheadline)
-        content.secondaryTextProperties.color = .secondaryLabel
+        content.secondaryTextProperties.color = AcademyTheme.muted
+        content.textProperties.color = AcademyTheme.ink
         content.image = row.symbol == "mbani" ? UIImage(named: "AcademyMark") : UIImage(systemName: row.symbol)
         content.imageProperties.maximumSize = CGSize(width: 42, height: 42)
-        content.imageProperties.tintColor = .label
+        content.imageProperties.tintColor = AcademyTheme.accent
         cell.contentConfiguration = content
         cell.accessoryType = row.action == nil ? .none : .disclosureIndicator
         cell.selectionStyle = row.action == nil ? .none : .default
@@ -126,38 +134,6 @@ private class NativeListController: UITableViewController {
         tableView.deselectRow(at: indexPath, animated: true); sections[indexPath.section].rows[indexPath.row].action?()
     }
     deinit { NotificationCenter.default.removeObserver(self) }
-}
-
-private final class AcademyNativeHomeController: NativeListController {
-    init() { super.init(title: "Today", identifier: "academy.native.home") }
-    required init?(coder: NSCoder) { fatalError("Use init()") }
-    override func reloadContent() {
-        AcademyNativeRuntime.shared.request(path: "/api/dashboard?path=\(AcademyNativeSelection.query)") { [weak self] result in
-            guard let self = self else { return }
-            do {
-                let data = try result.get(), path = data["path"] as? [String: Any] ?? [:]
-                let next = data["current_lesson"] as? [String: Any]
-                var continueRow = NativeRow(title: "Choose your next lesson", detail: "Browse courses to begin.", symbol: "book")
-                if let next = next, let id = next["id"] as? String {
-                    continueRow = NativeRow(title: "Continue lesson", detail: next["title"] as? String ?? "Open lesson",
-                        symbol: "arrow.right.circle", identifier: "academy.native.continue", action: { [weak self] in
-                            self?.push(AcademyNativeLessonController(lessonID: id))
-                        })
-                }
-                let course = path["title"] as? String ?? "Your course"
-                self.loaded([
-                    NativeSection(title: "MBANI ACADEMY", rows: [NativeRow(title: "A little further, every day.",
-                        detail: "Your work, your pace. Pick up where you left off.", symbol: "mbani")]),
-                    NativeSection(title: course, rows: [continueRow]),
-                    NativeSection(title: "Your recorded progress", rows: [
-                        NativeRow(title: "\(data["completed_lessons"] as? Int ?? 0) / \(data["total_lessons"] as? Int ?? 0) lessons", symbol: "checkmark.circle"),
-                        NativeRow(title: "\(path["exercises_completed"] as? Int ?? 0) / \(path["exercises_total"] as? Int ?? 0) required exercises", symbol: "chevron.left.forwardslash.chevron.right")
-                    ], footer: "Reading, exercise results and module checkpoints are recorded separately."),
-                    NativeSection(title: "On this device", rows: [NativeRow(title: "Ready offline", detail: "Bundled lessons, practice and Notes work without internet. Videos open separately on YouTube and need a connection.", symbol: "iphone")])
-                ])
-            } catch { self.failed(error) }
-        }
-    }
 }
 
 private final class AcademyNativeCoursesController: NativeListController, UISearchResultsUpdating {
@@ -221,6 +197,7 @@ final class AcademyNativeCourseController: UITableViewController {
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let lessons = modules[indexPath.section]["lessons"] as? [[String: Any]] ?? []
         let cell = UITableViewCell(style: .subtitle, reuseIdentifier: nil)
+        cell.backgroundConfiguration = AcademyTheme.cardBackground()
         var content = cell.defaultContentConfiguration()
         if indexPath.row < lessons.count {
             let lesson = lessons[indexPath.row], id = lesson["id"] as? String ?? ""
@@ -234,7 +211,9 @@ final class AcademyNativeCourseController: UITableViewController {
             content.image = UIImage(systemName: "checklist")
         }
         content.textProperties.numberOfLines = 0; content.secondaryTextProperties.numberOfLines = 0
-        content.imageProperties.tintColor = .label
+        content.textProperties.color = AcademyTheme.ink
+        content.secondaryTextProperties.color = AcademyTheme.muted
+        content.imageProperties.tintColor = AcademyTheme.accent
         cell.contentConfiguration = content; cell.accessoryType = .disclosureIndicator
         return cell
     }
@@ -302,7 +281,7 @@ final class AcademyNativeExerciseController: UIViewController, UITextViewDelegat
     }
     required init?(coder: NSCoder) { fatalError("Use init(exerciseID:)") }
     override func viewDidLoad() {
-        super.viewDidLoad(); title = "Practice"; view.backgroundColor = .systemGroupedBackground
+        super.viewDidLoad(); title = "Practice"; view.backgroundColor = AcademyTheme.background
         view.accessibilityIdentifier = "academy.native.exercise.detail"
         navigationItem.largeTitleDisplayMode = .never
         scroll.translatesAutoresizingMaskIntoConstraints = false; stack.translatesAutoresizingMaskIntoConstraints = false
@@ -345,15 +324,15 @@ final class AcademyNativeExerciseController: UIViewController, UITextViewDelegat
             for choice in choices {
                 let value = choice["id"] as? String ?? "", text = choice["text"] as? String ?? value
                 let button = UIButton(type: .system); var configuration = UIButton.Configuration.tinted()
-                configuration.title = text; configuration.baseForegroundColor = .label
+                configuration.title = text; configuration.baseForegroundColor = AcademyTheme.ink
                 configuration.titleLineBreakMode = .byWordWrapping; configuration.contentInsets = NSDirectionalEdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14)
                 button.configuration = configuration
                 button.accessibilityIdentifier = "academy.native.option.\(value)"
                 button.tag = 518
                 button.configurationUpdateHandler = { button in
                     var updated = button.configuration
-                    updated?.baseForegroundColor = button.isSelected ? .systemBackground : .label
-                    updated?.background.backgroundColor = button.isSelected ? .label : .tertiarySystemFill
+                    updated?.baseForegroundColor = button.isSelected ? AcademyTheme.accentInk : AcademyTheme.ink
+                    updated?.background.backgroundColor = button.isSelected ? AcademyTheme.accent : AcademyTheme.soft
                     updated?.image = UIImage(systemName: button.isSelected ? "checkmark.circle.fill" : "circle")
                     updated?.imagePadding = 10
                     button.configuration = updated
@@ -370,7 +349,7 @@ final class AcademyNativeExerciseController: UIViewController, UITextViewDelegat
         }
         if !usesChoices { stack.addArrangedSubview(label("Your answer", style: .headline)) }
         answer.accessibilityIdentifier = "academy.native.answer"; answer.accessibilityLabel = "Your answer"
-        answer.backgroundColor = .secondarySystemGroupedBackground; answer.layer.cornerRadius = 12
+        answer.backgroundColor = AcademyTheme.card; answer.layer.cornerRadius = 12
         answer.font = UIFontMetrics.default.scaledFont(for: .monospacedSystemFont(ofSize: 16, weight: .regular))
         answer.adjustsFontForContentSizeCategory = true; answer.autocorrectionType = .no; answer.autocapitalizationType = .none
         answer.smartQuotesType = .no; answer.smartDashesType = .no
@@ -378,7 +357,7 @@ final class AcademyNativeExerciseController: UIViewController, UITextViewDelegat
         answer.delegate = self; answer.heightAnchor.constraint(equalToConstant: type == "code" || type == "sql" ? 230 : 100).isActive = true
         if !usesChoices { stack.addArrangedSubview(answer) }
         var config = UIButton.Configuration.filled(); config.title = "Check answer"
-        config.baseBackgroundColor = .label; config.baseForegroundColor = .systemBackground
+        config.baseBackgroundColor = AcademyTheme.accent; config.baseForegroundColor = AcademyTheme.accentInk
         config.contentInsets = NSDirectionalEdgeInsets(top: 15, leading: 20, bottom: 15, trailing: 20)
         submit.configuration = config; submit.accessibilityIdentifier = "academy.native.submit"
         submit.addTarget(self, action: #selector(checkAnswer), for: .touchUpInside); stack.addArrangedSubview(submit)

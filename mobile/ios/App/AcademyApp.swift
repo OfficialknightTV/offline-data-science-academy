@@ -14,6 +14,7 @@ final class AcademySceneDelegate: UIResponder, UIWindowSceneDelegate {
                options connectionOptions: UIScene.ConnectionOptions) {
         guard let scene = scene as? UIWindowScene else { return }
         let window = UIWindow(windowScene: scene)
+        window.tintColor = AcademyTheme.accent
         window.rootViewController = AcademyNativeRootController()
         window.makeKeyAndVisible()
         self.window = window

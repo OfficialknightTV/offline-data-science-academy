@@ -80,15 +80,17 @@ private func workspaceComponent(_ value: String) -> String {
 
 private func workspaceCell(title: String, detail: String = "", symbol: String? = nil, disclosure: Bool = true) -> UITableViewCell {
     let cell = UITableViewCell(style: .subtitle, reuseIdentifier: nil)
+    cell.backgroundConfiguration = AcademyTheme.cardBackground()
     var content = cell.defaultContentConfiguration()
     content.text = title
     content.secondaryText = detail.isEmpty ? nil : detail
     content.textProperties.font = .preferredFont(forTextStyle: .body)
     content.textProperties.numberOfLines = 0
     content.secondaryTextProperties.font = .preferredFont(forTextStyle: .subheadline)
-    content.secondaryTextProperties.color = .secondaryLabel
+    content.textProperties.color = AcademyTheme.ink
+    content.secondaryTextProperties.color = AcademyTheme.muted
     content.secondaryTextProperties.numberOfLines = 0
-    if let symbol = symbol { content.image = UIImage(systemName: symbol); content.imageProperties.tintColor = .label }
+    if let symbol = symbol { content.image = UIImage(systemName: symbol); content.imageProperties.tintColor = AcademyTheme.accent }
     cell.contentConfiguration = content
     cell.accessoryType = disclosure ? .disclosureIndicator : .none
     if !disclosure { cell.selectionStyle = .none }
@@ -213,7 +215,7 @@ private final class AcademyNativeNoteEditor: UIViewController {
     required init?(coder: NSCoder) { fatalError("Use init(note:)") }
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .systemGroupedBackground
+        view.backgroundColor = AcademyTheme.background
         let scroll = UIScrollView()
         scroll.keyboardDismissMode = .interactive
         scroll.translatesAutoresizingMaskIntoConstraints = false
@@ -227,7 +229,7 @@ private final class AcademyNativeNoteEditor: UIViewController {
         titleField.accessibilityIdentifier = "academy.native.notes.title"; titleField.accessibilityLabel = "Note title"
         bodyField.text = workspaceText(note?["body"]); bodyField.font = .preferredFont(forTextStyle: .body)
         bodyField.adjustsFontForContentSizeCategory = true; bodyField.isScrollEnabled = false
-        bodyField.backgroundColor = .secondarySystemGroupedBackground; bodyField.layer.cornerRadius = 12
+        bodyField.backgroundColor = AcademyTheme.card; bodyField.layer.cornerRadius = 12
         bodyField.textContainerInset = UIEdgeInsets(top: 14, left: 10, bottom: 14, right: 10)
         bodyField.accessibilityIdentifier = "academy.native.notes.editor"; bodyField.accessibilityLabel = "Note body"
         tagsField.placeholder = "Tags, separated by commas"; tagsField.text = (note?["tags"] as? [String] ?? []).joined(separator: ", ")

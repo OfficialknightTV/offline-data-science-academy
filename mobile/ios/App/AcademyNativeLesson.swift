@@ -34,7 +34,7 @@ final class AcademyNativeLessonController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .systemGroupedBackground
+        view.backgroundColor = AcademyTheme.background
         navigationItem.largeTitleDisplayMode = .never
         scrollView.accessibilityIdentifier = "academy.native.lesson"
         footer.translatesAutoresizingMaskIntoConstraints = false
@@ -332,7 +332,7 @@ private final class AcademyNativeVideoController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .systemGroupedBackground
+        view.backgroundColor = AcademyTheme.background
         navigationItem.rightBarButtonItem = UIBarButtonItem(systemItem: .done, primaryAction: UIAction { [weak self] _ in self?.dismiss(animated: true) })
         let scroll = UIScrollView()
         scroll.accessibilityIdentifier = "academy.native.lesson.videoSupport"
@@ -361,7 +361,7 @@ private final class AcademyNativeVideoCard: UIView {
         self.lessonID = lessonID
         self.video = video
         super.init(frame: .zero)
-        backgroundColor = .secondarySystemGroupedBackground
+        backgroundColor = AcademyTheme.card
         layer.cornerRadius = 18
         let content = UIStackView()
         content.axis = .vertical
@@ -515,6 +515,7 @@ private enum NativeLessonUI {
     static func button(_ title: String, image: String, action: @escaping () -> Void) -> UIButton {
         var config = UIButton.Configuration.tinted()
         config.title = title
+        config.baseForegroundColor = AcademyTheme.accent
         config.image = UIImage(systemName: image)
         config.imagePadding = 10
         config.cornerStyle = .large
@@ -531,7 +532,7 @@ private enum NativeLessonUI {
         text.isEditable = false
         text.isSelectable = true
         text.isScrollEnabled = false
-        text.backgroundColor = code ? .secondarySystemGroupedBackground : .clear
+        text.backgroundColor = code ? AcademyTheme.card : .clear
         text.textContainerInset = code ? UIEdgeInsets(top: 12, left: 12, bottom: 12, right: 12) : .zero
         text.textContainer.lineFragmentPadding = 0
         text.adjustsFontForContentSizeCategory = true
@@ -550,7 +551,7 @@ private enum NativeLessonUI {
                 if style == "bold" { attributes[.font] = UIFont.preferredFont(forTextStyle: .headline) }
                 if style == "code" {
                     attributes[.font] = UIFontMetrics(forTextStyle: .body).scaledFont(for: .monospacedSystemFont(ofSize: 15, weight: .regular))
-                    attributes[.backgroundColor] = UIColor.tertiarySystemFill
+                    attributes[.backgroundColor] = UIColorAcademyTheme.soft
                 }
                 if style == "link", let destination = URL(string: string.substring(with: match.range(at: 2))) { attributes[.link] = destination }
                 output.replaceCharacters(in: match.range, with: NSAttributedString(string: body, attributes: attributes))
