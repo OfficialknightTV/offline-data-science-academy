@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-04",
+  "current_validated_ios_build": "3",
+  "current_ipa_sha256": "ea592cb0f86c913dbf290768d1b6da5494ed84f5819419fc41a84c328c56e2af",
+  "current_kit_sha256": "16cd50282e20f8b42b6277ea0c793712ae52db5839546b9abb9e755961f42161",
+  "archived_items": 15,
+  "archive_root": "outputs/ios/obsolete/before-build-3",
+  "archive_index": "outputs/ios/obsolete/before-build-3/archive-index.json",
+  "all_archive_moves_read_back": true,
+  "current_ipa_and_kit_hashes_verified": true,
+  "completed_transfer_fragments_removed": 9,
+  "learner_data_moved_or_removed": false,
+  "ios_build4": {
+    "source_commit": "60ac90c02a342159640b7b168475dafe10e57110",
+    "run_id": 41889217542,
+    "status": "awaiting hosted runner and validation"
+  },
+  "archive_paths": [
+    "outputs/ios/obsolete/before-build-3/device-run-41754069331",
+    "outputs/ios/obsolete/before-build-3/export-evidence-41408857434",
+    "outputs/ios/obsolete/before-build-3/export-review-41407632491",
+    "outputs/ios/obsolete/before-build-3/hosted-run-41384287520",
+    "outputs/ios/obsolete/before-build-3/native-preview-build2",
+    "outputs/ios/obsolete/before-build-3/native-run-41775451788",
+    "outputs/ios/obsolete/before-build-3/native-run-41776143761",
+    "outputs/ios/obsolete/before-build-3/native-run-41776825577",
+    "outputs/ios/obsolete/before-build-3/native-run-41777860108",
+    "outputs/ios/obsolete/before-build-3/MBANI-Academy-2.4.1-build2-iOS-arm64-unsigned.ipa",
+    "outputs/ios/obsolete/before-build-3/MBANI-Academy-2.4.1-build2-iOS-arm64-unsigned.ipa.sha256",
+    "outputs/ios/obsolete/before-build-3/MBANI-Academy-2.4.1-build2-iOS-Build-Kit.zip",
+    "outputs/ios/obsolete/before-build-3/MBANI-Academy-2.4.1-iOS-arm64-unsigned.ipa",
+    "outputs/ios/obsolete/before-build-3/MBANI-Academy-2.4.1-iOS-arm64-unsigned.ipa.sha256",
+    "outputs/ios/obsolete/before-build-3/MBANI-Academy-2.4.1-iOS-Build-Kit.zip"
+  ]
+}

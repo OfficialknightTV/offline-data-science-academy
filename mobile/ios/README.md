@@ -41,7 +41,9 @@ remains pending.
 Build 4 source now replaces the typed MBANI header with image assets exported
 from the approved metallic SVG. Its Mac build and simulator validation are
 pending. Run `41886452375` could not acquire a hosted Mac runner and ended before
-any build/test steps. Build 3 remains the current validated download.
+any build/test steps. Retry run `41889217542` targets source
+`60ac90c02a342159640b7b168475dafe10e57110` and is awaiting a runner.
+Build 3 remains the current validated download.
 
 Every update has a dated entry in the repository `CHANGELOG.md`, included with
 new build downloads. Superseded iOS downloads, previews and evidence are kept

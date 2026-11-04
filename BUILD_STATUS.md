@@ -12,6 +12,7 @@ Agent reviews are optional quality checks. Direct implementation and verificatio
 MBANI wordmark exported at its original aspect ratio. The master artwork is
 unchanged. Mac run `41886452375` ended before any build/test steps: GitHub
 reported that it could not acquire a hosted runner after multiple attempts.
+Retry run `41889217542` targets source `60ac90c` and is awaiting a runner.
 Native validation remains pending; no build 4 IPA is claimed ready yet. The
 required changelog check and release archive process are in place. Fifteen
 superseded iOS artifacts/evidence folders were moved into
