@@ -551,7 +551,7 @@ private enum NativeLessonUI {
                 if style == "bold" { attributes[.font] = UIFont.preferredFont(forTextStyle: .headline) }
                 if style == "code" {
                     attributes[.font] = UIFontMetrics(forTextStyle: .body).scaledFont(for: .monospacedSystemFont(ofSize: 15, weight: .regular))
-                    attributes[.backgroundColor] = UIColorAcademyTheme.soft
+                    attributes[.backgroundColor] = AcademyTheme.soft
                 }
                 if style == "link", let destination = URL(string: string.substring(with: match.range(at: 2))) { attributes[.link] = destination }
                 output.replaceCharacters(in: match.range, with: NSAttributedString(string: body, attributes: attributes))
