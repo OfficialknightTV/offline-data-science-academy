@@ -29,7 +29,7 @@ def package(output_name="MBANI-Academy-2.4.1-iOS-Build-Kit.zip"):
                 if path.is_symlink():
                     raise ValueError("Build kit cannot contain symlinks.")
                 files.append(path)
-    for name in ["project.yml", "requirements-runtime.json", "icon-manifest.json", "README.md"]:
+    for name in ["project.yml", "requirements-runtime.json", "icon-manifest.json", "wordmark-manifest.json", "README.md"]:
         files.append(IOS / name)
     output = ROOT / "outputs" / "ios"
     output.mkdir(parents=True, exist_ok=True)
@@ -38,6 +38,7 @@ def package(output_name="MBANI-Academy-2.4.1-iOS-Build-Kit.zip"):
         for path in sorted(files):
             bundle.write(path, "MBANI-Academy-iOS/" + path.relative_to(ROOT).as_posix())
         bundle.write(IOS / "README.md", "MBANI-Academy-iOS/README.md")
+        bundle.write(ROOT / "CHANGELOG.md", "MBANI-Academy-iOS/CHANGELOG.md")
     with zipfile.ZipFile(archive) as bundle:
         if bundle.testzip() is not None:
             raise ValueError("The build kit failed archive integrity verification.")
@@ -48,7 +49,7 @@ def package(output_name="MBANI-Academy-2.4.1-iOS-Build-Kit.zip"):
         hashlib.sha256((ROOT / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest() == checksum
         for name, checksum in fingerprints.items())
     result = {"artifact": archive.name, "bytes": archive.stat().st_size,
-              "sha256": hashlib.sha256(archive.read_bytes()).hexdigest(), "files": len(files) + 1,
+              "sha256": hashlib.sha256(archive.read_bytes()).hexdigest(), "files": len(files) + 2,
               "kind": "staged iOS source and runtime build kit; not an installable IPA",
               "native_build_verified": native_verified,
               "hosted_tested_source_commit": hosted.get("source_commit") if native_verified else None,

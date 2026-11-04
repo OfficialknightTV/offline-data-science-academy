@@ -1,0 +1,33 @@
+{
+  "source": "frontend/assets/mbani-parent.svg",
+  "source_sha256": "78b9d207ef1d5425bddf3ae41ac1c8d567c2b84827c9f9170d3e899a3e16879f",
+  "viewbox": {
+    "width": 784,
+    "height": 132
+  },
+  "treatment": "Exact SVG artwork rasterized for iOS at its original aspect ratio; transparent background, original silver gradients, no recoloring or redrawing.",
+  "renderer": {
+    "sharp": "0.35.5",
+    "vips": "8.18.7"
+  },
+  "files": [
+    {
+      "filename": "mbani-wordmark-1x.png",
+      "width": 196,
+      "height": 33,
+      "sha256": "821d32e07722688288f840b44390a410cfab82880e9243569620b3ffea267247"
+    },
+    {
+      "filename": "mbani-wordmark-2x.png",
+      "width": 392,
+      "height": 66,
+      "sha256": "e1e61e548fa9945b4ac58c4f4b7d2ff1c6688ba55c95a1a9e3ac6bf6dadca705"
+    },
+    {
+      "filename": "mbani-wordmark-3x.png",
+      "width": 588,
+      "height": 99,
+      "sha256": "b450c1e0021c5ed4ad82a2e1ab0087e2d799d02c2c349f07b30d9458b390e4b5"
+    }
+  ]
+}

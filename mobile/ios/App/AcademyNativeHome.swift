@@ -24,9 +24,14 @@ final class AcademyNativeHomeController: UITableViewController {
         logo.contentMode = .scaleAspectFit
         logo.widthAnchor.constraint(equalToConstant: 30).isActive = true
         logo.heightAnchor.constraint(equalToConstant: 30).isActive = true
-        let name = AcademyTheme.label("MBANI", style: .headline)
-        name.attributedText = NSAttributedString(string: "MBANI", attributes: [.kern: 2])
-        let brand = UIStackView(arrangedSubviews: [logo, name]); brand.spacing = 9; brand.alignment = .center
+        let wordmark = UIImageView(image: UIImage(named: "MBANIWordmark")?.withRenderingMode(.alwaysOriginal))
+        wordmark.contentMode = .scaleAspectFit
+        wordmark.widthAnchor.constraint(equalToConstant: 112).isActive = true
+        wordmark.heightAnchor.constraint(equalToConstant: 112 * 132 / 784).isActive = true
+        wordmark.isAccessibilityElement = true
+        wordmark.accessibilityLabel = "MBANI Academy"
+        wordmark.accessibilityIdentifier = "academy.native.wordmark"
+        let brand = UIStackView(arrangedSubviews: [logo, wordmark]); brand.spacing = 12; brand.alignment = .center
         navigationItem.titleView = brand
         refreshControl = UIRefreshControl()
         refreshControl?.addTarget(self, action: #selector(load), for: .valueChanged)

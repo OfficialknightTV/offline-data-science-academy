@@ -65,7 +65,9 @@ jobs:
           print(json.dumps(report, indent=2))
           PY
       - name: Stage app and verify pinned Python runtime
-        run: python3 mobile/ios/scripts/prepare.py --download-runtime
+        run: |
+          python3 scripts/check_build_changelog.py
+          python3 mobile/ios/scripts/prepare.py --download-runtime
       - name: Generate Xcode project
         working-directory: mobile/ios
         run: xcodegen generate
@@ -237,7 +239,9 @@ jobs:
       - name: Verify IPA packaging and runtime staging
         run: python3 -m unittest discover -s tests -p 'test_ios*packaging.py' -v
       - name: Stage app and verify pinned Python runtime
-        run: python3 mobile/ios/scripts/prepare.py --download-runtime
+        run: |
+          python3 scripts/check_build_changelog.py
+          python3 mobile/ios/scripts/prepare.py --download-runtime
       - name: Generate Xcode project
         working-directory: mobile/ios
         run: xcodegen generate
@@ -265,6 +269,7 @@ jobs:
           xcodebuild -version > build-device/ipa/xcode-version.txt
           git rev-parse HEAD > build-device/ipa/source-commit.txt
           cp Generated/resources-manifest.json build-device/ipa/resources-manifest.json
+          cp ../../CHANGELOG.md build-device/ipa/CHANGELOG.md
           cat > build-device/ipa/README.txt <<'TXT'
           MBANI Academy 2.4.1 - unsigned iPhone/iPad arm64 build
 

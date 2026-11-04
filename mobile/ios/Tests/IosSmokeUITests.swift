@@ -25,6 +25,10 @@ final class IosSmokeUITests: XCTestCase {
     func testNativeOfflineHomeCourseLessonAndReopen() throws {
         let app = launchNative()
         assertNativeTable("academy.native.home", app)
+        let wordmark = app.images["academy.native.wordmark"]
+        XCTAssertTrue(wordmark.waitForExistence(timeout: 10), "The approved MBANI image wordmark is missing.")
+        XCTAssertEqual(wordmark.frame.height, wordmark.frame.width * 132.0 / 784.0, accuracy: 0.75,
+                       "The wordmark must retain the approved artwork proportions.")
         capture("01 Native Home", app)
         app.tabBars.buttons["Courses"].tap()
         assertNativeTable("academy.native.courses", app)
