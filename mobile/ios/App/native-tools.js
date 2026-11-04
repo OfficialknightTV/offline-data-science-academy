@@ -20,7 +20,10 @@
   const update = () => {
     for (const card of document.querySelectorAll('.video-card')) {
       const load = card.querySelector('[data-video-load]');
-      if (load) { load.hidden = true; load.disabled = true; load.textContent = 'Open on YouTube'; }
+      if (load) {
+        load.hidden = true; load.disabled = true;
+        if (load.textContent !== 'Open on YouTube') load.textContent = 'Open on YouTube';
+      }
       const slot = card.querySelector('.video-player-slot');
       if (slot && !slot.dataset.iosSettled) {
         slot.dataset.iosSettled = 'true';

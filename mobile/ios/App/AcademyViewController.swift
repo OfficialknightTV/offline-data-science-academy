@@ -10,6 +10,8 @@ final class AcademyViewController: UIViewController, WKURLSchemeHandler,
     private let spinner = UIActivityIndicatorView(style: .large)
     private var schemeTasks = Set<ObjectIdentifier>()
     private var exportPending = false
+    private var visible = false
+    private var pendingInitialDocument: URL?
     private let home = URL(string: "academy://localhost/")!
     private let background = UIColor(red: 16/255, green: 18/255, blue: 21/255, alpha: 1)
 
@@ -69,6 +71,18 @@ final class AcademyViewController: UIViewController, WKURLSchemeHandler,
         startRuntime()
     }
 
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        visible = true
+        showInitialDocument()
+    }
+    override func viewDidDisappear(_ animated: Bool) { super.viewDidDisappear(animated); visible = false }
+    private func showInitialDocument() {
+        guard visible, let url = pendingInitialDocument, presentedViewController == nil else { return }
+        pendingInitialDocument = nil
+        openDocumentOrDownload(url)
+    }
+
     private func startRuntime() {
         AcademyNativeRuntime.shared.start { [weak self] result in
             guard let self = self else { return }
@@ -77,7 +91,8 @@ final class AcademyViewController: UIViewController, WKURLSchemeHandler,
                 if self.initialRoute.hasPrefix("/api/") {
                     self.spinner.stopAnimating()
                     self.status.text = "The document opens in its viewer. Use Back to return to your workspace."
-                    self.openDocumentOrDownload(URL(string: self.initialRoute, relativeTo: self.home)!.absoluteURL)
+                    self.pendingInitialDocument = URL(string: self.initialRoute, relativeTo: self.home)!.absoluteURL
+                    self.showInitialDocument()
                 } else {
                     self.webView.load(URLRequest(url: URL(string: self.initialRoute, relativeTo: self.home)!.absoluteURL))
                 }

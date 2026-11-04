@@ -34,6 +34,18 @@ final class AcademyNativeRootController: UITabBarController {
         NotificationCenter.default.addObserver(self, selector: #selector(applyAppearance),
             name: Notification.Name("academyAppearanceChanged"), object: nil)
         applyAppearance()
+        AcademyNativeRuntime.shared.request(path: "/api/settings") { [weak self] result in
+            guard case .success(let settings) = result else { return }
+            let defaults = UserDefaults.standard
+            if defaults.string(forKey: "nativeAppearance") == nil {
+                defaults.set(settings["theme"] as? String ?? "system", forKey: "nativeAppearance")
+            }
+            if defaults.string(forKey: "nativeCourse") == nil {
+                defaults.set(settings["learning_path"] as? String ?? "data-science", forKey: "nativeCourse")
+                NotificationCenter.default.post(name: Notification.Name("academyProgressChanged"), object: nil)
+            }
+            self?.applyAppearance()
+        }
     }
     @objc private func applyAppearance() {
         switch UserDefaults.standard.string(forKey: "nativeAppearance") ?? "system" {

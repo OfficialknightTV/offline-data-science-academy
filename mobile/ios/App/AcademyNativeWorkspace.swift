@@ -310,7 +310,7 @@ private final class AcademyNativeSettingsController: UITableViewController, UIDo
         }
     }
     override func numberOfSections(in tableView: UITableView) -> Int { 4 }
-    override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int { [1, 3, 3, 1][section] }
+    override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int { [1, 3, 3, 2][section] }
     override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? { ["Profile", "Appearance", "Backup transfer", "On this device"][section] }
     override func tableView(_ tableView: UITableView, titleForFooterInSection section: Int) -> String? {
         if section == 1 { return "System uses your iPhone or iPad appearance. Native controls follow the available iOS design and accessibility settings." }
@@ -336,6 +336,13 @@ private final class AcademyNativeSettingsController: UITableViewController, UIDo
             cell.accessibilityIdentifier = ["academy.native.settings.backup.export", "academy.native.settings.backup.restore", "academy.native.settings.backup.recovery"][indexPath.row]
             return cell
         default:
+            if indexPath.row == 1 {
+                let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+                let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""
+                let cell = workspaceCell(title: "MBANI Academy \(version) (\(build))", detail: "Native iPhone and iPad app", symbol: "iphone", disclosure: false)
+                cell.accessibilityIdentifier = "academy.native.settings.version"
+                return cell
+            }
             return workspaceCell(title: "Local learner storage", detail: "\(workspaceText(storage["notes"])) notes · \(workspaceText(storage["workspace_files"])) evidence files\nExport a backup to keep another copy.", symbol: "internaldrive", disclosure: false)
         }
     }
