@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-04",
+  "product": "MBANI Academy",
+  "version": "2.4.1",
+  "status": "unsigned iPhoneOS ARM64 IPA compiled, downloaded and verified; Apple signing pending",
+  "artifact": "outputs/ios/MBANI-Academy-2.4.1-iOS-arm64-unsigned.ipa",
+  "bytes": 21307569,
+  "sha256": "387809b496c1eaf9c26ab725cf90a5eb142a68198556605842c84c63202558f7",
+  "platform": "iPhoneOS",
+  "architecture": "arm64",
+  "minimum_ios": "16.0",
+  "configuration": "Release",
+  "source_commit": "9149c299a017fe2c5367bbd75d8aed5e29128816",
+  "hosted_build": {
+    "run_id": 41754069331,
+    "url": "https://github.com/OfficialknightTV/offline-data-science-academy/actions/runs/41754069331",
+    "conclusion": "success",
+    "xcode": "Xcode 16.4\nBuild version 16F6",
+    "sdk": "iphoneos18.5",
+    "artifact_id": 13287392115,
+    "artifact_zip_bytes": 20511182,
+    "artifact_zip_sha256": "c3c021b89e0b6ec13eaddbf37cbf01b3e82c64f030dfcdfe05dfd1633e0f66b3"
+  },
+  "tests": {
+    "mac_staging_and_ipa_packaging": 20,
+    "wsl_ipa_packaging": 12,
+    "signing_guard_behavior": 6
+  },
+  "verified": {
+    "hosted_artifact_zip_sha256": true,
+    "downloaded_ipa_sha256": true,
+    "archive_crc": true,
+    "device_platform_and_arm64_all_macho_binaries": true,
+    "executable_permissions": true,
+    "bundled_resource_hashes": 427,
+    "native_binary_count": 70,
+    "bundle_entries": 3533,
+    "protected_source_files": 31,
+    "protected_source_changes": 0
+  },
+  "signing": {
+    "direct_install_supported": false,
+    "kind": "unsigned or ad-hoc build",
+    "provisioning_profile_included": false,
+    "requires_apple_signing_before_installation": true
+  },
+  "privacy": {
+    "learner_database_bundled": false,
+    "learner_workspace_bundled": false,
+    "apple_credentials_bundled": false
+  },
+  "pending": [
+    "Apple signing and device provisioning",
+    "Physical iPhone installation and runtime checks"
+  ]
+}

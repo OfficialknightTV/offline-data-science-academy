@@ -1,12 +1,25 @@
 # Build status
 
-Last updated: 2026-11-02
+Last updated: 2026-11-04
 
 The Academy is being delivered incrementally. A phase marked complete has been tested; a planned curriculum title is not presented as completed lesson content.
 
 Agent reviews are optional quality checks. Direct implementation and verification continue even when no agent capacity is available.
 
 ## Latest verified increment
+
+2026-11-04 iPhone device packaging: hosted Mac run `41754069331` built source
+`9149c299a017fe2c5367bbd75d8aed5e29128816` with Xcode 16.4 and the iPhoneOS
+18.5 SDK. All 20 staging/IPA packaging tests passed. The resulting Release ARM64
+IPA targets iOS 16+, contains 3,533 bundle entries and passed Mach-O platform,
+archive and permission checks. Its size is 21,307,569 bytes; SHA256 is
+`387809b496c1eaf9c26ab725cf90a5eb142a68198556605842c84c63202558f7`.
+It is explicitly unsigned: no Apple provisioning profile or device installation
+is claimed. All 31 protected artwork/certificate source hashes remain unchanged.
+The download is saved under `outputs/ios/`; its hosted ZIP and IPA hashes,
+all 70 native binaries and 427 bundled resource hashes were verified locally.
+See `docs/IOS_IPA_VALIDATION.json` and `mobile/ios/README.md` for the repeatable
+device build and signing boundary.
 
 2026-11-02 iOS preparation: native iPhone/iPad project, bundled Python runtime,
 socket-free shared backend, mobile file exports, backup restore/recovery and

@@ -4,6 +4,20 @@ This is the native iOS project for Academy 2.4.1, build 1, targeting iOS/iPadOS 
 
 Current status: native Mac compilation and both iPhone simulator smoke tests passed in [hosted run 41408857434](https://github.com/OfficialknightTV/offline-data-science-academy/actions/runs/41408857434), using source commit `ad3b524d1dd3e2e51de045086d080c9e768da785`. Tests opened the dashboard, courses and practice, reopened the app, then navigated to the creator certificate and opened its native PDF share sheet. PDFKit and local visual review confirmed one complete upright portrait page with the expected text. **Physical iPhone installation and device export checks remain unverified. No Apple signing credentials are configured; there is no device-signed IPA or TestFlight release yet.**
 
+An unsigned physical-iPhone ARM64 Release IPA was subsequently compiled and
+verified in [hosted run 41754069331](https://github.com/OfficialknightTV/offline-data-science-academy/actions/runs/41754069331)
+from source `9149c299a017fe2c5367bbd75d8aed5e29128816`. All 20 staging/packaging
+tests passed. The file is `MBANI-Academy-2.4.1-iOS-arm64-unsigned.ipa`
+(21,307,569 bytes, SHA256
+`387809b496c1eaf9c26ab725cf90a5eb142a68198556605842c84c63202558f7`).
+This provides the device binary for later Apple signing; physical-device testing
+remains pending.
+
+The downloaded IPA and its `.sha256` file are saved under `outputs/ios/` in the
+Academy folder. `docs/IOS_IPA_VALIDATION.json` records verification of the hosted
+artifact hash, local IPA hash, all 70 native binaries and 427 bundled resource
+hashes. The complete packaging report is retained beside the hosted download.
+
 ## Included behaviour
 
 - Bundled lessons, datasets, bounded beginner Python/SQL practice, assessments, Notes and certificate eligibility use the same backend as the desktop Academy.
@@ -51,6 +65,51 @@ The ZIP build kit already contains `mobile/ios/Generated/app`, assets and the ve
 ## Hosted Mac build
 
 `.github/workflows/ios-build.yml` is enabled as a manual workflow on the default branch. It generates the project, builds a simulator app, runs the native UI smoke, and uploads the simulator ZIP, resource manifest and test result. The default `source_ref` is `academy/mbani-learning-experience`; choose a different known branch, tag or commit when required. The hosted build was explicitly approved and run. A private repository's macOS runners consume Actions minutes and may incur charges according to its billing settings. The simulator ZIP cannot be installed on an iPhone and does not replace device signing.
+
+### Create an unsigned device IPA
+
+The same manual workflow has an `artifact_type` input. Choose `device-unsigned`
+to compile a Release app with the physical `iphoneos` SDK and ARM64 architecture.
+For `source_ref`, use the branch name, a tag or a full 40-character commit ID.
+The resulting artifact is named `MBANI-Academy-iOS-Device-Unsigned` and contains
+`MBANI-Academy-2.4.1-iOS-arm64-unsigned.ipa`, its SHA256/validation report,
+resource manifest and source/Xcode version records. The default `simulator`
+choice retains the native simulator tests described above.
+
+The workflow changes are on `academy/mbani-learning-experience`. Dispatch that
+version explicitly with the GitHub CLI:
+
+```sh
+gh workflow run ios-build.yml --ref academy/mbani-learning-experience \
+  -f source_ref=academy/mbani-learning-experience -f artifact_type=device-unsigned
+```
+
+To reproduce the device package on a Mac after staging and generating the project:
+
+```sh
+cd mobile/ios
+ACADEMY_UNSIGNED_DEVICE_BUILD=YES xcodebuild \
+  -project MBANIAcademy.xcodeproj -scheme MBANIAcademy \
+  -sdk iphoneos -configuration Release -destination 'generic/platform=iOS' \
+  -derivedDataPath build-device CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+  ONLY_ACTIVE_ARCH=NO ARCHS=arm64 build
+python3 scripts/package_ipa.py \
+  --app build-device/Build/Products/Release-iphoneos/MBANIAcademy.app \
+  --output build-device/MBANI-Academy-2.4.1-iOS-arm64-unsigned.ipa \
+  --report build-device/ipa-validation.json
+```
+
+The packager verifies the iPhoneOS bundle metadata and the architecture/platform
+of every Mach-O binary, including embedded Python frameworks. It preserves
+executable modes and safe relative symlinks, checks the ZIP CRCs and records the
+file's SHA256. An ARM64 simulator binary is rejected even if its plist is edited.
+
+This build has no Apple development/distribution signature or provisioning
+profile. Python extension frameworks have the local ad-hoc signatures required
+by the runtime build tooling. Before installation, Apple signing must cover the
+app and every nested framework with provisioning appropriate to the chosen
+device/distribution method. Physical iPhone installation and runtime checks
+remain pending. See [Apple's signing workflow](https://help.apple.com/xcode/mac/current/en.lproj/dev60b6fbbc7.html).
 
 ## Runtime boundary
 
