@@ -352,6 +352,8 @@ final class AcademyNativeExerciseController: UIViewController, UITextViewDelegat
                 button.tag = 518
                 button.configurationUpdateHandler = { button in
                     var updated = button.configuration
+                    updated?.baseForegroundColor = button.isSelected ? .systemBackground : .label
+                    updated?.background.backgroundColor = button.isSelected ? .label : .tertiarySystemFill
                     updated?.image = UIImage(systemName: button.isSelected ? "checkmark.circle.fill" : "circle")
                     updated?.imagePadding = 10
                     button.configuration = updated

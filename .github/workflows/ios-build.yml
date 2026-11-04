@@ -18,6 +18,14 @@ on:
           - simulator
           - device-unsigned
           - native-validation
+      ui_test_scope:
+        description: Full native suite or a focused practice regression check
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - practice
 
 permissions:
   contents: read
@@ -92,12 +100,18 @@ jobs:
           PY
       - name: Test embedded runtime, navigation and native PDF export
         working-directory: mobile/ios
-        run: >-
-          xcodebuild -project MBANIAcademy.xcodeproj -scheme MBANIAcademy
-          -configuration Debug -destination "platform=iOS Simulator,id=$IOS_SIMULATOR"
-          -derivedDataPath build -resultBundlePath build/iOS-Smoke.xcresult
-          -parallel-testing-enabled NO
-          CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES ARCHS="$(uname -m)" test
+        env:
+          UI_TEST_SCOPE: ${{ inputs.ui_test_scope }}
+        run: |
+          TEST_ARGS=()
+          if [[ "$UI_TEST_SCOPE" == 'practice' ]]; then
+            TEST_ARGS=(-only-testing:MBANIAcademyUITests/IosSmokeUITests/testNativePracticeFitsPhoneAndLandscape)
+          fi
+          xcodebuild -project MBANIAcademy.xcodeproj -scheme MBANIAcademy \
+          -configuration Debug -destination "platform=iOS Simulator,id=$IOS_SIMULATOR" \
+          -derivedDataPath build -resultBundlePath build/iOS-Smoke.xcresult \
+          -parallel-testing-enabled NO \
+          CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES ARCHS="$(uname -m)" "${TEST_ARGS[@]}" test
       - name: Export native interface screenshots and accessibility evidence
         if: always()
         working-directory: mobile/ios
@@ -106,6 +120,7 @@ jobs:
             xcrun xcresulttool export attachments --path build/iOS-Smoke.xcresult --output-path build/native-screenshots
           fi
       - name: Inspect the PDF produced by native certificate export
+        if: inputs.ui_test_scope != 'practice'
         working-directory: mobile/ios
         run: |
           mkdir -p build/export-evidence
