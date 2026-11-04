@@ -31,46 +31,30 @@ final class IosExportUITests: XCTestCase {
         let app = XCUIApplication()
         application = app
         app.launch()
-        XCTAssertTrue(app.staticTexts["A little further, every day."].waitForExistence(timeout: 45),
-                      "The Academy dashboard did not load.")
-
-        if let certificates = visibleLink("Certificates", in: app) {
-            certificates.tap()
-        } else {
-            // WebKit may expose aria-haspopup controls as pop-up controls, and
-            // report either their aria-label or visible text. Search all roles
-            // by label/identifier, then tap only a visible, hittable control.
-            let moreLabels = ["More Academy pages", "More"]
-            let moreQuery = app.descendants(matching: .any).matching(NSPredicate(
-                format: "label IN %@ OR identifier IN %@", moreLabels, moreLabels))
-            let menuReady = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
-                moreQuery.allElementsBoundByIndex.contains(where: { $0.isHittable })
-            }, object: app)
-            _ = XCTWaiter.wait(for: [menuReady], timeout: 10)
-            let more = moreQuery.allElementsBoundByIndex.first(where: { $0.isHittable })
-            guard let more = more else {
-                XCTFail("The Academy navigation menu was unavailable.")
-                return
-            }
-            more.tap()
-            let certificates = app.links.matching(identifier: "Certificates")
-            XCTAssertTrue(certificates.firstMatch.waitForExistence(timeout: 10))
-            guard let link = visibleLink("Certificates", in: app) else {
-                XCTFail("Certificates was unavailable in the workspace menu.")
-                return
-            }
-            link.tap()
+        XCTAssertTrue(app.tables["academy.native.home"].waitForExistence(timeout: 45),
+                      "The native Academy dashboard did not load.")
+        XCTAssertEqual(app.webViews.count, 0)
+        app.tabBars.buttons["Workspace"].tap()
+        let workspace = app.tables["academy.native.workspace"]
+        XCTAssertTrue(workspace.waitForExistence(timeout: 15))
+        let certificates = app.cells["academy.native.workspace.certificates"]
+        XCTAssertTrue(certificates.waitForExistence(timeout: 15))
+        for _ in 0..<10 {
+            if certificates.isHittable { break }
+            workspace.swipeUp()
         }
-
-        XCTAssertTrue(app.staticTexts["Your certificates"].waitForExistence(timeout: 20))
-        let creator = app.links["Open creator certificate"]
+        XCTAssertTrue(certificates.isHittable)
+        certificates.tap()
+        let catalogue = app.tables["academy.native.certificates"]
+        XCTAssertTrue(catalogue.waitForExistence(timeout: 20))
+        XCTAssertEqual(app.webViews.count, 0, "The certificate catalogue must use native navigation.")
+        let creator = app.cells["academy.native.certificates.creator"]
         XCTAssertTrue(creator.waitForExistence(timeout: 15))
-        let page = app.webViews.firstMatch
-        for _ in 0..<40 {
+        for _ in 0..<10 {
             if creator.isHittable { break }
-            page.swipeUp(velocity: .fast)
+            catalogue.swipeUp()
         }
-        XCTAssertTrue(creator.isHittable, "The creator certificate link could not be reached.")
+        XCTAssertTrue(creator.isHittable)
         creator.tap()
 
         let export = app.buttons["academy.exportPDF"]
@@ -103,7 +87,4 @@ final class IosExportUITests: XCTestCase {
         app.terminate()
     }
 
-    private func visibleLink(_ label: String, in app: XCUIApplication) -> XCUIElement? {
-        app.links.matching(identifier: label).allElementsBoundByIndex.first(where: { $0.isHittable })
-    }
 }

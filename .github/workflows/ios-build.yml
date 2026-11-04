@@ -10,13 +10,14 @@ on:
         default: academy/mbani-learning-experience
         type: string
       artifact_type:
-        description: Build a simulator app or an unsigned iPhone IPA for later Apple signing
+        description: Build a simulator app, an unsigned iPhone IPA, or validate both native targets
         required: true
         default: simulator
         type: choice
         options:
           - simulator
           - device-unsigned
+          - native-validation
 
 permissions:
   contents: read
@@ -24,8 +25,10 @@ permissions:
 jobs:
   simulator:
     if: inputs.artifact_type != 'device-unsigned'
-    runs-on: macos-15
+    runs-on: xcode-27
     timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.1.app/Contents/Developer
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,6 +38,24 @@ jobs:
           python-version: '3.13'
       - name: Install project generator
         run: brew install xcodegen
+      - name: Record the native iOS build environment
+        run: |
+          mkdir -p mobile/ios/build
+          python3 - <<'PY'
+          import json, platform, subprocess
+          from pathlib import Path
+          def output(*args):
+              return subprocess.check_output(args, text=True).strip()
+          report = {"xcode": output("xcodebuild", "-version"),
+                    "iphoneos_sdk": output("xcrun", "--sdk", "iphoneos", "--show-sdk-version"),
+                    "simulator_sdk": output("xcrun", "--sdk", "iphonesimulator", "--show-sdk-version"),
+                    "runner_os": platform.mac_ver()[0], "architecture": platform.machine(),
+                    "source_commit": output("git", "rev-parse", "HEAD")}
+          if not report["iphoneos_sdk"].startswith("27."):
+              raise SystemExit("The native iOS design validation requires an iOS 27 SDK.")
+          Path("mobile/ios/build/build-environment.json").write_text(json.dumps(report, indent=2) + "\n")
+          print(json.dumps(report, indent=2))
+          PY
       - name: Stage app and verify pinned Python runtime
         run: python3 mobile/ios/scripts/prepare.py --download-runtime
       - name: Generate Xcode project
@@ -55,11 +76,19 @@ jobs:
           import json
           from pathlib import Path
           devices = json.loads(Path("build/simulators.json").read_text())["devices"]
-          phones = [device for group in devices.values() for device in group
+          phones = [(runtime, device) for runtime, group in devices.items() for device in group
                     if device.get("isAvailable") and device["name"].startswith("iPhone")]
           if not phones:
               raise SystemExit("Install an iOS Simulator platform before running the smoke test.")
-          print("IOS_SIMULATOR=" + phones[0]["udid"])
+          # Use an ordinary iPhone on iOS 27 rather than a foldable or an older
+          # runtime. Prefer the compact iPhone 17 to exercise the phone layout.
+          phones = [pair for pair in phones if "iOS-27-" in pair[0] and "Duo" not in pair[1]["name"]]
+          if not phones:
+              raise SystemExit("An ordinary iPhone simulator running iOS 27 is required.")
+          runtime, phone = sorted(phones, key=lambda pair: (pair[1]["name"] != "iPhone 17", pair[0], pair[1]["name"]))[0]
+          print("IOS_SIMULATOR=" + phone["udid"])
+          print("IOS_SIMULATOR_RUNTIME=" + runtime)
+          print("IOS_SIMULATOR_NAME=" + phone["name"])
           PY
       - name: Test embedded runtime, navigation and native PDF export
         working-directory: mobile/ios
@@ -69,6 +98,13 @@ jobs:
           -derivedDataPath build -resultBundlePath build/iOS-Smoke.xcresult
           -parallel-testing-enabled NO
           CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES ARCHS="$(uname -m)" test
+      - name: Export native interface screenshots and accessibility evidence
+        if: always()
+        working-directory: mobile/ios
+        run: |
+          if [[ -d build/iOS-Smoke.xcresult ]]; then
+            xcrun xcresulttool export attachments --path build/iOS-Smoke.xcresult --output-path build/native-screenshots
+          fi
       - name: Inspect the PDF produced by native certificate export
         working-directory: mobile/ios
         run: |
@@ -152,6 +188,15 @@ jobs:
             mobile/ios/MBANI-Academy-iOS-resources.json
             mobile/ios/build/iOS-Smoke.xcresult
             mobile/ios/build/export-evidence
+            mobile/ios/build/build-environment.json
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: MBANI-Academy-iOS-Native-Screenshots
+          path: |
+            mobile/ios/build/native-screenshots
+            mobile/ios/build/build-environment.json
           retention-days: 14
       - uses: actions/upload-artifact@v4
         if: always()
@@ -160,9 +205,11 @@ jobs:
           path: mobile/ios/build/export-evidence
           retention-days: 14
   device_unsigned:
-    if: inputs.artifact_type == 'device-unsigned'
-    runs-on: macos-15
+    if: inputs.artifact_type == 'device-unsigned' || inputs.artifact_type == 'native-validation'
+    runs-on: xcode-27
     timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.1.app/Contents/Developer
     steps:
       - uses: actions/checkout@v4
         with:
@@ -192,9 +239,12 @@ jobs:
         working-directory: mobile/ios
         run: |
           mkdir -p build-device/ipa
+          APP='build-device/Build/Products/Release-iphoneos/MBANIAcademy.app'
+          VERSION=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")
+          BUILD=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Info.plist")
           python3 scripts/package_ipa.py \
-            --app build-device/Build/Products/Release-iphoneos/MBANIAcademy.app \
-            --output build-device/ipa/MBANI-Academy-2.4.1-iOS-arm64-unsigned.ipa \
+            --app "$APP" \
+            --output "build-device/ipa/MBANI-Academy-${VERSION}-build${BUILD}-iOS-arm64-unsigned.ipa" \
             --report build-device/ipa/ipa-validation.json \
             --source-commit "$(git rev-parse HEAD)"
           xcodebuild -version > build-device/ipa/xcode-version.txt

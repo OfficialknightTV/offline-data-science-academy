@@ -4,8 +4,7 @@ import SafariServices
 
 final class AcademyViewController: UIViewController, WKURLSchemeHandler,
                                     WKScriptMessageHandlerWithReply, WKNavigationDelegate, WKUIDelegate {
-    private let engine = AcademyPythonEngine()
-    private let runtimeQueue = DispatchQueue(label: "com.mbani.academy.runtime", qos: .userInitiated)
+    private let initialRoute: String
     private var webView: WKWebView!
     private let status = UILabel()
     private let spinner = UIActivityIndicatorView(style: .large)
@@ -13,6 +12,12 @@ final class AcademyViewController: UIViewController, WKURLSchemeHandler,
     private var exportPending = false
     private let home = URL(string: "academy://localhost/")!
     private let background = UIColor(red: 16/255, green: 18/255, blue: 21/255, alpha: 1)
+
+    init(initialRoute: String = "#dashboard") {
+        self.initialRoute = initialRoute.hasPrefix("#") || initialRoute.hasPrefix("/api/") ? initialRoute : "#dashboard"
+        super.init(nibName: nil, bundle: nil)
+    }
+    required init?(coder: NSCoder) { fatalError("Use init(initialRoute:)") }
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -22,6 +27,11 @@ final class AcademyViewController: UIViewController, WKURLSchemeHandler,
         configuration.websiteDataStore = .default()
         configuration.setURLSchemeHandler(self, forURLScheme: "academy")
         configuration.userContentController.addScriptMessageHandler(self, contentWorld: .page, name: "academy")
+        if let file = Bundle.main.url(forResource: "native-tools", withExtension: "js"),
+           let script = try? String(contentsOf: file, encoding: .utf8) {
+            configuration.userContentController.addUserScript(WKUserScript(source: script,
+                injectionTime: .atDocumentEnd, forMainFrameOnly: true))
+        }
         webView = WKWebView(frame: .zero, configuration: configuration)
         webView.navigationDelegate = self
         webView.uiDelegate = self
@@ -60,24 +70,20 @@ final class AcademyViewController: UIViewController, WKURLSchemeHandler,
     }
 
     private func startRuntime() {
-        do {
-            let manager = FileManager.default
-            let support = try manager.url(for: .applicationSupportDirectory, in: .userDomainMask,
-                                          appropriateFor: nil, create: true)
-            let dataRoot = support.appendingPathComponent("MBANIAcademy", isDirectory: true)
-            try manager.createDirectory(at: dataRoot, withIntermediateDirectories: true,
-                attributes: [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication])
-            guard let resources = Bundle.main.resourceURL?.appendingPathComponent("app", isDirectory: true) else {
-                throw appError("The bundled lessons could not be found.")
+        AcademyNativeRuntime.shared.start { [weak self] result in
+            guard let self = self else { return }
+            switch result {
+            case .success:
+                if self.initialRoute.hasPrefix("/api/") {
+                    self.spinner.stopAnimating()
+                    self.status.text = "The document opens in its viewer. Use Back to return to your workspace."
+                    self.openDocumentOrDownload(URL(string: self.initialRoute, relativeTo: self.home)!.absoluteURL)
+                } else {
+                    self.webView.load(URLRequest(url: URL(string: self.initialRoute, relativeTo: self.home)!.absoluteURL))
+                }
+            case .failure(let error): self.showStartupError(error)
             }
-            runtimeQueue.async { [weak self] in
-                guard let self = self else { return }
-                do {
-                    try self.engine.prepare(resourceRoot: resources.path, dataRoot: dataRoot.path)
-                    DispatchQueue.main.async { self.webView.load(URLRequest(url: self.home)) }
-                } catch { DispatchQueue.main.async { self.showStartupError(error) } }
-            }
-        } catch { showStartupError(error) }
+        }
     }
 
     private func appError(_ text: String) -> NSError {
@@ -103,21 +109,7 @@ final class AcademyViewController: UIViewController, WKURLSchemeHandler,
     }
 
     private func request(_ payload: [String: Any], completion: @escaping (Result<[String: Any], Error>) -> Void) {
-        runtimeQueue.async { [weak self] in
-            guard let self = self else { return }
-            do {
-                let data = try JSONSerialization.data(withJSONObject: payload)
-                guard data.count <= 24 * 1024 * 1024, let json = String(data: data, encoding: .utf8) else {
-                    throw self.appError("This request is too large. Use a smaller Academy backup or evidence file.")
-                }
-                let result = try self.engine.dispatch(json: json)
-                guard let bytes = result.data(using: .utf8),
-                      let response = try JSONSerialization.jsonObject(with: bytes) as? [String: Any] else {
-                    throw self.appError("The local learning engine returned an invalid response.")
-                }
-                DispatchQueue.main.async { completion(.success(response)) }
-            } catch { DispatchQueue.main.async { completion(.failure(error)) } }
-        }
+        AcademyNativeRuntime.shared.dispatch(payload, completion: completion)
     }
 
     func webView(_ webView: WKWebView, start urlSchemeTask: WKURLSchemeTask) {
