@@ -40,6 +40,7 @@ dist/
 # iOS generated resources, downloaded runtime and Xcode build products.
 mobile/ios/Generated/
 mobile/ios/Generated.previous/
+mobile/ios/Generated.previous-*/
 mobile/ios/MBANIAcademy.xcodeproj/
 mobile/ios/build/
 mobile/ios/build-device/

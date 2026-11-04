@@ -1,10 +1,23 @@
 # MBANI Academy for iPhone and iPad
 
-This is the native iOS project for Academy 2.4.1, build 1, targeting iOS/iPadOS 16 or later. It embeds the existing Academy backend and learning interface. It does not require a web server, account, separate Python installation or a desktop dependency download on the learner's phone.
+This is the iOS project for Academy 2.4.1, build 2, targeting iOS/iPadOS 16 or later. Its core screens use native UIKit navigation, lists, lesson reading, practice, Notes and Settings, backed by the embedded Academy learning engine. It does not require a web server, account, separate Python installation or a desktop dependency download on the learner's phone.
 
-Current status: native Mac compilation and both iPhone simulator smoke tests passed in [hosted run 41408857434](https://github.com/OfficialknightTV/offline-data-science-academy/actions/runs/41408857434), using source commit `ad3b524d1dd3e2e51de045086d080c9e768da785`. Tests opened the dashboard, courses and practice, reopened the app, then navigated to the creator certificate and opened its native PDF share sheet. PDFKit and local visual review confirmed one complete upright portrait page with the expected text. **Physical iPhone installation and device export checks remain unverified. No Apple signing credentials are configured; there is no device-signed IPA or TestFlight release yet.**
+The interface is built with Xcode 27.1 and the iOS 27.1 SDK. Standard navigation
+and controls adopt the system's iOS design; older supported versions use their
+own appearance. See `docs/IOS_NATIVE_INTERFACE.md` for the architecture change,
+the five reported problems, remaining document/tool web views and data boundaries.
 
-An unsigned physical-iPhone ARM64 Release IPA was subsequently compiled and
+Build 2 is saved as `outputs/ios/MBANI-Academy-2.4.1-build2-iOS-arm64-unsigned.ipa`
+(21,508,811 bytes; SHA256
+`bc6939d60ac3d9976ce9ac111e8ca053e948696c4d59968165e8391f989c0914`).
+The full four-test native suite passed in run `41776825577` at `17ae8a1`.
+The final selected-answer contrast fix passed a focused practice check in run
+`41777860108` at `86f4002`; that is the delivered device binary. The validation
+record keeps both source scopes explicit. Phone-install signing remains pending.
+
+Historical build 1: native Mac compilation and both iPhone simulator smoke tests passed in [hosted run 41408857434](https://github.com/OfficialknightTV/offline-data-science-academy/actions/runs/41408857434), using source commit `ad3b524d1dd3e2e51de045086d080c9e768da785`. This earlier build used the shared web interface for its core screens. **Physical iPhone installation and device export checks remain unverified. No Apple signing credentials are configured; there is no device-signed IPA or TestFlight release yet.**
+
+The historical build 1 unsigned physical-iPhone ARM64 Release IPA was compiled and
 verified in [hosted run 41754069331](https://github.com/OfficialknightTV/offline-data-science-academy/actions/runs/41754069331)
 from source `9149c299a017fe2c5367bbd75d8aed5e29128816`. All 20 staging/packaging
 tests passed. The file is `MBANI-Academy-2.4.1-iOS-arm64-unsigned.ipa`
@@ -13,16 +26,19 @@ tests passed. The file is `MBANI-Academy-2.4.1-iOS-arm64-unsigned.ipa`
 This provides the device binary for later Apple signing; physical-device testing
 remains pending.
 
-The downloaded IPA and its `.sha256` file are saved under `outputs/ios/` in the
-Academy folder. `docs/IOS_IPA_VALIDATION.json` records verification of the hosted
-artifact hash, local IPA hash, all 70 native binaries and 427 bundled resource
-hashes. The complete packaging report is retained beside the hosted download.
+Downloaded IPAs and their `.sha256` files are saved under `outputs/ios/` in the
+Academy folder. `docs/IOS_IPA_VALIDATION.json` records the latest delivered
+artifact and its tested scope. The complete packaging report is retained beside
+each hosted download; build-number filenames distinguish the native interface
+from the earlier build.
 
 ## Included behaviour
 
 - Bundled lessons, datasets, bounded beginner Python/SQL practice, assessments, Notes and certificate eligibility use the same backend as the desktop Academy.
 - Learner records live in the app's private Application Support directory. Reopening or replacing the app with an update retains that directory; deleting the app removes it.
 - Native Files/share exports support backups, case bundles, evidence and notebook templates. Certificate pages have a separate document viewer and PDF export.
+- Home, Courses, module roadmaps, lesson sections, Practice and its answer editor, Workspace, Notes, search, progress, Settings and catalogue lists use UIKit. Lesson text uses TextKit. Document rendering and advanced project/assessment/workshop forms retain explicit web views; this is not a claim that every advanced tool has been rewritten natively.
+- YouTube opens separately in the YouTube app or browser. Video support has native bookmark/watched controls and explains the internet requirement and manual recording boundary. No failing iframe player is created in the native reader.
 - Settings can restore an Academy backup up to 12 MiB compressed. The adapter validates it against temporary data first, saves a complete previous backup, then applies the existing restore tool. Settings can export that recovery copy.
 - Project/capstone evidence imports accept files up to 1 MB each and preserve existing filenames. Uploads, notebook creation and backup imports enforce an 8 MB total workspace and 2,046-file limit before changing learner files, keeping accepted work within the backup limits.
 - Notebook exports are ZIP bundles containing the saved notebook, its CSV, provenance note and extraction instructions. Reopening an existing notebook keeps its saved copy and export link.
@@ -32,7 +48,7 @@ hashes. The complete packaging report is retained beside the hosted download.
 
 ## Build from the repository on a Mac
 
-Install full Xcode with an iOS simulator platform, Python 3.12 or later, and XcodeGen 2.44.1 or later. The full Xcode application is required; command-line tools alone are insufficient. These tools are developer requirements, not learner dependencies.
+Install Xcode 27.1 with an iOS simulator platform, Python 3.12 or later, and XcodeGen 2.44.1 or later for the iOS 27 design build. The full Xcode application is required; command-line tools alone are insufficient. These tools are developer requirements, not learner dependencies.
 
 From the repository root:
 
@@ -72,9 +88,10 @@ The same manual workflow has an `artifact_type` input. Choose `device-unsigned`
 to compile a Release app with the physical `iphoneos` SDK and ARM64 architecture.
 For `source_ref`, use the branch name, a tag or a full 40-character commit ID.
 The resulting artifact is named `MBANI-Academy-iOS-Device-Unsigned` and contains
-`MBANI-Academy-2.4.1-iOS-arm64-unsigned.ipa`, its SHA256/validation report,
+`MBANI-Academy-2.4.1-build2-iOS-arm64-unsigned.ipa`, its SHA256/validation report,
 resource manifest and source/Xcode version records. The default `simulator`
-choice retains the native simulator tests described above.
+choice runs the native simulator tests. `native-validation` runs both targets and
+exports native screen captures, environment records and certificate evidence.
 
 The workflow changes are on `academy/mbani-learning-experience`. Dispatch that
 version explicitly with the GitHub CLI:
@@ -95,7 +112,7 @@ ACADEMY_UNSIGNED_DEVICE_BUILD=YES xcodebuild \
   ONLY_ACTIVE_ARCH=NO ARCHS=arm64 build
 python3 scripts/package_ipa.py \
   --app build-device/Build/Products/Release-iphoneos/MBANIAcademy.app \
-  --output build-device/MBANI-Academy-2.4.1-iOS-arm64-unsigned.ipa \
+  --output build-device/MBANI-Academy-2.4.1-build2-iOS-arm64-unsigned.ipa \
   --report build-device/ipa-validation.json
 ```
 
@@ -113,7 +130,13 @@ remain pending. See [Apple's signing workflow](https://help.apple.com/xcode/mac/
 
 ## Runtime boundary
 
-The main WKWebView loads only bundled `academy://localhost` pages. GET assets use a custom URL-scheme handler. Fetch mutations use `WKScriptMessageHandlerWithReply`, avoiding custom-scheme POST body limitations. Native code verifies the calling main-frame origin, and the Python adapter separately validates paths, methods and size limits. All Python calls are serialized off the UI thread. Learner strings are passed as Python objects rather than interpolated into interpreter bootstrap code.
+Native screens call the local engine through `AcademyNativeRuntime`. Retained
+tool WKWebViews load only bundled `academy://localhost` pages. GET assets use a
+custom URL-scheme handler; fetch mutations use `WKScriptMessageHandlerWithReply`.
+Native code verifies the calling main-frame origin, and the Python adapter
+separately validates paths, methods and size limits. All native/tool Python calls
+share one serial queue off the UI thread. Learner strings are passed as Python
+objects rather than interpolated into interpreter bootstrap code.
 
 The vendor's slice-aware `build/utils.sh` converts Python extension modules to signed frameworks with `.fwork` and `.origin` markers at build time. No runtime package manager or executable downloader is shipped as an app feature.
 

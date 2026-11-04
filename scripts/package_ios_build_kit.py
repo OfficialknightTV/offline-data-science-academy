@@ -1,5 +1,6 @@
 """Package prepared iOS build inputs, excluding all desktop learner state."""
 import hashlib
+import argparse
 import json
 from pathlib import Path
 import zipfile
@@ -8,7 +9,9 @@ ROOT = Path(__file__).resolve().parents[1]
 IOS = ROOT / "mobile" / "ios"
 
 
-def package():
+def package(output_name="MBANI-Academy-2.4.1-iOS-Build-Kit.zip"):
+    if Path(output_name).name != output_name or not output_name.startswith("MBANI-Academy-") or not output_name.endswith(".zip"):
+        raise ValueError("Choose an MBANI-Academy ZIP filename inside outputs/ios.")
     generated = IOS / "Generated"
     manifest = json.loads((generated / "resources-manifest.json").read_text(encoding="utf-8"))
     if manifest.get("learner_data_included") is not False or "runtime" not in manifest:
@@ -30,7 +33,7 @@ def package():
         files.append(IOS / name)
     output = ROOT / "outputs" / "ios"
     output.mkdir(parents=True, exist_ok=True)
-    archive = output / "MBANI-Academy-2.4.1-iOS-Build-Kit.zip"
+    archive = output / output_name
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as bundle:
         for path in sorted(files):
             bundle.write(path, "MBANI-Academy-iOS/" + path.relative_to(ROOT).as_posix())
@@ -55,4 +58,6 @@ def package():
 
 
 if __name__ == "__main__":
-    package()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-name", default="MBANI-Academy-2.4.1-iOS-Build-Kit.zip")
+    package(parser.parse_args().output_name)

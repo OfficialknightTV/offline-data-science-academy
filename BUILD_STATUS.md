@@ -8,6 +8,23 @@ Agent reviews are optional quality checks. Direct implementation and verificatio
 
 ## Latest verified increment
 
+2026-11-04 native iPhone interface, 2.4.1 build 2: Home, Courses, lesson reading,
+Practice, Workspace, Notes, Settings and catalogue navigation now use UIKit;
+lesson text uses TextKit. The iOS-only UI uses Xcode 27.1/iPhoneOS 27.1 SDK
+controls. The full four-test native suite passed on iPhone 17 in run
+`41776825577` at `17ae8a1`; the final selected-answer contrast fix passed its
+focused practice regression and visual review in run `41777860108` at `86f4002`.
+Twenty Mac packaging checks, 39 Windows Python checks (three POSIX skips) and
+20 JavaScript bridge checks passed. Native section-position/Notes persistence,
+SQL/choice grading, portrait/landscape layout and one-page PDF sharing were
+exercised. The final unsigned ARM64 IPA is saved under `outputs/ios/` and its
+SHA256 is `bc6939d60ac3d9976ce9ac111e8ca053e948696c4d59968165e8391f989c0914`.
+All 70 native binaries, 427 bundled resource hashes and 31 protected source
+hashes were verified. Website/PC/backend source is unchanged. YouTube opens
+separately with manual viewing records; documents and some advanced tool forms
+still use explicit web views. Apple signing and physical-device checks remain
+pending. See `docs/IOS_NATIVE_VALIDATION.json` and `docs/IOS_NATIVE_INTERFACE.md`.
+
 2026-11-04 iPhone device packaging: hosted Mac run `41754069331` built source
 `9149c299a017fe2c5367bbd75d8aed5e29128816` with Xcode 16.4 and the iPhoneOS
 18.5 SDK. All 20 staging/IPA packaging tests passed. The resulting Release ARM64
