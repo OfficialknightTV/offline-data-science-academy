@@ -1,13 +1,25 @@
 # MBANI Academy for iPhone and iPad
 
-This is the iOS project for Academy 2.4.1, build 2, targeting iOS/iPadOS 16 or later. Its core screens use native UIKit navigation, lists, lesson reading, practice, Notes and Settings, backed by the embedded Academy learning engine. It does not require a web server, account, separate Python installation or a desktop dependency download on the learner's phone.
+This is the iOS project for Academy 2.4.1, build 3, targeting iOS/iPadOS 16 or later. Its core screens use native UIKit navigation, lists, lesson reading, practice, Notes and Settings, backed by the embedded Academy learning engine. It does not require a web server, account, separate Python installation or a desktop dependency download on the learner's phone.
 
 The interface is built with Xcode 27.1 and the iOS 27.1 SDK. Standard navigation
 and controls adopt the system's iOS design; older supported versions use their
 own appearance. See `docs/IOS_NATIVE_INTERFACE.md` for the architecture change,
 the five reported problems, remaining document/tool web views and data boundaries.
 
-Build 2 is saved as `outputs/ios/MBANI-Academy-2.4.1-build2-iOS-arm64-unsigned.ipa`
+The current build restores the MBANI Learning Studio theme: charcoal surfaces,
+silver branding/text, amber accents and the original Home composition, using
+native views and Liquid Glass navigation. It defaults to Dark once; later
+explicit appearance choices remain available. The delivered file is
+`outputs/ios/MBANI-Academy-2.4.1-build3-iOS-arm64-unsigned.ipa`
+(21,524,595 bytes; SHA256
+`ea592cb0f86c913dbf290768d1b6da5494ed84f5819419fc41a84c328c56e2af`).
+All four native tests and twenty packaging checks passed in hosted run
+`41802001326` at source `0c3be0a9902b8219d946ad02284940ee43fa7df6`.
+Visual review inspected the actual dark Home, Courses, Practice and Workspace
+screens. Signing and physical-iPhone checks remain pending.
+
+Historical build 2 is saved as `outputs/ios/MBANI-Academy-2.4.1-build2-iOS-arm64-unsigned.ipa`
 (21,508,811 bytes; SHA256
 `bc6939d60ac3d9976ce9ac111e8ca053e948696c4d59968165e8391f989c0914`).
 The full four-test native suite passed in run `41776825577` at `17ae8a1`.
@@ -88,7 +100,7 @@ The same manual workflow has an `artifact_type` input. Choose `device-unsigned`
 to compile a Release app with the physical `iphoneos` SDK and ARM64 architecture.
 For `source_ref`, use the branch name, a tag or a full 40-character commit ID.
 The resulting artifact is named `MBANI-Academy-iOS-Device-Unsigned` and contains
-`MBANI-Academy-2.4.1-build2-iOS-arm64-unsigned.ipa`, its SHA256/validation report,
+`MBANI-Academy-2.4.1-build3-iOS-arm64-unsigned.ipa`, its SHA256/validation report,
 resource manifest and source/Xcode version records. The default `simulator`
 choice runs the native simulator tests. `native-validation` runs both targets and
 exports native screen captures, environment records and certificate evidence.
@@ -112,7 +124,7 @@ ACADEMY_UNSIGNED_DEVICE_BUILD=YES xcodebuild \
   ONLY_ACTIVE_ARCH=NO ARCHS=arm64 build
 python3 scripts/package_ipa.py \
   --app build-device/Build/Products/Release-iphoneos/MBANIAcademy.app \
-  --output build-device/MBANI-Academy-2.4.1-build2-iOS-arm64-unsigned.ipa \
+  --output build-device/MBANI-Academy-2.4.1-build3-iOS-arm64-unsigned.ipa \
   --report build-device/ipa-validation.json
 ```
 

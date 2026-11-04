@@ -20,13 +20,21 @@ search, progress, Settings and catalogue lists use native controls. Lesson text
 uses TextKit rather than loading an HTML page. Navigation bars, tab bars, sheets,
 scrolling, keyboard avoidance and Dynamic Type use the system's iOS behaviour.
 
+Build 3 restores the existing MBANI Learning Studio visual identity inside those
+native views. It uses the same charcoal, card, silver-text, border and amber
+colours from `frontend/studio.css`. Home again has the original large greeting,
+Explore courses link, bordered Continue learning card and progress strip rather
+than a generic settings-style list. The approved silver mark is unchanged.
+Native navigation and toolbars retain their iOS Liquid Glass materials.
+
 ## Design and platform boundaries
 
 Apple's current [iOS 27 page](https://www.apple.com/os/ios/) describes Liquid
 Glass refinements and improved contrast/readability. The build uses Xcode 27.1
 and the iOS 27.1 SDK on the official `xcode-27` hosted runner. Standard UIKit
 navigation is used without painting opaque custom bar backgrounds. Appearance
-follows the learner's System/Light/Dark choice. This is an implementation using
+defaults to the branded Dark appearance on the first build 3 launch. Subsequent
+explicit System/Light/Dark choices are retained. This is an implementation using
 Apple's controls, not a claim of Apple certification or a complete manual
 accessibility review. The minimum deployment target remains iOS 16; older
 versions use their own system appearance.

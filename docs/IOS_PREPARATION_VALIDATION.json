@@ -2,8 +2,8 @@
   "date": "2026-11-04",
   "platform": "iOS/iPadOS 16+",
   "version": "2.4.1",
-  "build": "2",
-  "status": "native UIKit core verified; unsigned iPhoneOS ARM64 IPA saved; Apple signing and physical-device checks pending",
+  "build": "3",
+  "status": "MBANI brand restored in native iOS build 3; native suite, device packaging and visual review passed; Apple signing pending",
   "portable_tests": {
     "python": {
       "ran": 42,
@@ -57,24 +57,26 @@
     "Apple distribution review if an App Store/TestFlight release is requested"
   ],
   "hosted_macos_workflow": "enabled and manually dispatched with user approval; latest passed run 41408857434",
-  "artifact": "outputs/ios/MBANI-Academy-2.4.1-build2-iOS-arm64-unsigned.ipa",
+  "artifact": "outputs/ios/MBANI-Academy-2.4.1-build3-iOS-arm64-unsigned.ipa",
   "artifact_kind": "unsigned physical-iPhone ARM64 IPA with native UIKit core",
   "hosted_build": {
-    "run_id": 41777860108,
-    "url": "https://github.com/OfficialknightTV/offline-data-science-academy/actions/runs/41777860108",
-    "source_commit": "86f40021ebf7eadd17190797cddd3eb236ff2fea",
+    "run_id": 41802001326,
+    "url": "https://github.com/OfficialknightTV/offline-data-science-academy/actions/runs/41802001326",
+    "source_commit": "0c3be0a9902b8219d946ad02284940ee43fa7df6",
     "conclusion": "success",
-    "native_smoke_tests": 1,
+    "native_smoke_tests": 4,
     "native_source_sha256": {
       "mobile/ios/App/Academy-Bridging-Header.h": "67a22726685ecaa42a00f85d3bae3fdc4678f15469047fdb0f8cc9db39c24392",
       "mobile/ios/App/academy-ios.js": "309274f6a1a49af8b0b86d0ac32622261e3507bc9f509d9e0bf595a5ce17eee9",
-      "mobile/ios/App/AcademyApp.swift": "db5c9e3cae7bf9d37de16bb7c3d0458eec15453a3cffba06cd746388627fb0b2",
-      "mobile/ios/App/AcademyNativeController.swift": "19e39f35ffcbd7be0377cb608b366c076ee46fe6c43284b4f18c44d03d2a8f8c",
-      "mobile/ios/App/AcademyNativeLesson.swift": "0fa2cbc3fb5f652d48688989c915a2dcd29f2a4ce3a14f991855b258a2b70579",
+      "mobile/ios/App/AcademyApp.swift": "58e750b66647005719a64e45a7e6bc1a6e3e751e9ee7c2a4fc03254417c731fc",
+      "mobile/ios/App/AcademyNativeController.swift": "5d4e38449058035042014d49b981152278892ed1df0399001292b02e6ce22411",
+      "mobile/ios/App/AcademyNativeHome.swift": "7774d54c856e4264ff46b768ca0d3065469a59b852b3482d3266ad0b185b6fe8",
+      "mobile/ios/App/AcademyNativeLesson.swift": "0f470face01113dbf81b4a98bc26b5db715e69ce0d8da39a0bacf46537920262",
       "mobile/ios/App/AcademyNativeRuntime.swift": "97eeec24060e23ca9837ea25ed0b5f7b9919b1525c5e6723d15189f7d6ced6f3",
-      "mobile/ios/App/AcademyNativeWorkspace.swift": "ffc457545f507cb4d8e30b4e4693452f2e5945a4417010d4c7250e4901d35ef5",
+      "mobile/ios/App/AcademyNativeWorkspace.swift": "0bd4058fc4074f3abe79f6dae622d9a5f674998fb6e195e8e72fd08394c21691",
       "mobile/ios/App/AcademyPythonEngine.h": "e36aba39dbced89d9e4abca112e224baef735576f2eb74b5dac591e0abfbcc0c",
       "mobile/ios/App/AcademyPythonEngine.m": "b24cac2a0adb9fb019c47779ade17e369430da58bf56a23fef5ffa5a639a4cd1",
+      "mobile/ios/App/AcademyTheme.swift": "2fcceb065b5417a6a9978e21143820c7cb9164e83003557f7337b267bbc1d517",
       "mobile/ios/App/AcademyViewController.swift": "c017447949731b119f0e245174c504f0424eeef022c18df8e0b666d60466bcc2",
       "mobile/ios/App/Info.plist": "a3a05257653c43b66d75d45cc635f01e8ff345915ec0b65b2ff0cbdd0cbb7eaf",
       "mobile/ios/App/native-tools.js": "bd4b028c684fb3226f9bf8a2fdae3983dcd2e3b02051922aab04cc35c6940e16",
@@ -84,14 +86,11 @@
       "mobile/ios/scripts/prepare.py": "2da5680f988499c996bc19327890bda70d7512ece8b974665511a22e220b059b",
       "mobile/ios/scripts/vendor_helper.py": "1816da7449a6ce717b22be2bd3b8e8d705b7d17991885f4b26a3974a023df357",
       "mobile/ios/scripts/embed-python.sh": "2a5c265adfb689c268afb885fd1930d23c22eb288d4d8e0b4d26902d64d374a1",
-      "mobile/ios/project.yml": "7250fc557bf9415284810e8938c0daf6730c93cc4f95d679256b4b29438e0cc5",
+      "mobile/ios/project.yml": "887bb7e431995b64c74a141aa0146ed262a91d8c85132edc9c475d5ef2bd756c",
       "mobile/ios/python/academy_ios.py": "db8c21b69a0e8671bbe716c7b5993b3af302b645b78367a35dccdcaecf8df0ac",
       "frontend/app.js": "db8bb9b7dc0a4e7a5bdbef35c98ed66c09fad6a894b0efe58cd6a41a46d46b24",
       "frontend/cloud.js": "b2c7af17f2c1d944b384f30cfdf1efa8830ec5221fc68c7710b41fba569af168"
-    },
-    "full_native_suite_run_id": 41776825577,
-    "full_native_suite_tests": 4,
-    "fingerprint_basis": "LF-normalized native sources, native tests, project, build helpers and shared frontend; assets recorded separately"
+    }
   },
   "previous_hosted_builds": [
     {
@@ -140,7 +139,7 @@
     "page_count": 1,
     "pdfkit_rendered": true,
     "rotation_degrees": 0,
-    "sha256": "20f409f06cf4ba3181d37d018f98a109213f6d63d10e5aea58697d7486520062",
+    "sha256": "9711029930d1552bdde0472f0a4c8567580d317370e6a4441ef3ae05c5339706",
     "source": "Native toolbar PDF export after learner UI navigation",
     "width_points": 595.5
   },
@@ -221,18 +220,17 @@
     "date": "2026-11-04",
     "product": "MBANI Academy",
     "version": "2.4.1",
-    "build": "2",
-    "status": "native UIKit core verified; unsigned iPhoneOS ARM64 IPA saved; Apple signing and physical-device checks pending",
-    "artifact": "outputs/ios/MBANI-Academy-2.4.1-build2-iOS-arm64-unsigned.ipa",
-    "bytes": 21508811,
-    "sha256": "bc6939d60ac3d9976ce9ac111e8ca053e948696c4d59968165e8391f989c0914",
-    "source_commit": "86f40021ebf7eadd17190797cddd3eb236ff2fea",
+    "artifact": "outputs/ios/MBANI-Academy-2.4.1-build3-iOS-arm64-unsigned.ipa",
+    "bytes": 21524595,
+    "sha256": "ea592cb0f86c913dbf290768d1b6da5494ed84f5819419fc41a84c328c56e2af",
+    "source_commit": "0c3be0a9902b8219d946ad02284940ee43fa7df6",
+    "build": "3",
     "platform": "iPhoneOS",
     "architecture": "arm64",
     "minimum_ios": "16.0",
     "sdk": "iphoneos27.1",
-    "hosted_artifact_id": 13297731669,
-    "hosted_zip_sha256": "1e0bd76ed7466de064f5f7c113e635de7b8790d2d98e97acce5d55571e0935ec",
+    "hosted_artifact_id": 13308545130,
+    "hosted_zip_sha256": "30ee3d6953ccb15f938e7e68303640e1164708bfa1574cf8a402eee188790de7",
     "archive_crc_verified": true,
     "native_binary_count": 70,
     "resource_hashes_verified": 427,
@@ -249,47 +247,37 @@
       "requires_apple_signing_before_installation": true
     },
     "physical_device_tested": false,
-    "architecture_description": {
-      "primary_ui": "UIKit navigation, lists, TextKit lesson reader, native practice and Notes",
-      "learning_engine": "bundled CPython, existing SQLite routes, no HTTP server",
-      "web_components": [
-        "protected certificate document rendering",
-        "advanced assessment/project submission forms",
-        "prompt workshop and AI library",
-        "some secondary search/detail tool flows"
-      ]
+    "status": "MBANI brand restored in native iOS build 3; native suite, device packaging and visual review passed; Apple signing pending",
+    "theme": {
+      "source": "frontend/studio.css existing Learning Studio palette",
+      "dark": {
+        "background": "#111315",
+        "card": "#171a1b",
+        "ink": "#f5f5f5",
+        "muted": "#b8c1c4",
+        "border": "#363c3d",
+        "accent": "#f2b24a"
+      },
+      "default": "Dark on the first build 3 launch; later explicit System/Light/Dark choices retained",
+      "home": "native brand header, original greeting, Explore courses, bordered Continue learning card, amber CTA and progress strip",
+      "liquid_glass": "standard iOS navigation and toolbars remain native and adaptive"
     },
     "tests": {
-      "portable_python": {
-        "ran": 42,
-        "passed": 39,
-        "windows_skips": 3
-      },
-      "javascript_bridge_passed": 20,
-      "mac_packaging_passed": 20,
-      "full_native_suite": {
-        "passed": 4,
-        "run_id": 41776825577,
-        "source_commit": "17ae8a132c033800de00c40448d80c25749ddfb1",
-        "device": "iPhone 17",
-        "platform": "iOS 27 Simulator",
-        "checks": [
-          "native navigation with no core WKWebViews",
-          "lesson section position retained after restart",
-          "SQL editor and grading, phone and landscape fit",
-          "choice selection and grading",
-          "native Notes retained after restart",
-          "native certificate PDF sharing"
-        ]
-      },
-      "selected_answer_contrast_regression": {
-        "passed": 1,
-        "run_id": 41777860108,
-        "source_commit": "86f40021ebf7eadd17190797cddd3eb236ff2fea",
-        "scope": "Practice editor, landscape, choice selection/grading and visual contrast check"
-      },
-      "native_screenshots_full": 15,
-      "native_screenshots_focused": 4
+      "mac_staging_and_packaging_passed": 20,
+      "native_ui_tests_passed": 4,
+      "run_id": 41802001326,
+      "source_commit": "0c3be0a9902b8219d946ad02284940ee43fa7df6",
+      "device": "iPhone 17",
+      "platform": "iOS 27 Simulator",
+      "checks": [
+        "native Home/Courses/reader with no core WKWebView",
+        "reading position retained after restart",
+        "SQL and choice grading",
+        "portrait/landscape fit",
+        "Notes persistence after restart",
+        "native PDF sharing"
+      ],
+      "screenshots": 15
     },
     "environment": {
       "xcode": "Xcode 27.1\nBuild version 27A9275",
@@ -297,7 +285,7 @@
       "simulator_sdk": "27.1",
       "runner_os": "27.0.1",
       "architecture": "arm64",
-      "source_commit": "17ae8a132c033800de00c40448d80c25749ddfb1"
+      "source_commit": "0c3be0a9902b8219d946ad02284940ee43fa7df6"
     },
     "creator_pdf_export": {
       "bytes": 83860,
@@ -308,25 +296,27 @@
       "page_count": 1,
       "pdfkit_rendered": true,
       "rotation_degrees": 0,
-      "sha256": "20f409f06cf4ba3181d37d018f98a109213f6d63d10e5aea58697d7486520062",
+      "sha256": "9711029930d1552bdde0472f0a4c8567580d317370e6a4441ef3ae05c5339706",
       "source": "Native toolbar PDF export after learner UI navigation",
-      "width_points": 595.5,
-      "visual_review": "complete one-page portrait certificate with unchanged artwork, creation register, QR and footer"
+      "width_points": 595.5
     },
     "visual_review": {
-      "full_native_screens": "home, courses, reader, workspace, editor and external video support inspected",
-      "focused_selected_answer": "selected label and checkmark readable; no internal answer codes shown"
+      "home": "dark branded hero, original course-card composition, amber CTA and native tab bar inspected",
+      "other_screens": "native reader, practice selected-state contrast and workspace inspected",
+      "creator_pdf": "complete one-page certificate with original artwork and QR"
     },
     "native_source_sha256": {
       "mobile/ios/App/Academy-Bridging-Header.h": "67a22726685ecaa42a00f85d3bae3fdc4678f15469047fdb0f8cc9db39c24392",
       "mobile/ios/App/academy-ios.js": "309274f6a1a49af8b0b86d0ac32622261e3507bc9f509d9e0bf595a5ce17eee9",
-      "mobile/ios/App/AcademyApp.swift": "db5c9e3cae7bf9d37de16bb7c3d0458eec15453a3cffba06cd746388627fb0b2",
-      "mobile/ios/App/AcademyNativeController.swift": "19e39f35ffcbd7be0377cb608b366c076ee46fe6c43284b4f18c44d03d2a8f8c",
-      "mobile/ios/App/AcademyNativeLesson.swift": "0fa2cbc3fb5f652d48688989c915a2dcd29f2a4ce3a14f991855b258a2b70579",
+      "mobile/ios/App/AcademyApp.swift": "58e750b66647005719a64e45a7e6bc1a6e3e751e9ee7c2a4fc03254417c731fc",
+      "mobile/ios/App/AcademyNativeController.swift": "5d4e38449058035042014d49b981152278892ed1df0399001292b02e6ce22411",
+      "mobile/ios/App/AcademyNativeHome.swift": "7774d54c856e4264ff46b768ca0d3065469a59b852b3482d3266ad0b185b6fe8",
+      "mobile/ios/App/AcademyNativeLesson.swift": "0f470face01113dbf81b4a98bc26b5db715e69ce0d8da39a0bacf46537920262",
       "mobile/ios/App/AcademyNativeRuntime.swift": "97eeec24060e23ca9837ea25ed0b5f7b9919b1525c5e6723d15189f7d6ced6f3",
-      "mobile/ios/App/AcademyNativeWorkspace.swift": "ffc457545f507cb4d8e30b4e4693452f2e5945a4417010d4c7250e4901d35ef5",
+      "mobile/ios/App/AcademyNativeWorkspace.swift": "0bd4058fc4074f3abe79f6dae622d9a5f674998fb6e195e8e72fd08394c21691",
       "mobile/ios/App/AcademyPythonEngine.h": "e36aba39dbced89d9e4abca112e224baef735576f2eb74b5dac591e0abfbcc0c",
       "mobile/ios/App/AcademyPythonEngine.m": "b24cac2a0adb9fb019c47779ade17e369430da58bf56a23fef5ffa5a639a4cd1",
+      "mobile/ios/App/AcademyTheme.swift": "2fcceb065b5417a6a9978e21143820c7cb9164e83003557f7337b267bbc1d517",
       "mobile/ios/App/AcademyViewController.swift": "c017447949731b119f0e245174c504f0424eeef022c18df8e0b666d60466bcc2",
       "mobile/ios/App/Info.plist": "a3a05257653c43b66d75d45cc635f01e8ff345915ec0b65b2ff0cbdd0cbb7eaf",
       "mobile/ios/App/native-tools.js": "bd4b028c684fb3226f9bf8a2fdae3983dcd2e3b02051922aab04cc35c6940e16",
@@ -336,40 +326,22 @@
       "mobile/ios/scripts/prepare.py": "2da5680f988499c996bc19327890bda70d7512ece8b974665511a22e220b059b",
       "mobile/ios/scripts/vendor_helper.py": "1816da7449a6ce717b22be2bd3b8e8d705b7d17991885f4b26a3974a023df357",
       "mobile/ios/scripts/embed-python.sh": "2a5c265adfb689c268afb885fd1930d23c22eb288d4d8e0b4d26902d64d374a1",
-      "mobile/ios/project.yml": "7250fc557bf9415284810e8938c0daf6730c93cc4f95d679256b4b29438e0cc5",
+      "mobile/ios/project.yml": "887bb7e431995b64c74a141aa0146ed262a91d8c85132edc9c475d5ef2bd756c",
       "mobile/ios/python/academy_ios.py": "db8c21b69a0e8671bbe716c7b5993b3af302b645b78367a35dccdcaecf8df0ac",
       "frontend/app.js": "db8bb9b7dc0a4e7a5bdbef35c98ed66c09fad6a894b0efe58cd6a41a46d46b24",
       "frontend/cloud.js": "b2c7af17f2c1d944b384f30cfdf1efa8830ec5221fc68c7710b41fba569af168"
     },
-    "native_asset_sha256": {
-      "mobile/ios/Assets.xcassets/Contents.json": "c223a471e6b7696a3ecc9cfe585652140c4570ae773b391ec023ed8a695fec94",
-      "mobile/ios/Assets.xcassets/AcademyMark.imageset/academy-mark.png": "d7e88ac54611601f62f4ab6f2fd6119fb65161f0b83d2c2a472f005decfb896b",
-      "mobile/ios/Assets.xcassets/AcademyMark.imageset/Contents.json": "f81af858a22825bec09af780061aa6f7e78dc321aba22a8302f7e2128a4f2f0d",
-      "mobile/ios/Assets.xcassets/AppIcon.appiconset/Contents.json": "a45c6422e22cda4af74c354e8de95766df988cade43b6eacab13f50dbbbd6939",
-      "mobile/ios/Assets.xcassets/AppIcon.appiconset/mbani-1024.png": "b3fca67dfd4877b1294c4f7928f7341ae66855083e55e24866f066650f1f0dc8",
-      "mobile/ios/Assets.xcassets/AppIcon.appiconset/mbani-120.png": "47c647a113670e6849bcb33226f6c01f469d4c891a18ca93b711b0130557e2f7",
-      "mobile/ios/Assets.xcassets/AppIcon.appiconset/mbani-152.png": "bbd0a8c777db4eee11c09d37d7879d2e8b4fd2f7195e53f6c51898996d98ccaa",
-      "mobile/ios/Assets.xcassets/AppIcon.appiconset/mbani-167.png": "ad509d1756622069b0fcef6a3cbdeab572ee050060eebb0d9fc990aec7d323a0",
-      "mobile/ios/Assets.xcassets/AppIcon.appiconset/mbani-180.png": "af50996143b45bb332943cd9613edb572585af07b6d3f15fa027d116afb9705c",
-      "mobile/ios/Assets.xcassets/AppIcon.appiconset/mbani-20.png": "26bf064ef0e9182cf1447832db5c2b2ac878b9bf60e0b462e4bb413301ba82ed",
-      "mobile/ios/Assets.xcassets/AppIcon.appiconset/mbani-29.png": "8acd617f4f70d136c05492bfe490026c74bdda1d5b21a83ffd0265e3728ef07a",
-      "mobile/ios/Assets.xcassets/AppIcon.appiconset/mbani-40.png": "9b2cd288eebc43721e10f4744e2eaef8e0859c5d873a8f763f8bec896ce48846",
-      "mobile/ios/Assets.xcassets/AppIcon.appiconset/mbani-58.png": "de3112d3344ebd7788fa34e87f22b9ca4edff1481835395c599fb3b681c422ce",
-      "mobile/ios/Assets.xcassets/AppIcon.appiconset/mbani-60.png": "4b4c58924d185b6c7246779dbd7f3f6f4798ad84cd937f1d7773d5300409e0d7",
-      "mobile/ios/Assets.xcassets/AppIcon.appiconset/mbani-76.png": "0fb7bf6a9eb0267521ec84212fb095128493590902e23d8f57a9635c6f3a41a4",
-      "mobile/ios/Assets.xcassets/AppIcon.appiconset/mbani-80.png": "2e017c22f0709aa28eb4906165e8e6dc06a555aa1e105f53d012a32ab707fb6e",
-      "mobile/ios/Assets.xcassets/AppIcon.appiconset/mbani-87.png": "42e2b6a175603a8ead269074b58df7bd8b17a0df5d33918bcc55e6305e05b4fc",
-      "mobile/ios/Assets.xcassets/LaunchBackground.colorset/Contents.json": "a8dc7039997780def1672760ec16970f52ecb9d4dee73c5d979a460ae574e3ac"
+    "architecture_description": {
+      "primary_ui": "native UIKit and TextKit; existing embedded Python/SQLite learning engine",
+      "web_components": [
+        "certificate rendering",
+        "advanced submission/assessment/workshop document tools"
+      ]
     },
     "pending": [
-      "Apple signing and device provisioning",
-      "Physical iPhone installation, offline launch and update retention",
-      "Physical-device Files/YouTube and accessibility review"
+      "Apple signing/provisioning",
+      "Physical iPhone installation, offline launch, upgrade and accessibility review"
     ],
-    "references": [
-      "https://www.apple.com/os/ios/",
-      "https://developers.google.com/youtube/iframe_api_reference#onError",
-      "https://github.com/actions/runner-images/blob/main/images/macos/xcode-27-arm64-Readme.md"
-    ]
+    "reference": "docs/IOS_NATIVE_INTERFACE.md"
   }
 }

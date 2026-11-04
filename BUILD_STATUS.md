@@ -8,6 +8,19 @@ Agent reviews are optional quality checks. Direct implementation and verificatio
 
 ## Latest verified increment
 
+2026-11-04 iOS brand restoration, 2.4.1 build 3: restored the existing Learning
+Studio charcoal/card/silver/amber palette and Home composition in native UIKit,
+retaining Liquid Glass navigation. The app starts in the branded Dark appearance
+once and retains later explicit appearance choices. Hosted run `41802001326`
+compiled source `0c3be0a` with Xcode 27.1, passed all four native simulator tests
+and twenty staging/packaging checks, and verified one-page creator PDF sharing.
+Actual Home/Courses/Practice/Workspace screenshots were visually inspected.
+The saved unsigned ARM64 IPA is 21,524,595 bytes, SHA256
+`ea592cb0f86c913dbf290768d1b6da5494ed84f5819419fc41a84c328c56e2af`.
+All 70 native binaries, 427 resource hashes and 31 protected source files were
+verified; website/PC/backend sources remain unchanged. Apple signing and physical
+iPhone checks remain pending. See `docs/IOS_NATIVE_VALIDATION.json`.
+
 2026-11-04 native iPhone interface, 2.4.1 build 2: Home, Courses, lesson reading,
 Practice, Workspace, Notes, Settings and catalogue navigation now use UIKit;
 lesson text uses TextKit. The iOS-only UI uses Xcode 27.1/iPhoneOS 27.1 SDK
