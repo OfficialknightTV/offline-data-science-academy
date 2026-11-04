@@ -196,6 +196,7 @@ jobs:
         run: |
           ditto -c -k --sequesterRsrc --keepParent 'build/Build/Products/Debug-iphonesimulator/MBANIAcademy.app' MBANI-Academy-iOS-Simulator.zip
           cp Generated/resources-manifest.json MBANI-Academy-iOS-resources.json
+          cp ../../CHANGELOG.md build/CHANGELOG.md
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -203,6 +204,7 @@ jobs:
           path: |
             mobile/ios/MBANI-Academy-iOS-Simulator.zip
             mobile/ios/MBANI-Academy-iOS-resources.json
+            mobile/ios/build/CHANGELOG.md
             mobile/ios/build/iOS-Smoke.xcresult
             mobile/ios/build/export-evidence
             mobile/ios/build/build-environment.json

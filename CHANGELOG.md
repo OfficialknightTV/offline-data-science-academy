@@ -15,7 +15,14 @@
 
 ### Validation
 
-- Native simulator, packaging and visual wordmark checks are pending this build.
+- Approved source and three exported wordmark asset checksums passed locally.
+  Runtime/resource staging passed using the existing checksum-verified cache.
+- The archive helper passed a fixture check. Fifteen superseded build 1/2
+  artifacts/evidence folders were archived under `obsolete/before-build-3/`,
+  retaining validated build 3. Nine completed transfer fragments were removed.
+- Native simulator, packaging and visual wordmark checks remain pending. Mac
+  run `41886452375` ended before any steps because GitHub could not assign a
+  hosted runner after multiple attempts. No build 4 IPA is claimed ready yet.
 - The IPA is unsigned; Apple signing/provisioning and physical-device checks
   remain required before claiming a working installation on an iPhone.
 

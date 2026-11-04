@@ -27,6 +27,12 @@ Explore courses link, bordered Continue learning card and progress strip rather
 than a generic settings-style list. The approved silver mark is unchanged.
 Native navigation and toolbars retain their iOS Liquid Glass materials.
 
+Build 4 source replaces the typed Home-header MBANI label with the original
+metallic wordmark. Transparent 1x/2x/3x images preserve the approved SVG paths,
+silver gradients and 784:132 viewBox proportions. UIKit displays the artwork in
+its original rendering mode. `mobile/ios/wordmark-manifest.json` records source
+and exported-image checksums. Its simulator build is still pending validation.
+
 ## Design and platform boundaries
 
 Apple's current [iOS 27 page](https://www.apple.com/os/ios/) describes Liquid

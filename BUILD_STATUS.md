@@ -6,6 +6,18 @@ The Academy is being delivered incrementally. A phase marked complete has been t
 
 Agent reviews are optional quality checks. Direct implementation and verification continue even when no agent capacity is available.
 
+## Pending build
+
+2026-11-04 iOS 2.4.1 build 4: the Home header now uses the approved metallic
+MBANI wordmark exported at its original aspect ratio. The master artwork is
+unchanged. Mac run `41886452375` ended before any build/test steps: GitHub
+reported that it could not acquire a hosted runner after multiple attempts.
+Native validation remains pending; no build 4 IPA is claimed ready yet. The
+required changelog check and release archive process are in place. Fifteen
+superseded iOS artifacts/evidence folders were moved into
+`outputs/ios/obsolete/before-build-3/`, retaining validated build 3 in the main
+output folder. Nine completed download fragments were removed.
+
 ## Latest verified increment
 
 2026-11-04 iOS brand restoration, 2.4.1 build 3: restored the existing Learning

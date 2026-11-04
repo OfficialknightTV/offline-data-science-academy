@@ -19,7 +19,7 @@ All four native tests and twenty packaging checks passed in hosted run
 Visual review inspected the actual dark Home, Courses, Practice and Workspace
 screens. Signing and physical-iPhone checks remain pending.
 
-Historical build 2 is saved as `outputs/ios/MBANI-Academy-2.4.1-build2-iOS-arm64-unsigned.ipa`
+Historical build 2 is saved as `outputs/ios/obsolete/before-build-3/MBANI-Academy-2.4.1-build2-iOS-arm64-unsigned.ipa`
 (21,508,811 bytes; SHA256
 `bc6939d60ac3d9976ce9ac111e8ca053e948696c4d59968165e8391f989c0914`).
 The full four-test native suite passed in run `41776825577` at `17ae8a1`.
@@ -37,6 +37,17 @@ tests passed. The file is `MBANI-Academy-2.4.1-iOS-arm64-unsigned.ipa`
 `387809b496c1eaf9c26ab725cf90a5eb142a68198556605842c84c63202558f7`).
 This provides the device binary for later Apple signing; physical-device testing
 remains pending.
+
+Build 4 source now replaces the typed MBANI header with image assets exported
+from the approved metallic SVG. Its Mac build and simulator validation are
+pending. Run `41886452375` could not acquire a hosted Mac runner and ended before
+any build/test steps. Build 3 remains the current validated download.
+
+Every update has a dated entry in the repository `CHANGELOG.md`, included with
+new build downloads. Superseded iOS downloads, previews and evidence are kept
+under `outputs/ios/obsolete/`, with an `archive-index.json` mapping their paths.
+The build 1/2 files were archived under `obsolete/before-build-3/`; their bytes
+and historical checksums remain unchanged.
 
 Downloaded IPAs and their `.sha256` files are saved under `outputs/ios/` in the
 Academy folder. `docs/IOS_IPA_VALIDATION.json` records the latest delivered
