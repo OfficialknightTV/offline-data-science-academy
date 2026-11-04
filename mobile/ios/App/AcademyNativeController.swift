@@ -296,7 +296,10 @@ final class AcademyNativeExerciseController: UIViewController, UITextViewDelegat
     private let feedback = UILabel()
     private var hintIndex = 0
     private var hints = [String]()
-    init(exerciseID: String) { self.exerciseID = exerciseID; super.init(nibName: nil, bundle: nil) }
+    init(exerciseID: String) {
+        self.exerciseID = exerciseID; super.init(nibName: nil, bundle: nil)
+        hidesBottomBarWhenPushed = true
+    }
     required init?(coder: NSCoder) { fatalError("Use init(exerciseID:)") }
     override func viewDidLoad() {
         super.viewDidLoad(); title = "Practice"; view.backgroundColor = .systemGroupedBackground
@@ -335,8 +338,9 @@ final class AcademyNativeExerciseController: UIViewController, UITextViewDelegat
         let metadata = exercise["metadata"] as? [String: Any] ?? [:]
         let type = exercise["type"] as? String ?? ""
         let options = metadata["options"] as? [[String: Any]] ?? []
+        let usesChoices = !options.isEmpty || type == "true_false"
         answer.text = UserDefaults.standard.string(forKey: "nativeDraft.\(exerciseID)") ?? metadata["starter_code"] as? String ?? ""
-        if !options.isEmpty || type == "true_false" {
+        if usesChoices {
             let choices = options.isEmpty ? [["id": "true", "text": "True"], ["id": "false", "text": "False"]] : options
             for choice in choices {
                 let value = choice["id"] as? String ?? "", text = choice["text"] as? String ?? value
@@ -344,16 +348,25 @@ final class AcademyNativeExerciseController: UIViewController, UITextViewDelegat
                 configuration.title = text; configuration.baseForegroundColor = .label
                 configuration.titleLineBreakMode = .byWordWrapping; configuration.contentInsets = NSDirectionalEdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14)
                 button.configuration = configuration
+                button.accessibilityIdentifier = "academy.native.option.\(value)"
+                button.tag = 518
+                button.configurationUpdateHandler = { button in
+                    var updated = button.configuration
+                    updated?.image = UIImage(systemName: button.isSelected ? "checkmark.circle.fill" : "circle")
+                    updated?.imagePadding = 10
+                    button.configuration = updated
+                }
+                button.isSelected = answer.text == value
                 button.addAction(UIAction { [weak self, weak button] _ in
                     guard let self = self else { return }
                     self.answer.text = value; self.textViewDidChange(self.answer)
-                    self.stack.arrangedSubviews.compactMap { $0 as? UIButton }.forEach { $0.isSelected = false }
+                    self.stack.arrangedSubviews.compactMap { $0 as? UIButton }.filter { $0.tag == 518 }.forEach { $0.isSelected = false }
                     button?.isSelected = true
                 }, for: .touchUpInside)
                 stack.addArrangedSubview(button)
             }
         }
-        stack.addArrangedSubview(label("Your answer", style: .headline))
+        if !usesChoices { stack.addArrangedSubview(label("Your answer", style: .headline)) }
         answer.accessibilityIdentifier = "academy.native.answer"; answer.accessibilityLabel = "Your answer"
         answer.backgroundColor = .secondarySystemGroupedBackground; answer.layer.cornerRadius = 12
         answer.font = UIFontMetrics.default.scaledFont(for: .monospacedSystemFont(ofSize: 16, weight: .regular))
@@ -361,7 +374,7 @@ final class AcademyNativeExerciseController: UIViewController, UITextViewDelegat
         answer.smartQuotesType = .no; answer.smartDashesType = .no
         answer.textContainerInset = UIEdgeInsets(top: 14, left: 12, bottom: 14, right: 12)
         answer.delegate = self; answer.heightAnchor.constraint(equalToConstant: type == "code" || type == "sql" ? 230 : 100).isActive = true
-        stack.addArrangedSubview(answer)
+        if !usesChoices { stack.addArrangedSubview(answer) }
         var config = UIButton.Configuration.filled(); config.title = "Check answer"
         config.baseBackgroundColor = .label; config.baseForegroundColor = .systemBackground
         config.contentInsets = NSDirectionalEdgeInsets(top: 15, leading: 20, bottom: 15, trailing: 20)

@@ -78,8 +78,7 @@ final class IosSmokeUITests: XCTestCase {
         app.tabBars.buttons["Practice"].tap()
         assertNativeTable("academy.native.practice", app)
         capture("08 Native Practice", app)
-        let exercise = app.tables["academy.native.practice"].cells.matching(
-            NSPredicate(format: "identifier BEGINSWITH %@", "academy.native.exercise.")).firstMatch
+        let exercise = app.cells["academy.native.exercise.sql-stationery-products"]
         XCTAssertTrue(exercise.waitForExistence(timeout: 15))
         exercise.tap()
         let answer = app.textViews["academy.native.answer"]
@@ -111,6 +110,20 @@ final class IosSmokeUITests: XCTestCase {
             feedback.exists && feedback.label != "Checking locally…" && !feedback.label.isEmpty
         }, object: nil)
         XCTAssertEqual(XCTWaiter.wait(for: [response], timeout: 15), .completed)
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        let choiceTask = app.cells["academy.native.exercise.foundation-path-trace"]
+        XCTAssertTrue(choiceTask.waitForExistence(timeout: 15)); choiceTask.tap()
+        let option = app.buttons["academy.native.option.a"]
+        XCTAssertTrue(option.waitForExistence(timeout: 15))
+        XCTAssertFalse(app.textViews["academy.native.answer"].exists, "Choice answers must not expose internal option codes.")
+        option.tap()
+        app.buttons["academy.native.submit"].tap()
+        let choiceFeedback = app.staticTexts["academy.native.feedback"]
+        let correct = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            choiceFeedback.exists && choiceFeedback.label.hasPrefix("Correct")
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [correct], timeout: 15), .completed)
+        capture("10b Native Choice Practice", app)
     }
 
     func testNativeWorkspaceNotesPersistAfterRestart() throws {

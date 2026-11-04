@@ -27,6 +27,7 @@ final class AcademyNativeLessonController: UIViewController {
         self.lessonID = lessonID
         super.init(nibName: nil, bundle: nil)
         title = "Lesson"
+        hidesBottomBarWhenPushed = true
     }
 
     required init?(coder: NSCoder) { fatalError("Use init(lessonID:)") }
